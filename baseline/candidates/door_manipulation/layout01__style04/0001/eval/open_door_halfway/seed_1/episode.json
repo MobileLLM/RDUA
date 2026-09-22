@@ -1,0 +1,26 @@
+{
+    "task_id": "open_door_halfway",
+    "seed": 1,
+    "status": "error",
+    "stage": "robot_semantics",
+    "success": false,
+    "steps": 0,
+    "return": 0.0,
+    "estimated_work_j": 0.0,
+    "effort_efficiency": null,
+    "module_cost": null,
+    "errors": [
+        {
+            "stage": "robot_semantics",
+            "type": "ValueError",
+            "message": "Invalid face token 'base/+z', expected '<owner>:<face_id>'"
+        }
+    ],
+    "module_counts": {
+        "arm": 4,
+        "joint:robstride03": 1,
+        "joint:cybergear": 1,
+        "joint:passive": 1
+    },
+    "wall_time_sec": 0.5159618340003362
+}

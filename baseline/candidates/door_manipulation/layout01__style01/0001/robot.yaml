@@ -1,0 +1,57 @@
+schema_version: '6.0'
+grid_unit: 0.01
+root_module: wall_base
+modules:
+    - id: wall_base
+      type: arm
+      size: 10
+      size_units: [1, 1, 1]
+    - id: wall_joint
+      type: joint
+      profile: cybergear
+      rotation_face: +z
+    - id: wall_clearance
+      type: arm
+      size: 10
+      size_units: [1, 1, 1]
+    - id: wall_offset
+      type: arm
+      size: 10
+      size_units: [1, 1, 1]
+    - id: upper_arm
+      type: arm
+      size: 10
+      size_units: [3, 1, 1]
+    - id: elbow_joint
+      type: joint
+      profile: cybergear
+      rotation_face: +z
+    - id: forearm
+      type: arm
+      size: 10
+      size_units: [4, 1, 1]
+    - id: door_joint
+      type: joint
+      profile: passive
+      rotation_face: +z
+    - id: door_mount
+      type: arm
+      size: 10
+      size_units: [1, 2, 1]
+connections:
+    - a: wall_base:-y
+      b: wall_joint:+y
+    - a: wall_joint:+z
+      b: wall_clearance:-z
+    - a: wall_clearance:+z
+      b: wall_offset:-z
+    - a: wall_offset:+x
+      b: upper_arm:-x
+    - a: upper_arm:+x
+      b: elbow_joint:-x
+    - a: elbow_joint:+z
+      b: forearm:-z
+    - a: forearm:+x
+      b: door_joint:-x
+    - a: door_joint:+z
+      b: door_mount:-z

@@ -1,0 +1,50 @@
+{
+    "suite": {
+        "id": "door_manipulation",
+        "tasks": [
+            {
+                "id": "open_door",
+                "task_id": "open_door",
+                "workspace": "room_with_door"
+            },
+            {
+                "id": "close_door",
+                "task_id": "close_door",
+                "workspace": "room_with_door"
+            },
+            {
+                "id": "open_door_halfway",
+                "task_id": "open_door_halfway",
+                "workspace": "room_with_door"
+            }
+        ],
+        "workspaces": {
+            "room_with_door": {
+                "type": "room_with_door",
+                "layout": "layout01",
+                "style": "style04"
+            }
+        },
+        "seeds": [
+            0,
+            1,
+            2
+        ],
+        "max_steps": 600,
+        "episode_timeout_sec": 180.0,
+        "control_timestep": 0.05,
+        "physics_timestep": 5e-05,
+        "allow_privileged_obs": true
+    },
+    "task": {
+        "id": "open_door",
+        "task_id": "open_door",
+        "workspace": "room_with_door"
+    },
+    "seed": 1,
+    "files": {
+        "robot": "/home/alfonsusrr/workspace/MobilizeAnything/baseline/candidates/door_manipulation/layout01__style04/0003/robot.yaml",
+        "mount": "/home/alfonsusrr/workspace/MobilizeAnything/baseline/candidates/door_manipulation/layout01__style04/0003/mount.yaml",
+        "controller": "/home/alfonsusrr/workspace/MobilizeAnything/baseline/candidates/door_manipulation/layout01__style04/0003/tasks/open_door/controller.py"
+    }
+}

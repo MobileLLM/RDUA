@@ -1,0 +1,48 @@
+{
+    "task_id": "close_door",
+    "seed": 0,
+    "description": "Close the door fully.",
+    "control_timestep": 0.05,
+    "camera_ids": [
+        "workspace_camera"
+    ],
+    "joint_ids": [
+        "wall_joint",
+        "elbow_joint",
+        "door_joint"
+    ],
+    "joint_ids_by_robot": {
+        "door_manipulator": [
+            "wall_joint",
+            "elbow_joint",
+            "door_joint"
+        ]
+    },
+    "actions": {
+        "door_manipulator": {
+            "ids": [
+                "wall_joint",
+                "elbow_joint"
+            ],
+            "low": [
+                -1.0,
+                -1.0
+            ],
+            "high": [
+                1.0,
+                1.0
+            ],
+            "dtype": "float32",
+            "joint_target_ranges": {
+                "wall_joint": [
+                    -12.566370614359172,
+                    12.566370614359172
+                ],
+                "elbow_joint": [
+                    -12.566370614359172,
+                    12.566370614359172
+                ]
+            }
+        }
+    }
+}

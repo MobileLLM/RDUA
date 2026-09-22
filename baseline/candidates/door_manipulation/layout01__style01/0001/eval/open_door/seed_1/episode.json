@@ -1,0 +1,84 @@
+{
+    "task_id": "open_door",
+    "seed": 1,
+    "status": "completed",
+    "stage": "completed",
+    "success": true,
+    "steps": 372,
+    "return": 1.0,
+    "estimated_work_j": 0.10563678358748668,
+    "effort_efficiency": 0.032645324663263746,
+    "module_cost": 14.0,
+    "errors": [],
+    "module_counts": {
+        "arm": 6,
+        "joint:cybergear": 2,
+        "joint:passive": 1
+    },
+    "videos": {
+        "workspace_camera": {
+            "path": "videos/workspace_camera.mp4",
+            "fps": 20.0,
+            "width": 1600,
+            "height": 1200,
+            "encoded_width": 1600,
+            "encoded_height": 1200,
+            "frame_count": 373,
+            "finalized": true
+        }
+    },
+    "terminated": true,
+    "truncated": false,
+    "final_info": {
+        "time_sec": 18.60000000005569,
+        "joint_ids": [
+            "wall_joint",
+            "elbow_joint",
+            "door_joint"
+        ],
+        "joint_coordinate_types": [
+            "angular",
+            "angular",
+            "angular"
+        ],
+        "action_ids": [
+            "wall_joint",
+            "elbow_joint"
+        ],
+        "robot_ids": [
+            "door_manipulator"
+        ],
+        "joint_ids_by_robot": {
+            "door_manipulator": [
+                "wall_joint",
+                "elbow_joint",
+                "door_joint"
+            ]
+        },
+        "action_ids_by_robot": {
+            "door_manipulator": [
+                "wall_joint",
+                "elbow_joint"
+            ]
+        },
+        "physics_steps_per_action": 1000,
+        "success": true,
+        "failure": false,
+        "workspace_type": "room_with_door",
+        "workspace_layout": "layout01",
+        "workspace_style": "style01",
+        "instruction": "Set the door to 100% open.",
+        "door_error_percent": 1.9402075511802224,
+        "module_cost": 14.0,
+        "effort_efficiency": 0.032645324663263746,
+        "task_id": "open_door",
+        "door_joint_id": "joint_1",
+        "door_open_percent": 98.05979244881978,
+        "target_percent": 100.0,
+        "tolerance_percent": 2.0,
+        "door_handle_joint_ids": [],
+        "door_latch_modeled": false
+    },
+    "stop_reason": "success",
+    "wall_time_sec": 13.492910019000192
+}

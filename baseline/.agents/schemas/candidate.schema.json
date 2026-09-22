@@ -1,0 +1,11 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["schema_version", "suite", "mode"],
+    "properties": {
+        "schema_version": {"const": "1.0"},
+        "suite": {"type": "string"},
+        "mode": {"enum": ["task-level", "workspace-level"]}
+    },
+    "additionalProperties": false
+}

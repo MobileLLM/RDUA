@@ -1,0 +1,15 @@
+schema_version: '1.0'
+robots:
+    door_manipulator:
+        robot: robot
+        mounts:
+            wall:
+                role: primary
+                robot_face: wall_base:+y
+                region: left_wall_1
+                position_uv_m: [0.2615441086937799, 0.593660338546833]
+            door:
+                role: secondary
+                robot_face: door_mount:+y
+                region: upper_door
+                position_uv_m: [-0.2109737977, 0]

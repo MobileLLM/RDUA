@@ -1,0 +1,109 @@
+schema_version: '6.0'
+grid_unit: 0.01
+root_module: base
+modules:
+-   id: base
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: joint0
+    type: joint
+    profile: cybergear
+    rotation_face: +z
+-   id: link0
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: joint1
+    type: joint
+    profile: cybergear
+    rotation_face: +x
+-   id: link1
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 4
+-   id: joint2
+    type: joint
+    profile: cybergear
+    rotation_face: +y
+-   id: link2
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: joint3
+    type: joint
+    profile: cybergear
+    rotation_face: +z
+-   id: link3
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 4
+-   id: joint4
+    type: joint
+    profile: cybergear
+    rotation_face: +y
+-   id: link4
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: joint5
+    type: joint
+    profile: cybergear
+    rotation_face: +x
+-   id: link5
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: joint6
+    type: joint
+    profile: cybergear
+    rotation_face: +z
+-   id: link6
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+connections:
+-   a: base:+z
+    b: joint0:-x
+-   a: joint0:+z
+    b: link0:-z
+-   a: link0:+z
+    b: joint1:-z
+-   a: joint1:+x
+    b: link1:-x
+-   a: link1:+z
+    b: joint2:-z
+-   a: joint2:+y
+    b: link2:-y
+-   a: link2:+z
+    b: joint3:-x
+-   a: joint3:+z
+    b: link3:-z
+-   a: link3:+z
+    b: joint4:-z
+-   a: joint4:+y
+    b: link4:-y
+-   a: link4:+z
+    b: joint5:-z
+-   a: joint5:+x
+    b: link5:-x
+-   a: link5:+z
+    b: joint6:-x
+-   a: joint6:+z
+    b: link6:-z
