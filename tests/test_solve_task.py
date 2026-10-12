@@ -1,0 +1,175 @@
+"""Exercise the generic entrypoint with real MuJoCo and model transport doubles."""
+
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from types import SimpleNamespace
+
+import numpy as np
+from unittest.mock import MagicMock, Mock, patch
+
+from controller.agents.prompts import ACTOR_PROMPT, PLANNER_PROMPT
+import solve_task
+
+
+class SolveTaskTests(unittest.TestCase):
+    def test_real_tasks_use_native_instructions_and_only_standard_prompts(self):
+        for suite, task, configured in (("robosuite", "cube_stack", False),
+                                        ("robosuite", "cube_stack", True),
+                                        ("workstation_assistant", "put_stapler_to_middle_drawer", False)):
+            with self.subTest(task=task, configured=configured), tempfile.TemporaryDirectory() as directory:
+                calls = []
+
+                def complete(client, instructions, payload, image_groups):
+                    calls.append((client.role, instructions, json.loads(payload)))
+                    self.assertTrue(image_groups)
+                    self.assertTrue(all(images for _, images in image_groups))
+                    if client.role == "planner":
+                        return {"subgoals": [{"id": "observe", "detail": "Observe the scene",
+                                              "success_criteria": "Scene observed"}]}
+                    self.assertEqual(
+                        [label for label, _ in image_groups],
+                        ["subgoal_start", "current"] if configured else ["current"],
+                    )
+                    return {"action": "tool", "tool": "command_joints",
+                            "args": {"joint_deltas": {}, "grippers": {}, "steps": 1}}
+
+                hardware = []
+                if suite == "workstation_assistant":
+                    root = Path(__file__).resolve().parents[1] / "examples/experiments/put_stapler_to_middle_drawer"
+                    hardware = ["--robot", str(root / "robot.yaml"), "--mount", str(root / "mount.yaml"),
+                                "--layout", "layout01", "--style", "style01"]
+                if configured:
+                    config = Path(directory) / "tools.json"
+                    identity = {"position": [0, 0, 0], "quaternion_wxyz": [1, 0, 0, 0]}
+                    config.write_text(json.dumps({
+                        "kinematics_id": "test", "gripper_id": "gloria_m", "joint_map": {"joint": "joint"},
+                        "world_from_base": identity, "tool_from_grasp": identity,
+                    }))
+                    hardware += ["--manipulation-config", str(config), "--camera", "table_overview",
+                                 "--actor-send-subgoal-start-images"]
+                if not configured:
+                    hardware += ["--joint-tools-only"]
+                with patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}), \
+                        patch("controller.agents.client.OpenAIAgentClient.complete", complete):
+                    report = solve_task.main([
+                        "--task_suite", suite, "--task", task, "--model", "test",
+                        "--steps", "2", "--no-viewer", "--log-dir", directory, *hardware,
+                    ])
+                self.assertEqual(report["steps"], 2)
+                self.assertFalse(report["success"])
+                self.assertEqual(json.loads((Path(directory) / "report.json").read_text()), report)
+                self.assertEqual(calls[0][1], PLANNER_PROMPT)
+                self.assertTrue(calls[0][2]["instruction"])
+                for role, instructions, payload in calls[1:]:
+                    self.assertEqual(role, "actor")
+                    self.assertEqual(instructions, ACTOR_PROMPT)
+                    self.assertEqual(payload["instruction"], calls[0][2]["instruction"])
+                    expected = {"inspect_joints", "command_joints"}
+                    if configured:
+                        expected |= {"sam3", "multiview", "grasp", "ik", "trajectory"}
+                    self.assertEqual({tool["name"] for tool in payload["available_tools"]}, expected)
+
+    def test_automatic_setup_reuses_cache_and_creates_fresh_sessions(self):
+        from controller.tools.manipulation.preparation import export_robot
+        from manipulation_tools.contracts import Register, SceneRequest
+        root = Path(__file__).resolve().parents[1]
+        gripper = root / "manipulation_tools/assets/grippers/gloria_m/registration.reference.json"
+        client = Mock()
+        client.register.side_effect = lambda **spec: (
+            Register.model_validate(spec) and {"kinematics_id": "registered"})
+        client.scene.side_effect = lambda **spec: (
+            SceneRequest.model_validate(spec) and {"scene_id": "scene-" + spec["session_id"]})
+        seen_tools = []
+
+        def complete(agent, instructions, payload, image_groups):
+            payload = json.loads(payload)
+            if agent.role == "planner":
+                return {"subgoals": [{"id": "observe", "detail": "Observe",
+                                      "success_criteria": "Scene observed"}]}
+            seen_tools.append({tool["name"] for tool in payload["available_tools"]})
+            return {"action": "tool", "tool": "command_joints",
+                    "args": {"joint_deltas": {}, "grippers": {}, "steps": 1}}
+
+        with tempfile.TemporaryDirectory() as cache, \
+                patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}), \
+                patch("controller.agents.client.OpenAIAgentClient.complete", complete), \
+                patch("controller.tools.manipulation.preparation.GLORIA_REGISTRATION", gripper), \
+                patch("controller.tools.manipulation.setup.Client", return_value=client), \
+                patch("controller.tools.manipulation.preparation.export_robot", wraps=export_robot) as export:
+            cube_args = ["--task-suite", "robosuite", "--task", "cube_stack", "--model", "test",
+                         "--steps", "1", "--no-viewer", "--cache-dir", cache,
+                         "--manipulation-url", "http://localhost:9999"]
+            solve_task.main(cube_args)
+            first_spec = client.register.call_args.kwargs
+            first_scene = client.scene.call_args.kwargs
+            self.assertTrue(any(item["name"].startswith("table_top_") for item in first_scene["obstacles"]))
+            viewer = MagicMock()
+            viewer.__enter__.return_value = viewer
+            viewer.url = "http://localhost:test"
+            with patch("controller.viewer.server.ControllerViewer", return_value=viewer):
+                solve_task.main([arg for arg in cube_args if arg != "--no-viewer"] + ["--exit-on-end"])
+            viewer.configure_obstacles.assert_called_once_with(client.scene.call_args.kwargs["obstacles"])
+            viewer.configure_robot.assert_called_once()
+            self.assertEqual(export.call_count, 1)
+            self.assertEqual(first_spec, client.register.call_args.kwargs)
+            self.assertNotEqual(first_scene["session_id"], client.scene.call_args.kwargs["session_id"])
+            self.assertEqual(len(list(Path(cache).glob("robots/*/registration.json"))), 1)
+            self.assertFalse(list(Path(cache).rglob("manipulation-config.json")))
+            hardware = root / "examples/experiments/put_stapler_to_middle_drawer"
+            solve_task.main([
+                "--task-suite", "workstation_assistant", "--task", "put_stapler_to_middle_drawer",
+                "--robot", str(hardware / "robot.yaml"), "--mount", str(hardware / "mount.yaml"),
+                "--layout", "layout01", "--style", "style01", "--model", "test",
+                "--steps", "1", "--no-viewer", "--cache-dir", cache,
+            ])
+            names = {item["name"] for item in client.scene.call_args.kwargs["obstacles"]}
+            self.assertTrue(any(name.startswith("monitor_") for name in names))
+            self.assertFalse(any(name.startswith("drawer_unit_middle") for name in names))
+        self.assertEqual(client.wait_ready.call_count, 3)
+        self.assertEqual(len(seen_tools), 3)
+        for names in seen_tools:
+            self.assertEqual(names, {"sam3", "multiview", "grasp", "ik", "trajectory",
+                                     "inspect_joints", "command_joints"})
+
+    def test_automatic_observations_include_current_base_and_tool_pose(self):
+        from controller.simulation import camera_observation
+        base = SimpleNamespace(position=[1, 2, 3], quaternion=[1, 0, 0, 0])
+        tool = SimpleNamespace(position=[4, 5, 6], quaternion=[1, 0, 0, 0])
+        env = SimpleNamespace(
+            robot=SimpleNamespace(root_link="base", gripper_controls={"hand": object()},
+                                  module_links={("hand", "tool0"): "tool"}),
+            runtime=SimpleNamespace(robot_link_pose=lambda name: base if name == "base" else tool),
+            camera_frame=lambda camera: np.zeros((2, 2, 3), dtype=np.uint8),
+            _camera_frames={"view": SimpleNamespace(
+                rgb=np.zeros((2, 2, 3), dtype=np.uint8), depth_m=np.ones((2, 2)),
+                intrinsics=np.eye(3), camera_to_world=np.eye(4), near_m=0.01, far_m=10)},
+        )
+        automatic = camera_observation(env, {}, camera_ids=["view"], calibrated=True, update_base=True)
+        self.assertEqual(automatic["manipulation_obs"]["world_from_base"]["position"], [1, 2, 3])
+        self.assertEqual(automatic["manipulation_obs"]["world_tool_pose"]["position"], [4, 5, 6])
+        self.assertEqual(automatic["camera_calibration"]["view"]["resolution"], [2, 2])
+        explicit = camera_observation(env, {}, camera_ids=["view"], calibrated=True)
+        self.assertNotIn("world_from_base", explicit["manipulation_obs"])
+
+    def test_manipulation_modes_are_mutually_exclusive(self):
+        with self.assertRaises(SystemExit) as error:
+            solve_task.main(["--task-suite", "robosuite", "--task", "cube_stack", "--model", "test",
+                             "--joint-tools-only", "--manipulation-config", "tools.json"])
+        self.assertEqual(error.exception.code, 2)
+
+    def test_rejects_task_outside_selected_suite_before_constructing_environment(self):
+        with self.assertRaises(SystemExit) as error:
+            solve_task.main(["--task-suite", "robosuite", "--task", "open_door", "--model", "test"])
+        self.assertEqual(error.exception.code, 2)
+
+    def test_rejects_invalid_timestep(self):
+        for timestep in ("nan", "0", "0.03"):
+            with self.subTest(timestep=timestep), self.assertRaises(SystemExit):
+                solve_task.main(["--task-suite", "robosuite", "--task", "cube_stack", "--model", "test",
+                                 "--physics-timestep", timestep])
+
+
+if __name__ == "__main__":
+    unittest.main()

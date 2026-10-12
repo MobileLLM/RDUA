@@ -1,0 +1,117 @@
+schema_version: '6.0'
+grid_unit: 0.01
+root_module: base
+modules:
+-   id: base
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: yaw
+    type: joint
+    profile: robstride03
+    rotation_face: +z
+-   id: shoulder
+    type: joint
+    profile: robstride03
+    rotation_face: +y
+-   id: upper
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 4
+-   id: elbow
+    type: joint
+    profile: robstride03
+    rotation_face: +y
+-   id: forearm
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 3
+-   id: roll
+    type: joint
+    profile: cybergear
+    rotation_face: +z
+-   id: wrist_spacer
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+-   id: wrist
+    type: joint
+    profile: cybergear
+    rotation_face: +y
+-   id: tool
+    type: joint
+    profile: cybergear
+    rotation_face: +z
+-   id: hand
+    type: gripper
+    profile: gloria_m
+    mount_face: -z
+-   id: hand_spacer
+    type: arm
+    size_units:
+    - 1
+    - 1
+    - 1
+connections:
+-   a: base:+z
+    b: yaw:-z
+-   a: yaw:+z
+    b: shoulder:-z
+-   a: shoulder:+y
+    b: upper:-y
+-   a: upper:+z
+    b: elbow:-z
+-   a: elbow:+y
+    b: forearm:-y
+-   a: forearm:+z
+    b: roll:-z
+-   a: roll:+z
+    b: wrist_spacer:-z
+-   a: wrist:+y
+    b: tool:-y
+-   a: tool:+z
+    b: hand_spacer:-z
+-   a: wrist_spacer:+z
+    b: wrist:-z
+-   a: hand_spacer:+z
+    b: hand:-z
+initial_pose_rad:
+    yaw: -3.2477505728618397
+    shoulder: 0.2582473081285217
+    elbow: 1.3466651594602483
+    roll: 3.141338248495602
+    wrist: -1.536675035022255
+    tool: 3.0359093324474573
+cameras:
+    - id: drawer_side
+      type: perspective
+      mount:
+          module: base
+          frame: root
+      position_m: [-0.35, -0.30, -0.292]
+      look_at_m: [0.37, 0.05, -0.317]
+      up: [0, 0, 1]
+      vertical_fov_rad: 0.9
+      resolution: [800, 600]
+      near_m: 0.01
+      far_m: 10.0
+    - id: desk_side
+      type: perspective
+      mount:
+          module: base
+          frame: root
+      position_m: [-0.85, -0.25, 0.408]
+      look_at_m: [-0.59, 0.31, -0.012]
+      up: [0, 0, 1]
+      vertical_fov_rad: 0.9
+      resolution: [800, 600]
+      near_m: 0.01
+      far_m: 10.0

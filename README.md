@@ -15,6 +15,67 @@ uv run python -m evaluation --suite robosuite --layout layout01 --style style01 
 The byorobotsim dependency uses the sibling `../SwarmAgent` checkout. Keep that
 folder beside this repository, then run `uv sync` to install it in editable mode.
 
+Run a single task with the standard VLM controller:
+
+```sh
+uv run python solve_task.py --task-suite robosuite --task cube_stack --model MODEL
+```
+
+`--model` can be omitted when `OPENAI_MODEL` is set in the environment or `.env`.
+Reasoning defaults to `--reasoning-effort low`; use `default` for a model without
+reasoning controls. The controller executes planned motions directly instead of
+routinely checking IK first. Reports include wall time and model/tool call counts.
+The runner uses the task's own instruction, existing cameras, and standard planner/
+actor prompts, without task-specific guidance or simulator modifications. By default,
+it prepares the resolved robot in `./cache`, registers it with the manipulation
+service, creates a fresh static collision scene/session, and enables perception,
+grasp, IK, trajectory, and joint tools. Repeated runs reuse robot exports and
+service preparation; runtime scene IDs and settings are not stored in the cache.
+Mesh collisions are exported as convex hulls to match MuJoCo; visual meshes are
+preserved. Automatic execution uses full chunks up to 1024 steps, a 0.8 rad/s
+joint-rate limit, bounded joint tracking correction, and measured tool settling
+within 3mm and 0.03 radians before reporting completion.
+
+Prepare the Gloria assets and start the service as described in
+[manipulation tools](docs/manipulation_tools.md) and
+[the service documentation](docs/manipulation_server.md). Automatic preparation
+currently supports one modular robot with a Gloria M gripper. Use `--cache-dir PATH`
+(alias `--manipulation-output`) to change the cache root and `--manipulation-url URL`
+to change the default service at `http://127.0.0.1:18765`.
+
+Use `--joint-tools-only` to run without the manipulation service. For an already
+registered robot and scene, `--manipulation-config /path/to/config.json` bypasses
+automatic setup; the config must match the selected simulation. These two modes
+are mutually exclusive.
+
+Tasks without packaged hardware require `--robot` and `--mount`. For example:
+
+```sh
+uv run python solve_task.py --task-suite workstation_assistant \
+    --task put_stapler_to_middle_drawer \
+    --robot examples/experiments/put_stapler_to_middle_drawer/robot.yaml \
+    --mount examples/experiments/put_stapler_to_middle_drawer/mount.yaml \
+    --layout layout01 --style style01 --model MODEL
+```
+
+Use `--camera CAMERA` (repeatable) to select views, `--steps N` to limit simulation
+steps, `--no-viewer` for headless use, `--exit-on-end` to close the viewer when done,
+and `--log-dir PATH` to save events, snapshots, and the episode report. Without
+`--exit-on-end`, the browser viewer stays available until Ctrl+C.
+
+The 3D viewer displays registered collision obstacles with transparency. Use its
+`Obstacles` and `Obstacle labels` toggles to inspect the planner's geometry.
+
+Automatic collision scenes include authored fixed bodies and fixed fixture links;
+moving objects and articulated moving links are excluded. Unsupported geometry or
+a scene exceeding the service's obstacle capacity fails setup explicitly. Camera
+calibration is refreshed for the selected views, but depth is available only when
+the task's existing camera configuration provides it.
+
+Previous task-specific examples now live in `examples/experiments`. Their prompts
+and tuning are retained for experiments only; see [the cube-stack experiment
+quickstart](docs/cube_stack_vlm.md).
+
 Ask Codex to run the design loop; [baseline/AGENTS.md](baseline/AGENTS.md) asks for
 the task suite, workspace layout, workspace style, and design mode if missing. See the [public contract](baseline/.agents/README.md)
 for controller, filesystem, and evaluation details. Task-level designs have
