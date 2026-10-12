@@ -206,8 +206,8 @@ def main(argv=None, *, task_id="cube_stack", default_cameras=("table_overview",)
     parser.add_argument("--manipulation-url", default="http://127.0.0.1:18765",
                         help="Manipulation service for automatic setup (default: %(default)s)")
     parser.add_argument("--manipulation-output", type=Path,
-                        default=Path("./cache"),
-                        help="Shared robot artifact cache (default: ./cache), readable by the manipulation service")
+                        default=Path("./.cache"),
+                        help="Shared robot artifact cache (default: ./.cache), readable by the manipulation service")
     args = parser.parse_args(argv)
     if args.steps < 1:
         parser.error("--steps must be positive")

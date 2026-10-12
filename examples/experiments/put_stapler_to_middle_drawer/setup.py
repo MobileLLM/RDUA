@@ -39,7 +39,7 @@ def configure_sensors(env):
     env._reset_camera_frames()
 
 
-def setup_manipulation(env, obs, *, server_url, directory="./cache"):
+def setup_manipulation(env, obs, *, server_url, directory="./.cache"):
     started = time.monotonic()
     client = Client(server_url, read_timeout=125)
     client.ready()

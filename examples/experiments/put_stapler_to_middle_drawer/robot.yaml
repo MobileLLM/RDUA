@@ -52,7 +52,7 @@ modules:
     rotation_face: +z
 -   id: hand
     type: gripper
-    profile: gloria_m
+    profile: piper_hand
     mount_face: -z
 -   id: hand_spacer
     type: arm

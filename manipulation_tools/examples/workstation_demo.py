@@ -114,7 +114,7 @@ def main():
     from byorobotsim.sim.gym import RobotGymnasiumConfig
     import mujoco
     from PIL import Image, ImageDraw
-    candidate = ROOT/'baseline/candidates/workstation_assistant/layout01__style01/0012'
+    candidate = ROOT/'codesign/baseline/candidates/workstation_assistant/layout01__style01/0012'
     cls = next(t for t in TASK_REGISTRY['workstation_assistant'] if t.TASK_ID == 'put_phone_on_stand')
     task = cls(robot_path=candidate/'robot.yaml', mount_path=candidate/'mount.yaml', workspace_layout='layout01', workspace_style='style01',
         sim_config=SimulationConfig(headless=True), gym_config=RobotGymnasiumConfig(enable_visual=False, allow_privileged_obs=True))

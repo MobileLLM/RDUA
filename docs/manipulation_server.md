@@ -27,7 +27,7 @@ Run the actual modular workstation example in the **simulation** environment:
 MUJOCO_GL=egl uv run python manipulation_tools/examples/workstation_demo.py
 ```
 
-It reads `baseline/candidates/workstation_assistant/layout01__style01/0012`,
+It reads `codesign/baseline/candidates/workstation_assistant/layout01__style01/0012`,
 resets `put_phone_on_stand` with seed 0, exports the resolved physical articulation
 as local YAML, URDF, and mesh files, and exports all 377 workspace collision
 geometries as a frozen world mesh. It registers the local six-joint

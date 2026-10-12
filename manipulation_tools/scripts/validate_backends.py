@@ -47,7 +47,7 @@ def main() -> None:
     # Set these before import: native imports can otherwise clone into the submodule.
     os.environ["GRASPGENX_CHECKPOINT_DIR"] = str(checkpoints)
     os.environ["GRASPGENX_GRIPPER_CFG_DIR"] = str(grippers)
-    os.environ.setdefault("XDG_CACHE_HOME", str(paths.data_dir / "cache"))
+    os.environ.setdefault("XDG_CACHE_HOME", str(paths.data_dir / ".cache"))
 
     import torch
     import curobo

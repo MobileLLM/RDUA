@@ -88,7 +88,7 @@ uv run --project manipulation_tools --extra server --extra gpu --locked manipula
 ```
 
 `--config PATH` is required. `--init-data` creates the storage root and its
-`checkpoints`, `geometry`, `robots`, `grippers`, and `cache` directories. Without
+`checkpoints`, `geometry`, `robots`, `grippers`, and `.cache` directories. Without
 that flag, setup does not create directories. It checks backend source paths,
 Gloria prerequisite files, and storage writability using a removed temporary file.
 It prints a JSON report:

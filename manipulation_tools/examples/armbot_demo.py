@@ -177,7 +177,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--url', default='http://127.0.0.1:18765')
     parser.add_argument('--robot', type=Path,
-        default=ROOT/'baseline/candidates/workstation_assistant/layout01__style01/0012/robot.yaml')
+        default=ROOT/'codesign/baseline/candidates/workstation_assistant/layout01__style01/0012/robot.yaml')
     parser.add_argument('--robot-config', type=Path, help='Use an already exported ArmBot registration; no simulation imports')
     parser.add_argument('--output', type=Path, default=ROOT/'manipulation_tools/data/validation/armbot_server')
     parser.add_argument('--export-only', action='store_true', help='Export only the robot; do not contact the server')

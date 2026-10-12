@@ -31,8 +31,8 @@ class NativeGraspTests(unittest.TestCase):
         }):
             return self.backend.grasps(self.request)
 
-    def test_gloria_and_franka_preserve_predicted_poses_scores_and_order(self):
-        for name in ('gloria_m', 'franka_panda'):
+    def test_supported_grippers_preserve_predicted_poses_scores_and_order(self):
+        for name in ('gloria_m', 'franka_panda', 'piper_hand'):
             with self.subTest(gripper=name):
                 self.request.gripper_id = name
                 self.backend.samplers[name] = self.sampler

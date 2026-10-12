@@ -24,7 +24,7 @@ def inspect_paths(paths: Paths, *, initialize: bool = False) -> dict:
         checks[name] = {"path": str(root), "present": not missing, "missing": missing}
     if initialize:
         paths.data_dir.mkdir(parents=True, exist_ok=True)
-        for directory in ("checkpoints", "geometry", "robots", "grippers", "cache"):
+        for directory in ("checkpoints", "geometry", "robots", "grippers", ".cache"):
             (paths.data_dir / directory).mkdir(exist_ok=True)
     writable = False
     error = None

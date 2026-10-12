@@ -271,7 +271,7 @@ Preserve `Controller(context)` and `control(obs) -> actions`. Add static server,
 robot, gripper, calibration, and joint-mapping metadata to context. All changing
 world state submitted to the tool must come from permitted observations.
 
-The current `baseline/.agents/controller.md` prohibits network access. Update
+The current `codesign/baseline/.agents/controller.md` prohibits network access. Update
 that contract explicitly to permit the configured manipulation client, without
 providing hidden simulator state or evaluator access. This is required harness
 integration work, not a permission implicitly available to existing controllers.

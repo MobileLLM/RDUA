@@ -38,7 +38,7 @@ and custom grasp-axis/contact-offset inputs are rejected; learned is the default
   failures are still rejected. This investigation verifies planning, not a
   completed pickup or disposal episode.
 
-Development evidence is in `cache/bottle_planning_debug/`, including the original
+Development evidence is in `.cache/bottle_planning_debug/`, including the original
 candidate results, native GPU inputs, and `box_native_results.json`. The separate
 GPU replay used GPU 1; the already running service was not interrupted.
 

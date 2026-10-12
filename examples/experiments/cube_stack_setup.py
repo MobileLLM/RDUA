@@ -12,7 +12,7 @@ from controller.tools.manipulation.simulation import (
 from manipulation_tools.client import Client, ManipulationError
 
 
-def prepare_environment_robot(env, directory="./cache"):
+def prepare_environment_robot(env, directory="./.cache"):
     """Compatibility wrapper retaining the example's gripper asset override."""
     return prepare_environment(env, directory, gripper_registration=GLORIA_REGISTRATION)
 
@@ -23,7 +23,7 @@ def cached_setup(env, obs, directory):
     return prepared.directory, prepared.registration
 
 
-def setup_manipulation(env, obs, *, server_url, directory="./cache", client=None):
+def setup_manipulation(env, obs, *, server_url, directory="./.cache", client=None):
     client = client or Client(server_url, read_timeout=125)
     try:
         client.ready()
