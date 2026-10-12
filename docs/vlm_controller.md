@@ -117,7 +117,7 @@ and the subgoal's tool history is empty.
 
 `ActorAgent` sends current images and available tool preview images by default.
 Set `ActorAgent(client, send_subgoal_start_images=True)` to also send the fixed
-subgoal start images. In `solve_task.py` and the experiment runners, enable this
+subgoal start images. In `evaluation/runner.py` and the experiment runners, enable this
 with `--actor-send-subgoal-start-images`; it is disabled by default.
 
 The actor returns exactly one of these mutually exclusive response shapes:
@@ -436,7 +436,7 @@ or guarantee contact stability. Use fused views, inspect masks, and verify a sho
 lift before carrying. Drawer guidance requires actual observed opening sufficient
 for both object and fingers; a short retention pull is not a completed opening.
 
-`solve_task.py --reasoning-effort low` is the default. Use `--reasoning-effort default`
+`python -m evaluation --reasoning-effort low` is the default. Use `--reasoning-effort default`
 for models that do not accept a reasoning setting. Model images are bounded to
 1024 pixels on their longest side; old tool previews are omitted after the world
 advances. Original perception images and depth calibration are unchanged. Model

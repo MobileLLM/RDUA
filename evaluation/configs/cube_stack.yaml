@@ -1,0 +1,9 @@
+benchmark: byorobotsim
+task_suite: robosuite
+task: cube_stack
+seed: 0
+steps: 1000
+control_timestep: 0.05
+physics_timestep: 0.00025
+cameras:
+    - table_overview

@@ -7,19 +7,23 @@ Always use uv for running python in this repo
 
 ```sh
 uv sync
-uv run python -m evaluation --list-suites
-uv run python -m evaluation --describe-suite --suite robosuite --layout layout01 --style style01
-uv run python -m evaluation --suite robosuite --layout layout01 --style style01 --candidate baseline/candidates/robosuite/layout01__style01/0001
+uv run python -m codesign.evaluation --list-suites
+uv run python -m codesign.evaluation --describe-suite --suite robosuite --layout layout01 --style style01
+uv run python -m codesign.evaluation --suite robosuite --layout layout01 --style style01 --candidate codesign/baseline/candidates/robosuite/layout01__style01/0001
 ```
 
-The byorobotsim dependency uses the sibling `../SwarmAgent` checkout. Keep that
-folder beside this repository, then run `uv sync` to install it in editable mode.
+BYORobotSim is the `benchmark/byorobotsim` submodule. Run
+`git submodule update --init benchmark/byorobotsim`, then `uv sync`.
 
 Run a single task with the standard VLM controller:
 
 ```sh
-uv run python solve_task.py --task-suite robosuite --task cube_stack --model MODEL
+uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml --model MODEL
 ```
+
+Both benchmarks use the shared remote worker protocol. For LIBERO-Pro, use
+`--eval-config evaluation/configs/libero-pro.yaml`. See [benchmark setup and the shared robot API](benchmark/README.md) for
+installation, perturbation data, and run commands.
 
 `--model` can be omitted when `OPENAI_MODEL` is set in the environment or `.env`.
 Reasoning defaults to `--reasoning-effort low`; use `default` for a model without
@@ -27,7 +31,7 @@ reasoning controls. The controller executes planned motions directly instead of
 routinely checking IK first. Reports include wall time and model/tool call counts.
 The runner uses the task's own instruction, existing cameras, and standard planner/
 actor prompts, without task-specific guidance or simulator modifications. By default,
-it prepares the resolved robot in `./cache`, registers it with the manipulation
+it prepares the resolved robot in `./.cache`, registers it with the manipulation
 service, creates a fresh static collision scene/session, and enables perception,
 grasp, IK, trajectory, and joint tools. Repeated runs reuse robot exports and
 service preparation; runtime scene IDs and settings are not stored in the cache.
@@ -39,8 +43,11 @@ within 3mm and 0.03 radians before reporting completion.
 Prepare the Gloria assets and start the service as described in
 [manipulation tools](docs/manipulation_tools.md) and
 [the service documentation](docs/manipulation_server.md). Automatic preparation
-currently supports one modular robot with a Gloria M gripper. Use `--cache-dir PATH`
-(alias `--manipulation-output`) to change the cache root and `--manipulation-url URL`
+supports one modular robot with a `gloria_m` or `piper_hand` gripper. Piper uses
+its installed URDF world frame and sweep-volume config; Gloria uses its generated
+registration bundle. The service must be restarted after updating gripper support.
+Use `--cache-dir PATH`
+to change the cache root and `--manipulation-url URL`
 to change the default service at `http://127.0.0.1:18765`.
 
 Use `--joint-tools-only` to run without the manipulation service. For an already
@@ -48,20 +55,12 @@ registered robot and scene, `--manipulation-config /path/to/config.json` bypasse
 automatic setup; the config must match the selected simulation. These two modes
 are mutually exclusive.
 
-Tasks without packaged hardware require `--robot` and `--mount`. For example:
-
-```sh
-uv run python solve_task.py --task-suite workstation_assistant \
-    --task put_stapler_to_middle_drawer \
-    --robot examples/experiments/put_stapler_to_middle_drawer/robot.yaml \
-    --mount examples/experiments/put_stapler_to_middle_drawer/mount.yaml \
-    --layout layout01 --style style01 --model MODEL
-```
-
-Use `--camera CAMERA` (repeatable) to select views, `--steps N` to limit simulation
-steps, `--no-viewer` for headless use, `--exit-on-end` to close the viewer when done,
-and `--log-dir PATH` to save events, snapshots, and the episode report. Without
-`--exit-on-end`, the browser viewer stays available until Ctrl+C.
+Tasks without packaged hardware require `robot` and `mount` paths in the
+YAML environment config, alongside `task_suite`, `task`, `layout`, and `style`.
+Use `cameras` to select views and `steps` to limit simulation steps in that file.
+Controller and viewer options stay on the CLI: `--no-viewer` for headless use,
+`--exit-on-end` to close the viewer when done, and `--log-dir PATH` to save events,
+snapshots, and the report. See [evaluation configuration](evaluation/README.md).
 
 The 3D viewer displays registered collision obstacles with transparency. Use its
 `Obstacles` and `Obstacle labels` toggles to inspect the planner's geometry.
@@ -76,14 +75,14 @@ Previous task-specific examples now live in `examples/experiments`. Their prompt
 and tuning are retained for experiments only; see [the cube-stack experiment
 quickstart](docs/cube_stack_vlm.md).
 
-Ask Codex to run the design loop; [baseline/AGENTS.md](baseline/AGENTS.md) asks for
-the task suite, workspace layout, workspace style, and design mode if missing. See the [public contract](baseline/.agents/README.md)
+Ask Codex to run the design loop; [codesign/baseline/AGENTS.md](codesign/baseline/AGENTS.md) asks for
+the task suite, workspace layout, workspace style, and design mode if missing. See the [public contract](codesign/baseline/.agents/README.md)
 for controller, filesystem, and evaluation details. Task-level designs have
 hardware per task; workspace-level designs share hardware across tasks.
 
 Schemas, available modules, suite membership, and cost/effort metrics come from
 the pinned byorobotsim dependency. Fetch public reference data directly from the
-installed library using [byorobotsim.md](baseline/.agents/byorobotsim.md).
+installed library using [byorobotsim.md](codesign/baseline/.agents/byorobotsim.md).
 
 The local baseline is instruction-governed, not a security sandbox. It evaluates
 whole suites, replaces the candidate's `eval/` with the latest results, and reports
@@ -123,7 +122,7 @@ measurements with profiling overhead, not a benchmark for all candidate scenes.
 Start the local results viewer:
 
 ```sh
-uv run python -m candidate_viewer
+uv run python -m codesign.candidate_viewer
 ```
 
 Open <http://127.0.0.1:8000>. Select a candidate folder, task suite, layout/style,
@@ -134,7 +133,7 @@ full summary JSON. Failed episodes show their errors even when no video exists.
 Use **Refresh results** to pick up new evaluations.
 
 Add multiple named candidate folders in `CANDIDATE_ROOTS` in
-[`candidate_viewer/__main__.py`](candidate_viewer/__main__.py), then restart the
+[`codesign/candidate_viewer/__main__.py`](codesign/candidate_viewer/__main__.py), then restart the
 server. Each folder should contain `<suite>/<layout>__<style>/<candidate>/`.
 The viewer uses Python's standard library and requires no frontend build.
 Use `--port 8080` to change the port, or `--host 0.0.0.0` to access it from
@@ -159,8 +158,7 @@ patches, fetch pinned checkpoints and standard gripper descriptions, validate
 native grasp inference and IK, and prepare/register Gloria M. Gloria's embodiment
 is versioned in [`assets/grippers/gloria_m`](manipulation_tools/assets/grippers/gloria_m/README.md),
 including its mount adapter, manifest, raw URDF, and meshes. Manipulation setup
-does not need the sibling SwarmAgent source; the simulator still uses that
-dependency as described above. Generated geometry, checkpoints, caches, and
+uses bundled gripper assets; the simulator dependency is the BYORobotSim submodule. Generated geometry, checkpoints, caches, and
 validation reports live in ignored `manipulation_tools/data/`.
 
 Install from the repository root with uv, Git LFS, a C/C++ build toolchain, and

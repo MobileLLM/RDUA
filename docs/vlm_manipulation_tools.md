@@ -120,7 +120,7 @@ prepared = prepare_robot(
     robot="robot.yaml",
     mount="mount.yaml",
     workspace=workspace,  # Resolved workspace defining the mount regions.
-    cache_dir="./cache",
+    cache_dir="./.cache",
 )
 tools = setup_manipulation(
     prepared=prepared,
@@ -145,10 +145,10 @@ mount constraints are solved before export. Optional `active_joints` and
 `joint_map` override the inferred non-gripper joints and identity name mapping.
 The examples use `env.initial_pose`, never live measured positions, for defaults.
 
-The default cache root is `./cache`, relative to the working directory:
+The default cache root is `./.cache`, relative to the working directory:
 
 ```text
-cache/
+.cache/
     robots/<hash>/
         manifest.json
         robot.urdf
@@ -169,7 +169,7 @@ under a process lock. `registration.json` stores a relative asset root, while
 the prepared artifacts. An exporter change that changes generated output must
 increment `EXPORT_VERSION` in `preparation.py`.
 
-The generic `solve_task.py` runner uses this API automatically. It prepares the
+The generic `evaluation/runner.py` runner uses this API automatically. It prepares the
 resolved environment robot with authored initial joints, registers static scene
 geometry, and provides fresh camera and robot pose observations. Use `--cache-dir`
 and `--manipulation-url` to select the cache and service; `--joint-tools-only`
@@ -406,7 +406,7 @@ Configuration defaults:
 | `tool_rotation_tolerance` | 0.03 | Measured TCP orientation tolerance in radians when tool-pose checking is enabled. |
 | `deadline_seconds` | 120 | Server operation deadline; the default HTTP read timeout is five seconds longer. |
 
-`solve_task.py` automatic setup uses the simulation execution policy: 1024-sample
+`evaluation/runner.py` automatic setup uses the simulation execution policy: 1024-sample
 chunks, 0.8 rad/s, 0.003 joint tolerance, 120 settling steps, and 0.003m measured
 tool tolerance. It also enables bounded joint tracking correction. Explicit
 manipulation JSON retains its own execution settings.

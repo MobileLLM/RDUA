@@ -1,0 +1,12 @@
+benchmark: libero-pro
+task_suite: libero_spatial
+task: '0'
+seed: 0
+steps: 300
+settle_steps: 10
+control_frequency: 20
+image_size: 256
+init_state_index: 0
+cameras:
+    - agentview
+    - robot0_eye_in_hand

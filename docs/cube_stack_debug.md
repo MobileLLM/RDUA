@@ -29,7 +29,7 @@ planner produced 98 action targets. Adding a blocking scene box still rejected
 IK. A second saved target remained infeasible. These probes used an empty scene
 except for the deliberate blocking-box test; the original scene record is no
 longer present. They do not establish full physics stacking success.
-Probe scripts and results are in `cache/trajectory_planner_fix/`.
+Probe scripts and results are in `.cache/trajectory_planner_fix/`.
 
 Restart the manipulation service to replace cached solvers and load these changes.
 The investigation below describes the earlier behavior with self-collision enabled.
@@ -37,7 +37,7 @@ The investigation below describes the earlier behavior with self-collision enabl
 The October 11, 2026 investigation reproduced `No valid trajectory` in the
 generic runner at step 138. Planning experiments reused the recorded measured
 joints, goal, base transform, and scene instead of rerunning the pickup.
-Evidence is retained in `cache/cube_stack_debug/` in the development workspace.
+Evidence is retained in `.cache/cube_stack_debug/` in the development workspace.
 
 ## Findings and changes
 
@@ -83,7 +83,7 @@ prompts and `gpt-6-sol`, completed seed 0 in **456 control steps**, with
 GPU initialization). It recovered from one infeasible Cartesian request and one
 unreachable IK target. No settling failures occurred in this final run.
 The report and complete event/image evidence are in
-`cache/cube_stack_debug/vlm_success/`; `cache/cube_stack_debug/summary.json`
+`.cache/cube_stack_debug/vlm_success/`; `.cache/cube_stack_debug/summary.json`
 records both successful runs and the remaining rejected requests.
 
 The deterministic diagnostic completed the actual task in **334 control steps**,
@@ -99,7 +99,7 @@ endpoint rejection, failure reporting, and service request validation.
 
 ```sh
 uv run --locked python -m unittest tests.test_robot_preparation \
-    tests.test_cube_stack_setup tests.test_solve_task tests.test_manipulation_registry
+    tests.test_cube_stack_setup tests.test_evaluation_runner tests.test_manipulation_registry
 uv run --project manipulation_tools --extra server --extra gpu --locked python \
     -m unittest discover -s manipulation_tools/tests -p 'test_native_batch.py'
 uv run --project manipulation_tools --extra server --extra gpu --locked python \
@@ -109,8 +109,8 @@ uv run --project manipulation_tools --extra server --extra gpu --locked python \
 Run the model-driven task using automatic preparation:
 
 ```sh
-uv run --locked python solve_task.py --task-suite robosuite --task cube_stack \
-    --no-viewer --log-dir cache/cube_stack_run
+uv run --locked python -m evaluation --eval-config evaluation/configs/cube_stack.yaml \
+    --no-viewer --log-dir .cache/cube_stack_run
 ```
 
 Restart an existing manipulation service after changing backend code. Existing

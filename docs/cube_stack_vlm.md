@@ -1,6 +1,6 @@
 # Cube stack with VLMController and the live dashboard
 
-The installed sibling `../SwarmAgent` (`byorobotsim`) provides
+The installed submodule `benchmark/byorobotsim` (`byorobotsim`) provides
 `task_class("cube_stack")`, a real Gymnasium environment backed by MuJoCo.
 Its instruction is **Stack the red cube on top of the green cube.** The task
 ships with a default modular arm/gripper setup and the `table_overview` camera.
@@ -136,8 +136,8 @@ including for moving cameras. RGB-only cameras can segment but cannot supply
 
 The service defaults to `http://127.0.0.1:18765` (the demo configuration). Use
 `--manipulation-url URL` to change it. Robot assets and robot-specific metadata
-are cached under `./cache/robots/<hash>/`; resolved base placement is stored
-separately under `./cache/mounts/<hash>/`. Override the cache root with
+are cached under `./.cache/robots/<hash>/`; resolved base placement is stored
+separately under `./.cache/mounts/<hash>/`. Override the cache root with
 `--manipulation-output`. The service must share access to the robot directory.
 Assets remain available for the server's robot registrations.
 

@@ -1,6 +1,7 @@
 """Exercise the generic entrypoint with real MuJoCo and model transport doubles."""
 
 import json
+import yaml
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,10 +11,16 @@ import numpy as np
 from unittest.mock import MagicMock, Mock, patch
 
 from controller.agents.prompts import ACTOR_PROMPT, PLANNER_PROMPT
-import solve_task
+from evaluation.runner import main
 
 
-class SolveTaskTests(unittest.TestCase):
+class EvaluationRunnerTests(unittest.TestCase):
+    def evaluate(self, environment, flags):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "environment.yaml"
+            path.write_text(yaml.safe_dump({"benchmark": "byorobotsim", **environment}))
+            return main(["--eval-config", str(path), "--model", "test", *flags])
+
     def test_real_tasks_use_native_instructions_and_only_standard_prompts(self):
         for suite, task, configured in (("robosuite", "cube_stack", False),
                                         ("robosuite", "cube_stack", True),
@@ -35,11 +42,12 @@ class SolveTaskTests(unittest.TestCase):
                     return {"action": "tool", "tool": "command_joints",
                             "args": {"joint_deltas": {}, "grippers": {}, "steps": 1}}
 
-                hardware = []
+                environment = {"task_suite": suite, "task": task, "steps": 2}
+                flags = []
                 if suite == "workstation_assistant":
                     root = Path(__file__).resolve().parents[1] / "examples/experiments/put_stapler_to_middle_drawer"
-                    hardware = ["--robot", str(root / "robot.yaml"), "--mount", str(root / "mount.yaml"),
-                                "--layout", "layout01", "--style", "style01"]
+                    environment.update(robot=str(root / "robot.yaml"), mount=str(root / "mount.yaml"),
+                                       layout="layout01", style="style01")
                 if configured:
                     config = Path(directory) / "tools.json"
                     identity = {"position": [0, 0, 0], "quaternion_wxyz": [1, 0, 0, 0]}
@@ -47,16 +55,13 @@ class SolveTaskTests(unittest.TestCase):
                         "kinematics_id": "test", "gripper_id": "gloria_m", "joint_map": {"joint": "joint"},
                         "world_from_base": identity, "tool_from_grasp": identity,
                     }))
-                    hardware += ["--manipulation-config", str(config), "--camera", "table_overview",
-                                 "--actor-send-subgoal-start-images"]
+                    environment["cameras"] = ["table_overview"]
+                    flags += ["--manipulation-config", str(config), "--actor-send-subgoal-start-images"]
                 if not configured:
-                    hardware += ["--joint-tools-only"]
+                    flags += ["--joint-tools-only"]
                 with patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}), \
                         patch("controller.agents.client.OpenAIAgentClient.complete", complete):
-                    report = solve_task.main([
-                        "--task_suite", suite, "--task", task, "--model", "test",
-                        "--steps", "2", "--no-viewer", "--log-dir", directory, *hardware,
-                    ])
+                    report = self.evaluate(environment, ["--no-viewer", "--log-dir", directory, *flags])
                 self.assertEqual(report["steps"], 2)
                 self.assertFalse(report["success"])
                 self.assertEqual(json.loads((Path(directory) / "report.json").read_text()), report)
@@ -72,7 +77,6 @@ class SolveTaskTests(unittest.TestCase):
                     self.assertEqual({tool["name"] for tool in payload["available_tools"]}, expected)
 
     def test_automatic_setup_reuses_cache_and_creates_fresh_sessions(self):
-        from controller.tools.manipulation.preparation import export_robot
         from manipulation_tools.contracts import Register, SceneRequest
         root = Path(__file__).resolve().parents[1]
         gripper = root / "manipulation_tools/assets/grippers/gloria_m/registration.reference.json"
@@ -96,12 +100,12 @@ class SolveTaskTests(unittest.TestCase):
                 patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}), \
                 patch("controller.agents.client.OpenAIAgentClient.complete", complete), \
                 patch("controller.tools.manipulation.preparation.GLORIA_REGISTRATION", gripper), \
-                patch("controller.tools.manipulation.setup.Client", return_value=client), \
-                patch("controller.tools.manipulation.preparation.export_robot", wraps=export_robot) as export:
-            cube_args = ["--task-suite", "robosuite", "--task", "cube_stack", "--model", "test",
-                         "--steps", "1", "--no-viewer", "--cache-dir", cache,
-                         "--manipulation-url", "http://localhost:9999"]
-            solve_task.main(cube_args)
+                patch("controller.tools.manipulation.setup.Client", return_value=client):
+            environment = {"task_suite": "robosuite", "task": "cube_stack", "steps": 1}
+            cube_args = ["--no-viewer", "--cache-dir", cache, "--manipulation-url", "http://localhost:9999"]
+            self.evaluate(environment, cube_args)
+            cached = {p: p.stat().st_mtime_ns for p in Path(cache).glob("robots/*/robot.urdf")}
+            self.assertTrue(cached)
             first_spec = client.register.call_args.kwargs
             first_scene = client.scene.call_args.kwargs
             self.assertTrue(any(item["name"].startswith("table_top_") for item in first_scene["obstacles"]))
@@ -109,21 +113,19 @@ class SolveTaskTests(unittest.TestCase):
             viewer.__enter__.return_value = viewer
             viewer.url = "http://localhost:test"
             with patch("controller.viewer.server.ControllerViewer", return_value=viewer):
-                solve_task.main([arg for arg in cube_args if arg != "--no-viewer"] + ["--exit-on-end"])
+                self.evaluate(environment, [arg for arg in cube_args if arg != "--no-viewer"] + ["--exit-on-end"])
             viewer.configure_obstacles.assert_called_once_with(client.scene.call_args.kwargs["obstacles"])
             viewer.configure_robot.assert_called_once()
-            self.assertEqual(export.call_count, 1)
+            self.assertEqual(cached, {p: p.stat().st_mtime_ns for p in Path(cache).glob("robots/*/robot.urdf")})
             self.assertEqual(first_spec, client.register.call_args.kwargs)
             self.assertNotEqual(first_scene["session_id"], client.scene.call_args.kwargs["session_id"])
-            self.assertEqual(len(list(Path(cache).glob("robots/*/registration.json"))), 1)
+            self.assertEqual(len(list(Path(cache).glob("robots/*/registration.json"))), len(cached))
             self.assertFalse(list(Path(cache).rglob("manipulation-config.json")))
             hardware = root / "examples/experiments/put_stapler_to_middle_drawer"
-            solve_task.main([
-                "--task-suite", "workstation_assistant", "--task", "put_stapler_to_middle_drawer",
-                "--robot", str(hardware / "robot.yaml"), "--mount", str(hardware / "mount.yaml"),
-                "--layout", "layout01", "--style", "style01", "--model", "test",
-                "--steps", "1", "--no-viewer", "--cache-dir", cache,
-            ])
+            self.evaluate({"task_suite": "workstation_assistant", "task": "put_stapler_to_middle_drawer",
+                           "robot": str(hardware / "robot.yaml"), "mount": str(hardware / "mount.yaml"),
+                           "layout": "layout01", "style": "style01", "steps": 1},
+                          ["--no-viewer", "--cache-dir", cache])
             names = {item["name"] for item in client.scene.call_args.kwargs["obstacles"]}
             self.assertTrue(any(name.startswith("monitor_") for name in names))
             self.assertFalse(any(name.startswith("drawer_unit_middle") for name in names))
@@ -152,23 +154,29 @@ class SolveTaskTests(unittest.TestCase):
         self.assertEqual(automatic["camera_calibration"]["view"]["resolution"], [2, 2])
         explicit = camera_observation(env, {}, camera_ids=["view"], calibrated=True)
         self.assertNotIn("world_from_base", explicit["manipulation_obs"])
+        # Piper has no tool0; feedback must use the same canonical world link
+        # that is registered for IK, rather than omitting tool measurements.
+        env.robot.module_links = {("hand", "world"): "piper_world"}
+        env.robot.voxel = SimpleNamespace(modules={"hand": SimpleNamespace(profile="piper_hand")})
+        piper = camera_observation(env, {}, camera_ids=["view"], calibrated=True, update_base=True)
+        self.assertEqual(piper["manipulation_obs"]["world_tool_pose"]["position"], [4, 5, 6])
 
     def test_manipulation_modes_are_mutually_exclusive(self):
         with self.assertRaises(SystemExit) as error:
-            solve_task.main(["--task-suite", "robosuite", "--task", "cube_stack", "--model", "test",
-                             "--joint-tools-only", "--manipulation-config", "tools.json"])
+            self.evaluate({"task_suite": "robosuite", "task": "cube_stack"},
+                          ["--joint-tools-only", "--manipulation-config", "tools.json"])
         self.assertEqual(error.exception.code, 2)
 
     def test_rejects_task_outside_selected_suite_before_constructing_environment(self):
         with self.assertRaises(SystemExit) as error:
-            solve_task.main(["--task-suite", "robosuite", "--task", "open_door", "--model", "test"])
+            self.evaluate({"task_suite": "robosuite", "task": "open_door"}, ["--no-viewer"])
         self.assertEqual(error.exception.code, 2)
 
     def test_rejects_invalid_timestep(self):
         for timestep in ("nan", "0", "0.03"):
             with self.subTest(timestep=timestep), self.assertRaises(SystemExit):
-                solve_task.main(["--task-suite", "robosuite", "--task", "cube_stack", "--model", "test",
-                                 "--physics-timestep", timestep])
+                self.evaluate({"task_suite": "robosuite", "task": "cube_stack", "physics_timestep": float(timestep)},
+                              ["--no-viewer"])
 
 
 if __name__ == "__main__":
