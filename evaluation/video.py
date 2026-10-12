@@ -55,7 +55,8 @@ class ObservationVideos:
             if (height, width) != (entry["height"], entry["width"]):
                 raise ValueError(f"Camera {camera_id} changed resolution during the episode")
             # H.264 4:2:0 needs even dimensions. Pad only the final row/column.
-            encoded = np.pad(frame, ((0, height % 2), (0, width % 2), (0, 0)), mode="edge")
+            encoded = (np.pad(frame, ((0, height % 2), (0, width % 2), (0, 0)), mode="edge")
+                       if height % 2 or width % 2 else frame)
             self.writers[camera_id].append_data(encoded)
             references[camera_id] = {
                 "video": entry["path"], "frame_index": entry["frame_count"],

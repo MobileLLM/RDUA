@@ -6,6 +6,7 @@ import json
 import hashlib
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -117,6 +118,51 @@ class EvaluationTests(unittest.TestCase):
         for name, digest in report["artifact_hashes"].items():
             self.assertEqual(hashlib.sha256((self.candidate / name).read_bytes()).hexdigest(), digest)
 
+    def test_default_parallelism_bounds_tasks_and_preserves_seed_order(self):
+        """Ten task workers overlap, with sequential seeds and stable reports."""
+        self.suite["tasks"] = [dict(self.suite["tasks"][0], id=f"task_{i}") for i in range(12)]
+        self.suite["seeds"] = [0, 1]
+        self.artifacts("workspace-level")
+        lock = threading.Lock()
+        release = threading.Event()
+        active, peak = 0, 0
+        calls = {task["id"]: [] for task in self.suite["tasks"]}
+
+        def worker(request, output, timeout):
+            nonlocal active, peak
+            with lock:
+                active += 1
+                peak = max(peak, active)
+                calls[request["task"]["id"]].append(request["seed"])
+                if active == 10:
+                    release.set()
+            if not release.wait(timeout=10):
+                raise RuntimeError("Tasks did not execute concurrently")
+            with lock:
+                active -= 1
+            return {"status": "completed", "success": False, "seed": request["seed"]}
+
+        with patch("evaluation.runner.resolve_suite", return_value=self.suite), \
+                patch("evaluation.runner.run_worker", side_effect=worker):
+            report = json.loads(evaluate("robosuite", self.candidate).read_text())
+        self.assertEqual(report["status"], "completed")
+        self.assertEqual(report["workers"], 10)
+        self.assertEqual(peak, 10)
+        self.assertEqual([task["id"] for task in report["tasks"]], list(calls))
+        self.assertTrue(all(seeds == [0, 1] for seeds in calls.values()))
+        self.assertEqual(report["metrics"]["episode_count"], 24)
+
+    def test_invalid_workers_preserve_previous_results(self):
+        """Reject invalid concurrency before replacing evaluation artifacts."""
+        output = self.candidate / "eval"
+        output.mkdir()
+        marker = output / "keep"
+        marker.write_text("previous result")
+        for workers in (0, -1, True, 1.5):
+            with self.assertRaisesRegex(ValueError, "workers"):
+                evaluate("robosuite", self.candidate, workers=workers)
+            self.assertTrue(marker.exists())
+
     def test_eval_symlink_is_rejected_without_deleting_target(self):
         """Replacing results must never delete an external symlink target."""
         with tempfile.TemporaryDirectory() as external:
@@ -150,7 +196,7 @@ class EvaluationTests(unittest.TestCase):
             {"status": "completed", "success": False, "module_cost": 12, "effort_efficiency": 6, "seed": 0},
         ]
         with patch("evaluation.runner.run_worker", side_effect=results):
-            report = json.loads(evaluate("robosuite", self.candidate, seeds=[0]).read_text())
+            report = json.loads(evaluate("robosuite", self.candidate, seeds=[0], workers=1).read_text())
         self.assertEqual(report["metrics"]["success_rate"], 0.5)
         self.assertEqual(report["metrics"]["module_cost"], 12)
         self.assertEqual(report["metrics"]["total_design_module_cost"], 12)

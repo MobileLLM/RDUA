@@ -12,9 +12,9 @@ import re
 import byorobotsim
 import yaml
 
+from byorobotsim.envs import list_available_modules
 from byorobotsim.envs.task.registry import TASK_REGISTRY, list_task_suites
 from byorobotsim.sim.core.joint_profiles import load_joint_profiles
-from byorobotsim.sim.core.robot import EMBODIMENT_ROOT, GripperProfile
 
 
 PACKAGE = Path(byorobotsim.__file__).resolve().parent
@@ -28,16 +28,11 @@ def simulator_provenance():
 
 
 def module_catalog():
-    """Read available module kinds, joint profiles, gripper manifests, and costs."""
+    """Read available module kinds, joint profiles, gripper metadata, and costs."""
     schema = yaml.safe_load((PACKAGE / "schemas" / "robot.embodiment.schema.yaml").read_text())
     kinds = [entry["properties"]["type"]["const"] for entry in schema["$defs"].values()
              if isinstance(entry, dict) and "type" in entry.get("properties", {})]
-    grippers = {}
-    for source in sorted(EMBODIMENT_ROOT.glob("*/manifest.json")):
-        data = json.loads(source.read_text())
-        if "profile_id" in data:
-            profile = GripperProfile.from_manifest(data["profile_id"])
-            grippers[profile.profile_id] = data
+    grippers = {profile["id"]: profile for profile in list_available_modules()["gripper"]["profiles"]}
     return {
         "module_types": kinds,
         "joint_profiles": {key: asdict(value) for key, value in load_joint_profiles().items()},
@@ -87,8 +82,10 @@ def workspace_source_id(workspace_type, kind, requested):
 
 def resolve_suite(name, *, layout="layout01", style="style01", seeds=(0, 1, 2), max_steps=600,
                   episode_timeout_sec=180.0, control_timestep=0.05, physics_timestep=0.00005,
-                  allow_privileged_obs=True):
+                  allow_privileged_obs=True, simulation_device="cpu"):
     """Use the simulator registry directly; attach harness execution settings only."""
+    from byorobotsim.sim.engines.base.runtime import validate_simulation_device
+    validate_simulation_device(simulation_device)
     if name not in TASK_REGISTRY:
         raise ValueError(f"Unknown suite {name!r}; choose from {list_task_suites()}")
     if not seeds or len(seeds) != len(set(seeds)) or any(type(seed) is not int or seed < 0 for seed in seeds):
@@ -121,6 +118,5 @@ def resolve_suite(name, *, layout="layout01", style="style01", seeds=(0, 1, 2), 
         "id": name, "tasks": tasks, "workspaces": workspaces, "seeds": list(seeds),
         "max_steps": max_steps, "episode_timeout_sec": episode_timeout_sec,
         "control_timestep": control_timestep, "physics_timestep": physics_timestep,
-        "allow_privileged_obs": allow_privileged_obs,
+        "allow_privileged_obs": allow_privileged_obs, "simulation_device": simulation_device,
     }
-

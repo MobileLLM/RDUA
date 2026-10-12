@@ -34,6 +34,29 @@ directly in `eval/<task_id>/`, alongside `eval/summary.json` and `eval/feedback.
 All camera RGB observations are rendered and saved as MP4 videos under
 `eval/<task_id>/seed_<seed>/videos/`, at the simulation control frame rate.
 
+Evaluation runs up to **10 tasks concurrently** by default, using a separate
+subprocess for each episode. Seeds within a task run sequentially; reports retain
+suite task order and configured seed order. Use `--workers 1` for serial execution
+or `--workers N` to adjust concurrency (Python API: `evaluate(..., workers=N)`).
+Each episode's timeout starts when its subprocess launches, excluding queue time.
+Concurrency is capped by the number of tasks; CPU/GPU contention can reduce the
+speedup or require a larger `--episode-timeout-sec`.
+
+Simulation is headless and does not wait for wall-clock time, but still renders
+controller-visible camera observations every control step. Defaults of 0.05 s
+control timestep and 0.00005 s physics timestep require 1,000 physics substeps per
+control step. Headless execution therefore does not guarantee faster-than-real-time
+performance. Video encoding reuses observation frames without rendering again.
+
+Episode reports include `timings_sec` (stage wall times, including diagnostic I/O),
+`simulated_time_sec`, and `wall_time_sec`; suite reports also include total wall
+time. `simulation_step` includes physics and observation rendering; `video_encode`
+and `video_finalize` measure encoder submission/backpressure and finalization.
+A short 30-step, GPU/EGL point-reach profile measured about 1.28 s in physics/control,
+0.40 s in camera capture including renderer initialization, and 0.12 s in video
+encoding/finalization. Setup was a further substantial cost. These are diagnostic
+measurements with profiling overhead, not a benchmark for all candidate scenes.
+
 ## Candidate browser
 
 Start the local results viewer:

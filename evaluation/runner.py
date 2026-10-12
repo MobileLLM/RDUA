@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -105,8 +106,11 @@ def run_worker(request, output, timeout):
     return report
 
 
-def evaluate(suite, candidate, mode=None, **settings):
+def evaluate(suite, candidate, mode=None, *, workers=10, **settings):
     """Evaluate a complete suite, replacing the candidate's previous eval directory."""
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    started = time.monotonic()
     candidate = Path(candidate).resolve()
     if not candidate.is_dir():
         raise ValueError("Candidate directory must exist")
@@ -116,7 +120,7 @@ def evaluate(suite, candidate, mode=None, **settings):
     if run.exists():
         shutil.rmtree(run)
     run.mkdir()
-    summary = {"schema_version": "1.0", "status": "error", "candidate": str(candidate), "tasks": [], "errors": []}
+    summary = {"schema_version": "1.0", "status": "error", "candidate": str(candidate), "workers": workers, "tasks": [], "errors": []}
     try:
         suite = resolve_suite(suite, **settings)
         mode = candidate_mode(candidate, suite, mode)
@@ -134,7 +138,7 @@ def evaluate(suite, candidate, mode=None, **settings):
                     summary["artifact_hashes"][str(path.relative_to(candidate))] = hashlib.sha256(data).hexdigest()
             except Exception as exc:
                 failures[task["id"]] = {"stage": "candidate_layout", "type": type(exc).__name__, "message": str(exc)}
-        for task in suite["tasks"]:
+        def evaluate_task(task):
             episodes = []
             (run / task["id"]).mkdir(parents=True, exist_ok=True)
             for seed in suite["seeds"]:
@@ -156,9 +160,19 @@ def evaluate(suite, candidate, mode=None, **settings):
                            "module_cost": costs[0] if costs else None,
                            "effort_efficiency": sum(efforts) / len(efforts) if len(efforts) == len(episodes) else None,
                            "episodes": episodes}
-            summary["tasks"].append(task_report)
             write_json(run / task["id"] / "summary.json", task_report)
-            write_json(run / "summary.json", summary)
+            return task_report
+
+        # Threads supervise isolated subprocesses; simulator state is never shared.
+        completed = {}
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(evaluate_task, task) for task in suite["tasks"]]
+            for future in as_completed(futures):
+                task_report = future.result()
+                completed[task_report["id"]] = task_report
+                summary["tasks"] = [completed[task["id"]] for task in suite["tasks"]
+                                    if task["id"] in completed]
+                write_json(run / "summary.json", summary)
         tasks = summary["tasks"]
         costs = [task["module_cost"] for task in tasks]
         unique_costs = {}
@@ -176,6 +190,7 @@ def evaluate(suite, candidate, mode=None, **settings):
         summary["status"] = "completed_with_errors" if summary["metrics"]["error_count"] else "completed"
     except Exception as exc:
         summary["errors"].append({"stage": "suite_config", "type": type(exc).__name__, "message": str(exc)})
+    summary["wall_time_sec"] = time.monotonic() - started
     write_json(run / "summary.json", summary)
     lines = [f"# Evaluation: {summary.get('suite', 'invalid configuration')}", "", f"Status: {summary['status']}", "",
              "```json", json.dumps(summary.get("metrics", {}), indent=4), "```", ""]

@@ -63,8 +63,16 @@ def run_episode(request, output):
     trace = None
     videos = None
 
+    stage_started = time.monotonic()
+    report["timings_sec"] = {}
+
     def stage(name):
         """Persist current progress for timeout and native-crash diagnostics."""
+        nonlocal stage_started
+        now = time.monotonic()
+        previous = report["stage"]
+        report["timings_sec"][previous] = report["timings_sec"].get(previous, 0.0) + now - stage_started
+        stage_started = now
         report["stage"] = name
         write_json(output / "episode.json", report)
 
@@ -123,6 +131,7 @@ def run_episode(request, output):
             "workspace_seed": request["seed"], "engine": "mujoco",
             "sim_config": SimulationConfig(headless=True, timestep=suite["physics_timestep"]),
             "gym_config": RobotGymnasiumConfig(
+                simulation_device=suite.get("simulation_device", "cpu"),
                 enable_visual=bool(camera_ids), visual_observation_camera_ids=camera_ids,
                 control_timestep=suite["control_timestep"],
                 max_episode_time_sec=suite["max_steps"] * suite["control_timestep"],
@@ -146,6 +155,7 @@ def run_episode(request, output):
             "task_id": task["task_id"], "seed": request["seed"],
             "description": task_document["language"]["canonical"],
             "control_timestep": suite["control_timestep"],
+            "max_steps": suite["max_steps"],
             "camera_ids": list(camera_ids),
             "joint_ids": list(env.joint_ids),
             "joint_ids_by_robot": {key: list(value) for key, value in env.joint_ids_by_robot.items()},
@@ -175,6 +185,10 @@ def run_episode(request, output):
                 break
             stage("controller_control")
             action = controller.control(copy.deepcopy(obs))
+            if getattr(controller, "done", False):
+                report["controller_stop_reason"] = getattr(controller, "stop_reason", None)
+                report["controller_done"] = True
+                break
             stage("action_validation")
             if not isinstance(action, Mapping) or set(action) != set(env.action_space.spaces):
                 raise ValueError("Action must contain exactly the declared robot instance IDs")
@@ -184,6 +198,9 @@ def run_episode(request, output):
             stage("simulation_step")
             obs, reward, terminated, truncated, info = env.step(action)
             report["steps"] = step
+            on_step = getattr(controller, "on_step", None)
+            if callable(on_step):
+                on_step(copy.deepcopy(obs))
             report["return"] += float(reward)
             stage("video_encode")
             logged_obs = videos.append(obs)
@@ -216,15 +233,23 @@ def run_episode(request, output):
         report["status"] = "completed"
         report["stop_reason"] = (
             "success" if report["success"] else "task_failure" if info.get("failure") else
-            "terminated" if report.get("terminated") else "time_limit" if report.get("truncated") else "step_limit"
+            "terminated" if report.get("terminated") else "time_limit" if report.get("truncated") else
+            "controller_done" if report.get("controller_done") else "step_limit"
         )
+        on_episode_end = getattr(controller, "on_episode_end", None)
+        if callable(on_episode_end):
+            stage("controller_end")
+            on_episode_end(report["stop_reason"], copy.deepcopy(obs))
         report["effort_efficiency"] = float(info["effort_efficiency"])
-        report["stage"] = "completed"
+        stage("completed")
     except BaseException as exc:
         report["status"] = "error"
         report["success"] = False
         report["errors"].append({"stage": report["stage"], "type": type(exc).__name__, "message": str(exc)})
     finally:
+        # Retain the failure stage while accounting for finalization separately.
+        final_stage = report["stage"]
+        stage("video_finalize")
         if trace is not None:
             trace.close()
         if videos is not None:
@@ -233,12 +258,15 @@ def run_episode(request, output):
             except Exception as exc:
                 report["errors"].append({"stage": "video_finalize", "type": type(exc).__name__, "message": str(exc)})
                 report["status"], report["success"] = "error", False
+        stage("cleanup")
         if env is not None:
             try:
                 env.close()
             except Exception as exc:
                 report["errors"].append({"stage": "cleanup", "type": type(exc).__name__, "message": str(exc)})
                 report["status"], report["success"] = "error", False
+        stage(final_stage)
+        report["simulated_time_sec"] = report["steps"] * request["suite"]["control_timestep"]
         report["wall_time_sec"] = time.monotonic() - started
         write_json(output / "episode.json", report)
 
