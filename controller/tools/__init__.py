@@ -10,9 +10,16 @@ from .protocol import (
     ToolResult,
     ToolTick,
 )
-from .registry import ToolRegistry
 
 __all__ = [
     "ActionSequence", "PerceptionExecution", "ToolDefinition", "ToolError",
     "ToolExecution", "ToolImage", "ToolRegistry", "ToolResult", "ToolTick",
 ]
+
+
+def __getattr__(name):
+    if name == "ToolRegistry":
+        from .registry import ToolRegistry
+        globals()[name] = ToolRegistry
+        return ToolRegistry
+    raise AttributeError(name)

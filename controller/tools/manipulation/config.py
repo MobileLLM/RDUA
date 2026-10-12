@@ -31,7 +31,7 @@ class ManipulationConfig:
     robot_registration: dict | None = None
 
     def __post_init__(self):
-        if not self.kinematics_id or self.gripper_id not in {"gloria_m", "franka_panda"}:
+        if not self.kinematics_id or self.gripper_id not in {"gloria_m", "franka_panda", "piper_hand"}:
             raise ValueError("Provide a registered kinematics_id and supported gripper_id")
         if not self.joint_map or len(set(self.joint_map.values())) != len(self.joint_map):
             raise ValueError("joint_map must uniquely map service joint names to observation/action IDs")

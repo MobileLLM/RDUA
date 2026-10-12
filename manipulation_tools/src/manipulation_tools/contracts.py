@@ -6,6 +6,7 @@ import math
 Finite = Annotated[float, Field(allow_inf_nan=False)]
 FilePath = Annotated[str, Field(min_length=1, max_length=4096)]
 Name = Annotated[str, Field(min_length=1, max_length=128, pattern=r'^[A-Za-z0-9_.:/-]+$')]
+GripperID = Literal['franka_panda', 'gloria_m', 'piper_hand']
 
 
 class Contract(BaseModel):
@@ -34,7 +35,7 @@ class Register(Contract):
     urdf: FilePath
     base_link: Name
     tool_link: Name
-    gripper_id: Literal['franka_panda', 'gloria_m']
+    gripper_id: GripperID
     active_joints: list[Name] = Field(min_length=1, max_length=32)
     locked_joints: dict[Name, Finite] = Field(default_factory=dict)
     default_joints: dict[Name, Finite]
@@ -120,7 +121,7 @@ class Sam3BatchRequest(Sam3Input):
 
 
 class Grasps(Operation):
-    gripper_id: Literal['franka_panda', 'gloria_m']
+    gripper_id: GripperID
     frame_id: Name = 'object'
     points: list[tuple[Finite, Finite, Finite]] = Field(min_length=32, max_length=16384)
     num_grasps: int = Field(default=32, ge=1, le=128)
@@ -129,7 +130,7 @@ class Grasps(Operation):
 
 class IK(Operation):
     kinematics_id: Name
-    gripper_id: Literal['franka_panda', 'gloria_m']
+    gripper_id: GripperID
     frame_id: Literal['world'] = 'world'
     targets: list[Pose] = Field(min_length=1, max_length=64)
     current_joints: dict[Name, Finite]
@@ -158,7 +159,7 @@ class Reachable(Grasps):
 class Trajectory(Operation):
     cartesian: bool = False
     kinematics_id: Name
-    gripper_id: Literal['franka_panda', 'gloria_m']
+    gripper_id: GripperID
     frame_id: Literal['world'] = 'world'
     current_joints: dict[Name, Finite]
     current_pose: Pose | None = None

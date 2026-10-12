@@ -51,7 +51,7 @@ class NativeBackend:
         self.paths, self.runtime, self.storage = paths, runtime, storage
         self.samplers, self.solvers, self.planners = OrderedDict(), OrderedDict(), OrderedDict()
         self.ready = False
-        self.versions = {}
+        self.versions = {'robot_preparation': 'collision-links-v2'}
 
     def initialize(self):
         started = time.monotonic()
@@ -75,7 +75,7 @@ class NativeBackend:
         checkpoints = self.paths.data_dir/'checkpoints/graspgenx'
         os.environ['GRASPGENX_CHECKPOINT_DIR'] = str(checkpoints)
         os.environ['GRASPGENX_GRIPPER_CFG_DIR'] = str(self.paths.data_dir/'grippers/gripper_descriptions')
-        os.environ.setdefault('XDG_CACHE_HOME', str(self.paths.data_dir/'cache'))
+        os.environ.setdefault('XDG_CACHE_HOME', str(self.paths.data_dir/'.cache'))
         import torch
         import curobo
         import graspgenx
@@ -93,7 +93,7 @@ class NativeBackend:
         self.model = load_grasp_gen_model(self.cfg)
         self.grippers = []
         from graspgenx.x_grippers import resolve_gripper_asset_dir
-        for name in ('franka_panda', 'gloria_m'):
+        for name in ('franka_panda', 'gloria_m', 'piper_hand'):
             root = Path(resolve_gripper_asset_dir(name))
             hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in str(p)}
             version = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
@@ -111,6 +111,16 @@ class NativeBackend:
         builder = RobotBuilder(str(urdf), str(urdf.parent), tool_frames=[spec['tool_link']])
         from curobo.sphere_fit import SphereFitType
         spheres = builder.fit_collision_spheres(use_collision_mesh=True, fit_type=SphereFitType.VOXEL, sphere_density=2.)
+        # The pinned builder discovers bulk-fit links from visual geometry.
+        # Collision-only pads/mounts still require spheres, independently of
+        # whether they are visible in the URDF viewer.
+        import xml.etree.ElementTree as ET
+        collision_links = {link.get('name') for link in ET.parse(urdf).findall('link')
+                           if link.find('collision') is not None}
+        for link in sorted(collision_links - spheres.keys()):
+            spheres[link] = builder.refit_link_spheres(
+                link, use_collision_mesh=True, fit_type=SphereFitType.VOXEL,
+                sphere_density=2.)
         # Neighbour exclusions are structural. Never infer exclusions from a colliding pose.
         config = builder.build()
         import xml.etree.ElementTree as ET

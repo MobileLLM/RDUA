@@ -4,6 +4,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from controller.viewer.events import publish
+from controller.tools.manipulation.grippers import gripper_tool_link
 
 
 def run_episode(env, controller, obs, info, *, observer=None, observation_adapter=None):
@@ -76,7 +77,7 @@ def sensor_observation(env, obs, *, update_base=True):
         }}
     if len(env.robot.gripper_controls) == 1:
         gripper = next(iter(env.robot.gripper_controls))
-        tool_link = env.robot.module_links.get((gripper, "tool0"))
+        tool_link = gripper_tool_link(env.robot, gripper)
         if tool_link:
             # Robot proprioception only: no object poses or task metrics.
             tool = env.runtime.robot_link_pose(tool_link)
@@ -113,7 +114,7 @@ def camera_observation(env, obs, *, camera_ids, calibrated=False, update_base=Fa
             }}
         if len(env.robot.gripper_controls) == 1:
             gripper = next(iter(env.robot.gripper_controls))
-            tool_link = env.robot.module_links.get((gripper, "tool0"))
+            tool_link = gripper_tool_link(env.robot, gripper)
             if tool_link:
                 tool = env.runtime.robot_link_pose(tool_link)
                 result.setdefault("manipulation_obs", {})["world_tool_pose"] = {

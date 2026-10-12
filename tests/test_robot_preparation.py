@@ -154,6 +154,48 @@ class RobotPreparationTests(unittest.TestCase):
             setup_manipulation(prepared=self.prepare(), client=client, execution=ExecutionConfig(chunks=0))
         client.register.assert_not_called()
 
+    def test_piper_exports_canonical_frame_and_locks_both_jaws(self):
+        """Keep learned grasp frames and exported physical kinematics aligned."""
+        from byorobotsim.sim.core import CompositeRobot, RobotSpec
+        from controller.tools.manipulation.grippers import gripper_tool_link
+        import yourdfpy
+        import yaml
+
+        document = yaml.safe_load(self.robot_path.read_text())
+        for module in document["modules"]:
+            if module["type"] == "gripper":
+                module["profile"] = "piper_hand"
+        spec = RobotSpec.from_spec("piper_test", document)
+        robot = CompositeRobot.from_spec(spec)
+        prepared = self.prepare(robot=robot, initial_joints=spec.initial_pose_rad,
+                                gripper_registration=None)
+        gripper, control = next(iter(robot.gripper_controls.items()))
+        registration = prepared.registration
+        self.assertEqual(registration["gripper_id"], "piper_hand")
+        self.assertEqual(registration["locked_joints"], dict(control.open_targets))
+        self.assertEqual(registration["tool_link"], gripper_tool_link(robot, gripper))
+        self.assertEqual(registration["tool_from_grasp"]["position"], [0, 0, 0])
+        self.assertEqual(registration["tool_from_grasp"]["quaternion_wxyz"], [1, 0, 0, 0])
+        self.assertEqual(prepared.metadata["grasp_contact_center"], [0, 0, 0.105])
+        self.assertAlmostEqual(prepared.metadata["grasp_max_width"], 0.065)
+        exported = yourdfpy.URDF.load(str(prepared.directory / "robot.urdf"), load_meshes=False)
+        joints = registration["default_joints"] | registration["locked_joints"]
+        exported.update_cfg(joints)
+        from byorobotsim.sim.core import JointPose
+        poses = robot.forward_kinematics(JointPose(joints))
+        tool = poses[registration["tool_link"]]
+        from scipy.spatial.transform import Rotation
+        p, q = tool
+        expected = np.eye(4)
+        expected[:3, 3] = p
+        expected[:3, :3] = Rotation.from_quat([*q[1:], q[0]]).as_matrix()
+        np.testing.assert_allclose(exported.get_transform(registration["tool_link"]), expected, atol=1e-7)
+        client = Mock()
+        client.register.return_value = {"kinematics_id": "piper"}
+        with patch("controller.tools.manipulation.setup.create_manipulation_registry") as registry:
+            setup_manipulation(prepared=prepared, client=client)
+        self.assertEqual(registry.call_args.args[0].gripper_id, "piper_hand")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -41,7 +41,14 @@ def setup_manipulation(*, prepared: PreparedRobot, server_url="http://127.0.0.1:
     client = client or Client(server_url, read_timeout=max(125, execution.deadline_seconds + 5))
     client.ready()
     record = client.register(**prepared.registration)
-    client.wait_ready(record["kinematics_id"])
+    ready = client.wait_ready(record["kinematics_id"])
+    if scene is not None and ready.data.get("collision_ready") is False:
+        missing = ready.data.get("collision_geometry", {}).get("missing_links", [])
+        raise RuntimeError(
+            "Robot preparation has incomplete collision-link coverage: "
+            + ", ".join(missing)
+            + ". Repair the manipulation service preparation before starting the controller."
+        )
     session_id = uuid4().hex
     scene_id = None
     if scene is not None:
