@@ -1,0 +1,18 @@
+# Simulation-only runtime, separate from the Python 3.13 controller environment.
+# Training dependencies from LIBERO-Pro are intentionally not installed.
+numpy==1.23.5
+scipy==1.10.1
+numba==0.58.1
+mujoco==2.3.7
+robosuite==1.4.0
+bddl==1.0.1
+gym==0.25.2
+easydict==1.9
+PyYAML==6.0.2
+cloudpickle==2.1.0
+matplotlib==3.7.5
+opencv-python==4.6.0.66
+torch==2.2.2+cpu
+termcolor==2.4.0
+h5py==3.11.0
+future==0.18.2

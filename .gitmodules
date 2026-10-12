@@ -7,3 +7,9 @@
 [submodule "manipulation_tools/ext/sam3"]
     path = manipulation_tools/ext/sam3
     url = https://github.com/facebookresearch/sam3.git
+[submodule "benchmark/libero-pro"]
+    path = benchmark/libero-pro
+    url = https://github.com/Zxy-MLlab/LIBERO-PRO.git
+[submodule "benchmark/byorobotsim"]
+    path = benchmark/byorobotsim
+    url = git@github.com:MobileLLM/SwarmAgent.git
