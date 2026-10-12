@@ -3,6 +3,8 @@
 Codex baseline for designing modular robots, mounting configurations, and
 task-specific controllers against byorobotsim task suites.
 
+Always use uv for running python in this repo
+
 ```sh
 uv sync
 uv run python -m evaluation --list-suites
@@ -10,14 +12,8 @@ uv run python -m evaluation --describe-suite --suite robosuite --layout layout01
 uv run python -m evaluation --suite robosuite --layout layout01 --style style01 --candidate baseline/candidates/robosuite/layout01__style01/0001
 ```
 
-The pinned byorobotsim dependency uses GitHub SSH authentication. Your SSH key
-must have access to `MobileLLM/SwarmAgent`. If installation reports bad ownership
-or permissions on `/etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf`, bypass the
-system SSH configuration for the install:
-
-```sh
-GIT_SSH_COMMAND='ssh -F /dev/null -o BatchMode=yes -o StrictHostKeyChecking=yes' uv sync
-```
+The byorobotsim dependency uses the sibling `../SwarmAgent` checkout. Keep that
+folder beside this repository, then run `uv sync` to install it in editable mode.
 
 Ask Codex to run the design loop; [baseline/AGENTS.md](baseline/AGENTS.md) asks for
 the task suite, workspace layout, workspace style, and design mode if missing. See the [public contract](baseline/.agents/README.md)

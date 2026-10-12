@@ -6,8 +6,20 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "byorobotsim",
+    "httpx[socks]>=0.28,<1",
     "imageio[ffmpeg]>=2.37,<3",
+    "jsonschema>=4.25,<5",
+    "manipulation-tools",
+    "openai>=1.109,<3",
+    "pillow>=11,<13",
+    "python-dotenv>=1.2,<2",
+    "yourdfpy>=0.0.56,<0.1",
+    "python-fcl>=0.7,<0.8",
 ]
 
+[project.optional-dependencies]
+visualization = ["viser[urdf]>=1.1,<2"]
+
 [tool.uv.sources]
-byorobotsim = { git = "ssh://git@github.com/MobileLLM/SwarmAgent.git", branch = "master" }
+byorobotsim = { path = "../SwarmAgent", editable = true }
+manipulation-tools = { path = "manipulation_tools", editable = true }
