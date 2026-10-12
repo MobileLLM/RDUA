@@ -13,7 +13,7 @@ from controller.base import BaseController
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATE = ROOT / 'baseline/candidates/door_manipulation/layout01__style01/001'
+CANDIDATE = ROOT / 'codesign/baseline/candidates/door_manipulation/layout01__style01/001'
 
 
 def load_controller(path):

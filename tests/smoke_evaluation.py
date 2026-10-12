@@ -9,8 +9,8 @@ import tempfile
 
 import imageio.v2 as imageio
 
-from evaluation.catalog import PACKAGE, resolve_suite
-from evaluation.runner import ROOT, evaluate
+from codesign.evaluation.catalog import PACKAGE, resolve_suite
+from codesign.evaluation.runner import ROOT, evaluate
 
 
 def main():

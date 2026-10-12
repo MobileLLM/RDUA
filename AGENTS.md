@@ -5,7 +5,7 @@ Indent code with four spaces; never use tabs for indentation.
 ## Routing
 
 When the user asks to run, continue, or iterate the robot design loop, read
-`baseline/AGENTS.md` and follow it before taking design actions. This routing
+`codesign/baseline/AGENTS.md` and follow it before taking design actions. This routing
 applies even when working from the repository root. The baseline instructions
 describe a workflow for the current Codex agent, not a request to spawn agents.
 

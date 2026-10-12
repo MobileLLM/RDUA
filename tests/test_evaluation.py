@@ -10,8 +10,8 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from evaluation.catalog import PACKAGE, module_catalog, resolve_suite, validate_modules
-from evaluation.runner import candidate_files, candidate_mode, evaluate, run_worker
+from codesign.evaluation.catalog import PACKAGE, module_catalog, resolve_suite, validate_modules
+from codesign.evaluation.runner import candidate_files, candidate_mode, evaluate, run_worker
 
 
 class EvaluationTests(unittest.TestCase):
@@ -106,7 +106,7 @@ class EvaluationTests(unittest.TestCase):
         self.artifacts("workspace-level")
         result = {"status": "completed", "success": False, "module_cost": 12,
                   "effort_efficiency": 2, "seed": 0}
-        with patch("evaluation.runner.run_worker", return_value=result) as worker:
+        with patch("codesign.evaluation.runner.run_worker", return_value=result) as worker:
             path = evaluate("robosuite", self.candidate, seeds=[0])
         report = json.loads(path.read_text())
         for call in worker.call_args_list:
@@ -142,8 +142,8 @@ class EvaluationTests(unittest.TestCase):
                 active -= 1
             return {"status": "completed", "success": False, "seed": request["seed"]}
 
-        with patch("evaluation.runner.resolve_suite", return_value=self.suite), \
-                patch("evaluation.runner.run_worker", side_effect=worker):
+        with patch("codesign.evaluation.runner.resolve_suite", return_value=self.suite), \
+                patch("codesign.evaluation.runner.run_worker", side_effect=worker):
             report = json.loads(evaluate("robosuite", self.candidate).read_text())
         self.assertEqual(report["status"], "completed")
         self.assertEqual(report["workers"], 10)
@@ -195,7 +195,7 @@ class EvaluationTests(unittest.TestCase):
             {"status": "completed", "success": True, "module_cost": 12, "effort_efficiency": 2, "seed": 0},
             {"status": "completed", "success": False, "module_cost": 12, "effort_efficiency": 6, "seed": 0},
         ]
-        with patch("evaluation.runner.run_worker", side_effect=results):
+        with patch("codesign.evaluation.runner.run_worker", side_effect=results):
             report = json.loads(evaluate("robosuite", self.candidate, seeds=[0], workers=1).read_text())
         self.assertEqual(report["metrics"]["success_rate"], 0.5)
         self.assertEqual(report["metrics"]["module_cost"], 12)

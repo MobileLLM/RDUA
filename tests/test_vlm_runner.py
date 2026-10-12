@@ -13,7 +13,7 @@ import numpy as np
 
 from controller.vlm import VLMController
 from controller.tools import ToolRegistry
-from evaluation.worker import run_episode
+from codesign.evaluation.worker import run_episode
 from tests.test_vlm_controller import FakeActor, FakePlanner, finish, observation, plan
 
 
@@ -105,10 +105,10 @@ class RunnerLifecycleTests(unittest.TestCase):
                       "workspaces": {"test": {"type": "test", "layout": "test", "style": "test"}}},
         }
         with patch.dict(sys.modules, modules), \
-                patch("evaluation.worker.validate_modules", return_value={}), \
-                patch("evaluation.worker.ObservationVideos", return_value=videos), \
-                patch("evaluation.worker.importlib.util.spec_from_file_location", return_value=module_spec), \
-                patch("evaluation.worker.importlib.util.module_from_spec", return_value=loaded_module):
+                patch("codesign.evaluation.worker.validate_modules", return_value={}), \
+                patch("codesign.evaluation.worker.ObservationVideos", return_value=videos), \
+                patch("codesign.evaluation.worker.importlib.util.spec_from_file_location", return_value=module_spec), \
+                patch("codesign.evaluation.worker.importlib.util.module_from_spec", return_value=loaded_module):
             run_episode(request, output)
         return json.loads((output / "episode.json").read_text()), controllers[0], env
 

@@ -9,7 +9,7 @@ from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from candidate_viewer.__main__ import catalog, candidate_details, make_handler
+from codesign.candidate_viewer.__main__ import catalog, candidate_details, make_handler
 
 
 class CandidateViewerTests(unittest.TestCase):

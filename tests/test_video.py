@@ -8,7 +8,7 @@ from unittest.mock import Mock
 import imageio.v2 as imageio
 import numpy as np
 
-from evaluation.video import ObservationVideos
+from codesign.evaluation.video import ObservationVideos
 
 
 class VideoTests(unittest.TestCase):
