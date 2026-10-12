@@ -34,6 +34,28 @@ directly in `eval/<task_id>/`, alongside `eval/summary.json` and `eval/feedback.
 All camera RGB observations are rendered and saved as MP4 videos under
 `eval/<task_id>/seed_<seed>/videos/`, at the simulation control frame rate.
 
+## Candidate browser
+
+Start the local results viewer:
+
+```sh
+uv run python -m candidate_viewer
+```
+
+Open <http://127.0.0.1:8000>. Select a candidate folder, task suite, layout/style,
+and candidate. The left panel shows every camera for the selected task and seed,
+with individual video controls and Play all / Pause all / Restart all buttons.
+The right panel shows suite metrics, per-task results, design.md, evaluation feedback, and
+full summary JSON. Failed episodes show their errors even when no video exists.
+Use **Refresh results** to pick up new evaluations.
+
+Add multiple named candidate folders in `CANDIDATE_ROOTS` in
+[`candidate_viewer/__main__.py`](candidate_viewer/__main__.py), then restart the
+server. Each folder should contain `<suite>/<layout>__<style>/<candidate>/`.
+The viewer uses Python's standard library and requires no frontend build.
+Use `--port 8080` to change the port, or `--host 0.0.0.0` to access it from
+another machine. This is a local viewer without authentication.
+
 ## Manipulation tools
 
 See the [usage and API guide](docs/manipulation_tools.md) for setup commands,
