@@ -104,14 +104,14 @@ class Client:
         """Segment PNG/JPEG bytes or a client-local image path using a text prompt."""
         import base64
         raw = image if isinstance(image, bytes) else Path(image).expanduser().read_bytes()
-        return self.request('POST', '/sam3', {
+        return self.request('POST', '/v1/sam3', {
             'image': base64.b64encode(raw).decode('ascii'), 'text': text, **options})
 
     def sam3_batch(self, image: bytes | str | Path, texts: list[str], **options):
         """Segment up to four prompts against one image, sharing its encoding."""
         import base64
         raw = image if isinstance(image, bytes) else Path(image).expanduser().read_bytes()
-        return self.request('POST', '/sam3/batch', {
+        return self.request('POST', '/v1/sam3/batch', {
             'image': base64.b64encode(raw).decode('ascii'), 'texts': texts, **options})
 
     def ik(self, **spec):

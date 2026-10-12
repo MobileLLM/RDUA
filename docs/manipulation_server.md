@@ -213,8 +213,8 @@ queued work is removed or skipped. GPU kernels are never claimed to be cancelled
 | POST `/v1/scenes` | Session ID, world-frame box/sphere/mesh obstacles, TTL | Immutable scene ID/revision |
 | GET `/v1/scenes/{id}` | `session_id` query | Owned unexpired scene |
 | DELETE `/v1/scenes/{id}` | `session_id` query | Remove scene; in-flight calls retain scene metadata |
-| POST `/sam3` | Base64 image, `text`, threshold and object limit | Masks and boxes for one prompt |
-| POST `/sam3/batch` | One base64 image, 1–4 `texts`, shared threshold and per-prompt object limit | Ordered prompt results sharing one image encoding |
+| POST `/v1/sam3` | Base64 image, `text`, threshold and object limit | Masks and boxes for one prompt |
+| POST `/v1/sam3/batch` | One base64 image, 1–4 `texts`, shared threshold and per-prompt object limit | Ordered prompt results sharing one image encoding |
 | POST `/v1/grasps` | Gripper, object-frame points, sampling budget | Poses, confidence; collision unchecked |
 | POST `/v1/ik` | Body/gripper IDs, targets, named joints, base pose, optional scene/session | FK-verified solutions and collision scope |
 | POST `/v1/trajectory` | Body/gripper IDs, current joints, optional current tool pose, final tool pose, base pose, optional scene/session, frequency/chunks/target rate | Collision-aware absolute joint-target chunk, truncation flag, full-plan step count/duration |

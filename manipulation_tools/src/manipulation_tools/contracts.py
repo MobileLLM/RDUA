@@ -202,11 +202,6 @@ class Grasp(Contract):
     pose: Pose
     confidence: Finite
     collision_status: Literal['unchecked']
-    predicted_pose: Pose | None = None
-    predicted_confidence: Finite | None = None
-    depth_offset_m: Finite = 0.
-    depth_status: Literal['insufficient_target_geometry', 'insufficient_pad_support',
-                          'already_centered', 'target_collision_limited', 'pad_depth_centered'] | None = None
 
 
 class GraspResponse(Response):

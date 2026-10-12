@@ -33,7 +33,7 @@ CUDA_VISIBLE_DEVICES=1 uv run --project manipulation_tools --extra server --extr
 The downloader uses the checkpoint revision in `backends.json` and writes
 `data/checkpoints/sam3/sam3.pt` plus provenance. Set `SAM3_CHECKPOINT` to an
 existing trusted local checkpoint to use it instead. The server never downloads
-weights during a request. It loads SAM3 lazily on the first valid `/sam3` request
+weights during a request. It loads SAM3 lazily on the first valid `/v1/sam3` request
 and reuses the model in the existing serialized GPU queue. Missing installation
 or weights return `503 sam3_unavailable` without disabling the manipulation
 backends. `/health/ready` includes a separate `backends.sam3` flag, initially false;
@@ -41,7 +41,7 @@ overall readiness still describes the core manipulation backends. First-request
 latency includes loading; set `deadline_seconds` up to the runtime's configured
 limit if needed. SAM3 shares GPU memory with GraspGenX and cuRobo.
 
-`POST /sam3` accepts JSON:
+`POST /v1/sam3` accepts JSON:
 
 ```json
 {
@@ -78,7 +78,7 @@ for index, obj in enumerate(result['objects']):
     Path(f'mug-{index}.png').write_bytes(base64.b64decode(obj['mask']))
 ```
 
-For multiple objects in one image, `POST /sam3/batch` accepts `texts` (1–4
+For multiple objects in one image, `POST /v1/sam3/batch` accepts `texts` (1–4
 nonblank prompts) instead of `text`; the image and other options are shared:
 
 ```python
@@ -93,7 +93,7 @@ elapsed time for the batch. Empty detections stay in the results. `max_objects`
 applies separately to each prompt. The entire batch occupies one worker job and
 shares one deadline and one image encoding. Prompt decoding remains sequential,
 with isolated prompt state; image features are not reused across requests or frames.
-Existing `/sam3` calls retain their response shape.
+Existing `/v1/sam3` calls retain their response shape.
 
 The controller uses the same `sam3` tool with `texts` to produce separate mask and
 point-cloud references, previews, and viewer clouds for each prompt. Four prompts

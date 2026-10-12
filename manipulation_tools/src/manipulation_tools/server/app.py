@@ -206,7 +206,7 @@ def create_app(config, backend_factory=None, sam3_factory=None):
             (storage.root/'scenes'/f'{identity}.json').unlink(missing_ok=True)
         return envelope(request, {'deleted': identity})
 
-    @app.post('/sam3', response_model=Sam3Response)
+    @app.post('/v1/sam3', response_model=Sam3Response)
     async def sam3_segment(spec: Sam3Request, request: Request):
         ensure_ready()
         started = time.monotonic()
@@ -214,7 +214,7 @@ def create_app(config, backend_factory=None, sam3_factory=None):
             min(spec.deadline_seconds, runtime.deadline_seconds))
         return envelope(request, result | {'elapsed_seconds': time.monotonic() - started})
 
-    @app.post('/sam3/batch', response_model=Sam3BatchResponse)
+    @app.post('/v1/sam3/batch', response_model=Sam3BatchResponse)
     async def sam3_batch(spec: Sam3BatchRequest, request: Request):
         ensure_ready()
         started = time.monotonic()

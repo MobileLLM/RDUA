@@ -50,7 +50,6 @@ class NativeBackend:
     def __init__(self, paths, runtime, storage):
         self.paths, self.runtime, self.storage = paths, runtime, storage
         self.samplers, self.solvers, self.planners = OrderedDict(), OrderedDict(), OrderedDict()
-        self.depth_calibrators = {}
         self.ready = False
         self.versions = {}
 
@@ -184,14 +183,8 @@ class NativeBackend:
         name = request.gripper_id
         if name not in self.samplers:
             self.samplers[name] = GraspGenXSampler(self.cfg, gripper_name=name, model=self.model)
-            if name == 'gloria_m':
-                from manipulation_tools.backends.grasp_depth import GraspDepthCalibrator
-                from graspgenx.x_grippers import resolve_gripper_asset_dir
-                self.depth_calibrators[name] = GraspDepthCalibrator.gloria(
-                    self.samplers[name].gripper, Path(resolve_gripper_asset_dir(name)))
             while len(self.samplers) > self.runtime.sampler_cache:
-                evicted, _ = self.samplers.popitem(last=False)
-                self.depth_calibrators.pop(evicted, None)
+                self.samplers.popitem(last=False)
         self.samplers.move_to_end(name)
         sampler = self.samplers[name]
         grasps, scores = sampler.run_inference(np.array(request.points, dtype=np.float32), sampler,
@@ -201,34 +194,9 @@ class NativeBackend:
             raise RuntimeError('nonfinite grasp inference')
         predicted = grasps.detach().cpu().numpy()
         predicted_scores = scores.detach().cpu().numpy().reshape(-1)
-        if name != 'gloria_m' or not len(predicted):
-            return {'frame_id': request.frame_id, 'grasps': [
-                dict(pose=pose_dict(g), confidence=float(s), collision_status='unchecked')
-                for g, s in zip(predicted, predicted_scores)]}
-        from manipulation_tools.backends.grasp_depth import score_poses
-        refined = self.depth_calibrators[name].refine(request.points, predicted)
-        corrected = np.array([g for g, _, _ in refined])
-        corrected_scores = (score_poses(sampler, request.points, corrected)
-                            if any(offset > 0 for _, offset, _ in refined) else predicted_scores)
-        if not np.isfinite(corrected_scores).all():
-            raise RuntimeError('nonfinite calibrated grasp scores')
-        candidates = [dict(
-            pose=pose_dict(g), confidence=float(s), collision_status='unchecked',
-            predicted_pose=pose_dict(raw), predicted_confidence=float(raw_score),
-            depth_offset_m=offset, depth_status=status,
-        ) for (g, offset, status), s, raw, raw_score in zip(
-            refined, corrected_scores, predicted, predicted_scores)]
-        # A shallow proposal requiring insertion but blocked by target
-        # clearance must not regain top rank merely through its raw score.
-        rejected = [item for item in candidates
-                    if item['depth_status'] == 'target_collision_limited' and item['depth_offset_m'] == 0.]
-        candidates = [item for item in candidates if item not in rejected]
-        candidates.sort(key=lambda item: item['confidence'], reverse=True)
-        return {'frame_id': request.frame_id, 'grasps': candidates,
-                'depth_rejections': [{'predicted_pose': item['predicted_pose'],
-                                      'predicted_confidence': item['predicted_confidence'],
-                                      'reason': 'Required insertion has insufficient target clearance'}
-                                     for item in rejected]}
+        return {'frame_id': request.frame_id, 'grasps': [
+            dict(pose=pose_dict(g), confidence=float(s), collision_status='unchecked')
+            for g, s in zip(predicted, predicted_scores)]}
 
     def _planner(self, record, control_frequency):
         identity = record['kinematics_id']

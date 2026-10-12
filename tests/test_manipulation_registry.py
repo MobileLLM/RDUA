@@ -132,7 +132,7 @@ class ManipulationRegistryTests(unittest.TestCase):
 
     def request(self, method, path, body=None):
         self.assertEqual(method, "POST")
-        contracts = {"/sam3": Sam3Request, "/sam3/batch": Sam3BatchRequest, "/v1/grasps": Grasps, "/v1/ik": IK, "/v1/trajectory": Trajectory, "/v1/trajectory/batch": TrajectoryBatch}
+        contracts = {"/v1/sam3": Sam3Request, "/v1/sam3/batch": Sam3BatchRequest, "/v1/grasps": Grasps, "/v1/ik": IK, "/v1/trajectory": Trajectory, "/v1/trajectory/batch": TrajectoryBatch}
         contracts[path].model_validate(body)
         self.requests.append((path, deepcopy(body)))
         response = self.responses[path].popleft()
@@ -169,7 +169,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.client.request.assert_not_called()
 
     def test_cube_tool_check_runs_entire_service_chain_without_emitting_motion(self):
-        self.respond("/sam3/batch", {"results": [
+        self.respond("/v1/sam3/batch", {"results": [
             self.sam_response() | {"index": index, "text": text}
             for index, text in enumerate(["red cube", "green cube"])
         ]})
@@ -184,12 +184,12 @@ class ManipulationRegistryTests(unittest.TestCase):
         controller.control(obs())
         self.assertTrue(controller.done)
         self.assertEqual(controller.state.steps, 0)
-        self.assertEqual([path for path, body in self.requests], ["/sam3/batch", "/v1/grasps", "/v1/ik", "/v1/trajectory/batch"])
+        self.assertEqual([path for path, body in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/ik", "/v1/trajectory/batch"])
         self.assertFalse(controller.state.tool_history[-1]["output"]["trajectories"][0]["executed"])
         self.assertEqual(len(controller._tool_images), 3)
 
     def test_sam3_encodes_current_rgb_and_keeps_masks_out_of_actor_history(self):
-        self.respond("/sam3", self.sam_response())
+        self.respond("/v1/sam3", self.sam_response())
         result = self.execution("sam3", {"camera": "front", "text": "cup"}).advance(obs()).result
         payload = self.requests[0][1]
         with Image.open(BytesIO(base64.b64decode(payload["image"]))) as image:
@@ -210,7 +210,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.assertFalse(result.images[0].pixels.flags.writeable)
 
     def test_sam3_batch_returns_separate_refs_previews_and_clouds(self):
-        self.respond("/sam3/batch", {"results": [
+        self.respond("/v1/sam3/batch", {"results": [
             self.sam_response() | {"index": index, "text": text}
             for index, text in enumerate(["red cube", "green cube"])
         ]})
@@ -232,7 +232,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.assertNotIn('"mask":', json.dumps(result.output))
 
     def test_sam3_batch_empty_prompt_and_missing_depth_are_normal(self):
-        self.respond("/sam3/batch", {"results": [
+        self.respond("/v1/sam3/batch", {"results": [
             self.sam_response() | {"index": 0, "text": "cup", "objects": []},
             self.sam_response() | {"index": 1, "text": "table"},
         ]})
@@ -250,7 +250,7 @@ class ManipulationRegistryTests(unittest.TestCase):
                      [self.sam_response() | {"index": 0, "text": "cup", "height": 99}],
                      [self.sam_response() | {"index": 0, "text": "cup", "objects": [{"mask": "bad"}]}]):
             with self.subTest(rows=rows):
-                self.respond("/sam3/batch", {"results": rows})
+                self.respond("/v1/sam3/batch", {"results": rows})
                 with self.assertRaises(ToolError):
                     self.execution("sam3", {"camera": "front", "texts": ["cup"]}).advance(obs())
 
@@ -266,7 +266,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.client.request.assert_not_called()
 
     def test_sam3_without_depth_still_returns_segmentation(self):
-        self.respond("/sam3", self.sam_response())
+        self.respond("/v1/sam3", self.sam_response())
         observation = obs()
         del observation["camera_depth"]
         result = self.execution("sam3", {"camera": "front", "text": "cup"}).advance(observation).result
@@ -304,7 +304,7 @@ class ManipulationRegistryTests(unittest.TestCase):
                                    [1.01, 2.02, 3.03])
 
     def test_sam3_uses_calibration_from_same_observation_for_moving_camera(self):
-        self.respond("/sam3", self.sam_response())
+        self.respond("/v1/sam3", self.sam_response())
         observation = obs()
         calibration = deepcopy(self.config.camera_calibrations["front"])
         calibration["world_from_camera"] = translated(4, 5, 6)
@@ -328,7 +328,7 @@ class ManipulationRegistryTests(unittest.TestCase):
             masked_points(depth, np.ones((8, 8), dtype=bool), self.config.camera_calibrations["front"])
 
     def test_sam_to_grasp_to_ik_uses_refs_frames_and_measured_joints(self):
-        self.respond("/sam3", self.sam_response())
+        self.respond("/v1/sam3", self.sam_response())
         self.respond("/v1/grasps", {"frame_id": "front", "grasps": [
             {"pose": translated(0, 0, 1), "confidence": 0.9, "collision_status": "unchecked"},
         ]})
@@ -600,7 +600,7 @@ class ManipulationRegistryTests(unittest.TestCase):
     def test_sam3_rejects_malformed_masks_and_insufficient_artifact_capacity(self):
         response = self.sam_response()
         response["objects"][0]["mask"] = "not base64"
-        self.respond("/sam3", response)
+        self.respond("/v1/sam3", response)
         with self.assertRaisesRegex(ToolError, "Malformed SAM3"):
             self.execution("sam3", {"camera": "front", "text": "cup"}).advance(obs())
         self.tools = ManipulationTools(self.config, client=self.client, artifacts=ArtifactStore(max_entries=1))
@@ -620,7 +620,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 1)
 
     def test_actor_can_chain_all_four_tools_using_history_artifact_references(self):
-        self.respond("/sam3", self.sam_response())
+        self.respond("/v1/sam3", self.sam_response())
         self.respond("/v1/grasps", {"frame_id": "front", "grasps": [
             {"pose": IDENTITY, "confidence": 0.9, "collision_status": "unchecked"},
         ]})
@@ -649,7 +649,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         )
         action = controller.control(obs())
         np.testing.assert_allclose(action["arm"], [-1, 0.05])
-        self.assertEqual([path for path, _ in self.requests], ["/sam3", "/v1/grasps", "/v1/ik", "/v1/trajectory"])
+        self.assertEqual([path for path, _ in self.requests], ["/v1/sam3", "/v1/grasps", "/v1/ik", "/v1/trajectory"])
         controller.on_step(obs(0.1))
         controller.control(obs(0.1))
         self.assertTrue(controller.done)

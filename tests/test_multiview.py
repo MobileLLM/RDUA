@@ -46,7 +46,7 @@ class MultiviewTests(unittest.TestCase):
         return observation
 
     def test_synchronized_fusion_and_exact_rgb_cache(self):
-        self.respond('/sam3', self.sam_response())
+        self.respond('/v1/sam3', self.sam_response())
         result = self.execution('multiview', {"cameras": ["front", "second"], "text": "cup"}).advance(self.views()).result
         self.assertEqual(result.status, 'success')
         self.assertEqual(result.output['usable_views'], 2)
@@ -56,7 +56,7 @@ class MultiviewTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 1)
 
     def test_cache_reprojects_with_fresh_depth_and_camera_transform(self):
-        self.respond('/sam3', self.sam_response())
+        self.respond('/v1/sam3', self.sam_response())
         observation = self.views()
         args = {"camera": "front", "text": "cup"}
         first = self.tools.sam3(args, observation)
@@ -67,14 +67,14 @@ class MultiviewTests(unittest.TestCase):
         self.assertEqual(first.output['objects'][0]['geometry']['bounds_center'][2], 3)
         self.assertEqual(second.output['objects'][0]['geometry']['bounds_center'][2], 6)
         observation['camera_rgb']['front'][0, 0, 0] += 1
-        self.respond('/sam3', self.sam_response())
+        self.respond('/v1/sam3', self.sam_response())
         self.tools.sam3(args, observation)
         self.assertEqual(len(self.requests), 2)
 
     def test_ambiguity_returns_previews_and_requires_selection(self):
         response = self.sam_response()
         response['objects'] *= 2
-        self.respond('/sam3', response)
+        self.respond('/v1/sam3', response)
         args = {"cameras": ["front", "second"], "text": "cup"}
         result = self.execution('multiview', args).advance(self.views()).result
         self.assertEqual(result.status, 'error')
@@ -86,7 +86,7 @@ class MultiviewTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 1)
 
     def test_rgb_only_view_never_fabricates_cloud(self):
-        self.respond('/sam3', self.sam_response())
+        self.respond('/v1/sam3', self.sam_response())
         observation = self.views()
         del observation['camera_depth']['second']
         result = self.execution('multiview', {"cameras": ["front", "second"], "text": "cup"}).advance(observation).result

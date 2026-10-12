@@ -16,7 +16,7 @@
   override: 16 grasps, FK position error `4.30e-8` m, rotation error `0` rad.
   The report is at ignored `data/sam3-integration-backends.json`.
 - Real SAM3 checkpoint download returned HTTP 401 (`GatedRepoError`). Trained
-  SAM3 inference and a live checkpoint-backed `/sam3` call remain unverified
+  SAM3 inference and a live checkpoint-backed `/v1/sam3` call remain unverified
   until approved Hugging Face credentials or a local checkpoint are available.
   Run `scripts/setup_sam3.py`, then `scripts/validate_sam3.py` as documented in
   the README. No tokens are recorded in code or validation reports.

@@ -64,7 +64,7 @@ class Sam3Tests(unittest.TestCase):
     def test_endpoint_and_health(self):
         client, app = self.client()
         self.assertFalse(client.get('/health/ready').json()['backends']['sam3'])
-        response = client.post('/sam3', json={'image': encoded_image(), 'text': ' red object '})
+        response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': ' red object '})
         self.assertEqual(response.status_code, 200, response.text)
         body = response.json()
         self.assertEqual((body['width'], body['height']), (7, 5))
@@ -83,13 +83,13 @@ class Sam3Tests(unittest.TestCase):
                 {'confidence_threshold': 1.1}, {'confidence_threshold': -1}, {'max_objects': 101},
                 {'max_objects': 0}, {'deadline_seconds': 0}, {'unknown': 1}):
             with self.subTest(change=change):
-                self.assertEqual(client.post('/sam3', json=valid | change).status_code, 422)
+                self.assertEqual(client.post('/v1/sam3', json=valid | change).status_code, 422)
                 self.assertIsNone(app.state.worker.failure)
-        self.assertEqual(client.post('/sam3', json=valid).status_code, 200)
+        self.assertEqual(client.post('/v1/sam3', json=valid).status_code, 200)
 
     def test_batch_endpoint_preserves_prompts_and_envelope(self):
         client, app = self.client()
-        response = client.post('/sam3/batch', json={
+        response = client.post('/v1/sam3/batch', json={
             'image': encoded_image(), 'texts': [' red cube ', 'green cube']})
         self.assertEqual(response.status_code, 200, response.text)
         body = response.json()
@@ -107,9 +107,9 @@ class Sam3Tests(unittest.TestCase):
                        {'texts': ['x' * 513]}, {'texts': 'object'}, {'texts': ['object', None]},
                        {'text': 'object'}, {'image': '!'}, {'max_objects': 0}):
             with self.subTest(change=change):
-                self.assertEqual(client.post('/sam3/batch', json=valid | change).status_code, 422)
+                self.assertEqual(client.post('/v1/sam3/batch', json=valid | change).status_code, 422)
                 self.assertIsNone(app.state.worker.failure)
-        self.assertEqual(client.post('/sam3/batch', json=valid).status_code, 200)
+        self.assertEqual(client.post('/v1/sam3/batch', json=valid).status_code, 200)
 
     def test_batch_client_sends_image_once(self):
         raw = base64.b64decode(encoded_image())
@@ -121,7 +121,7 @@ class Sam3Tests(unittest.TestCase):
                 client.sam3_batch(image, ['red cube', 'green cube'], max_objects=3)
             request.assert_called_once()
             method, endpoint, body = request.call_args.args
-            self.assertEqual((method, endpoint), ('POST', '/sam3/batch'))
+            self.assertEqual((method, endpoint), ('POST', '/v1/sam3/batch'))
             self.assertEqual(base64.b64decode(body['image']), raw)
             self.assertEqual(body['texts'], ['red cube', 'green cube'])
             self.assertEqual(body['max_objects'], 3)
@@ -174,7 +174,7 @@ class Sam3Tests(unittest.TestCase):
     def test_missing_checkpoint_is_recoverable(self):
         with patch.dict('os.environ', {'SAM3_CHECKPOINT': str(self.config.parent / 'missing.pt')}):
             client, app = self.client(Sam3Backend)
-            response = client.post('/sam3', json={'image': encoded_image(), 'text': 'object'})
+            response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': 'object'})
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()['error']['code'], 'sam3_unavailable')
         self.assertIsNone(app.state.worker.failure)
@@ -191,7 +191,7 @@ class Sam3Tests(unittest.TestCase):
         with patch.object(client, 'request') as request:
             client.sam3(raw, 'object', max_objects=3)
         args = request.call_args.args
-        self.assertEqual(args[:2], ('POST', '/sam3'))
+        self.assertEqual(args[:2], ('POST', '/v1/sam3'))
         self.assertEqual(base64.b64decode(args[2]['image']), raw)
         self.assertEqual(args[2]['max_objects'], 3)
 
@@ -234,7 +234,7 @@ class Sam3Tests(unittest.TestCase):
             def segment(self, spec):
                 return super().segment(spec) | {'objects': []}
         client, _ = self.client(Empty)
-        response = client.post('/sam3', json={'image': encoded_image(), 'text': 'object'})
+        response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': 'object'})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['objects'], [])
 

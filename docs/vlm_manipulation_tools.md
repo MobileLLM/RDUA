@@ -21,8 +21,8 @@ available from `controller.tools.geometry` and `controller.tools.artifacts`.
 
 | Actor tool | Service endpoint | Behavior |
 | --- | --- | --- |
-| `sam3` | `/sam3`, `/sam3/batch` | Segment the current camera RGB image with `text` or 1–4 `texts` sharing one image encoding; optionally produce point clouds from aligned, calibrated depth. |
-| `multiview` | `/sam3` per view | Segment one object in 2–4 synchronized RGB-D views and fuse selected clouds in world coordinates with voxel averaging. |
+| `sam3` | `/v1/sam3`, `/v1/sam3/batch` | Segment the current camera RGB image with `text` or 1–4 `texts` sharing one image encoding; optionally produce point clouds from aligned, calibrated depth. |
+| `multiview` | `/v1/sam3` per view | Segment one object in 2–4 synchronized RGB-D views and fuse selected clouds in world coordinates with voxel averaging. |
 | `grasp` | `/v1/grasps` | Generate candidate grasp poses and transform them to world-frame tool poses. Does not move or close the gripper. |
 | `ik` | `/v1/ik` | Check target poses using measured joints; return solutions and collision scope without moving. |
 | `trajectory` | `/v1/trajectory` | Plan and execute bounded trajectory chunks; `execute: false` requests planning only. |

@@ -17,7 +17,6 @@ import trimesh
 
 from manipulation_tools.preprocessing.gloria import JOINT_MAP, transform
 from manipulation_tools.server.config import load_paths
-from manipulation_tools.backends.grasp_depth import GraspDepthCalibrator
 from manipulation_tools.backends.native import NativeBackend, matrix
 from manipulation_tools.contracts import Grasps, Grasp
 
@@ -196,11 +195,6 @@ def main():
     if args.reuse_physics and previous_file.exists():
         previous = {(r["object"], r["seed"], r["rank"], r["mode"]): r
                     for r in json.loads(previous_file.read_text())}
-    gripper_config = json.loads((bundle / "config.json").read_text())
-    sweep = gripper_config["sweep_volume"]
-    calibration = GraspDepthCalibrator.gloria(SimpleNamespace(
-        sweep_volume=np.array(sweep["extents"] + sweep["offset"]),
-        collision_mesh=trimesh.load(bundle / "coll_mesh.obj", force="mesh")), bundle)
     if not args.reuse:
         os.environ["GRASPGENX_CHECKPOINT_DIR"] = str(paths.data_dir / "checkpoints/graspgenx")
         os.environ["GRASPGENX_GRIPPER_CFG_DIR"] = str(paths.data_dir / "grippers/gripper_descriptions")
@@ -245,21 +239,20 @@ def main():
                                                 num_grasps=64, top_k=args.top_k))
                 for item in response["grasps"]:
                     Grasp.model_validate(item)
-                before_render = args.output / f"{name}_{seed}_raw_selected.gif" if args.render else None
-                after_render = args.output / f"{name}_{seed}_calibrated_selected.gif" if args.render else None
+                raw_render = args.output / f"{name}_{seed}_raw_selected.gif" if args.render else None
+                service_render = args.output / f"{name}_{seed}_service_selected.gif" if args.render else None
                 raw = replay(bundle, parts, predictions["grasps"][0], mass=args.mass,
-                             friction=args.friction, render_path=before_render)
+                             friction=args.friction, render_path=raw_render)
                 selected = response["grasps"][0] if response["grasps"] else None
-                calibrated = (replay(bundle, parts, matrix(selected["pose"]), mass=args.mass,
-                                     friction=args.friction, render_path=after_render) if selected else None)
+                service_result = (replay(bundle, parts, matrix(selected["pose"]), mass=args.mass,
+                                     friction=args.friction, render_path=service_render) if selected else None)
                 rows.append({"fixture": f"{name}_{seed}", "raw_top1": raw,
-                             "calibrated_top1": calibrated, "service": response})
-                print(name, seed, raw["passed"], calibrated["passed"] if calibrated else "rejected", flush=True)
+                             "service_top1": service_result, "service": response})
+                print(name, seed, raw["passed"], service_result["passed"] if service_result else "rejected", flush=True)
                 (args.output / filename).write_text(json.dumps(rows, indent=4) + "\n")
                 continue
-            refined = calibration.refine(predictions["points"], predictions["grasps"][:args.top_k])
             for i, grasp in enumerate(predictions["grasps"][:args.top_k]):
-                offsets = [("raw", 0.), ("calibrated", refined[i][1])]
+                offsets = [("raw", 0.)]
                 if args.offset_sweep:
                     offsets = [("sweep", offset) for offset in (0., .005, .010, .015, .020)]
                 for mode, offset in offsets:
@@ -273,7 +266,7 @@ def main():
                         result = replay(bundle, parts, grasp, offset=offset, mass=args.mass,
                                         friction=args.friction, render_path=render)
                     rows.append({**result, "object": name, "seed": seed, "rank": i,
-                                 "mode": mode, "depth_status": refined[i][2],
+                                 "mode": mode,
                                  "confidence": float(predictions["scores"][i])})
             group = [r for r in rows if r["object"] == name and r["seed"] == seed]
             print(name, seed, {mode: sum(r["passed"] for r in group if r["mode"] == mode)
