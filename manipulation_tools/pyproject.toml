@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manipulation-tools"
+version = "0.1.0"
+description = "MobilizeAnything manipulation service and lightweight client"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+server = [
+    "fastapi>=0.115,<1",
+    "PyYAML>=6,<7",
+    "pydantic>=2.7,<3",
+    "uvicorn>=0.30,<1",
+    "Pillow>=10,<13",
+]
+sam3 = [
+    "sam3; python_version >= '3.12' and python_version < '3.13'",
+    "torch==2.6.0; python_version >= '3.12' and python_version < '3.13'",
+    "torchvision==0.21.0; python_version >= '3.12' and python_version < '3.13'",
+    "setuptools>=68,<81",
+    "einops>=0.8,<1",
+    "decord>=0.6,<0.7; sys_platform == 'linux'",
+    "pycocotools>=2.0.11,<3",
+]
+test = ["httpx>=0.28,<1"]
+visualization = ["viser>=1.1,<2", "yourdfpy>=0.0.56,<0.1"]
+gpu = [
+    "yourdfpy>=0.0.56,<0.1",
+    "python-fcl>=0.7,<0.8",
+    "graspgenx; python_version < '3.13'",
+    "nvidia-curobo[cu12]; python_version < '3.13'",
+    "torch==2.6.0; python_version < '3.13'",
+    "torchvision==0.21.0; python_version < '3.13'",
+    "cuda-core[cu12]>=0.7,<1; python_version < '3.13'",
+]
+
+[project.scripts]
+manipulation-server = "manipulation_tools.server.app:main"
+manipulation-setup = "manipulation_tools.server.setup:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+sam3 = { path = "ext/sam3", editable = true }
+graspgenx = { path = "ext/GraspGenX", editable = true }
+nvidia-curobo = { path = "ext/curobo", editable = true }
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+
+[tool.uv]
+# SAM3 needs >=1.0.17; GraspGenX pins 1.0.15. Validate both with this shared version.
+override-dependencies = ["timm==1.0.30"]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.extra-build-dependencies]
+sharedarray = ["setuptools>=45,<78"]

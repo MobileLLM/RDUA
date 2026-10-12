@@ -1,0 +1,94 @@
+{
+  "profile_id": "gloria_m",
+  "root_link": "adapter",
+  "mount": {
+    "position_m": [0.0, 0.0, 0.0],
+    "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0],
+    "align_to_module_face": true
+  },
+  "links": {
+    "adapter": {
+      "mesh": "meshes/gripper_adapter.obj",
+      "rgba": [0.44, 0.47, 0.51, 1.0],
+      "mass_kg": 0.04,
+      "center_of_mass_m": [0.0, 0.0, 0.005026381428334543],
+      "inertia_kg_m2": [0.0000141, 0.0, 0.0, 0.0000141, 0.0, 0.0000276]
+    },
+    "base_link": {
+      "mesh": "meshes/base_link.STL",
+      "rgba": [0.03, 0.03, 0.035, 1.0],
+      "visual_meshes": [
+        {"mesh": "meshes/base_link_housing.STL", "rgba": [0.03, 0.03, 0.035, 1.0]},
+        {"mesh": "meshes/base_link_joint_path.STL", "rgba": [0.890196078431372, 0.890196078431372, 0.913725490196078, 1.0]}
+      ],
+      "mass_kg": 0.460840762127043,
+      "center_of_mass_m": [0.0322831547531414, 0.0155373283069185, 0.000209572053525922],
+      "inertia_kg_m2": [0.000243304810264445, 2.24275605410303e-06, -1.0447426151954e-07, 0.000196188909808811, 1.35450251416063e-07, 0.000120700015251833]
+    },
+    "link1": {
+      "mesh": "meshes/link1.STL",
+      "rgba": [0.05, 0.05, 0.055, 1.0],
+      "mass_kg": 0.0296288921925423,
+      "center_of_mass_m": [-0.0446884465873861, 0.000176062070496557, -0.0113671984108969],
+      "inertia_kg_m2": [5.57058995516245e-06, -4.01857631687217e-08, 1.30093990846976e-06, 6.78154772709863e-06, -3.33702342123091e-08, 8.41996124461422e-06]
+    },
+    "link2": {
+      "mesh": "meshes/link2.STL",
+      "rgba": [0.05, 0.05, 0.055, 1.0],
+      "mass_kg": 0.0296288921925423,
+      "center_of_mass_m": [-0.0446884465873861, 0.000176062070498043, -0.0113671984108968],
+      "inertia_kg_m2": [5.57058995516245e-06, -4.01857631687329e-08, 1.30093990846976e-06, 6.78154772709861e-06, -3.33702342122992e-08, 8.41996124461421e-06]
+    },
+    "tool0": {
+      "mass_kg": 0.0001,
+      "center_of_mass_m": [0.0, 0.0, 0.0],
+      "inertia_kg_m2": [0.000000001, 0.0, 0.0, 0.000000001, 0.0, 0.000000001]
+    }
+  },
+  "joints": [
+    {
+      "id": "adapter_fixed",
+      "type": "fixed",
+      "parent": "adapter",
+      "child": "base_link",
+      "origin": {"position_m": [0.0, 0.0, 0.01], "quaternion_wxyz": [0.7071067811865476, 0.0, -0.7071067811865475, 0.0]}
+    },
+    {
+      "id": "left_jaw",
+      "type": "prismatic",
+      "parent": "base_link",
+      "child": "link1",
+      "origin": {"position_m": [0.1295, -0.00008373, 0.050653], "quaternion_wxyz": [0.0, -1.0, 0.0, 0.0]},
+      "axis": [0.0, 0.0, -1.0],
+      "limits_m": [-0.05, 0.0]
+    },
+    {
+      "id": "right_jaw",
+      "type": "prismatic",
+      "parent": "base_link",
+      "child": "link2",
+      "origin": {"position_m": [0.1295, -0.00008373, -0.050347]},
+      "axis": [0.0, 0.0, 1.0],
+      "limits_m": [0.0, 0.05]
+    },
+    {
+      "id": "tool0_fixed",
+      "type": "fixed",
+      "parent": "base_link",
+      "child": "tool0",
+      "origin": {"position_m": [0.1295, 0.0, 0.0]}
+    }
+  ],
+  "frames": {"tool0": "tool0"},
+  "collision_exclusions": [["base_link", "link1"], ["base_link", "link2"], ["link1", "link2"]],
+  "controller": {
+    "kp_n_per_m": 100.0,
+    "kd_n_s_per_m": 5.0,
+    "max_force_n": 5.0,
+    "damping": 0.1
+  },
+  "grip": {
+    "open": {"left_jaw": 0.0, "right_jaw": 0.0},
+    "closed": {"left_jaw": -0.05, "right_jaw": 0.05}
+  }
+}

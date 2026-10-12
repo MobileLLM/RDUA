@@ -1,0 +1,55 @@
+diff --git a/docker/Dockerfile b/docker/Dockerfile
+index 85f97d1..abdd59c 100644
+--- a/docker/Dockerfile
++++ b/docker/Dockerfile
+@@ -2,7 +2,7 @@
+ FROM nvcr.io/nvidia/pytorch:25.03-py3 AS base
+ 
+ # tmux is for debugging, osmesa is for rendering. Put all apt-get installs in this line
+-RUN apt update && apt-get install -y tmux libosmesa6-dev
++RUN apt update && apt-get install -y tmux libosmesa6-dev cmake
+ 
+ RUN pip install --upgrade pip
+ 
+@@ -56,4 +56,4 @@ ENV PATH "${PATH}:/install/Manifold/build/"
+ # working.
+ RUN pip install --no-deps huggingface-hub==0.25.2 diffusers==0.11.1
+ 
+-WORKDIR /code/
+\ No newline at end of file
++WORKDIR /code/
+diff --git a/pyproject.toml b/pyproject.toml
+index 5399cac..805d00d 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -14,7 +14,7 @@ maintainers = [
+ ]
+ license = {text = "NVIDIA Corporation"}
+ readme = "README.md"
+-requires-python = ">=3.10"
++requires-python = ">=3.10,<3.13"
+ keywords = ["robotics", "manipulation", "learning", "computer-vision", "grasping", "cross-embodiment"]
+ classifiers = [
+     "Programming Language :: Python :: 3",
+@@ -120,10 +120,10 @@ serve = [
+ ]
+ # TensorRT acceleration for the diffusion denoiser (opt-in). Versions match the
+ # installed torch==2.6.0+cu124. Install with: uv sync --extra tensorrt
+-tensorrt = [
+-    "torch-tensorrt>=2.6,<2.7",
+-    "tensorrt>=10,<11",
+-]
++# tensorrt = [
++#     "torch-tensorrt>=2.6,<2.7",
++#    "tensorrt>=10,<11",
++# ]
+ 
+ [tool.setuptools]
+ include-package-data = true
+diff --git a/.python-version b/.python-version
+new file mode 100644
+index 0000000..c8cfe39
+--- /dev/null
++++ b/.python-version
+@@ -0,0 +1 @@
++3.10

@@ -1,0 +1,78 @@
+{
+    "curobo": {
+        "revision": "78fd485fa82d9b9a063fb4985e371814587e666a",
+        "url": "https://github.com/NVlabs/curobo.git",
+        "patch": "patches/curobo/0001-multidimensional-collision-launch.patch",
+        "patch_sha256": "a99ad79f1404e0f23b093ded829b5c7f241df2f4eabfe8bc2c927feb69fae67c",
+        "files": {
+            "curobo/_src/geom/collision/wp_autograd.py": {
+                "before": "58f5cba50c1fab37a2773c59b2696826ab677ec5d23624ebf98f2542a73035a9",
+                "after": "0595657fc1d6d40761ab79e39238342c659eaab421fc5cfe99523134ecfe90c5"
+            },
+            "curobo/_src/geom/collision/wp_collision_kernel.py": {
+                "before": "75c1be11f4511f20b00f6e1875f842aaf6ba7107269e04dd525c06012a7d1183",
+                "after": "2fb64d729811be22490eb965e61ac55216340e0aee3d36fa71a1d8848691eb36"
+            },
+            "curobo/_src/geom/collision/wp_sweep_collision_kernel.py": {
+                "before": "d983eecb00c91f5e201c6cdda7e7288622b8bca3694842ed8e086184f9bbcdef",
+                "after": "83493d58c8de11345ad93da17d7d13706880cd23d65b5b02d31a614439e3be2e"
+            },
+            "curobo/_src/solver/solver_ik.py": {
+                "before": "a2f8441ebca3b86bec614fdde84e32e171618430fb2d5bfebdbbcae2b27f2040",
+                "after": "3f5f2002c15481eb74c02a5773899bb763ce3b158315835986236674da627f4e"
+            },
+            "curobo/tests/_src/cost/test_cost_scene_collision.py": {
+                "before": "8b0c76386f13fc88e169a95f1859631c20e2e0929b0bd759d085bac0e9ed5ffb",
+                "after": "22bb78ca083a86dde573e20cb794debd19a49111a73d2e9ca8a972afd8d02736"
+            },
+            "curobo/tests/_src/geom/sdf/test_voxel_collision.py": {
+                "before": "99001ae738b3476ce319f03fe8c4152b4c91abfd4e90fda1a4d16f02b43e3669",
+                "after": "c3b817095bcfb7d408d30d5f9afc02d8112c7bf3d93c51b3a3dcc0420d1ba4a3"
+            },
+            "curobo/tests/_src/solver/test_solver_ik.py": {
+                "before": "50e1aa64921608593e7bff99dc56f7cf53039db17ab59cda4f724bfc5fbc2d9a",
+                "after": "edc5110aa2a39cd3419bcde29cc0acb236334e563e2992b708e5cc14e0e1c00a"
+            }
+        }
+    },
+    "graspgenx": {
+        "revision": "b9429097728cb1c430dd78b92edf17ba318aad03",
+        "url": "https://github.com/NVlabs/GraspGenX.git",
+        "patch": "patches/graspgenx/0001-preserve-local-install.patch",
+        "patch_sha256": "b4b3f4c25f35356060ac521bd164a235bdb1b8a73c67941d09e3079ea1e33c3a",
+        "files": {
+            "docker/Dockerfile": {
+                "before": "b3cee706cf88f22768a39e54677d67ed0fbdf046b2a6427483891fe0f9551f25",
+                "after": "005d1ad319930f7d5fe3058f447f78dac1ff703aefddeeed0fd37e68df2ce27b"
+            },
+            "pyproject.toml": {
+                "before": "ae0d0c6d5b1c754a5a49fe5197ffc46aafca3ca8b4590ab195e43f091e7a8e74",
+                "after": "918e0b03c2df31f7a90176454ef0b8c1ea7476a5dde64b54fc2cb7132ec574fc"
+            },
+            ".python-version": {
+                "before": null,
+                "after": "7a41a41354ab8049091ef1a00253ca00567f5a1d3f9aef5502c0b4b5ce9ae707"
+            }
+        }
+    },
+    "assets": {
+        "checkpoints": {
+            "url": "https://huggingface.co/adithyamurali/GraspGenXModel",
+            "revision": "7c834043c11a11417e31d6d5ea9355801e40a2c1",
+            "directory": "checkpoints/graspgenx",
+            "lfs_include": "release/**"
+        },
+        "grippers": {
+            "url": "https://huggingface.co/datasets/adithyamurali/gripper_descriptions",
+            "revision": "19a03c00d19aeaf052d0f6801f0041982d676e8a",
+            "directory": "grippers/gripper_descriptions",
+            "lfs_include": "*"
+        }
+    },
+    "sam3": {
+        "revision": "0570b3a5be9c4e694f23d85232fb55f4a6f1f7fc",
+        "url": "https://github.com/facebookresearch/sam3.git",
+        "checkpoint_repo": "facebook/sam3",
+        "checkpoint_revision": "3c879f39826c281e95690f02c7821c4de09afae7"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "source_repository": "SwarmAgent",
+    "source_revision": "30a8983058f733389daa6b63761437a0eb1bc206",
+    "files": {
+        "meshes/base_link.STL": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/meshes/base_link.STL",
+            "sha256": "b67f14884d66609992e1cbed6c3d205a1aa2657083a72cc9484ff24f6fb76f9c"
+        },
+        "meshes/base_link_housing.STL": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/meshes/base_link_housing.STL",
+            "sha256": "11fdb709c25807f5725cc8ad733aa32c63e41ec47424ff31b0051b264cd027a7"
+        },
+        "meshes/base_link_joint_path.STL": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/meshes/base_link_joint_path.STL",
+            "sha256": "7b103792778911500f8ea8caff59d77090cdb7598aafafab605549b59ebd1be6"
+        },
+        "meshes/gripper_adapter.obj": {
+            "source": "byorobotsim/embodiments/arms/armbot/meshes/gripper_adapter.obj",
+            "sha256": "4da3104309ebe2dd888691afdb110192851008368a8c770da60c0d1cf0f6a666"
+        },
+        "meshes/link1.STL": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/meshes/link1.STL",
+            "sha256": "8dc194634ce88c0cf8234454c21d0acd8b583cf7823c643190934986cf0adf43"
+        },
+        "meshes/link2.STL": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/meshes/link2.STL",
+            "sha256": "ef4a8e9c8ad3fa54f5a690a3e8c995b8be19f52060d9ca5e0179c31dda95176e"
+        },
+        "meshes/link3.STL": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/meshes/link3.STL",
+            "sha256": "fb1e8bafd045d8c0e585308188f7e62a289d6cdbcd5f3363669f2b61cfa685e3"
+        },
+        "urdf/Gloria_M.urdf": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/urdf/Gloria_M.urdf",
+            "sha256": "97ef8c681e3005e5d203350b24af853c280243a4df63c8ac1ff7eb12d9007e33"
+        },
+        "manifest.json": {
+            "source": "byorobotsim/embodiments/grippers/gloria_m/manifest.json",
+            "source_sha256": "16a4826b412de08d9d569e4dce95352eff6089d4b5707f7eead9f4c468319649",
+            "sha256": "79ec1284f21a3cb24d94296c0029efbc31500e18022d001f8a35929a3bb8d74c",
+            "changes": "Adapter mesh path changed to meshes/gripper_adapter.obj; all other contents preserved."
+        }
+    }
+}

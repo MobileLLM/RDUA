@@ -1,0 +1,239 @@
+{
+    "id": "gloria_m",
+    "preprocessing_version": 1,
+    "fingerprint": "e242314dd61cacb395e6e6dd57e9724e058175cb115beba100a130e7248c1d4e",
+    "source_hashes": {
+        "../../arms/armbot/meshes/gripper_adapter.obj": "4da3104309ebe2dd888691afdb110192851008368a8c770da60c0d1cf0f6a666",
+        "manifest.json": "16a4826b412de08d9d569e4dce95352eff6089d4b5707f7eead9f4c468319649",
+        "meshes/base_link.STL": "b67f14884d66609992e1cbed6c3d205a1aa2657083a72cc9484ff24f6fb76f9c",
+        "meshes/base_link_housing.STL": "11fdb709c25807f5725cc8ad733aa32c63e41ec47424ff31b0051b264cd027a7",
+        "meshes/base_link_joint_path.STL": "7b103792778911500f8ea8caff59d77090cdb7598aafafab605549b59ebd1be6",
+        "meshes/link1.STL": "8dc194634ce88c0cf8234454c21d0acd8b583cf7823c643190934986cf0adf43",
+        "meshes/link2.STL": "ef4a8e9c8ad3fa54f5a690a3e8c995b8be19f52060d9ca5e0179c31dda95176e",
+        "urdf/Gloria_M.urdf": "97ef8c681e3005e5d203350b24af853c280243a4df63c8ac1ff7eb12d9007e33"
+    },
+    "joint_mapping": {
+        "joint1": "left_jaw",
+        "joint2": "right_jaw"
+    },
+    "units": {
+        "length": "metres",
+        "angle": "radians"
+    },
+    "frames": {
+        "convention": "T_A_B is pose of B in A",
+        "T_grasp_base": [
+            [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+            ],
+            [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+            ],
+            [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ],
+        "T_grasp_adapter": [
+            [
+                -1.0,
+                0.0,
+                2.220446049250313e-16,
+                -2.220446049250313e-18
+            ],
+            [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+            ],
+            [
+                2.220446049250313e-16,
+                0.0,
+                1.0,
+                -0.01
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ],
+        "T_grasp_tool": [
+            [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+            ],
+            [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+            ],
+            [
+                1.0,
+                0.0,
+                0.0,
+                0.1295
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ],
+        "T_tool_grasp": [
+            [
+                0.0,
+                0.0,
+                1.0,
+                -0.1295
+            ],
+            [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+            ],
+            [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ]
+    },
+    "mount": {
+        "position_m": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "quaternion_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "align_to_module_face": true
+    },
+    "raw_urdf_manifest_transform_max_error": 7.346410206643587e-06,
+    "geometry": {
+        "contact_patches": {
+            "open": [
+                [
+                    [
+                        0.05015299997625127,
+                        -0.005785075815848002,
+                        0.10900000044191256
+                    ],
+                    [
+                        0.05015299997625127,
+                        0.005952533953202854,
+                        0.12850000044191257
+                    ]
+                ],
+                [
+                    [
+                        -0.04984699997625128,
+                        -0.0057850739532028525,
+                        0.10900000044191256
+                    ],
+                    [
+                        -0.04984699997625128,
+                        0.005952535815848003,
+                        0.12850000044191257
+                    ]
+                ]
+            ],
+            "half": [
+                [
+                    [
+                        0.02515299997625127,
+                        -0.005785075815848002,
+                        0.10900000044191256
+                    ],
+                    [
+                        0.02515299997625127,
+                        0.005952533953202854,
+                        0.12850000044191257
+                    ]
+                ],
+                [
+                    [
+                        -0.024846999976251276,
+                        -0.0057850739532028525,
+                        0.10900000044191256
+                    ],
+                    [
+                        -0.024846999976251276,
+                        0.005952535815848003,
+                        0.12850000044191257
+                    ]
+                ]
+            ]
+        },
+        "contact_policy": "Finger/object contact intended; palm/adapter/environment contact forbidden",
+        "sweep_method": "Opposing distal planar pad rectangles; X inner gap and Y/Z intersection",
+        "closed_gap_m": -4.749745735610489e-11
+    },
+    "supported_conditioning": [
+        "sweep_volume_v2"
+    ],
+    "unsupported_caches": [
+        "TSDF",
+        "trained pointnet VAE"
+    ],
+    "mesh_sources": {
+        "../../arms/armbot/meshes/gripper_adapter.obj": "meshes/b01447a82b_gripper_adapter.obj",
+        "meshes/base_link.STL": "meshes/2b6809d251_base_link.STL",
+        "meshes/base_link_housing.STL": "meshes/96f8615ac7_base_link_housing.STL",
+        "meshes/base_link_joint_path.STL": "meshes/e4adada31b_base_link_joint_path.STL",
+        "meshes/link1.STL": "meshes/86d3ea8fb0_link1.STL",
+        "meshes/link2.STL": "meshes/bf3eebe63f_link2.STL"
+    },
+    "artifacts": {
+        "coll_mesh.obj": "a4befc7dc67a89227932c630d66cf30b7bbf6a458e08908954096f9b13dd1568",
+        "collision_closed.obj": "f7888e1011a68392ef7a08f39ac36b7f67aa24b67364aba4fb3ce5a10cbd1b54",
+        "collision_half.obj": "7134c4907756dfe314dca8f63f5dfe8856bb7a804f93b350e406051215bc84e0",
+        "collision_open.obj": "a4befc7dc67a89227932c630d66cf30b7bbf6a458e08908954096f9b13dd1568",
+        "config.json": "774f8ff11b9190c59a52df4af12066da3759786ed8d058bb59d17d481f392ea3",
+        "gripper.urdf": "f71c1e55e4bd338d55ab6f876f07d203929883fef772a1ce0e6b87affe122a2e",
+        "manifest.json": "6a19b361cdcc21e7f31d75fec01f6058407b89ae5ab02bb42969e8091315b03d",
+        "meshes/2b6809d251_base_link.STL": "b67f14884d66609992e1cbed6c3d205a1aa2657083a72cc9484ff24f6fb76f9c",
+        "meshes/86d3ea8fb0_link1.STL": "8dc194634ce88c0cf8234454c21d0acd8b583cf7823c643190934986cf0adf43",
+        "meshes/96f8615ac7_base_link_housing.STL": "11fdb709c25807f5725cc8ad733aa32c63e41ec47424ff31b0051b264cd027a7",
+        "meshes/b01447a82b_gripper_adapter.obj": "4da3104309ebe2dd888691afdb110192851008368a8c770da60c0d1cf0f6a666",
+        "meshes/bf3eebe63f_link2.STL": "ef4a8e9c8ad3fa54f5a690a3e8c995b8be19f52060d9ca5e0179c31dda95176e",
+        "meshes/e4adada31b_base_link_joint_path.STL": "7b103792778911500f8ea8caff59d77090cdb7598aafafab605549b59ebd1be6",
+        "mounted.urdf": "ea006199ed2cf725977ce8c179ae69cb85dd2de9913ad04ed74671e7107e4ed5",
+        "points.json": "3ccb71afcc97fb3547961f919a17c88a5d4fc4100db3f62cd673e3c28daecad8",
+        "preview.png": "e11a3531dadfcf3c0f9e6758545567da497051a762f7fec8092d3e43072fd719",
+        "source.urdf.txt": "97ef8c681e3005e5d203350b24af853c280243a4df63c8ac1ff7eb12d9007e33",
+        "vis_mesh.obj": "c7649ef0ed71984201032127eb912f36a4c7c85849d455f0f0e74682564953a9"
+    }
+}

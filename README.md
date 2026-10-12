@@ -37,3 +37,83 @@ directly in `eval/<task_id>/`, alongside `eval/summary.json` and `eval/feedback.
 
 All camera RGB observations are rendered and saved as MP4 videos under
 `eval/<task_id>/seed_<seed>/videos/`, at the simulation control frame rate.
+
+## Manipulation tools
+
+See the [usage and API guide](docs/manipulation_tools.md) for setup commands,
+callable Python interfaces, and the planned HTTP API contract.
+
+[`manipulation_tools`](manipulation_tools/README.md) is a separate Python package
+for manipulation backend setup, grasp assets, and gripper preparation. It combines
+GraspGenX's learned grasp generation with cuRobo's GPU kinematics and inverse
+kinematics in an isolated Python 3.12 environment. The simulation project uses
+Python 3.13; keep the manipulation GPU dependencies in their own environment.
+The base package has no runtime dependencies and can be installed separately as
+a lightweight client namespace, but client requests and HTTP service endpoints
+are not implemented yet.
+
+The implemented tools initialize and check storage, apply protected backend
+patches, fetch pinned checkpoints and standard gripper descriptions, validate
+native grasp inference and IK, and prepare/register Gloria M. Gloria's embodiment
+is versioned in [`assets/grippers/gloria_m`](manipulation_tools/assets/grippers/gloria_m/README.md),
+including its mount adapter, manifest, raw URDF, and meshes. Manipulation setup
+does not need the sibling SwarmAgent source; the simulator still uses that
+dependency as described above. Generated geometry, checkpoints, caches, and
+validation reports live in ignored `manipulation_tools/data/`.
+
+Install from the repository root with uv, Git LFS, a C/C++ build toolchain, and
+an NVIDIA driver compatible with CUDA 12.4:
+
+```bash
+git submodule update --init --recursive
+uv run --no-project python manipulation_tools/scripts/apply_backend_patches.py
+uv sync --project manipulation_tools --extra server --extra gpu --locked
+uv run --project manipulation_tools --extra server --extra gpu --locked manipulation-setup \
+    --config manipulation_tools/configs/local.yaml --init-data
+uv run --project manipulation_tools --extra server --extra gpu --locked python \
+    manipulation_tools/scripts/fetch_backend_assets.py \
+    --config manipulation_tools/configs/local.yaml
+uv run --project manipulation_tools --extra server --extra gpu --locked python \
+    manipulation_tools/scripts/prepare_gloria_m.py \
+    --config manipulation_tools/configs/local.yaml
+```
+
+The `server` extra installs configuration support; `gpu` installs the editable
+backends and PyTorch 2.6.0/torchvision 0.21.0 from the CUDA 12.4 index. Always keep
+`--extra gpu` on subsequent GPU commands so uv retains those dependencies.
+Paths resolve relative to `manipulation_tools/configs/local.yaml`, and the
+checkpoint/gripper downloads require several GB. Setup checks prerequisite paths
+and writable storage; successful setup alone does not establish backend readiness.
+
+`manipulation_tools/ext/curobo` and `manipulation_tools/ext/GraspGenX` are pinned submodules. Our preserved GraspGenX
+patch adds `cmake` to its Docker image, restricts Python to `>=3.10,<3.13`, disables
+the TensorRT extra, and retains its `.python-version` of `3.10` (the manipulation
+project itself selects 3.12). The patch script verifies revisions and file hashes,
+is safe to rerun, and rejects incompatible edits. cuRobo is unpatched. Additional
+package installation settings pin CUDA dependencies and provide SharedArray's
+`setuptools>=45,<78` build dependency. Gloria uses native GraspGenX registration
+without a backend patch; its local manifest only changes the adapter mesh path.
+Exact revisions, patch checksums, and asset pins are in
+[`backends.json`](manipulation_tools/backends.json).
+
+Run the package checks with:
+
+```bash
+uv run --project manipulation_tools --extra server --extra gpu --locked python -m unittest \
+    discover -s manipulation_tools/tests
+CUDA_VISIBLE_DEVICES=0 uv run --project manipulation_tools --extra server --extra gpu --locked python \
+    manipulation_tools/scripts/validate_backends.py \
+    --config manipulation_tools/configs/local.yaml \
+    --output manipulation_tools/data/backend-validation.json
+CUDA_VISIBLE_DEVICES=0 uv run --project manipulation_tools --extra server --extra gpu --locked python \
+    manipulation_tools/scripts/validate_gloria_m.py \
+    --config manipulation_tools/configs/local.yaml --render
+```
+
+Choose an available GPU with `CUDA_VISIBLE_DEVICES`. The backend checks cover
+released grasp inference and Franka IK/FK; Gloria checks cover geometry, frames,
+native inference, and a prescribed simulated pinch/lift. These checks do not
+establish learned grasp quality or full controller integration. See the
+[package README](manipulation_tools/README.md) for client-only installation,
+environment variables, patch/update procedures, and detailed commands, and the
+[validation record](manipulation_tools/VALIDATION.md) for measured results.

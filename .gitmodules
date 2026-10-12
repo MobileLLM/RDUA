@@ -1,0 +1,9 @@
+[submodule "ext/curobo"]
+    path = manipulation_tools/ext/curobo
+    url = https://github.com/NVlabs/curobo.git
+[submodule "ext/GraspGenX"]
+    path = manipulation_tools/ext/GraspGenX
+    url = https://github.com/NVlabs/GraspGenX.git
+[submodule "manipulation_tools/ext/sam3"]
+    path = manipulation_tools/ext/sam3
+    url = https://github.com/facebookresearch/sam3.git

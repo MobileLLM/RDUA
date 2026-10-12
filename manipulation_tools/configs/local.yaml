@@ -1,0 +1,6 @@
+# All relative paths resolve against this file's directory, never the shell cwd.
+paths:
+    data_dir: ../data
+    curobo: ../ext/curobo
+    graspgenx: ../ext/GraspGenX
+    gloria_source: ../assets/grippers/gloria_m

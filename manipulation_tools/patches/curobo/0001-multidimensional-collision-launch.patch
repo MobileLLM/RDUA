@@ -1,0 +1,290 @@
+diff --git a/curobo/_src/geom/collision/wp_autograd.py b/curobo/_src/geom/collision/wp_autograd.py
+index c526f4b..ed7e30a 100644
+--- a/curobo/_src/geom/collision/wp_autograd.py
++++ b/curobo/_src/geom/collision/wp_autograd.py
+@@ -89,7 +89,7 @@ class SphereObstacleCollision(torch.autograd.Function):
+             data_wp = data.to_warp()
+             wp.launch(
+                 kernel=sphere_obstacle_collision_kernel,
+-                dim=b * h * n * max_n,
++                dim=(b * h * n, max_n),
+                 inputs=[data_wp, spheres_wp, weight_wp, eta_wp, env_idx_wp, out_cost_wp, out_grad_wp, b, h, n, max_n, use_multi_env_wp],
+                 stream=stream,
+                 device=device,
+@@ -182,7 +182,7 @@ class SweptSphereObstacleCollision(torch.autograd.Function):
+             data_wp = data.to_warp()
+             wp.launch(
+                 kernel=swept_sphere_obstacle_collision_kernel,
+-                dim=b * h * n * max_n,
++                dim=(b * h * n, max_n),
+                 inputs=[
+                     data_wp,
+                     spheres_wp,
+diff --git a/curobo/_src/geom/collision/wp_collision_kernel.py b/curobo/_src/geom/collision/wp_collision_kernel.py
+index 0b0ec92..caff937 100644
+--- a/curobo/_src/geom/collision/wp_collision_kernel.py
++++ b/curobo/_src/geom/collision/wp_collision_kernel.py
+@@ -93,7 +93,7 @@ def sphere_obstacle_collision_kernel(
+     Warp function overloading. The correct `compute_sdf_with_grad` and
+     `is_obs_enabled` functions are selected based on the struct type of `obs_set`.
+ 
+-    Thread layout: tid = sph_flat_idx * max_n_obs + obs_local_idx
++    Thread layout: (flattened sphere index, obstacle index).
+ 
+     Args:
+         obs_set: Obstacle set (CuboidDataWarp, MeshDataWarp, or VoxelDataWarp).
+@@ -109,11 +109,8 @@ def sphere_obstacle_collision_kernel(
+         max_n_obs: Maximum obstacles per environment.
+         use_multi_env: Whether to use batch-specific environments.
+     """
+-    tid = wp.tid()
+-
+-    # 2D decode: (sphere, obstacle)
+-    sph_flat_idx = tid / max_n_obs
+-    obs_local_idx = tid - sph_flat_idx * max_n_obs
++    # Keep the pair count out of a signed 32-bit scalar thread index.
++    sph_flat_idx, obs_local_idx = wp.tid()
+ 
+     total_spheres = batch_size * horizon * num_spheres
+     if sph_flat_idx >= total_spheres:
+diff --git a/curobo/_src/geom/collision/wp_sweep_collision_kernel.py b/curobo/_src/geom/collision/wp_sweep_collision_kernel.py
+index d86b3e4..c29c7f2 100644
+--- a/curobo/_src/geom/collision/wp_sweep_collision_kernel.py
++++ b/curobo/_src/geom/collision/wp_sweep_collision_kernel.py
+@@ -106,7 +106,7 @@ def swept_sphere_obstacle_collision_kernel(
+     Uses adaptive stepping based on penetration distance.
+     The number of sweep steps is fixed at compile time via SWEEP_STEPS constant.
+ 
+-    Thread layout: tid = sph_flat_idx * max_n_obs + obs_local_idx
++    Thread layout: (flattened sphere index, obstacle index).
+ 
+     Args:
+         obs_set: Obstacle set (CuboidDataWarp, MeshDataWarp, or VoxelDataWarp).
+@@ -122,11 +122,8 @@ def swept_sphere_obstacle_collision_kernel(
+         max_n_obs: Maximum obstacles per environment.
+         use_multi_env: Whether to use batch-specific environments.
+     """
+-    tid = wp.tid()
+-
+-    # 2D decode: (sphere, obstacle)
+-    sph_flat_idx = tid / max_n_obs
+-    obs_local_idx = tid - sph_flat_idx * max_n_obs
++    # Keep the pair count out of a signed 32-bit scalar thread index.
++    sph_flat_idx, obs_local_idx = wp.tid()
+ 
+     total_spheres = batch_size * horizon * num_spheres
+     if sph_flat_idx >= total_spheres:
+diff --git a/curobo/_src/solver/solver_ik.py b/curobo/_src/solver/solver_ik.py
+index 2d47ca5..34edf1e 100644
+--- a/curobo/_src/solver/solver_ik.py
++++ b/curobo/_src/solver/solver_ik.py
+@@ -61,17 +61,14 @@ def _pad_batch_inputs(
+     )
+     if current_state is not None:
+         current_state = current_state.clone()
+-        current_state.position = torch.cat(
+-            [current_state.position, current_state.position[:1].expand(pad, -1)], dim=0,
+-        )
+-        if current_state.velocity is not None:
+-            current_state.velocity = torch.cat(
+-                [current_state.velocity, current_state.velocity[:1].expand(pad, -1)], dim=0,
+-            )
+-        if current_state.acceleration is not None:
+-            current_state.acceleration = torch.cat(
+-                [current_state.acceleration, current_state.acceleration[:1].expand(pad, -1)], dim=0,
+-            )
++        # Every per-problem state tensor must match the fixed solver capacity.
++        # Leaving jerk or dt unpadded breaks buffer reuse when batch sizes change.
++        for name in ("position", "velocity", "acceleration", "jerk", "dt"):
++            value = getattr(current_state, name)
++            if value is not None and value.ndim > 0:
++                setattr(current_state, name, torch.cat(
++                    [value, value[:1].expand(pad, *[-1] * (value.ndim - 1))], dim=0,
++                ))
+     if seed_config is not None:
+         seed_config = torch.cat(
+             [seed_config, seed_config[:1].expand(pad, *[-1] * (seed_config.ndim - 1))], dim=0,
+diff --git a/curobo/tests/_src/cost/test_cost_scene_collision.py b/curobo/tests/_src/cost/test_cost_scene_collision.py
+index 32082f0..987a64f 100644
+--- a/curobo/tests/_src/cost/test_cost_scene_collision.py
++++ b/curobo/tests/_src/cost/test_cost_scene_collision.py
+@@ -4,6 +4,8 @@
+ 
+ """Unit tests for SceneCollisionCost and SceneCollisionCostCfg using real Franka kinematics."""
+ 
++from typing import Any
++
+ # Third Party
+ import pytest
+ import torch
+@@ -515,3 +517,80 @@ class TestSceneCollisionCostGradients:
+ 
+         # Verify result is a tensor
+         assert isinstance(result, torch.Tensor)
++
++
++@pytest.mark.parametrize("swept", [False, True])
++def test_collision_launch_above_scalar_tid_limit(
++    device_cfg: DeviceCfg, monkeypatch: pytest.MonkeyPatch, swept: bool,
++) -> None:
++    """Build the reported 2,963,865,600-pair launch without executing billions of pairs."""
++    import warp as wp
++    from curobo._src.geom.collision.buffer_collision import CollisionBuffer
++
++    scene = create_scene_collision(SceneCollisionCfg(
++        device_cfg=device_cfg,
++        scene_model=SceneCfg(cuboid=[Cuboid(
++            name="box", pose=[0, 0, 0, 1, 0, 0, 0], dims=[1, 1, 1],
++        )]),
++        cache={"obb": 128},
++    ))
++    spheres = torch.zeros((100, 128, 1809, 4), device=device_cfg.device)
++    buffer = CollisionBuffer.from_shape(spheres.shape, device_cfg)
++    weight = torch.ones(1, device=device_cfg.device)
++    eta = torch.zeros_like(weight)
++    launch = wp.launch
++    commands = []
++
++    def record_launch(*args: Any, **kwargs: Any) -> Any:
++        command = launch(*args, **kwargs, record_cmd=True)
++        commands.append(command)
++        return command
++
++    monkeypatch.setattr(wp, "launch", record_launch)
++    if swept:
++        scene.get_swept_sphere_distance_raw(spheres, buffer, weight, eta, weight)
++    else:
++        scene.get_sphere_distance_raw(spheres, buffer, weight, eta)
++    assert len(commands) == 1
++    assert commands[0].bounds.size == 2963865600
++
++
++@pytest.mark.parametrize("swept", [False, True])
++def test_collision_pair_indexing_and_cuda_graph(device_cfg: DeviceCfg, swept: bool) -> None:
++    """Every sphere accumulates both obstacles, including after graph replay."""
++    from curobo._src.geom.collision.buffer_collision import CollisionBuffer
++
++    scene = create_scene_collision(SceneCollisionCfg(
++        device_cfg=device_cfg,
++        scene_model=SceneCfg(cuboid=[Cuboid(
++            name=f"box_{i}", pose=[0, 0, 0, 1, 0, 0, 0], dims=[1, 1, 1],
++        ) for i in range(2)]),
++        cache={"obb": 128},
++    ))
++    spheres = torch.tensor([0.55, 0., 0., 0.1], device=device_cfg.device)
++    spheres = spheres.repeat(2, 3, 5, 1).requires_grad_()
++    buffer = CollisionBuffer.from_shape(spheres.shape, device_cfg)
++    weight = torch.ones(1, device=device_cfg.device)
++    eta = torch.zeros_like(weight)
++
++    def query() -> torch.Tensor:
++        if swept:
++            return scene.get_swept_sphere_distance_raw(
++                spheres, buffer, weight, eta, weight, return_loss=True,
++            )
++        return scene.get_sphere_distance_raw(spheres, buffer, weight, eta, return_loss=True)
++
++    distance = query()
++    torch.testing.assert_close(distance, torch.full_like(distance, 0.1))
++    distance.sum().backward()
++    expected_gradient = torch.zeros_like(spheres)
++    expected_gradient[..., 0] = -2.
++    torch.testing.assert_close(spheres.grad, expected_gradient)
++    torch.cuda.synchronize()
++    graph = torch.cuda.CUDAGraph()
++    with torch.cuda.graph(graph):
++        distance = query()
++    with torch.no_grad():
++        spheres[..., 0] = 0.57
++    graph.replay()
++    torch.testing.assert_close(distance, torch.full_like(distance, 0.06))
+diff --git a/curobo/tests/_src/geom/sdf/test_voxel_collision.py b/curobo/tests/_src/geom/sdf/test_voxel_collision.py
+index 4d046b5..af8eb0e 100644
+--- a/curobo/tests/_src/geom/sdf/test_voxel_collision.py
++++ b/curobo/tests/_src/geom/sdf/test_voxel_collision.py
+@@ -502,7 +502,7 @@ def _launch_collision(
+     max_n = voxel_data.max_n
+     wp.launch(
+         kernel=sphere_obstacle_collision_kernel,
+-        dim=b * h * n * max_n,
++        dim=(b * h * n, max_n),
+         inputs=[
+             data_wp, spheres_wp, weight_wp, eta_wp, env_idx_wp,
+             out_cost_wp, out_grad_wp,
+@@ -557,7 +557,7 @@ def _launch_swept_collision(
+     max_n = voxel_data.max_n
+     wp.launch(
+         kernel=swept_sphere_obstacle_collision_kernel,
+-        dim=b * h * n * max_n,
++        dim=(b * h * n, max_n),
+         inputs=[
+             data_wp, spheres_wp, weight_wp, eta_wp, env_idx_wp,
+             out_cost_wp, out_grad_wp,
+diff --git a/curobo/tests/_src/solver/test_solver_ik.py b/curobo/tests/_src/solver/test_solver_ik.py
+index 694cbaf..09a54da 100644
+--- a/curobo/tests/_src/solver/test_solver_ik.py
++++ b/curobo/tests/_src/solver/test_solver_ik.py
+@@ -537,3 +537,63 @@ class TestIKSolverUpdateWorld:
+     def test_update_world_method_exists(self, ik_solver):
+         assert hasattr(ik_solver, 'update_world')
+         assert callable(ik_solver.update_world)
++
++
++@pytest.mark.parametrize("include_derivatives", [False, True])
++@pytest.mark.parametrize("include_dt", [False, True])
++def test_pad_current_state_for_reused_batch(include_derivatives: bool, include_dt: bool) -> None:
++    """Changing request sizes must keep every cached joint-state tensor compatible."""
++    from curobo._src.solver.solver_ik import _pad_batch_inputs
++    from curobo._src.state.state_joint import JointState
++
++    cached = None
++    for count in (6, 5, 1):
++        position = torch.arange(count * 7, dtype=torch.float32).reshape(count, 7)
++        state = JointState.from_position(position) if include_derivatives else JointState(position)
++        if include_derivatives:
++            state.jerk = position + 1
++        if include_dt:
++            state.dt = torch.arange(count, dtype=torch.float32) + 0.1
++        goal = GoalToolPose.from_poses({"tool": Pose(
++            position=torch.zeros(count, 3),
++            quaternion=torch.tensor([[1., 0., 0., 0.]]).repeat(count, 1),
++        )}, num_goalset=1)
++        _, padded, _ = _pad_batch_inputs(goal, state, None, count, 8)
++        if cached is None:
++            cached = padded.clone()
++        else:
++            cached.copy_(padded)
++        for name in ("position", "velocity", "acceleration", "jerk", "dt"):
++            original = getattr(state, name)
++            actual = getattr(cached, name)
++            if original is None:
++                assert actual is None
++                continue
++            assert original.shape[0] == count
++            assert actual.shape[0] == 8
++            torch.testing.assert_close(actual[:count], original)
++            torch.testing.assert_close(actual[count:], original[:1].expand_as(actual[count:]))
++
++
++def test_solve_pose_reuses_cuda_graph_with_changing_batch(cuda_device_cfg: DeviceCfg) -> None:
++    """Reuse a padded solver for six, five, eight, and one measured joint states."""
++    from curobo._src.state.state_joint import JointState
++
++    solver = IKSolver(IKSolverCfg.create(
++        robot="franka.yml", device_cfg=cuda_device_cfg,
++        num_seeds=16, max_batch_size=8, use_cuda_graph=True,
++    ))
++    try:
++        for count in (6, 5, 8, 1, 6):
++            position = solver.kinematics.default_joint_position.reshape(1, -1).repeat(count, 1)
++            state = JointState.from_position(position, joint_names=solver.kinematics.joint_names)
++            actual = solver.kinematics.compute_kinematics(state).tool_poses
++            goal = GoalToolPose.from_poses({
++                name: actual.get_link_pose(name) for name in solver.kinematics.tool_frames
++            }, num_goalset=1)
++            result = solver.solve_pose(goal, current_state=state)
++            assert result.success.shape[0] == count
++            assert result.success.all()
++            assert result.js_solution.position.shape[0] == count
++    finally:
++        solver.destroy()
