@@ -26,6 +26,7 @@ def add_joint_tools(registry, context, initial_logical_actions):
                 for key in ("joint_velocity", "joint_effort") if key in obs
             },
             "gripper_commands": dict(logical),
+            "gripper_state": obs.get("manipulation_obs", {}).get("gripper_state", {}),
             "world_tool_pose": obs.get("manipulation_obs", {}).get("world_tool_pose"),
         })
 
@@ -81,6 +82,9 @@ def add_joint_tools(registry, context, initial_logical_actions):
         "Grippers: -1 opens, +1 closes; omitted grippers retain their previous command. "
         "Optional ramp_steps gradually changes gripper commands to reduce closing impacts; use at most steps. "
         "Use current_robot_state (or inspect_joints if absent) and inspect images after each command. "
+        "When available, gripper_state reports measured finger positions, velocities, and ranges. "
+        "A close command is not completed closure. If fingers are still closing, continue physical "
+        "closure before lifting; stopped fingers alone do not prove object retention. "
         "No collision planning is performed.",
         {
             "type": "object", "additionalProperties": False,

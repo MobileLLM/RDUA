@@ -12,6 +12,35 @@ import numpy as np
 from controller.tools.manipulation.preparation import (
     MujocoRobot, describe_mujoco_robot, mujoco_static_obstacles, mujoco_tool_from_gripper, pose,
 )
+from controller.tools.geometry import compose, rotation
+
+
+def panda_tool_from_grasp(model, gripper, tool_site):
+    """Align the learned Panda's contact center with the simulator's pads.
+
+    Robosuite's collision pads are shorter than the canonical GraspGenX
+    fingers. Matching hand roots alone leaves the physical grasp 10mm shallow.
+    Use authored geometry at zero finger displacement so calibration is
+    independent of the live joint state and robot preparation stays cacheable.
+    """
+    root = model.body_name2id(gripper.root_body)
+    centers = []
+    for side in ("left_fingerpad", "right_fingerpad"):
+        for name in gripper.important_geoms[side]:
+            geom = model.geom_name2id(name)
+            center = np.asarray(model.geom_pos[geom], dtype=float).copy()
+            body = int(model.geom_bodyid[geom])
+            while body != root:
+                if body == 0:
+                    raise ValueError("Panda finger pad is outside the gripper root")
+                center = rotation(model.body_quat[body]) @ center + model.body_pos[body]
+                body = int(model.body_parentid[body])
+            centers.append(center)
+    root_from_grasp = {
+        "position": (np.mean(centers, axis=0) - [0, 0, 0.1034]).tolist(),
+        "quaternion_wxyz": [1, 0, 0, 0],
+    }
+    return compose(mujoco_tool_from_gripper(model, gripper.root_body, tool_site), root_from_grasp)
 
 
 class LiberoEnvironment:
@@ -110,6 +139,14 @@ class LiberoEnvironment:
                 name: int(self.model.jnt_qposadr[self.model.joint_name2id(name)])
                 for name in self.robot.gripper.joints
             }
+            self.gripper_qvel_indices = {
+                name: int(self.model.jnt_dofadr[self.model.joint_name2id(name)])
+                for name in self.robot.gripper.joints
+            }
+            self.gripper_joint_ranges = {
+                name: self.model.jnt_range[self.model.joint_name2id(name)].tolist()
+                for name in self.robot.gripper.joints
+            }
             self._configure_control()
             # Settle physics before evaluating, holding current arm positions.
             for _ in range(options["settle_steps"]):
@@ -163,13 +200,11 @@ class LiberoEnvironment:
         controller.position_limits = self.limits.T.copy()
 
     def _description(self):
-        # Robosuite's PandaGripper root already closes along X and approaches
-        # along Z, matching GraspGenX's canonical grasp frame. grip_site is
-        # nested under an eef body 0.097m forward of that root. Account for the
-        # complete rigid transform, rather than only the site's local offset.
+        # Match both the canonical axes and pad contact location, accounting
+        # for the nested tool site and Robosuite's shorter collision pads.
         if type(self.robot.gripper).__name__ != "PandaGripper":
             raise ValueError("Supply a gripper adapter for this benchmark embodiment")
-        tool_from_grasp = mujoco_tool_from_gripper(self.model, self.robot.gripper.root_body, self.tool_site)
+        tool_from_grasp = panda_tool_from_grasp(self.model, self.robot.gripper, self.tool_site)
         # Cache the open hand collision envelope, independent of episode state.
         locked = {}
         for name in self.robot.gripper.joints:
@@ -205,7 +240,15 @@ class LiberoEnvironment:
                               for name, index in self.gripper_qpos_indices.items()},
             "camera_rgb": {}, "camera_depth": {}, "camera_calibration": {},
             "manipulation_obs": {"world_from_base": self._body_pose(self.root_body),
-                                 "world_tool_pose": pose(data.site_xpos[site], data.site_xmat[site])},
+                                 "world_tool_pose": pose(data.site_xpos[site], data.site_xmat[site]),
+                                 "gripper_state": {"gripper": {
+                                     "joint_positions": {name: float(data.qpos[index])
+                                                         for name, index in self.gripper_qpos_indices.items()},
+                                     "joint_velocities": {name: float(data.qvel[index])
+                                                          for name, index in self.gripper_qvel_indices.items()},
+                                     "joint_ranges": self.gripper_joint_ranges,
+                                     "units": "metres; velocities in metres/second",
+                                 }}},
         }
         for name in self.cameras:
             rgb = raw[name + "_image"]

@@ -61,6 +61,11 @@ intended world-state change in the supplied observations. A commanded gripper
 position or tool displacement alone does not prove contact, retention, or object
 motion. Use the next useful motion to verify progress when possible. Finish as
 soon as the success criteria are evidenced; do not add redundant verification calls.
+Before lifting, inspect measured gripper_state when available. If the fingers are
+still moving toward closure, continue the closing command while holding the arm
+before lifting. This is necessary physical actuation, not an idle observation hold.
+Stopped or fully closed fingers alone do not establish a grasp: verify object
+motion during the lift before planning transport or placement.
 
 Treat remaining_environment_steps as the budget for the ENTIRE remaining task,
 not just this subgoal. Reserve steps for subsequent required motions, interactions,

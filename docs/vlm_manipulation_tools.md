@@ -39,6 +39,28 @@ request more learned samples and retain more candidates (for example,
 `num_grasps=128, top_k=64`), or obtain a cloud from another view. A higher
 confidence score does not guarantee a usable approach or placement path.
 
+With pad-center and jaw-width calibration, learned grasps now prioritize
+candidates with observed points in the closing region. `prediction_index`
+preserves their original model index; use the returned list index for planning.
+`observed_contact_support` is a coarse occupancy diagnostic, not proof of
+antipodal contact or collision clearance. Unsupported candidates remain available
+because occluded surfaces may be missing. If all lack support, refresh perception
+or request more samples.
+
+For an observed shallow learned prediction, optional `approach_depth` in `grasp`
+advances candidates along their own approach axes (metres, 0–0.04, default 0).
+Prefer supported candidates without compensation first, then a small justified
+adjustment such as 0.01. The resulting reference includes the depth in all target
+poses, pregrasps, previews, and placement; do not add it again in `trajectory`.
+Scores remain the original model confidences. A blanket 2–4cm shift can move a
+valid grasp past the object or into its support.
+
+When supplied by the environment, `current_robot_state.gripper_state` and joint
+tool results expose measured finger positions, velocities, and ranges separately
+from commanded gripper values. Continue necessary closure while holding the arm
+if fingers are still closing; a completed command interval is not completed
+closure. Verify object motion during the lift before attempting placement.
+
 `axis_aligned_box` uses observed world bounds and calibrated finger pads for
 upright boxes aligned with the world axes, with visible top and sides. It tries
 horizontal jaw axes and tilted downward approaches, prioritizing radial

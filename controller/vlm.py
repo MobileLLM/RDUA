@@ -142,6 +142,7 @@ class VLMController(BaseController):
                         robot_state={
                             "joint_positions": {name: float(value) for name, value in self._measured_positions.items()},
                             "world_tool_pose": deepcopy(obs.get("manipulation_obs", {}).get("world_tool_pose")),
+                            "gripper_state": deepcopy(obs.get("manipulation_obs", {}).get("gripper_state", {})),
                             "gripper_commands": {
                                 joint: float(hold[robot][index])
                                 for robot, spec in self.context["actions"].items()

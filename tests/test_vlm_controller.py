@@ -81,8 +81,10 @@ class VLMControllerTests(unittest.TestCase):
         actor = FakeActor(finish())
         controller = self.controller(FakePlanner(plan("move")), actor)
         tool_pose = {"position": [1, 2, 3], "quaternion_wxyz": [1, 0, 0, 0]}
+        fingers = {"gripper": {"joint_positions": {"left": .025, "right": -.025},
+                                "joint_velocities": {"left": -.08, "right": .08}}}
         controller.control(observation(position=.4) | {
-            "manipulation_obs": {"world_tool_pose": tool_pose},
+            "manipulation_obs": {"world_tool_pose": tool_pose, "gripper_state": fingers},
             "camera_depth": {"front": np.ones((3, 4)), "uncalibrated": np.ones((3, 4))},
             "camera_calibration": {"front": {}},
         })
@@ -91,6 +93,24 @@ class VLMControllerTests(unittest.TestCase):
         self.assertEqual(state["world_tool_pose"], tool_pose)
         self.assertEqual(state["depth_cameras"], ["front"])
         self.assertEqual(state["gripper_commands"], {"gripper": -1})
+        self.assertEqual(state["gripper_state"], fingers)
+        fingers["gripper"]["joint_positions"]["left"] = 0
+        self.assertEqual(state["gripper_state"]["gripper"]["joint_positions"]["left"], .025)
+
+    def test_close_command_returns_measured_finger_motion_not_assumed_closure(self):
+        from controller.tools.motion.joints import add_joint_tools
+        registry = add_joint_tools(ToolRegistry(), metadata(), {"gripper": -1.0})
+        execution = registry.start("command_joints", {
+            "joint_deltas": {}, "grippers": {"gripper": 1.0}, "steps": 1,
+        }, metadata())
+        execution.advance(observation())
+        fingers = {"gripper": {"joint_positions": {"left": .025, "right": -.025},
+                                "joint_velocities": {"left": -.08, "right": .08}}}
+        result = execution.advance(observation() | {
+            "manipulation_obs": {"gripper_state": fingers},
+        }).result
+        self.assertEqual(result.output["gripper_commands"], {"gripper": 1.0})
+        self.assertEqual(result.output["gripper_state"], fingers)
 
     def test_gripper_ramp_reaches_target_and_retains_it_across_commands(self):
         from controller.tools.motion.joints import add_joint_tools
