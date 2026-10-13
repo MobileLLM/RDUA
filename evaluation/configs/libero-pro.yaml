@@ -1,6 +1,6 @@
 benchmark: libero-pro
-task_suite: libero_spatial
-task: '0'
+task_suite: libero_goal
+task: '2'
 seed: 0
 steps: 300
 settle_steps: 10
