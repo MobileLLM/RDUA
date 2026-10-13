@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from typing import Any
+import time
 
 import numpy as np
 
@@ -219,6 +220,7 @@ class VLMController(BaseController):
 
     def _start_tool(self, decision: ToolDecision) -> None:
         self.tools.validate(decision.tool, decision.args)
+        self._tool_started = time.monotonic()
         self._call_count += 1
         self.state.tool_history.append({
             "call_id": self._call_count, "plan_revision": self.state.plan_revision,
@@ -285,6 +287,7 @@ class VLMController(BaseController):
         self._tool_images = (self._tool_images + previews)[-6:]
         record.update(
             end_step=self.state.steps, status=result.status,
+            duration_seconds=time.monotonic() - self._tool_started,
             output=deepcopy(result.output), error=result.error,
             previews=[{"caption": image.camera_id, "step": image.step} for image in previews],
         )
@@ -292,7 +295,9 @@ class VLMController(BaseController):
         self._notify("tool_result", previews=previews, scene=result.scene)
 
     def _robot_scene(self, obs):
-        return {"joints": dict(zip(self.context["joint_ids"], map(float, obs["joint_position"]), strict=True)),
+        joints = dict(zip(self.context["joint_ids"], map(float, obs["joint_position"]), strict=True))
+        joints.update(obs.get("viewer_joints", {}))
+        return {"joints": joints,
                 "world_from_base": obs.get("manipulation_obs", {}).get("world_from_base")}
 
     def on_step(self, obs: Mapping[str, Any]) -> None:
@@ -318,6 +323,7 @@ class VLMController(BaseController):
         if self.state.active_tool is not None:
             self.state.tool_history[-1].update(
                 status="interrupted", error=reason, end_step=self.state.steps,
+                duration_seconds=time.monotonic() - self._tool_started,
             )
             self.state.active_tool = None
         self.state.status = "budget_exhausted" if reason in {"step_limit", "time_limit"} else "stopped"

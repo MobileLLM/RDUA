@@ -46,8 +46,15 @@ def run(eval_config, args):
     options = {key: value for key, value in config.items() if key != "benchmark"}
     options.update(export_robot=not args.joint_tools_only and not args.manipulation_config,
                    export_scene=args.scene is None, cache_dir=str(args.cache_dir.absolute()))
-    log_dir = args.log_dir
+    from evaluation.logger.config import create_run_directory, snapshot_config
+    from evaluation.logger.recording import EpisodeRecorder, write_json
+    log_dir = create_run_directory(args.log_dir or ROOT / ".log", config)
+    print("Logs: " + str(log_dir), flush=True)
     with ExitStack() as stack:
+        recorder = stack.enter_context(EpisodeRecorder(log_dir))
+        snapshot_config(log_dir, config, args, worker={"adapter": adapter, "python": str(python), "options": options})
+        (log_dir / "eval_config.yaml").write_text(yaml.safe_dump(config, sort_keys=False, indent=4))
+        write_json(log_dir / "run_args.json", vars(args))
         env = stack.enter_context(RemoteEnvironment(options=options, python=python,
                                                     adapter=adapter, timeout=args.worker_timeout))
         viewer = None
@@ -55,14 +62,20 @@ def run(eval_config, args):
             from controller.viewer.server import ControllerViewer
             viewer = stack.enter_context(ControllerViewer(host=args.host, port=args.port))
             print("Viewer: " + viewer.url, flush=True)
-        observer = viewer
-        if log_dir:
-            from controller.viewer.recording import EpisodeRecorder
-            log_dir = Path(log_dir)
-            observer = EpisodeRecorder(log_dir, observer=viewer)
-            stack.callback(observer.close)
-            (log_dir / "eval_config.yaml").write_text(yaml.safe_dump(config, sort_keys=False, indent=4))
-            (log_dir / "run_args.json").write_text(json.dumps(vars(args), default=str, indent=4) + "\n")
+        from controller.viewer.statistics import EpisodeStatistics
+        statistics = EpisodeStatistics()
+
+        def observer(event):
+            statistics.update(event)
+            if viewer is not None:
+                viewer(event)
+
+        recorder.observer = observer
+        observer = recorder
+        recorder.fps = 1 / env.context.get("control_timestep", 0.05)
+        snapshot_config(log_dir, config, args, worker={"adapter": adapter, "python": str(python), "options": options},
+                        context=env.context, resolved_environment=getattr(env, "resolved_config", None),
+                        robot_description=env.robot_description, obstacles=env.obstacles)
         registry = ToolRegistry()
         if args.manipulation_config:
             from controller.tools.manipulation import ManipulationConfig, create_manipulation_registry
@@ -87,7 +100,8 @@ def run(eval_config, args):
                                           ))
             if viewer:
                 viewer.configure_robot(prepared.directory / "robot.urdf", world_from_base=prepared.world_from_base,
-                                       joints=dict(zip(env.context["joint_ids"], env.initial_observation["joint_position"])))
+                                       joints=dict(zip(env.context["joint_ids"], env.initial_observation["joint_position"]))
+                                       | env.initial_observation.get("viewer_joints", {}))
                 if obstacles:
                     viewer.configure_obstacles(obstacles)
         initial_logical = {joint: -1.0 for spec in env.context["actions"].values()
@@ -113,14 +127,17 @@ def run(eval_config, args):
         histories = [entry.get("tool_history", ()) for entry in controller.state.episode_history
                      if entry["event"] in {"finish", "replan"}]
         calls = {item["call_id"]: item for history in [*histories, controller.state.tool_history] for item in history}
+        report["statistics"] = statistics.snapshot()
         report.update(wall_seconds=time.monotonic() - start, task=env.context["task_id"],
                       task_suite=env.context["task_suite"], benchmark=env.context.get("benchmark", {}),
                       model_calls={role: client._request_id for role, client in clients.items()},
                       tool_calls={name: sum(item["tool"] == name for item in calls.values())
                                   for name in sorted({item["tool"] for item in calls.values()})})
+        report["log_dir"] = str(log_dir)
+        recorder.close()
+        report["recording_errors"] = recorder.errors
+        write_json(log_dir / "report.json", report)
         print(json.dumps(report, indent=4), flush=True)
-        if log_dir:
-            (log_dir / "report.json").write_text(json.dumps(report, indent=4) + "\n")
         if viewer and not args.exit_on_end:
             print("Episode ended; press Ctrl+C to close the viewer.", flush=True)
             try:
@@ -162,7 +179,8 @@ def build_parser():
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--exit-on-end", action="store_true")
-    parser.add_argument("--log-dir", type=Path)
+    parser.add_argument("--log-dir", type=Path, default=ROOT / ".log",
+                        help="Log root; runs are nested under benchmark/suite/task/timestamp-uuid")
     return parser
 
 

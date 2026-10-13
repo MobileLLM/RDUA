@@ -56,8 +56,9 @@ options.
   These modes are mutually exclusive. `--manipulation-url`, `--cache-dir`, and
   `--scene FILE` configure automatic preparation. Execution and feedback tuning
   are also parser flags (`--chunks`, `--joint-tolerance`, etc.).
-- Output: `--log-dir DIR` saves the environment config, runtime arguments,
-  report, events, and images. CLI paths resolve from the working directory.
+- Output: every run writes to `.log/benchmark/task_suite/task/timestamp-uuid/`.
+  `--log-dir DIR` overrides the log **root**, retaining the nested run layout.
+  CLI paths resolve from the working directory; the default `.log` is at the repository root.
 
 The benchmark-specific CLIs and `solve_task.py` were removed. Use this runner
 for every benchmark. The previous codesign evaluator remains under
@@ -114,3 +115,67 @@ inside the adapter, never in the runner. Validate benchmark options there.
 Select it using `--worker-adapter package.module:Factory` and `--worker-python`;
 no runner changes are needed. `workers/server.py` handles the entire RPC lifecycle.
 The supplied `workers/byorobotsim.py` and `workers/libero_pro.py` are examples.
+
+### Viewer feedback statistics
+
+The Feedback & outcome panel summarizes episode-wide timing, tool outcomes, model
+request latency and reported token usage. These totals survive timeline eviction
+and are also saved under `statistics` in `report.json` when logging is enabled.
+
+- Episode runner wall time starts at `run_episode` and includes controller/model
+  work, simulation, observations and final controller cleanup. Environment startup
+  and robot preparation before the episode are excluded.
+- Simulated time is completed environment steps × control timestep.
+- Simulation execution wall time measures `env.step`, including remote transport
+  and any rendering performed by the environment. Wall seconds per simulated
+  second divides this time by simulated time; the real-time factor is its inverse.
+  These are end-to-end environment timings, not isolated physics timings.
+- Tool duration includes simulation steps while the tool is active and overlaps
+  simulation execution time. Success means the tool succeeded, not the task.
+- Model counts include failed requests but do not count internal SDK retries as
+  separate calls. Cached and reasoning tokens are subsets of input/output usage.
+
+Timing updates after completed simulation steps and at episode end. Ratios are
+unavailable until sufficient steps/time have been measured. Tool totals include
+interrupted and running calls; durations and step totals cover finished calls.
+
+## Recorded evaluations
+
+Logging and the history service live in `evaluation/logger/`. Logs are gitignored.
+Each run directory contains:
+
+- `conversation.jsonl`: every model request (instructions, exact text/image inputs)
+  and returned response or error, in order, with role and request IDs.
+- `events.jsonl`: controller activity, tool arguments/results, feedback, state,
+  and environment outcomes; `previews/` retains request/tool images.
+- `videos/camera-NNN.mp4`: browser-playable H.264 video for every observed camera.
+  `recording.json` maps filenames to camera IDs and records capture errors.
+  `frames.jsonl` maps observation steps to video times. Duplicate step notifications
+  are omitted. Playback uses the control timestep and excludes model thinking time.
+- `report.json`: outcome, timing, model usage, tool statistics, and recording errors.
+  Errors and interruptions finalize available evidence and record the failure.
+- `config.json`: environment settings, controller/runtime arguments, prompts,
+  contents of supplied robot/mount/manipulation/scene files, and resolved worker config.
+  BYORobotSim includes actual robot geometry, mounts, initial pose, workspace selection,
+  and task settings even when task defaults selected the robot. LIBERO-Pro includes
+  resolved options, BDDL, initial state, and simulator XML.
+- `eval_config.yaml` and `run_args.json`: convenient copies of original normalized inputs.
+
+Start the local history viewer independently of the simulator or model service:
+
+```bash
+uv run python -m evaluation.logger --port 8081
+# Optional alternative log root:
+uv run python -m evaluation.logger --log-dir /path/to/logs --port 8081
+```
+
+Open `http://127.0.0.1:8081`, select benchmark → task suite → task → run ID, and inspect the conversation, camera videos,
+feedback, statistics, and full config. Conversation step buttons seek all cameras to
+that observation. Cameras appear in a two-column grid (one column on small screens).
+Videos have normal playback/seek controls, and raw artifacts can
+be downloaded. Refresh runs to see newly completed evaluations. Videos finalize when
+the run ends, before the live viewer's optional wait. There is no 3D reconstruction
+in history mode. `python -m evaluation.viewer` is also supported.
+
+Configuration snapshots preserve settings and robot/mount descriptions, but do not
+bundle external mesh files, simulator installations, or remote manipulation services.

@@ -48,6 +48,19 @@ class WebViewerTests(unittest.TestCase):
         viewer({"event": "ignored"})
         self.assertFalse(viewer._thread.is_alive())
 
+    def test_statistics_survive_timeline_eviction(self):
+        with ControllerViewer(port=0, history_limit=1) as viewer:
+            viewer({"event": "model_request", "role": "actor"})
+            viewer({"event": "model_response", "role": "actor", "duration_seconds": 2,
+                    "usage": {"input_tokens": 12, "output_tokens": 3}})
+            viewer({"event": "environment", "reason": "step_limit",
+                    "timing": {"simulated_seconds": 1}})
+            snapshot = self.snapshot(viewer)
+            self.assertEqual(len(snapshot["history"]), 1)
+            self.assertEqual(snapshot["statistics"]["models"]["actor"]["requests"], 1)
+            self.assertEqual(snapshot["statistics"]["models"]["actor"]["input_tokens"], 12)
+            self.assertEqual(snapshot["statistics"]["timing"]["simulated_seconds"], 1)
+
     def test_model_metadata_bounded_history_and_late_join(self):
         with ControllerViewer(port=0, history_limit=3) as viewer:
             controller = make_controller(observer=viewer)

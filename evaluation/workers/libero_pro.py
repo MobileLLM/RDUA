@@ -106,6 +106,10 @@ class LiberoEnvironment:
                 raise ValueError("The joint adapter requires finite physical joint limits")
             self.qpos_indices = np.asarray([self.model.jnt_qposadr[j] for j in ids])
             self.qvel_indices = np.asarray([self.model.jnt_dofadr[j] for j in ids])
+            self.gripper_qpos_indices = {
+                name: int(self.model.jnt_qposadr[self.model.joint_name2id(name)])
+                for name in self.robot.gripper.joints
+            }
             self._configure_control()
             # Settle physics before evaluating, holding current arm positions.
             for _ in range(options["settle_steps"]):
@@ -133,6 +137,11 @@ class LiberoEnvironment:
             self.description = self._description() if options.get("export_robot", True) else None
             self.obstacles = (mujoco_static_obstacles(self.model, self.env.sim.data, self.root_body, self.directory)
                               if options.get("export_scene", True) and self.description is not None else None)
+            self.resolved_config = {
+                "options": options, "bddl": bddl.read_text(),
+                "initial_state": states[initial_index].tolist(),
+                "model_xml": self.model.get_xml(),
+            }
             self.initial = self.observation(raw)
             self.initial_info = {"success": bool(self.env.check_success())}
         except BaseException:
@@ -192,6 +201,8 @@ class LiberoEnvironment:
         obs = {
             "joint_position": data.qpos[self.qpos_indices].copy(),
             "joint_velocity": data.qvel[self.qvel_indices].copy(),
+            "viewer_joints": {name: float(data.qpos[index])
+                              for name, index in self.gripper_qpos_indices.items()},
             "camera_rgb": {}, "camera_depth": {}, "camera_calibration": {},
             "manipulation_obs": {"world_from_base": self._body_pose(self.root_body),
                                  "world_tool_pose": pose(data.site_xpos[site], data.site_xmat[site])},

@@ -107,3 +107,18 @@ select { max-width: 100%; }
 @media (max-width: 1000px) {
     .reconstruction { min-height: 500px; }
 }
+
+#statistics .measurement-table table { table-layout: fixed; }
+#statistics .measurement-table th, #statistics .measurement-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 7px 4px;
+}
+
+body[data-history] main { grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); height: calc(100dvh - 205px); }
+body[data-history] .reconstruction { display: none; }
+body[data-history] button, body[data-history] select { padding: 6px; }
+body[data-history] pre { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+    body[data-history] main { grid-template-columns: 1fr; height: auto; }
+}

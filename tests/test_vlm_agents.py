@@ -175,9 +175,8 @@ class AgentClientTests(unittest.TestCase):
         preview = events[0]["previews"][0]
         self.assertEqual(preview.camera_id, "current/front")
         np.testing.assert_array_equal(preview.pixels, self.images(17, 0)[0].pixels)
-        self.assertNotIn("base64", json.dumps([
-            {key: value for key, value in event.items() if key != "previews"} for event in events
-        ]))
+        self.assertEqual(events[0]["input"], self.requests[0]["input"])
+        self.assertEqual(events[1]["response"]["output"][0]["content"][0]["text"], "not JSON")
 
     def test_observer_records_api_error_before_propagating(self):
         events = []

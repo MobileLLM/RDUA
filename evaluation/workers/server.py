@@ -25,6 +25,7 @@ def serve(connection, factory):
                 if operation == "initialize" and environment is None:
                     environment = factory(request["options"], request["asset_directory"])
                     result = {
+                        "resolved_config": getattr(environment, "resolved_config", None),
                         "context": environment.context,
                         "robot_description": environment.description,
                         "obstacles": environment.obstacles,

@@ -1,5 +1,7 @@
 """Task-independent simulation lifecycle for VLM episodes."""
 
+import time
+
 import numpy as np
 from scipy.spatial.transform import Rotation
 
@@ -9,6 +11,26 @@ from controller.tools.manipulation.grippers import gripper_tool_link
 
 def run_episode(env, controller, obs, info, *, observer=None, observation_adapter=None):
     """Respect controller completion and Gymnasium outcomes independently."""
+    started = time.monotonic()
+    execution_seconds = 0.0
+    executed_steps = 0
+    timestep = controller.context.get("control_timestep")
+
+    def timing():
+        simulated = executed_steps * timestep if timestep is not None else None
+        return {
+            "session_wall_seconds": time.monotonic() - started,
+            "execution_wall_seconds": execution_seconds,
+            "simulated_seconds": simulated,
+            "control_timestep": timestep,
+            "executed_steps": executed_steps,
+            "max_steps": controller.max_steps,
+            "mean_step_wall_seconds": execution_seconds / executed_steps if executed_steps else None,
+            "wall_seconds_per_simulated_second": execution_seconds / simulated if simulated else None,
+            "realtime_factor": simulated / execution_seconds if simulated is not None and execution_seconds else None,
+        }
+
+    publish(observer, "episode_start", timing=timing())
     total_reward = 0.0
     reason = "step_limit"
     terminated = truncated = False
@@ -25,13 +47,16 @@ def run_episode(env, controller, obs, info, *, observer=None, observation_adapte
                 break
             if not env.action_space.contains(action):
                 raise ValueError("Controller action is outside the Gymnasium action space")
+            step_started = time.monotonic()
             obs, reward, terminated, truncated, info = env.step(action)
+            execution_seconds += time.monotonic() - step_started
+            executed_steps += 1
             if observation_adapter:
                 obs = observation_adapter(env, obs)
             controller.on_step(obs)
             total_reward += float(reward)
             publish(observer, "environment", steps=controller.state.steps,
-                    reward=float(reward), total_reward=total_reward,
+                    reward=float(reward), total_reward=total_reward, timing=timing(),
                     success=bool(info.get("success", False)),
                     terminated=bool(terminated), truncated=bool(truncated))
             if info.get("success") or info.get("failure") or terminated or truncated:
@@ -46,11 +71,13 @@ def run_episode(env, controller, obs, info, *, observer=None, observation_adapte
         raise
     finally:
         controller.on_episode_end(reason, obs)
+        final_timing = timing()
         publish(observer, "environment", reason=reason, steps=controller.state.steps,
-                total_reward=total_reward, success=bool(info.get("success", False)),
+                total_reward=total_reward, timing=final_timing, failure=bool(info.get("failure", False)), success=bool(info.get("success", False)),
                 terminated=bool(terminated), truncated=bool(truncated))
     return {"reason": reason, "steps": controller.state.steps, "return": total_reward,
-            "success": bool(info.get("success", False)), "controller_status": controller.state.status}
+            "success": bool(info.get("success", False)), "controller_status": controller.state.status,
+            "timing": final_timing}
 
 
 

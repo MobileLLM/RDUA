@@ -88,7 +88,7 @@ class OpenAIAgentClient:
         self._request_id += 1
         metadata = {"role": self.role, "model": self.model, "request_id": self._request_id}
         publish(self.observer, "model_request", **metadata, instructions=instructions,
-                payload=payload, images=[
+                payload=payload, input=[{"role": "user", "content": content}], images=[
                     {"group": label, "camera_id": observation.camera_id, "step": observation.step}
                     for label, observations in image_groups for observation in observations
                 ], previews=tuple(
@@ -106,12 +106,14 @@ class OpenAIAgentClient:
                    if self.reasoning_effort is not None else {}),
             )
         except Exception as exc:
-            publish(self.observer, "model_error", **metadata, error=str(exc))
+            publish(self.observer, "model_error", **metadata, error=str(exc),
+                    duration_seconds=time.monotonic() - started)
             raise
         publish(self.observer, "model_response", **metadata,
                 duration_seconds=time.monotonic() - started,
                 usage=response.usage.model_dump() if response.usage is not None else None,
-                status=response.status, text=response.output_text, refusals=[
+                status=response.status, text=response.output_text,
+                response=response.model_dump() if hasattr(response, "model_dump") else None, refusals=[
                     part.refusal for output in response.output
                     for part in getattr(output, "content", ())
                     if getattr(part, "type", None) == "refusal"

@@ -193,8 +193,8 @@ class ConfigTests(unittest.TestCase):
                                "--joint-tools-only", "--log-dir", directory])
             self.assertEqual(report["steps"], 1)
             self.assertEqual(report["benchmark"]["name"], "byorobotsim")
-            self.assertEqual(yaml.safe_load((Path(directory) / "eval_config.yaml").read_text()), config)
-            self.assertEqual(json.loads((Path(directory) / "report.json").read_text()), report)
+            self.assertEqual(yaml.safe_load((Path(report["log_dir"]) / "eval_config.yaml").read_text()), config)
+            self.assertEqual(json.loads((Path(report["log_dir"]) / "report.json").read_text()), report)
 
 
 if __name__ == "__main__":

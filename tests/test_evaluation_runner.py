@@ -64,7 +64,7 @@ class EvaluationRunnerTests(unittest.TestCase):
                     report = self.evaluate(environment, ["--no-viewer", "--log-dir", directory, *flags])
                 self.assertEqual(report["steps"], 2)
                 self.assertFalse(report["success"])
-                self.assertEqual(json.loads((Path(directory) / "report.json").read_text()), report)
+                self.assertEqual(json.loads((Path(report["log_dir"]) / "report.json").read_text()), report)
                 self.assertEqual(calls[0][1], PLANNER_PROMPT)
                 self.assertTrue(calls[0][2]["instruction"])
                 for role, instructions, payload in calls[1:]:

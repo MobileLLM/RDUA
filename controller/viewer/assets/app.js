@@ -365,9 +365,57 @@ function render(data) {
         }));
         if (!goals.length) $("goals").append(element("li", "Waiting for a plan…", "empty"));
     }
-    $("feedback").textContent = [state.feedback, state.replan_reason, state.stop_reason, state.external_stop_reason].filter(Boolean).join("\n") || "No feedback yet.";
+    $("feedback").textContent = [...new Set([state.feedback, state.replan_reason, state.stop_reason, state.external_stop_reason].filter(Boolean))].join("\n") || "No feedback yet.";
+    renderStatistics(data);
     $("outcome").textContent = data.outcome ? pretty(data.outcome) : "Episode has not ended.";
 }
+function renderStatistics(data) {
+    const stats = data.statistics || {};
+    const timing = stats.timing || {};
+    const number = (value, unit = "") => Number.isFinite(value) ? `${value.toFixed(3)}${unit}` : "—";
+    const root = $("statistics");
+    root.replaceChildren();
+    const table = (title, headings, rows) => {
+        const wrap = element("div", undefined, "measurement-table");
+        const node = element("table");
+        node.append(element("caption", title));
+        const head = element("thead");
+        const tr = element("tr");
+        headings.forEach((text) => tr.append(element("th", text)));
+        head.append(tr);
+        node.append(head);
+        const body = element("tbody");
+        rows.forEach((values) => {
+            const row = element("tr");
+            values.forEach((text, i) => row.append(element(i ? "td" : "th", String(text))));
+            body.append(row);
+        });
+        node.append(body);
+        wrap.append(node);
+        root.append(wrap);
+    };
+    table("Speed & timing", ["Metric", "Value"], [
+        ["Episode runner wall time", number(timing.session_wall_seconds, " s")],
+        ["Simulated time (steps × timestep)", number(timing.simulated_seconds, " s")],
+        ["Simulation execution wall time", number(timing.execution_wall_seconds, " s")],
+        ["Wall seconds / simulated second", number(timing.wall_seconds_per_simulated_second, " s/s")],
+        ["Simulation speed / real time", number(timing.realtime_factor, "×")],
+        ["Average simulation step latency", number(timing.mean_step_wall_seconds == null ? null : timing.mean_step_wall_seconds * 1000, " ms")],
+        ["Control timestep", number(timing.control_timestep, " s")],
+        ["Steps / budget", `${timing.executed_steps ?? "—"} / ${timing.max_steps ?? "—"}`],
+        ["Plans / validation errors / runner errors", `${stats.plans || 0} / ${stats.validation_errors || 0} / ${stats.runner_errors || 0}`],
+        ["Task success", data.outcome ? (data.outcome.success ? "Yes" : "No") : "—"],
+        ["Outcome / reward", `${data.outcome?.reason || "In progress"} / ${number(data.outcome?.total_reward)}`],
+    ]);
+    root.append(element("p", "Runner time includes controller thinking and feedback. Execution measures env.step, including transport and rendering. Ratios exclude controller thinking. Values update after simulation steps and at episode end.", "image-note"));
+    table(`Tool calls · ${stats.tool_calls || 0}`, ["Tool", "Calls", "Wall s", "Steps"],
+        Object.entries(stats.tools || {}).map(([name, row]) => [name, `${row.calls}(${row.success}/${row.error}/${row.interrupted}/${row.running})`, number(row.wall_seconds), row.steps]));
+    root.append(element("p", "Calls: total(ok/errors/interrupted/running). Tool wall time covers completed or interrupted calls, including simulation steps; it overlaps execution time. Tool success reports tool completion, not task success.", "image-note"));
+    table("Model usage", ["Role", "Calls", "Wall s (Avg s)", "Tokens in / out"],
+        Object.entries(stats.models || {}).map(([role, row]) => [role, `${row.requests}(${row.responses}/${row.errors})`, `${number(row.wall_seconds)}(${number(row.responses + row.errors ? row.wall_seconds / (row.responses + row.errors) : null)})`, `${row.input_tokens} / ${row.output_tokens}`]));
+    root.append(element("p", "Calls: total(responses/errors). Wall time: total(average) seconds. Tokens: input / output. Usage is summed from reported responses; calls count requests, including failures, but exclude internal retries.", "image-note"));
+}
+
 async function poll() {
     try {
         const response = await fetch(`/api/state?since=${version}`, {signal: AbortSignal.timeout(5000)});
@@ -386,4 +434,4 @@ async function poll() {
         setTimeout(poll, 350);
     }
 }
-poll();
+if (!document.body.dataset.history) poll();

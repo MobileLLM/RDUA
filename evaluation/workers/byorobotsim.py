@@ -75,6 +75,14 @@ class BYORobotSimEnvironment:
                                     "world_from_base": prepared.world_from_base}
                 if options.get("export_scene", True):
                     self.obstacles = static_obstacles(self.env)
+            from evaluation.logger.config import configuration_value
+            self.resolved_config = configuration_value({
+                "robots": self.env.robots, "mounts": self.env.mounts_by_robot,
+                "initial_pose": self.env.initial_pose, "workspace_selection": self.env.workspace_selection,
+                "task": self.env.task_document,
+                "control_timestep": control, "physics_timestep": physics, "steps": steps,
+                "seed": seed, "cameras": self.cameras,
+            })
             self.initial = self.observation(obs)
             self.initial_info = self.info(info)
         except BaseException:

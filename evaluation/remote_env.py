@@ -38,6 +38,7 @@ class RemoteEnvironment:
             )
             child.close()
             reply = self._request("initialize", options=dict(options), asset_directory=self._temporary.name)
+            self.resolved_config = reply.get("resolved_config")
             self.context = reply["context"]
             self.robot_description = reply["robot_description"]
             self.obstacles = reply.get("obstacles")

@@ -69,6 +69,14 @@ class FakeActor:
 
 
 class VLMControllerTests(unittest.TestCase):
+    def test_scene_uses_measured_gripper_joints(self):
+        controller = self.controller(FakePlanner(), FakeActor())
+        scene = controller._robot_scene(observation() | {
+            "viewer_joints": {"left_finger": .04, "right_finger": .04},
+        })
+        self.assertEqual(scene["joints"], {"joint": 1.0, "left_finger": .04,
+                                            "right_finger": .04})
+
     def test_actor_receives_current_proprioception_without_inspection_tool(self):
         actor = FakeActor(finish())
         controller = self.controller(FakePlanner(plan("move")), actor)

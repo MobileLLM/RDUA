@@ -12,6 +12,8 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from PIL import Image
 
+from .statistics import EpisodeStatistics
+
 
 class ControllerViewer:
     """Callable observer serving a standalone dashboard, with bounded history.
@@ -30,6 +32,7 @@ class ControllerViewer:
         self._sequence = 0
         self._actor_subgoal = None
         self._actor_step = 0
+        self._statistics = EpisodeStatistics()
         self._state = {}
         self._models = {}
         self._host = host
@@ -103,7 +106,7 @@ class ControllerViewer:
     def _snapshot(self):
         return {
             "version": self._version, "state": self._state, "activity": self._activity,
-            "models": self._models,
+            "models": self._models, "statistics": self._statistics.snapshot(),
             "scene": {**(self._scene.snapshot() if self._scene else {}),
                       **({"status": self._scene_status} if self._scene_status else {})},
             "outcome": self._outcome, "history": list(self.history),
@@ -118,6 +121,7 @@ class ControllerViewer:
             if self._closed:
                 return
             event = update["event"]
+            self._statistics.update(update)
             if update.get("model"):
                 self._models[update.get("role", "model")] = update["model"]
             state = update.get("state")
@@ -153,7 +157,7 @@ class ControllerViewer:
             ))
             if not transient:
                 entry = deepcopy({key: value for key, value in update.items()
-                                  if key not in {"state", "images", "previews", "scene"}})
+                                  if key not in {"state", "images", "previews", "scene", "input"}})
                 self._sequence += 1
                 entry.update(id=self._sequence, timestamp=time(), step=self._state.get("steps", 0),
                              plan_revision=self._state.get("plan_revision", 0))
