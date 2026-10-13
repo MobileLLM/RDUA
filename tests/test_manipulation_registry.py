@@ -144,6 +144,13 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.responses[path] = deque(responses)
 
     def execution(self, name, args):
+        # Retain direct coverage of internal helpers without exposing them to actors.
+        if name in {"sam3", "multiview", "fuse_detections"}:
+            from controller.tools.perception import sam3, multiview, perceive
+            from controller.tools.registry import ToolRegistry
+            definitions = {"sam3": sam3.definition, "multiview": multiview.definition,
+                "fuse_detections": perceive.fuse_definition}
+            return ToolRegistry([definitions[name](self.tools)]).start(name, args, context())
         return self.tools.registry.start(name, args, context())
 
     def sam_response(self):
@@ -155,9 +162,12 @@ class ManipulationRegistryTests(unittest.TestCase):
                          "mask": base64.b64encode(buffer.getvalue()).decode("ascii")}],
         }
 
-    def test_registry_exposes_five_tools_and_rejects_unsafe_state_overrides(self):
+    def test_registry_exposes_only_perceive_for_perception_and_rejects_unsafe_state_overrides(self):
         registry = create_manipulation_registry(self.config, client=self.client)
-        self.assertEqual({item["name"] for item in registry.descriptions()}, {"grasp", "trajectory", "ik", "sam3", "multiview"})
+        self.assertEqual({item["name"] for item in registry.descriptions()}, {"grasp", "trajectory", "ik", "perceive"})
+        for removed in ("sam3", "multiview", "fuse_detections"):
+            with self.subTest(removed=removed), self.assertRaisesRegex(AgentResponseError, "Unknown tool"):
+                registry.start(removed, {}, context())
         for name, args in [
             ("ik", {"targets": [IDENTITY], "current_joints": {"shoulder": 99}}),
             ("trajectory", {"final_pose": IDENTITY, "kinematics_id": "other"}),
@@ -170,10 +180,10 @@ class ManipulationRegistryTests(unittest.TestCase):
 
     def test_cube_tool_check_runs_entire_service_chain_without_emitting_motion(self):
         self.respond("/v1/sam3/batch", {"results": [
-            self.sam_response() | {"index": index, "text": text}
+            self.sam_response() | {"index": index, "image_index": 0, "text_index": index, "text": text}
             for index, text in enumerate(["red cube", "green cube"])
         ]})
-        self.respond("/v1/grasps", {"frame_id": "front", "grasps": [
+        self.respond("/v1/grasps", {"frame_id": "world", "grasps": [
             {"pose": translated(0, 0, 1), "confidence": 0.9},
         ]})
         self.respond("/v1/ik", {"solutions": [{"index": 0, "success": True, "joints": {"shoulder": 0.1}}]})
@@ -186,7 +196,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.assertEqual(controller.state.steps, 0)
         self.assertEqual([path for path, body in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/ik", "/v1/trajectory/batch"])
         self.assertFalse(controller.state.tool_history[-1]["output"]["trajectories"][0]["executed"])
-        self.assertEqual(len(controller._tool_images), 3)
+        self.assertEqual(len(controller._tool_images), 2)
 
     def test_sam3_encodes_current_rgb_and_keeps_masks_out_of_actor_history(self):
         self.respond("/v1/sam3", self.sam_response())
@@ -620,8 +630,8 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 1)
 
     def test_actor_can_chain_all_four_tools_using_history_artifact_references(self):
-        self.respond("/v1/sam3", self.sam_response())
-        self.respond("/v1/grasps", {"frame_id": "front", "grasps": [
+        self.respond("/v1/sam3/batch", {"results": [self.sam_response() | {"index": 0, "image_index": 0, "text_index": 0, "text": "cup"}]})
+        self.respond("/v1/grasps", {"frame_id": "world", "grasps": [
             {"pose": IDENTITY, "confidence": 0.9, "collision_status": "unchecked"},
         ]})
         self.respond("/v1/ik", {"solutions": [{"index": 0, "success": True, "joints": {"shoulder": 0.1}}]})
@@ -631,9 +641,9 @@ class ManipulationRegistryTests(unittest.TestCase):
             def decide(self, context):
                 history = context.tool_history
                 if not history:
-                    return {"action": "tool", "tool": "sam3", "args": {"camera": "front", "text": "cup"}}
-                if history[-1]["tool"] == "sam3":
-                    reference = history[-1]["output"]["objects"][0]["points_ref"]
+                    return {"action": "tool", "tool": "perceive", "args": {"cameras": ["front"], "texts": ["cup"]}}
+                if history[-1]["tool"] == "perceive":
+                    reference = history[-1]["output"]["results"][0]["objects"][0]["points_ref"]
                     return {"action": "tool", "tool": "grasp", "args": {"points_ref": reference}}
                 if history[-1]["tool"] == "grasp":
                     return {"action": "tool", "tool": "ik", "args": {"grasp_ref": history[-1]["output"]["grasp_ref"]}}
@@ -649,7 +659,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         )
         action = controller.control(obs())
         np.testing.assert_allclose(action["arm"], [-1, 0.05])
-        self.assertEqual([path for path, _ in self.requests], ["/v1/sam3", "/v1/grasps", "/v1/ik", "/v1/trajectory"])
+        self.assertEqual([path for path, _ in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/ik", "/v1/trajectory"])
         controller.on_step(obs(0.1))
         controller.control(obs(0.1))
         self.assertTrue(controller.done)

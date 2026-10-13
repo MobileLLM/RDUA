@@ -35,6 +35,10 @@ class MultiviewTests(unittest.TestCase):
     execution = fixtures.ManipulationRegistryTests.execution
     sam_response = fixtures.ManipulationRegistryTests.sam_response
 
+    def batch_response(self, response):
+        return {"results": [response | {"index": i, "image_index": i, "text_index": 0, "text": "cup"}
+            for i in range(2)]}
+
     def views(self):
         observation = obs()
         observation["camera_rgb"]["second"] = observation["camera_rgb"]["front"].copy()
@@ -46,7 +50,7 @@ class MultiviewTests(unittest.TestCase):
         return observation
 
     def test_synchronized_fusion_and_exact_rgb_cache(self):
-        self.respond('/v1/sam3', self.sam_response())
+        self.respond('/v1/sam3/batch', self.batch_response(self.sam_response()))
         result = self.execution('multiview', {"cameras": ["front", "second"], "text": "cup"}).advance(self.views()).result
         self.assertEqual(result.status, 'success')
         self.assertEqual(result.output['usable_views'], 2)
@@ -74,7 +78,7 @@ class MultiviewTests(unittest.TestCase):
     def test_ambiguity_returns_previews_and_requires_selection(self):
         response = self.sam_response()
         response['objects'] *= 2
-        self.respond('/v1/sam3', response)
+        self.respond('/v1/sam3/batch', self.batch_response(response))
         args = {"cameras": ["front", "second"], "text": "cup"}
         result = self.execution('multiview', args).advance(self.views()).result
         self.assertEqual(result.status, 'error')
@@ -86,7 +90,7 @@ class MultiviewTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 1)
 
     def test_rgb_only_view_never_fabricates_cloud(self):
-        self.respond('/v1/sam3', self.sam_response())
+        self.respond('/v1/sam3/batch', self.batch_response(self.sam_response()))
         observation = self.views()
         del observation['camera_depth']['second']
         result = self.execution('multiview', {"cameras": ["front", "second"], "text": "cup"}).advance(observation).result

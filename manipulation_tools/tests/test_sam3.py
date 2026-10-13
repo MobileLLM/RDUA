@@ -44,7 +44,12 @@ class FakeSegmentation:
             'objects': [{'score': 0.9, 'box': [1, 1, 4, 3], 'mask': encoded_image(image.size)}]}
 
     def segment_batch(self, spec):
-        common = spec.model_dump(exclude={'texts'})
+        common = spec.model_dump(exclude={'texts', 'images', 'image'})
+        if spec.images is not None:
+            return {'results': [self.segment(Sam3Request(**common, image=image, text=text))
+                | {'index': i * len(spec.texts) + t, 'image_index': i, 'text_index': t}
+                for i, image in enumerate(spec.images) for t, text in enumerate(spec.texts)]}
+        common['image'] = spec.image
         return {'results': [self.segment(Sam3Request(**common, text=text)) | {'index': index}
             for index, text in enumerate(spec.texts)]}
 
@@ -170,6 +175,91 @@ class Sam3Tests(unittest.TestCase):
                 self.assertEqual(mask.getpixel((0, 0)), expected)
             backend.segment_batch(spec)
             self.assertEqual(backend.processor.images, 2)
+
+    def test_multi_image_endpoint_returns_eight_indexed_pairs(self):
+        client, app = self.client()
+        response = client.post('/v1/sam3/batch', json={
+            'images': [encoded_image((7 + i, 5 + i)) for i in range(4)],
+            'texts': [' red cube ', 'green cube']})
+        self.assertEqual(response.status_code, 200, response.text)
+        rows = response.json()['results']
+        self.assertEqual(len(rows), 8)
+        for index, row in enumerate(rows):
+            self.assertEqual((row['index'], row['image_index'], row['text_index']), (index, index // 2, index % 2))
+            self.assertEqual((row['width'], row['height']), (7 + index // 2, 5 + index // 2))
+        self.assertIsNone(app.state.worker.failure)
+
+    def test_multi_image_validation_and_client_one_request(self):
+        client, app = self.client()
+        valid = {'images': [encoded_image()], 'texts': ['cup']}
+        for change in ({'images': []}, {'images': [encoded_image()] * 5}, {'image': encoded_image()},
+                       {'images': ['!']}, {'images': None}, {'texts': [' ']}, {'texts': ['cup'] * 5}):
+            with self.subTest(change=change):
+                self.assertEqual(client.post('/v1/sam3/batch', json=valid | change).status_code, 422)
+                self.assertIsNone(app.state.worker.failure)
+        sdk = Client()
+        raw = base64.b64decode(encoded_image())
+        with patch.object(sdk, 'request') as request:
+            sdk.sam3_batch(images=[raw] * 4, texts=['cup', 'table'])
+        request.assert_called_once()
+        method, endpoint, body = request.call_args.args
+        self.assertEqual((method, endpoint), ('POST', '/v1/sam3/batch'))
+        self.assertEqual(len(body['images']), 4)
+        self.assertEqual(body['texts'], ['cup', 'table'])
+        self.assertNotIn('image', body)
+        with self.assertRaises(ValueError):
+            sdk.sam3_batch(image=raw, images=[raw], texts=['cup'])
+
+    def test_native_batch_encodes_images_and_texts_once_and_grounds_all_pairs(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest('optional torch not installed')
+        from contextlib import nullcontext
+        from dataclasses import make_dataclass
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        stage_type = make_dataclass('Stage', ['img_ids', 'text_ids'])
+        backbone = SimpleNamespace(forward_text=Mock(return_value={'language_features': 'texts'}))
+        # Eight pairs, two proposals each. Presence suppresses all objects for the
+        # second prompt; max_objects keeps only the stronger proposal otherwise.
+        output = {'pred_logits': torch.tensor([[[1.], [3.]]] * 8),
+            'presence_logit_dec': torch.tensor([[10.], [-10.]] * 4),
+            'pred_boxes': torch.tensor([[[.5, .5, .5, .5], [.5, .5, 1., 1.]]] * 8),
+            'pred_masks': torch.ones((8, 2, 3, 3))}
+        model = SimpleNamespace(backbone=backbone, forward_grounding=Mock(return_value=output),
+            _get_dummy_prompt=Mock(return_value='geometry'))
+        processor = SimpleNamespace(device='cpu', model=model, find_stage=stage_type(None, None),
+            set_image_batch=Mock(return_value={'backbone_out': {'image_features': 'images'}}))
+        backend = Sam3Backend(load_paths(self.config), load_runtime(self.config))
+        backend.processor = processor
+        spec = Sam3BatchRequest(images=[encoded_image((7 + i, 5 + i)) for i in range(4)],
+            texts=['cup', 'missing'], max_objects=1)
+        with patch.object(torch, 'autocast', return_value=nullcontext()):
+            rows = backend.segment_batch(spec)['results']
+        processor.set_image_batch.assert_called_once()
+        self.assertEqual(len(processor.set_image_batch.call_args.args[0]), 4)
+        backbone.forward_text.assert_called_once_with(['cup', 'missing'], device='cpu')
+        model.forward_grounding.assert_called_once()
+        model._get_dummy_prompt.assert_called_once_with(num_prompts=8)
+        stage = model.forward_grounding.call_args.kwargs['find_input']
+        self.assertEqual(stage.img_ids.tolist(), [0, 0, 1, 1, 2, 2, 3, 3])
+        self.assertEqual(stage.text_ids.tolist(), [0, 1] * 4)
+        for index, row in enumerate(rows):
+            self.assertEqual(len(row['objects']), 0 if index % 2 else 1)
+            if row['objects']:
+                obj = row['objects'][0]
+                self.assertEqual(obj['box'], [0., 0., float(row['width']), float(row['height'])])
+                mask = Image.open(BytesIO(base64.b64decode(obj['mask'])))
+                self.assertEqual(mask.size, (row['width'], row['height']))
+                self.assertEqual(mask.getpixel((0, 0)), 255)
+
+    def test_multi_image_decode_failure_happens_before_initialization(self):
+        backend = Sam3Backend(load_paths(self.config), load_runtime(self.config))
+        with patch.object(backend, 'initialize') as initialize:
+            with self.assertRaises(ServiceError):
+                backend.segment_batch(Sam3BatchRequest(images=[encoded_image(), '!'], texts=['cup']))
+        initialize.assert_not_called()
 
     def test_missing_checkpoint_is_recoverable(self):
         with patch.dict('os.environ', {'SAM3_CHECKPOINT': str(self.config.parent / 'missing.pt')}):

@@ -107,12 +107,24 @@ class Client:
         return self.request('POST', '/v1/sam3', {
             'image': base64.b64encode(raw).decode('ascii'), 'text': text, **options})
 
-    def sam3_batch(self, image: bytes | str | Path, texts: list[str], **options):
-        """Segment up to four prompts against one image, sharing its encoding."""
+    def sam3_batch(self, image: bytes | str | Path | None = None, texts: list[str] | None = None,
+                   *, images: list[bytes | str | Path] | None = None, **options):
+        """One request for all image/text pairs; each image is sent once.
+
+        The legacy image argument retains its single-image response format.
+        images returns image-major rows with image_index and text_index.
+        """
         import base64
-        raw = image if isinstance(image, bytes) else Path(image).expanduser().read_bytes()
+        if (image is None) == (images is None):
+            raise ValueError('provide exactly one of image or images')
+
+        def encode(value):
+            raw = value if isinstance(value, bytes) else Path(value).expanduser().read_bytes()
+            return base64.b64encode(raw).decode('ascii')
+
+        payload = {'image': encode(image)} if images is None else {'images': [encode(value) for value in images]}
         return self.request('POST', '/v1/sam3/batch', {
-            'image': base64.b64encode(raw).decode('ascii'), 'texts': texts, **options})
+            **payload, 'texts': texts, **options})
 
     def ik(self, **spec):
         return self.request('POST', '/v1/ik', spec)

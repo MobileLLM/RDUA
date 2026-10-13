@@ -2,10 +2,10 @@
 
 import numpy as np
 
-from ..geometry import rotation
+from .fusion import fuse_clouds
+from .perceive import perceive
 from ..protocol import PerceptionExecution, ToolDefinition, ToolError, ToolResult
 from ..schemas import TEXT, arguments
-from .sam3 import sam3
 
 
 MULTIVIEW = arguments({
@@ -19,7 +19,7 @@ MULTIVIEW = arguments({
 
 def definition(tools):
     return ToolDefinition(
-        "multiview", "Segment the same object in 2-4 current calibrated RGB-D cameras and fuse "
+        "multiview", "Compatibility tool; prefer perceive. Segment the same object in 2-4 current calibrated RGB-D cameras and fuse "
         "visible surfaces in world coordinates. Returns points_ref for grasp and per-view previews. "
         "All cameras use one simulation observation. Empty/occluded views are reported; at least "
         "two usable views are required. Ambiguous detections require explicit object_indices per "
@@ -29,29 +29,18 @@ def definition(tools):
     )
 
 
-def fuse_clouds(clouds, voxel_size):
-    points = np.concatenate([
-        np.asarray(cloud["points"]) @ rotation(cloud["world_from_object"]["quaternion_wxyz"]).T
-        + cloud["world_from_object"]["position"] for cloud in clouds
-    ])
-    _, indices, counts = np.unique(np.floor(points / voxel_size).astype(np.int64),
-                                   axis=0, return_inverse=True, return_counts=True)
-    fused = np.zeros((len(counts), 3))
-    np.add.at(fused, indices, points)
-    return fused / counts[:, None]
-
-
 def multiview(tools, args, obs):
     clouds, views, previews = [], [], []
     selections = args.get("object_indices", {})
     if set(selections) - set(args["cameras"]):
         raise ToolError("object_indices contains a camera not included in cameras")
+    result = perceive(tools, {"cameras": args["cameras"], "texts": [args["text"]],
+        "association": "none", "max_objects": 8,
+        "confidence_threshold": args.get("confidence_threshold", 0.5)}, obs)
+    previews.extend(result.images)
     ambiguous = False
-    for camera in args["cameras"]:
-        result = sam3(tools, {"camera": camera, "text": args["text"], "max_objects": 8,
-                             "confidence_threshold": args.get("confidence_threshold", 0.5)}, obs)
-        previews.extend(result.images)
-        objects = result.output["objects"]
+    for source in result.output["results"][0]["views"]:
+        camera, objects = source["camera"], source["detections"]
         view = {"camera": camera, "objects": objects}
         views.append(view)
         if not objects:

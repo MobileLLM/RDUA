@@ -73,7 +73,7 @@ class EvaluationRunnerTests(unittest.TestCase):
                     self.assertEqual(payload["instruction"], calls[0][2]["instruction"])
                     expected = {"inspect_joints", "command_joints"}
                     if configured:
-                        expected |= {"sam3", "multiview", "grasp", "ik", "trajectory"}
+                        expected |= {"perceive", "grasp", "ik", "trajectory"}
                     self.assertEqual({tool["name"] for tool in payload["available_tools"]}, expected)
 
     def test_automatic_setup_reuses_cache_and_creates_fresh_sessions(self):
@@ -132,7 +132,7 @@ class EvaluationRunnerTests(unittest.TestCase):
         self.assertEqual(client.wait_ready.call_count, 3)
         self.assertEqual(len(seen_tools), 3)
         for names in seen_tools:
-            self.assertEqual(names, {"sam3", "multiview", "grasp", "ik", "trajectory",
+            self.assertEqual(names, {"perceive", "grasp", "ik", "trajectory",
                                      "inspect_joints", "command_joints"})
 
     def test_automatic_observations_include_current_base_and_tool_pose(self):

@@ -18,10 +18,10 @@ TOOLS = """
 This workstation task has four camera views: rear_upper sees the desk and drawer
 from above, rear_lower sees drawer handles from the front, desk_side sees the desk
 objects at closer range, drawer_side sees the handle and fingertips from below the desk at an
-oblique angle. All provide calibrated metric depth. Use multiview to fuse the stapler
-from rear_upper and desk_side before grasp generation. Use text="stapler" and
+oblique angle. All provide calibrated metric depth. Use perceive with cameras=["rear_upper", "desk_side"] and texts=["stapler"] to fuse the stapler
+from rear_upper and desk_side before grasp generation. Use texts=["stapler"] and
 confidence_threshold=0.25 if default confidence misses a view. Inspect both masks.
-Use sam3 on rear_lower for the
+Use perceive with cameras=["rear_lower"] for the
 middle drawer handle. Segment drawer handles, inspect numbered detections, and use
 world geometry and visual vertical ordering to select the MIDDLE handle.
 Use learned grasp proposals for the stapler, check
@@ -66,7 +66,7 @@ This vertical clearance keeps the wrist away from the lamp. Close gradually and
 hold for 10 more steps, then lift 8cm at speed_scale=0.3. Verify
 the stapler follows the gripper. It may rotate to hang from the grip: after it
 settles, refresh its cloud to inspect the hanging geometry. If the held object is
-occluded in one view, use a fresh single-camera sam3 cloud from the view that
+occluded in one view, use a fresh single-camera perceive cloud from the view that
 clearly shows its bottom. Support-relative placement with the original grasp_ref
 assumes the object has not rotated or slipped. If it shifts, regrasp or plan an
 explicit final_pose using fresh geometry and the measured tool pose to account

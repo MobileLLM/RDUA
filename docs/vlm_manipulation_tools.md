@@ -6,7 +6,7 @@ GPU backends remain in the separate manipulation server environment.
 
 All controller-side tool code lives under `controller/tools`. Each domain module
 owns its input schema, `definition(tools)` registration factory, and implementation:
-`perception/sam3.py`, `grasping/predict_grasp.py`, `motion/ik.py`, and
+`perception/perceive.py`, `grasping/predict_grasp.py`, `motion/ik.py`, and
 `motion/trajectory.py`. Incremental trajectory execution lives in
 `motion/execution.py`; joint inspection and debug commands live in `motion/joints.py`.
 The `manipulation` package prepares cached robot assets and assembles these tools
@@ -21,8 +21,7 @@ available from `controller.tools.geometry` and `controller.tools.artifacts`.
 
 | Actor tool | Service endpoint | Behavior |
 | --- | --- | --- |
-| `sam3` | `/v1/sam3`, `/v1/sam3/batch` | Segment the current camera RGB image with `text` or 1–4 `texts` sharing one image encoding; optionally produce point clouds from aligned, calibrated depth. |
-| `multiview` | `/v1/sam3` per view | Segment one object in 2–4 synchronized RGB-D views and fuse selected clouds in world coordinates with voxel averaging. |
+| `perceive` | `/v1/sam3/batch` | Segment 1–4 cameras × 1–4 texts in one request and native model batch; associate measured surfaces and return world-space object clouds. |
 | `grasp` | `/v1/grasps` | Generate candidate grasp poses and transform them to world-frame tool poses. Does not move or close the gripper. |
 | `ik` | `/v1/ik` | Check target poses using measured joints; return solutions and collision scope without moving. |
 | `trajectory` | `/v1/trajectory` | Plan and execute bounded trajectory chunks; `execute: false` requests planning only. |
@@ -242,33 +241,65 @@ All poses contain `position: [x, y, z]` in metres and
 `quaternion_wxyz: [w, x, y, z]`, with a unit quaternion. Base/grasp transforms are
 required explicitly; identity is valid only when those frames actually coincide.
 
-## SAM3 and observed geometry
+## Unified perception and observed geometry
 
-The actor requests segmentation without copying image bytes into arguments:
-
-```json
-{"action": "tool", "tool": "sam3", "args": {"camera": "front", "text": "red cup", "max_objects": 4}}
-```
-
-For multiple objects from the same observation, batch the prompts:
+Use `perceive` for both single-camera segmentation and multiview object clouds:
 
 ```json
-{"action": "tool", "tool": "sam3", "args": {"camera": "front", "texts": ["red cup", "table"], "max_objects": 4}}
+{"action": "tool", "tool": "perceive", "args": {"cameras": ["front", "left", "right", "wrist"], "texts": ["red cup", "stapler"], "max_objects": 8}}
 ```
 
-Read `output.results` in prompt order. Each entry has `index`, `text`, and its own
-`objects`, including mask/point references and observed geometry. An unmatched
-prompt returns an empty object list. The batch uses one RGB/depth observation,
-HTTP request, and image encoding; `max_objects` is per prompt. It returns one
-preview per prompt and combines their point clouds for the viewer.
+`cameras` and `texts` are always arrays, each with 1–4 entries. Cameras must be
+unique. All images, aligned depth, and camera transforms come from the same
+observation. The controller sends one `/v1/sam3/batch` request containing four
+images and two texts; the server encodes the images together, encodes the texts
+once, and runs a single grounding batch of eight image/text pairs. Each image is
+sent once. `max_objects` applies per camera/prompt, defaults to 8, and accepts
+1–100. `confidence_threshold` defaults to 0.5.
 
-The adapter encodes `obs["camera_rgb"]["front"]` as PNG, calls SAM3, and returns
-scores, pixel bounding boxes, and `mask_ref` identifiers. Masks stay in an
-episode-local artifact store and are not embedded as base64 in actor history.
-Zero detections is a successful segmentation request with an empty object list.
-The result also carries a derived RGB mask overlay with detection indices and
-confidence labels. This image is separate from JSON output and becomes available
-to the actor and viewer through the controller's tool-preview channel.
+`output.results` follows prompt order. Each entry contains:
+
+- `index`, `text`, and `views` in camera order. Each view includes `status`
+  (`ok` or `no_detection`) and `detections` with `detection_id`, score, pixel box,
+  `mask_ref`, and an optional source `points_ref`.
+- `objects`, each containing an `object_id`, contributing `detection_ids`,
+  `cameras`, `association_status`, and an optional **world-space** `points_ref`,
+  actual stored `point_count`, and observed geometry. Pass this reference to
+  `grasp`. Single-view objects remain usable.
+- `ambiguities`, listing competing or inconsistent matches kept separate.
+
+`association="auto"` is the default. It groups only detections from the same
+prompt with sufficient bidirectional surface proximity and compatible depth-aware
+mask reprojection. Every pair in a group must agree, and a group may contain only
+one detection per camera. This prevents transitive chains and competing matches
+from silently merging distinct objects. Geometry tolerances are independent of
+`voxel_size` (default 0.002 metres, range 0.0005–0.01). Non-overlapping surfaces may
+remain separate even if they belong to the same object. `association="none"`
+disables grouping. Cross-prompt deduplication and persistent tracking are not
+performed; IDs belong only to this result.
+
+Fusion voxel-averages measured world points. If this would leave fewer than 32
+points, it preserves the source samples instead to satisfy the grasp input
+contract. Output clouds are capped at 16,384 points. Geometry summaries describe
+those stored samples, not hidden object surfaces.
+
+Each camera gets one preview containing prompt panels stacked in prompt order,
+so four cameras still fit the four-image tool-preview limit. Masks and clouds
+remain in episode-local artifacts, not base64 in actor history. The result also
+contains `perception_ref`, `observation_step`, and request/version provenance.
+Artifact capacity is checked against actual detection counts before any writes;
+reduce cameras, prompts, or `max_objects` if the result would exceed capacity.
+
+For ambiguous matches, inspect previews and retry `perceive` with a more specific
+prompt or a subset of cameras.
+
+Zero detections is a successful result with empty object lists. Missing depth or
+invalid calibration yields masks with `points_unavailable`; it never fabricates
+3D geometry. Missing/invalid RGB or a failed/malformed server response fails the
+request explicitly rather than silently omitting a requested camera.
+
+`perceive` is the only registered perception tool. `sam3`, `multiview`, and
+`fuse_detections` are internal helpers and are not available to the actor.
 
 To generate `points_ref` values as well, provide aligned
 `obs["camera_depth"][camera]` and calibration of the same camera image:
@@ -305,13 +336,8 @@ the environment; this integration does not change camera rendering settings.
 
 ## Grasp and IK
 
-For multiple cameras, use `multiview` with `cameras`, `text`, and optional
-`object_indices` keyed by camera. Inspect the per-view previews before selecting
-ambiguous detections. At least two usable calibrated views are required; missing
-depth and ambiguous results never silently produce a fused object. The returned
-`points_ref` feeds `grasp` normally. The default voxel size is 2mm. These are
-observed surfaces, with no completion of hidden geometry. Capture steps remain
-in tool outputs to help identify stale references after motion.
+Use the selected `perceive` object's `points_ref` directly with `grasp`.
+Capture steps remain in outputs to help identify stale references after motion.
 
 Exact RGB/prompt segmentation requests are cached in a bounded episode-local
 cache. Every use reprojects the mask using current depth and calibration, so a

@@ -25,7 +25,7 @@ soft-contact slip. Task objects, friction coefficients, actuator force limits,
 and success conditions are unchanged. The controller receives RGB-D, calibration, robot
 joints and tool pose, with privileged observations disabled.
 
-The `multiview` tool segments the same object from a single simulation observation,
+The `perceive` tool segments the same object from a single simulation observation,
 transforms each cloud into world coordinates, and combines surfaces with voxel
 averaging. Ambiguous detections need explicit per-camera selection. At least two
 usable views are required. The fused `points_ref` works with existing learned

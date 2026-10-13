@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import warnings
+from dataclasses import replace
 
 from manipulation_tools.server.worker import ServiceError
 
@@ -78,8 +79,50 @@ class Sam3Backend:
         return self._segment_prompts(spec, [spec.text])[0]
 
     def segment_batch(self, spec):
+        if spec.images is not None:
+            return self._segment_images(spec)
         return {'results': [row | {'index': index}
             for index, row in enumerate(self._segment_prompts(spec, spec.texts))]}
+
+    def _segment_images(self, spec):
+        # Decode the entire request before touching GPU state.
+        images = [decode_image(encoded) for encoded in spec.images]
+        self.initialize()
+        import torch
+        from torch.nn.functional import interpolate
+
+        processor = self.processor
+        pairs = [(i, t) for i in range(len(images)) for t in range(len(spec.texts))]
+        with torch.inference_mode(), torch.autocast('cuda', dtype=torch.bfloat16):
+            state = processor.set_image_batch(images)
+            backbone = state['backbone_out']
+            backbone.update(processor.model.backbone.forward_text(spec.texts, device=processor.device))
+            stage = replace(processor.find_stage,
+                img_ids=torch.tensor([i for i, _ in pairs], device=processor.device, dtype=torch.long),
+                text_ids=torch.tensor([t for _, t in pairs], device=processor.device, dtype=torch.long))
+            output = processor.model.forward_grounding(backbone_out=backbone, find_input=stage,
+                geometric_prompt=processor.model._get_dummy_prompt(num_prompts=len(pairs)), find_target=None)
+            scores = (output['pred_logits'].sigmoid()
+                * output['presence_logit_dec'].sigmoid().unsqueeze(1)).squeeze(-1)
+            rows = []
+            for index, (image_index, text_index) in enumerate(pairs):
+                image = images[image_index]
+                selected = torch.nonzero(scores[index] > spec.confidence_threshold).flatten()
+                selected = selected[scores[index, selected].argsort(descending=True)[:spec.max_objects]]
+                boxes = output['pred_boxes'][index, selected]
+                center, extent = boxes[..., :2], boxes[..., 2:]
+                boxes = torch.cat((center - extent / 2, center + extent / 2), dim=-1)
+                boxes = boxes * boxes.new_tensor([image.width, image.height, image.width, image.height])
+                masks = output['pred_masks'][index, selected].unsqueeze(1)
+                if len(selected):
+                    masks = interpolate(masks.float(), (image.height, image.width),
+                        mode='bilinear', align_corners=False).sigmoid() > 0.5
+                result = {'scores': scores[index, selected], 'boxes': boxes, 'masks': masks}
+                rows.append({'index': index, 'image_index': image_index, 'text_index': text_index,
+                    'text': spec.texts[text_index], 'width': image.width, 'height': image.height,
+                    'box_format': 'xyxy_pixels', 'mask_format': 'png_base64',
+                    'objects': self._encode_objects(result, image, spec.max_objects)})
+        return {'results': rows}
 
     def _segment_prompts(self, spec, texts):
         # Validate before model initialization; bad input must not poison the worker.

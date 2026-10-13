@@ -29,7 +29,7 @@ SAM3 = arguments({
 def definition(tools):
     """Bind this tool to an episode manipulation service and artifact store."""
     return ToolDefinition(
-        "sam3", "Segment objects in a current RGB camera image. Use texts (1-4 prompts) to batch "
+        "sam3", "Compatibility tool; prefer perceive for new requests. Segment objects in a current RGB camera image. Use texts (1-4 prompts) to batch "
         "multiple objects from the same observation in one call, sharing the image encoding. "
         "Batch results follow prompt order with separate objects and previews per prompt. "
         "text retains single-prompt behavior. max_objects applies per prompt. Returns mask_refs "

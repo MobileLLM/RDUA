@@ -214,7 +214,7 @@ def create_app(config, backend_factory=None, sam3_factory=None):
             min(spec.deadline_seconds, runtime.deadline_seconds))
         return envelope(request, result | {'elapsed_seconds': time.monotonic() - started})
 
-    @app.post('/v1/sam3/batch', response_model=Sam3BatchResponse)
+    @app.post('/v1/sam3/batch', response_model=Sam3BatchResponse, response_model_exclude_none=True)
     async def sam3_batch(spec: Sam3BatchRequest, request: Request):
         ensure_ready()
         started = time.monotonic()

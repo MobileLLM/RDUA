@@ -39,7 +39,7 @@ CUBE_TOOL_GUIDANCE = """
 Use the registered manipulation tools for this cube-stacking task:
 Keep picking and placing in ONE manipulation subgoal, followed optionally by verification.
 Plan to act, inspect the outcome, and correct failures; do not finish while still holding the cube.
-1. Use one sam3 call on a listed camera with texts=["red cube", "green cube"].
+1. Use one perceive call with cameras=[a listed camera] and texts=["red cube", "green cube"].
    Read each prompt's objects in the ordered results array. Batch prompts whenever
    multiple objects are needed from the same observation to share image encoding.
    Use returned points_ref values; missing depth or ambiguous detections require
@@ -116,7 +116,7 @@ class ToolCheckAgents:
         if history and history[-1]["status"] != "success":
             raise RuntimeError(f"Tool check failed: {history[-1]['tool']}: {history[-1]['error']}")
         if not history:
-            name, args = "sam3", {"camera": self.camera, "texts": ["red cube", "green cube"], "max_objects": 4}
+            name, args = "perceive", {"cameras": [self.camera], "texts": ["red cube", "green cube"], "max_objects": 4}
         elif len(history) == 1:
             objects = history[0]["output"]["results"][0]["objects"]
             if len(objects) != 1 or "points_ref" not in objects[0]:

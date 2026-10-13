@@ -14,10 +14,13 @@ class ToolCheckAgents:
         if history and history[-1]['status'] != 'success':
             raise RuntimeError(f"Tool check failed: {history[-1]['tool']}: {history[-1]['error']}")
         if not history:
-            name, args = 'multiview', {'cameras': [self.camera, 'desk_side'], 'text': 'stapler',
+            name, args = 'perceive', {'cameras': [self.camera, 'desk_side'], 'texts': ['stapler'],
                                       'confidence_threshold': 0.25}
         elif len(history) == 1:
-            name, args = 'grasp', {'points_ref': history[0]['output']['points_ref'], 'top_k': 8}
+            objects = history[0]['output']['results'][0]['objects']
+            if len(objects) != 1 or 'points_ref' not in objects[0]:
+                raise RuntimeError('Tool check requires one unambiguous stapler cloud')
+            name, args = 'grasp', {'points_ref': objects[0]['points_ref'], 'top_k': 8}
         elif len(history) == 2:
             name, args = 'ik', {'grasp_ref': history[1]['output']['grasp_ref']}
         elif len(history) == 3:

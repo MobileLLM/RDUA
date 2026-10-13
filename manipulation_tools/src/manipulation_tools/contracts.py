@@ -109,11 +109,17 @@ class Sam3Request(Sam3Input):
         return self
 
 
-class Sam3BatchRequest(Sam3Input):
+class Sam3BatchRequest(Operation):
+    image: str | None = Field(default=None, min_length=1)
+    images: list[Annotated[str, Field(min_length=1)]] | None = Field(default=None, min_length=1, max_length=4)
     texts: list[Annotated[str, Field(min_length=1, max_length=512)]] = Field(min_length=1, max_length=4)
+    confidence_threshold: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.5
+    max_objects: int = Field(default=32, ge=1, le=100)
 
     @model_validator(mode='after')
     def nonempty_texts(self):
+        if (self.image is None) == (self.images is None):
+            raise ValueError('provide exactly one of image or images')
         self.texts = [text.strip() for text in self.texts]
         if any(not text for text in self.texts):
             raise ValueError('texts must not contain blank prompts')
@@ -233,6 +239,8 @@ class Sam3Response(Sam3Segmentation, Response):
 
 class IndexedSam3Segmentation(Sam3Segmentation):
     index: int
+    image_index: int | None = None
+    text_index: int | None = None
 
 
 class Sam3BatchResponse(Response):

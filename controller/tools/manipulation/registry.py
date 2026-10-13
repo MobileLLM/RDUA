@@ -10,7 +10,7 @@ from ..artifacts import ArtifactStore
 from ..geometry import measured_joints, pose
 from ..grasping import predict_grasp
 from ..motion import ik, trajectory
-from ..perception import sam3, multiview
+from ..perception import sam3, perceive
 from ..protocol import ToolError
 from ..registry import ToolRegistry
 from .config import ManipulationConfig
@@ -27,8 +27,7 @@ class ManipulationTools:
         self.artifacts = artifacts if artifacts is not None else ArtifactStore()
         self.segmentation_cache = OrderedDict()
         self.registry = ToolRegistry([
-            sam3.definition(self),
-            multiview.definition(self),
+            perceive.definition(self),
             predict_grasp.definition(self),
             ik.definition(self),
             trajectory.definition(self),
@@ -59,6 +58,9 @@ class ManipulationTools:
 
     def sam3(self, args, obs):
         return sam3.sam3(self, args, obs)
+
+    def perceive(self, args, obs):
+        return perceive.perceive(self, args, obs)
 
     def grasp(self, args):
         return predict_grasp.grasp(self, args)

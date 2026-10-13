@@ -83,8 +83,8 @@ def main(argv=None):
                     raise RuntimeError("Benchmark ended before tool verification completed")
             raise RuntimeError("Tool execution exceeded diagnostic budget")
 
-        detected = call("sam3", {"camera": "agentview", "text": "bowl", "max_objects": 8})
-        objects = [item for item in detected["objects"] if item.get("points_ref")]
+        detected = call("perceive", {"cameras": ["agentview"], "texts": ["bowl"], "max_objects": 8})
+        objects = [item for item in detected["results"][0]["objects"] if item.get("points_ref")]
         if not objects:
             raise RuntimeError("No depth-backed bowl detection")
         grasps = call("grasp", {"points_ref": objects[0]["points_ref"], "num_grasps": 32, "top_k": 8})

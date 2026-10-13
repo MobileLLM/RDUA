@@ -95,10 +95,32 @@ shares one deadline and one image encoding. Prompt decoding remains sequential,
 with isolated prompt state; image features are not reused across requests or frames.
 Existing `/v1/sam3` calls retain their response shape.
 
-The controller uses the same `sam3` tool with `texts` to produce separate mask and
-point-cloud references, previews, and viewer clouds for each prompt. Four prompts
-fit the tool's four-preview limit; its artifact store must hold at least
-`2 * max_objects * len(texts)` entries.
+For multiple cameras, the same endpoint also accepts `images` (1–4) instead of
+`image`. `texts` is applied to every image. Four images and two texts produce eight
+rows in one HTTP request and one native SAM3 grounding batch:
+
+```python
+result = client.sam3_batch(
+    images=['front.png', 'left.png', 'right.png', 'wrist.png'],
+    texts=['red cup', 'stapler'],
+    max_objects=8,
+)
+for row in result['results']:
+    print(row['image_index'], row['text_index'], row['text'], len(row['objects']))
+```
+
+Rows are image-major: `index = image_index * len(texts) + text_index`. Each carries
+its own dimensions, masks, and pixel boxes. Images are encoded together once;
+text features are encoded once and shared across the Cartesian product.
+`image` and `images` are mutually exclusive. The legacy `image` response retains
+its original fields. All images are validated before model initialization.
+The request remains subject to `runtime.input_bytes` (default 2 MiB); increase
+that setting for larger multi-camera PNG payloads.
+
+The controller's `perceive` tool handles camera observations, depth projection,
+conservative association, previews, and point-cloud references. It is the only
+perception tool exposed in the controller registry.
+See [controller tool contracts](../docs/vlm_manipulation_tools.md).
 
 On an A800 with a saved cube-stack frame and two prompts, three warm backend
 measurements gave median separate-call time 258 ms versus batch time 191 ms

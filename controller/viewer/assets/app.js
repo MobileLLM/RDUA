@@ -195,14 +195,19 @@ function toolResult(parent, record) {
         return;
     }
     const segmentations = Array.isArray(output.objects) ? [output]
-        : record.tool === "sam3" && Array.isArray(output.results) ? output.results : null;
+        : ["sam3", "perceive"].includes(record.tool) && Array.isArray(output.results) ? output.results : null;
     if (segmentations) {
         for (const segmentation of segmentations) {
-            parent.append(element("p", `${segmentation.text} · ${segmentation.objects.length} detected objects · ${segmentation.camera}`, "message"));
+            const cameras = segmentation.camera || output.cameras?.join(", ");
+            parent.append(element("p", `${segmentation.text} · ${segmentation.objects.length} detected objects · ${cameras}`, "message"));
             for (const object of segmentation.objects) {
-                facts(parent, {object: `#${object.index}`, confidence: object.score,
+                facts(parent, {object: object.object_id || `#${object.index}`, confidence: object.score,
                     points: object.point_count, points_ref: object.points_ref,
+                    association: object.association_status, cameras: object.cameras?.join(", "),
                     depth: object.points_unavailable});
+            }
+            for (const ambiguity of segmentation.ambiguities || []) {
+                parent.append(element("p", `${ambiguity.reason}: ${ambiguity.detection_ids.join(", ")}`, "message"));
             }
         }
     } else if (Array.isArray(output.grasps)) {
