@@ -52,7 +52,7 @@ motion execution from consuming the same observation twice as if time advanced.
 | --- | --- |
 | `VLMController` | Own state, invoke agents, validate decisions, dispatch tools, advance subgoals, expose completion. |
 | `PlannerAgent` | `plan(PlannerContext) -> Plan`; produce an ordered, nonempty list of subgoals. |
-| `ActorAgent` | `decide(ActorContext) -> ActorDecision`; select exactly one `tool`, `finish`, or `replan`. |
+| `ActorAgent` | `decide(ActorContext) -> ActorDecision`; select exactly one `tool`, `finish`, `replan`, or `abort`. |
 | `ToolRegistry` | Expose tool descriptions and argument schemas; validate names and arguments; construct executions. |
 | `ToolExecution` | Run perception or advance a motion primitive from observations, yielding an action or a final result. |
 | `ObservationAdapter` | Extract labeled camera images and public measurements; copy subgoal-start images. |
@@ -138,6 +138,12 @@ The actor returns exactly one of these mutually exclusive response shapes:
 remaining plan. A tool completing successfully does not itself finish a subgoal;
 the actor must assess the result and observations, then explicitly return
 `finish`.
+
+`{"action": "abort", "reason": "Observed blocker or insufficient remaining budget."}`
+stops the controller with `status = failed`. It preserves the unfinished subgoal
+and history, emits no additional action, and never claims task success. Replanning
+cannot replenish the physical step budget; use abort when no supported recovery
+can fit, rather than repeatedly asking for the same infeasible remaining plan.
 
 ### Controller state
 
@@ -228,6 +234,7 @@ one environment action:
 | `finish`, more subgoals | Archive current history and reason; increment index; capture new start images; clear local history. | Invoke actor for the next subgoal. |
 | `finish`, last subgoal | Archive history and reason; set index to plan length; set `status = completed`. | Stop controller reasoning and signal `done`. |
 | `replan` | Archive old plan/history and reason; clear subgoals, local history, and start images; reset index to zero. | Invoke planner with current images and original instruction. |
+| `abort` | Archive unfinished history and reason; set `status = failed`. | Stop reasoning without another robot action. |
 
 The actor only decides between tool executions, so no motion is in flight when
 it requests a replan. If asynchronous interruption is added later, cancel any
@@ -276,7 +283,7 @@ controller/
         schemas.py          Shared argument schema primitives
         perception/         SAM3 segmentation and point-cloud extraction
         grasping/           Grasp prediction and candidate frame conversion
-        motion/             IK, trajectory planning/execution, and joint tools
+        motion/             move_to planning/execution and joint tools
         manipulation/       Service configuration and registry assembly
     agents/
         __init__.py         Public agent/client imports
@@ -338,7 +345,7 @@ finite timeout and zero SDK retries by default.
 
 The four manipulation service tools are implemented in `controller/tools/manipulation`.
 See [Manipulation tool integration](vlm_manipulation_tools.md) for registry setup,
-robot/frame configuration, and the SAM3 → grasp → IK → trajectory flow.
+robot/frame configuration, and the SAM3 → grasp → move_to flow.
 
 Tool definitions supply a name, description, JSON object argument schema, and
 `factory(args, context) -> ToolExecution`. Register your perception and motion
@@ -415,13 +422,13 @@ API references:
 
 ## Efficient manipulation
 
-The standard prompts prefer direct trajectory execution: trajectory planning already
-checks IK and path collision, so a separate IK query is reserved for uncertain
-candidate selection or diagnosis. Actor requests include fresh public robot
+The standard prompts prefer direct `move_to` execution: motion planning already
+checks IK and path collision. Use `execute=false` to screen candidates when
+feasibility is uncertain or to diagnose a planning failure. Actor requests include fresh public robot
 proprioception (`current_robot_state`) and names of calibrated depth cameras.
 Ordinary gripper commands no longer require a separate `inspect_joints` call.
 
-`trajectory(from_current=true, offset_world=[dx, dy, dz], cartesian=true)` resolves
+`move_to(from_current=true, offset_world=[dx, dy, dz], cartesian=true)` resolves
 one target from the measured tool pose when execution begins, preserving orientation.
 The target stays fixed across truncated chunks; offsets are not reapplied each step.
 This supports lifts, drawer pulls, and retreats without model-side pose arithmetic.

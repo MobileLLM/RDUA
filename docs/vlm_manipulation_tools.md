@@ -6,11 +6,11 @@ GPU backends remain in the separate manipulation server environment.
 
 All controller-side tool code lives under `controller/tools`. Each domain module
 owns its input schema, `definition(tools)` registration factory, and implementation:
-`perception/perceive.py`, `grasping/predict_grasp.py`, `motion/ik.py`, and
-`motion/trajectory.py`. Incremental trajectory execution lives in
+`perception/perceive.py`, `grasping/predict_grasp.py`, and
+`motion/move_to.py`. Incremental trajectory execution lives in
 `motion/execution.py`; joint inspection and debug commands live in `motion/joints.py`.
 The `manipulation` package prepares cached robot assets and assembles these tools
-with their shared configuration, HTTP client, and artifact store. Tool names and execution behavior are unchanged.
+with their shared configuration, HTTP client, and artifact store. The motion tool is named `move_to`; there is no standalone controller IK tool.
 
 Import common protocol types and `ToolRegistry` from `controller.tools`.
 The former `controller.vlm_tools`, `controller.joint_tools`, and
@@ -23,37 +23,23 @@ available from `controller.tools.geometry` and `controller.tools.artifacts`.
 | --- | --- | --- |
 | `perceive` | `/v1/sam3/batch` | Segment 1–4 cameras × 1–4 texts in one request and native model batch; associate measured surfaces and return world-space object clouds. |
 | `grasp` | `/v1/grasps` | Generate candidate grasp poses and transform them to world-frame tool poses. Does not move or close the gripper. |
-| `ik` | `/v1/ik` | Check target poses using measured joints; return solutions and collision scope without moving. |
-| `trajectory` | `/v1/trajectory` | Plan and execute bounded trajectory chunks; `execute: false` requests planning only. |
+| `move_to` | `/v1/trajectory` | Plan and execute bounded trajectory chunks; `execute: false` requests planning only. |
 
 SAM3 point-cloud results also report world-space visible centroids and robust
 1st/99th-percentile bounds. These describe observed surfaces, not hidden geometry.
 Grasp results name the approach direction, world tool pose, and an 8cm retracted
 pregrasp pose. Native grasp +Z is the approach axis and +X is the closing axis.
 
-`grasp` supports `learned` (the default), `axis_aligned_box`, and `parallel_jaw`.
-Confidence ranks predicted grasp quality, not arm reachability. Candidates remain
-collision unchecked until tested with IK/planning. Check both the contact target
-and the pregrasp/clearance target. If the retained candidates are all unreachable,
-request more learned samples and retain more candidates (for example,
-`num_grasps=128, top_k=64`), or obtain a cloud from another view. A higher
-confidence score does not guarantee a usable approach or placement path.
-
-With pad-center and jaw-width calibration, learned grasps now prioritize
-candidates with observed points in the closing region. `prediction_index`
-preserves their original model index; use the returned list index for planning.
-`observed_contact_support` is a coarse occupancy diagnostic, not proof of
-antipodal contact or collision clearance. Unsupported candidates remain available
-because occluded surfaces may be missing. If all lack support, refresh perception
-or request more samples.
-
-For an observed shallow learned prediction, optional `approach_depth` in `grasp`
-advances candidates along their own approach axes (metres, 0–0.04, default 0).
-Prefer supported candidates without compensation first, then a small justified
-adjustment such as 0.01. The resulting reference includes the depth in all target
-poses, pregrasps, previews, and placement; do not add it again in `trajectory`.
-Scores remain the original model confidences. A blanket 2–4cm shift can move a
-valid grasp past the object or into its support.
+`grasp` returns raw GraspGenX predictions in model order, preserving their poses
+and confidence scores, ordered by sampling batch then model order. `num_grasps`
+sets the batch size; `top_k` is the requested output count after filtering.
+There are no grasp constraints, heuristic rankings, local refinements, jaw swaps,
+depth offsets, or geometric fallback strategies. Optional scene collision filtering
+is described below.
+Calibrated world/tool transforms and pregrasp metadata are added for execution;
+these do not modify the model's native pose. `prediction_index` is the model
+response index across concatenated sampling batches. Motion planning still checks execution feasibility, and a high
+model confidence does not guarantee clearance or retention.
 
 When supplied by the environment, `current_robot_state.gripper_state` and joint
 tool results expose measured finger positions, velocities, and ranges separately
@@ -61,33 +47,27 @@ from commanded gripper values. Continue necessary closure while holding the arm
 if fingers are still closing; a completed command interval is not completed
 closure. Verify object motion during the lift before attempting placement.
 
-`axis_aligned_box` uses observed world bounds and calibrated finger pads for
-upright boxes aligned with the world axes, with visible top and sides. It tries
-horizontal jaw axes and tilted downward approaches, prioritizing radial
-approaches to reduce wrist folding. Avoid it for rotated, irregular, or heavily
-occluded objects. Screen contact, short vertical clearance, and placement poses
-before choosing a candidate.
-
-`parallel_jaw` fits the calibrated pads to bounds in the frame specified by
-`approach_direction_world` and `closing_axis_world`. Both vectors must be nonzero
-and perpendicular. It generates one candidate and checks the observed width
-against the registered opening. `contact_offset_world` can adjust the observed
-contact center by up to 2cm per world axis. These explicit arguments are only
-available with `parallel_jaw`. Geometric proposals still need IK, collision
-checks, and verification that contact retains the object or handle.
-
 The 3D viewer draws pose axes at the native grasp origin. When pad calibration
 is available, its illustrative jaw marker is offset to the registered contact
 center and uses the registered maximum jaw opening. It is a pose glyph, not a
 mesh collision model. Without calibration, only pose axes are drawn.
 
-Both `ik` and `trajectory` accept `offset_world` and, with a `grasp_ref`,
+`move_to` accepts `offset_world` and, with a `grasp_ref`,
 `pregrasp_distance` and `support_points_ref`. A support reference translates the
 original grasp so the source bounds are centered over the support and their
 bottom is 3mm above its top. This assumes the object has not slipped and its
 orientation is preserved. Check pickup, clearance, and placement reachability
 before choosing a grasp; refresh support perception before placing. A nonzero
 world Z offset provides clearance above the calculated placement.
+
+With `support_points_ref`, optional `placement_yaw` turns the held object and
+grasp together about the source bounds center around world +Z (radians in
+[-pi, pi]). This can make placement reachable while keeping the object upright
+when its desired orientation permits a yaw change. `offset_world` is applied
+afterward in world axes: rotate a source pinch-centering translation by the same
+yaw when carrying it into the placement target. Check both transport and release
+with the chosen yaw before pickup. Continuation entries can specify their own
+`placement_yaw` and support reference, independently of the initial target.
 
 Joint-space pregrasp trajectories also validate the Cartesian continuation to
 the unretracted grasp before choosing an endpoint IK branch. This applies to
@@ -97,16 +77,31 @@ the requested pregrasp trajectory; the actor still commands the final approach
 and gripper closing separately. A reachable pregrasp alone is not enough to
 establish that the grasp is reachable from that posture.
 
+For a complete pickup/placement check, `move_to` also accepts `continuation`,
+an ordered list of up to eight reference-relative targets. For example, screen
+the source overhead pose with `offset_world: [0, 0, 0.04]` and
+`continuation: [{}, {offset_world: [0, 0, 0.04]},
+{support_points_ref: GREEN, offset_world: [0, 0, 0.05]},
+{support_points_ref: GREEN}]`. Each entry resolves from the original grasp;
+offsets do not accumulate. This checks contact, lift, transport, and release
+on the same IK branch. Repeat the continuation when executing the selected
+overhead target; subsequent motions still require separate tool calls.
+The service fields are `continuation_poses` for a single trajectory and
+`continuation_pose_sequences` (one equally ordered sequence per candidate)
+for a batch. Only the requested initial trajectory is returned for execution.
+
 The actor receives earlier subgoals' calls in `previous_tool_history`, allowing
 references to survive subgoal changes. Earlier geometry can become stale. Full
 tool outputs are retained for debugging; model payloads omit repeated service
 version metadata and redundant pose representations.
 
-`trajectory(cartesian=true)` follows short Cartesian segments with interpolated
-orientation and continuous IK branches. It fails if a segment is infeasible;
+`move_to(cartesian=true)` follows short Cartesian segments with interpolated
+orientation and continuous IK branches. Failed intervals are subdivided up to
+four times before rejection, within a bounded search. It fails if a segment is infeasible;
 it does not silently substitute an unconstrained joint path. Ordinary motion
 first tries collision-checked joint interpolation to nearby equivalent revolute
-solutions, then a bounded trajectory-optimization attempt. This avoids multi-turn
+solutions and short joint-space detours, then the nominal posture and a bounded
+trajectory-optimization attempt. This avoids multi-turn
 joint solutions and long graph-search retries monopolizing the service worker.
 Execution resamples collision-check paths by cumulative joint distance, with
 smooth acceleration/deceleration, instead of spending a control step on every
@@ -399,21 +394,16 @@ IDs match the candidate list. The preview is neither gripper collision geometry
 nor evidence that a candidate is reachable. The actor retains at most six tool
 preview images per subgoal, labeled with call IDs and tool-call steps.
 
-```json
-{"action": "tool", "tool": "ik", "args": {"grasp_ref": "grasps_3", "indices": [0, 2]}}
-```
-
-IK also accepts `targets`, a list of explicit world-frame tool poses. Robot IDs,
-joint measurements, base pose, and collision scene are injected by the adapter;
-the actor cannot override them. With selected grasp candidates, IK solution index
-zero refers to the first selected candidate, not necessarily grasp index zero.
-The output includes `grasp_indices` to preserve that mapping. If no solution is
-reachable, the result is an error with the service's solution details retained.
+To screen candidates without moving, call `move_to` with `grasp_ref`, optional
+`indices`, and `execute: false`, or supply explicit world-frame `targets`.
+Robot IDs, measured joints, base pose, and collision scene are injected by the
+adapter. Results include `grasp_indices` to map selected candidates to the
+original grasp list. A later execution request plans from fresh measurements.
 
 ## Trajectory planning and execution
 
 ```json
-{"action": "tool", "tool": "trajectory", "args": {"grasp_ref": "grasps_3", "grasp_index": 2}}
+{"action": "tool", "tool": "move_to", "args": {"grasp_ref": "grasps_3", "grasp_index": 2}}
 ```
 
 Alternatively pass `final_pose` as a world-frame tool pose. Setting `execute` to
@@ -421,6 +411,18 @@ Alternatively pass `final_pose` as a world-frame tool pose. Setting `execute` to
 for the returned action chunk, with no environment action emitted. A later
 execution request replans from current measurements; stored plans are not replayed
 from potentially stale joint states.
+
+`max_steps` optionally caps one motion, including all chunks and settling. A plan
+whose reported length already exceeds the remaining cap is rejected before that
+chunk moves. Hitting the cap during execution returns an error with measured
+state and `endpoint_reached: false`; it never certifies arrival. Reserve part of
+the environment budget for subsequent motions.
+
+`position_tolerance` (0.001–0.02 metres) and `rotation_tolerance` (0.01–0.15 radians)
+optionally set endpoint accuracy for this call. Omission retains configured
+precision. Explicit 8mm/0.08rad tolerances can avoid unnecessary settling at a
+clearance waypoint; contact and release normally need the tight defaults. These
+settings do not change planner collision checks or certify object retention.
 
 Execution starts planning on its first `advance(obs)`, then yields one physical
 joint-target mapping per environment step. `VLMController` converts these to
@@ -481,3 +483,77 @@ request models. They exercise RGB-D projection, frame conversion, all four tools
 multi-step motion, replanning from measurements, error propagation, gripper holds,
 and environment budgets. They do not require GPU inference or claim to validate
 the quality of a learned grasp or collision geometry.
+
+### Geometry calculations and contextual grasp selection
+
+The actor's `python` tool runs in a separate Linux bubblewrap process with
+NumPy, SciPy, pose helpers, and a snapshot of camera-derived/calculation artifacts
+(`points`, `mask`, `perception`, `grasps`, `python`). It receives no raw `obs`,
+simulator handles, motion artifacts, host environment, repository, logs, scene
+files, host process filesystem, or host network. Only Python/runtime libraries
+and an episode calculation directory are mounted. Standard-library, NumPy and
+SciPy imports remain available. Execution fails closed if isolation is unavailable;
+there is no unrestricted fallback. Limits are 5 CPU seconds and 10 wall seconds.
+Variables are per-call; save reusable data with
+`artifacts.put(kind, value)`. `artifacts.list()` lists references and kinds.
+`artifacts.world_points(ref)` returns a world-coordinate array copy and caches
+the transformation within the calculation process.
+Set `result` to a finite JSON-compatible summary. Results above 16,000
+characters are stored as a Python artifact and stdout is truncated to 4,000
+characters. This tool makes no robot action by itself.
+
+Example calculation (substitute an actual reference from perception):
+
+```python
+cloud = artifacts.get(points_ref, "points")
+frame = cloud["world_from_object"]
+world = np.asarray(cloud["points"]) @ rotation(frame["quaternion_wxyz"]).T + frame["position"]
+result = {"center_world": world.mean(axis=0).tolist(),
+          "bounds_world": np.quantile(world, [.01, .99], axis=0).tolist()}
+```
+
+Grasp generation accepts point-cloud inputs, model sampling counts, and mandatory
+scene collision filtering.
+Use returned grasp references with `move_to` to check motion feasibility.
+
+### Observed-scene grasp collision filtering
+
+`perceive` returns a paired `scene_points_ref` for each detection and fused object.
+It projects valid depth outside that object's segmentation mask, retaining the
+table and other objects. Fused objects combine mask complements from their
+associated views; unmatched cameras are not added because their target masks
+are unknown. Manual fusion uses the saved scene clouds from the same snapshot.
+Clouds are bounded to 16,384 points; empty background clouds are valid artifacts.
+
+```json
+{
+    "points_ref": "points_2",
+    "scene_points_ref": "points_3",
+    "collision_threshold": 0.02,
+    "num_grasps": 64,
+    "top_k": 32
+}
+```
+
+Use actual paired references returned by perception. The tool transforms the scene
+into the object's input frame and always enables filtering when calling `/v1/grasps`.
+The agent cannot disable filtering and must supply `scene_points_ref`. Direct API callers pass
+`points` and `scene_pc` in the same `frame_id`; `filter_collisions=true` requires
+`scene_pc`. The direct API defaults to false; the controller always overrides it to true. `collision_threshold` is a positive
+margin in metres, at most 0.1, default 0.02.
+
+The backend uses GraspGenX `filter_colliding_grasps` with the registered gripper's
+collision mesh on the full sampled batch before applying `top_k`. With a nonempty
+scene it samples up to four batches until `top_k` surviving poses are collected,
+skipping duplicate transforms (absolute tolerance 1e-6). Poses and scores are
+unchanged, in batch order then model order; no cross-batch reranking is applied.
+If the quota cannot be filled, it returns the available survivors without padding
+or relaxing collision checks. `prediction_indices` indexes the concatenated model
+responses, including rejected predictions. `collision_filter` reports generated,
+rejected, duplicate, surplus, and returned counts, sampling attempts, `target_met`,
+and `shortfall_count`. Surplus counts valid candidates omitted by the output cap.
+Without a nonempty scene, generation remains a single batch. Survivors
+are `observed_clear` only when a nonempty scene was checked; empty scene inputs
+remain `unchecked`. These sampled surface proximity checks do not validate hidden
+geometry, the arm, reachability, or approach paths. A solid table obstacle and
+motion planning remain necessary to rule out paths through or beneath a table.

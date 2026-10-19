@@ -7,7 +7,7 @@ import unittest
 
 import httpx
 import numpy as np
-from openai import AuthenticationError, OpenAI
+from openai import APIConnectionError, AuthenticationError, OpenAI
 from PIL import Image
 
 from controller.agents import ActorAgent, OpenAIAgentClient, PlannerAgent
@@ -36,7 +36,8 @@ class AgentClientTests(unittest.TestCase):
         PlannerAgent(client).plan(context)
         self.assertEqual(self.requests[-1]["reasoning"], {"effort": "low"})
 
-    def client(self, payload, *, status="completed", content=None, http_status=200):
+    def client(self, payload, *, status="completed", content=None, http_status=200,
+               transport_failures=0, max_retries=0):
         self.requests = []
 
         def respond(request):
@@ -54,18 +55,47 @@ class AgentClientTests(unittest.TestCase):
                         "message": "Input messages must contain the word JSON for json_object mode",
                         "type": "invalid_request_error", "param": "input",
                     }})
-            return httpx.Response(200, json={
+            response = {
                 "id": "resp_test", "created_at": 0, "model": "test-vision", "object": "response",
                 "status": status,
                 "output": [{"id": "msg_test", "type": "message", "role": "assistant",
                             "status": "completed", "content": content if content is not None else [
                                 {"type": "output_text", "text": payload, "annotations": []},
                             ]}],
-            })
+            }
+            if len(self.requests) <= transport_failures:
+                raise httpx.RemoteProtocolError("incomplete response body")
+            return httpx.Response(200, json=response)
 
         sdk = OpenAI(api_key="test-only", http_client=httpx.Client(transport=httpx.MockTransport(respond)))
         self.addCleanup(sdk.close)
-        return OpenAIAgentClient("test-vision", client=sdk, timeout=5, max_retries=0)
+        return OpenAIAgentClient("test-vision", client=sdk, timeout=5, max_retries=max_retries)
+
+    def test_transport_failure_retries_same_observation_before_returning_decision(self):
+        client = self.client('{"action":"finish","reason":"Object held"}',
+                             transport_failures=1, max_retries=1)
+        events = []
+        client.observer = events.append
+        context = ActorContext("Move", (), self.images(20, 4),
+                               Subgoal("grasp", "Grasp object", "Object held"), (), ())
+        decision = ActorAgent(client).decide(context)
+        self.assertEqual(decision.action, "finish")
+        self.assertEqual(len(self.requests), 2)
+        self.assertEqual(self.requests[0], self.requests[1])
+        self.assertEqual([event["event"] for event in events],
+                         ["model_request", "model_response"])
+
+    def test_transport_retry_limit_propagates_without_decision(self):
+        for retries in (0, 1):
+            with self.subTest(retries=retries):
+                client = self.client('{}', transport_failures=3, max_retries=retries)
+                events = []
+                client.observer = events.append
+                with self.assertRaises(APIConnectionError):
+                    PlannerAgent(client).plan(PlannerContext("Move", self.images(0, 0)))
+                self.assertEqual(len(self.requests), retries + 1)
+                self.assertEqual(events[-1]["event"], "model_error")
+                self.assertNotIn("model_response", [event["event"] for event in events])
 
     def images(self, value, step):
         return (ImageObservation("front", step, np.full((2, 3, 3), value, dtype=np.uint8)),)
@@ -80,6 +110,7 @@ class AgentClientTests(unittest.TestCase):
         self.assertEqual(request["model"], "test-vision")
         self.assertEqual(request["text"]["format"]["type"], "json_object")
         self.assertFalse(request["store"])
+        self.assertFalse(request["stream"])
         content = request["input"][0]["content"]
         self.assertEqual(json.loads(content[0]["text"])["instruction"], "Pick it up")
         self.assertEqual(json.loads(content[1]["text"])["observation_step"], 0)
@@ -136,6 +167,20 @@ class AgentClientTests(unittest.TestCase):
         ]:
             with self.subTest(payload=payload, status=status, content=content):
                 client = self.client(payload, status=status, content=content)
+                with self.assertRaises(AgentResponseError):
+                    PlannerAgent(client).plan(PlannerContext("Move", self.images(0, 0)))
+
+    def test_duplicate_complete_json_object_from_gateway_is_recovered(self):
+        payload = '{"subgoals":[{"id":"one","detail":"Move","success_criteria":"Done"}]}'
+        client = self.client(payload + payload)
+        result = PlannerAgent(client).plan(PlannerContext("Move", self.images(0, 0)))
+        self.assertEqual(result.subgoals[0].id, "one")
+
+    def test_conflicting_or_trailing_json_is_rejected(self):
+        payload = '{"subgoals":[{"id":"one","detail":"Move","success_criteria":"Done"}]}'
+        for suffix in ('{"subgoals":[]}', ' trailing text'):
+            with self.subTest(suffix=suffix):
+                client = self.client(payload + suffix)
                 with self.assertRaises(AgentResponseError):
                     PlannerAgent(client).plan(PlannerContext("Move", self.images(0, 0)))
 

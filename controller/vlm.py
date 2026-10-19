@@ -11,7 +11,7 @@ import time
 import numpy as np
 
 from .agents.models import (
-    Actor, ActorContext, AgentResponseError, FinishDecision, ImageObservation,
+    AbortDecision, Actor, ActorContext, AgentResponseError, FinishDecision, ImageObservation,
     Plan, Planner, PlannerContext, Subgoal, ToolDecision, parse_decision,
 )
 from .base import BaseController
@@ -48,6 +48,7 @@ class VLMController(BaseController):
         observer: Observer | None = None,
         joint_feedback_gain: float = 0.0,
         joint_feedback_limit: float = 0.08,
+        max_consecutive_motion_failures: int | None = None,
     ) -> None:
         super().__init__(context)
         instruction = self.context.get("description")
@@ -62,6 +63,11 @@ class VLMController(BaseController):
         self.actor = actor
         self.tools = tools
         self.max_reasoning_steps = max_reasoning_steps
+        if max_consecutive_motion_failures is not None and (
+                type(max_consecutive_motion_failures) is not int or max_consecutive_motion_failures < 1):
+            raise ValueError("max_consecutive_motion_failures must be a positive integer or None")
+        self._motion_failure_limit = max_consecutive_motion_failures
+        self._motion_failures = 0
         self.observations = ObservationAdapter(self.context.get("camera_ids", ()))
         self.state = ControllerState(instruction)
         self.observer = observer
@@ -121,6 +127,8 @@ class VLMController(BaseController):
         images = self.observations.images(obs, self.state.steps)
         self._notify("observation", images=images, scene=self._robot_scene(obs))
         for _ in range(self.max_reasoning_steps):
+            if self.done:
+                return hold
             try:
                 if self.state.active_tool is not None:
                     action = self._advance_tool(obs)
@@ -160,6 +168,12 @@ class VLMController(BaseController):
                     self._notify("actor_decision", decision=asdict(decision))
                     if isinstance(decision, ToolDecision):
                         self._start_tool(decision)
+                    elif isinstance(decision, AbortDecision):
+                        self._archive("abort", decision.reason)
+                        self.state.status = "failed"
+                        self.state.stop_reason = decision.reason
+                        self._notify("aborted")
+                        return hold
                     elif isinstance(decision, FinishDecision):
                         self._archive("finish", decision.reason)
                         self.state.subgoal_index += 1
@@ -294,6 +308,14 @@ class VLMController(BaseController):
         )
         self.state.active_tool = None
         self._notify("tool_result", previews=previews, scene=result.scene)
+        if record["tool"] == "move_to":
+            self._motion_failures = self._motion_failures + 1 if result.status == "error" else 0
+            if self._motion_failure_limit is not None and self._motion_failures >= self._motion_failure_limit:
+                reason = f"Stopped after {self._motion_failures} consecutive failed move_to calls"
+                self._archive("abort", reason)
+                self.state.status = "failed"
+                self.state.stop_reason = reason
+                self._notify("aborted")
 
     def _robot_scene(self, obs):
         joints = dict(zip(self.context["joint_ids"], map(float, obs["joint_position"]), strict=True))

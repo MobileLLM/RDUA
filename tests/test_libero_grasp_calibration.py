@@ -7,10 +7,51 @@ import mujoco
 import numpy as np
 
 from controller.tools.geometry import compose, inverse, rotation
-from evaluation.workers.libero_pro import panda_tool_from_grasp
+from evaluation.workers.libero_pro import gripper_collision_boxes, panda_tool_from_grasp
 
 
 class LiberoGraspCalibrationTests(unittest.TestCase):
+    def test_open_hand_hulls_include_only_robot_descendants(self):
+        model = mujoco.MjModel.from_xml_string('''<mujoco><worldbody>
+            <geom name="scene_object" type="box" size="1 1 1" pos="4 4 4"/>
+            <body name="hand" pos="1 2 3">
+                <body name="eef" pos="0 0 .097"><site name="tool"/></body>
+                <body name="left" pos="0 0 .0524" quat=".707107 0 0 .707107">
+                    <joint type="slide" axis="0 1 0" range="0 .04"/>
+                    <body pos="0 .0085 .056"><geom name="left_pad" type="box"
+                        size=".008 .004 .008" pos="0 -.005 -.015"/></body>
+                </body>
+                <body name="right" pos="0 0 .0524" quat=".707107 0 0 .707107">
+                    <joint type="slide" axis="0 1 0" range="-.04 0"/>
+                    <body pos="0 -.0085 .056"><geom name="right_pad" type="box"
+                        size=".008 .004 .008" pos="0 .005 -.015"/></body>
+                </body>
+            </body></worldbody></mujoco>''')
+
+        class Legacy:
+            def __getattr__(self, name):
+                return getattr(model, name)
+
+            def body_name2id(self, name):
+                return model.body(name).id
+
+            def geom_name2id(self, name):
+                return model.geom(name).id
+
+            def site_name2id(self, name):
+                return model.site(name).id
+
+        gripper = SimpleNamespace(root_body="hand", important_geoms={
+            "left_fingerpad": ["left_pad"], "right_fingerpad": ["right_pad"]})
+        calibration = panda_tool_from_grasp(Legacy(), gripper, "tool")
+        boxes = gripper_collision_boxes(Legacy(), gripper, "tool", calibration)
+        self.assertEqual(len(boxes), 2)
+        for box, x in zip(boxes, (-.0435, .0435)):
+            center = (np.asarray(box["min"]) + box["max"]) / 2
+            np.testing.assert_allclose(center, [x, 0, .1034], atol=1e-8)
+            planes = np.asarray(box["planes"])
+            self.assertTrue(np.all(planes[:, :3] @ center + planes[:, 3] < 0))
+
     def test_predicted_contact_matches_physical_pads_for_tilted_grasp(self):
         # Robosuite's authored pad chain: .0524 + .056 - .015 = .0934m.
         xml = '''<mujoco>

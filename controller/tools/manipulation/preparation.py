@@ -19,7 +19,7 @@ from .grippers import gripper_tool_link
 
 GLORIA_REGISTRATION = (Path(__file__).resolve().parents[3] /
                        "manipulation_tools/data/grippers/generated/gloria_m/registration.json")
-EXPORT_VERSION = 2
+EXPORT_VERSION = 3
 
 
 def pose(position, rotation):
@@ -82,8 +82,11 @@ def export_robot(robot, directory):
         origin(node, joint.origin)
         if joint.type != 'fixed':
             ET.SubElement(node, 'axis', xyz=' '.join(map(str, joint.axis)))
-            lo, hi = joint.control.position_limits
-            ET.SubElement(node, 'limit', lower=str(lo), upper=str(hi), effort=str(joint.control.max_effort), velocity='4')
+            limits = dict(effort=str(joint.control.max_effort), velocity='4')
+            if joint.type != 'continuous':
+                lo, hi = joint.control.position_limits
+                limits.update(lower=str(lo), upper=str(hi))
+            ET.SubElement(node, 'limit', **limits)
     ET.indent(root, space='    ')
     ET.ElementTree(root).write(directory/'robot.urdf', encoding='unicode')
 
@@ -157,26 +160,26 @@ def _publish(root, key, build, required):
 
 def prepare_robot(*, robot, mount=None, cache_dir="./.cache", workspace=None,
                   initial_joints=None, active_joints=None, joint_map=None,
-                  gripper_registration=None):
-    """Resolve a single supported gripper robot and cache its physical assets.
+                  gripper_registration=None, manipulation=None):
+    """Resolve a metadata-described robot and cache its physical assets.
 
     ``robot`` accepts a compiled MujocoRobot, a benchmark-neutral RobotDescription
-    (URDF plus explicit joint/tool metadata), or a CompositeRobot, RobotSpec,
-    or modular YAML path.
+    (URDF plus explicit joint/tool metadata), a CompositeRobot, RobotSpec,
+    modular YAML, imported embodiment YAML, installed arm ID, or URDF path.
     ``mount`` accepts a resolved world pose, RobotMount(s), or mount YAML path.
     Workspace-relative mounts require ``workspace``. Resolved robots may supply
     authored ``initial_joints``; live observations must not be used as defaults.
     """
     if isinstance(robot, MujocoRobot):
         if any(value is not None for value in (
-                workspace, initial_joints, active_joints, joint_map, gripper_registration)):
+                workspace, initial_joints, active_joints, joint_map, gripper_registration, manipulation)):
             raise ValueError("MujocoRobot contains its own joint and gripper configuration")
         with tempfile.TemporaryDirectory(prefix="mobilize-mujoco-") as temporary:
             description = describe_mujoco_robot(robot, temporary)
             return _prepare_description(description, mount=mount, cache_dir=cache_dir)
     if isinstance(robot, RobotDescription):
         if any(value is not None for value in (
-                workspace, initial_joints, active_joints, joint_map, gripper_registration)):
+                workspace, initial_joints, active_joints, joint_map, gripper_registration, manipulation)):
             raise ValueError("RobotDescription contains its own joint and gripper configuration")
         return _prepare_description(robot, mount=mount, cache_dir=cache_dir)
 
@@ -184,21 +187,59 @@ def prepare_robot(*, robot, mount=None, cache_dir="./.cache", workspace=None,
 
     authored = {}
     if isinstance(robot, (str, Path)):
-        robot = RobotSpec.from_yaml(robot)
+        import yaml
+        source = Path(robot)
+        document = yaml.safe_load(source.read_text()) if source.is_file() and source.suffix in {".yaml", ".yml"} else {}
+        if isinstance(document, dict) and "modules" in document:
+            robot = RobotSpec.from_yaml(source)
+        else:
+            from byorobotsim.sim.core import load_embodiment
+            embodiment = load_embodiment(source)
+            authored.update(embodiment.initial_pose_rad)
+            if manipulation is None:
+                manipulation = (document or {}).get("manipulation", {})
+            robot = embodiment.robot
     if isinstance(robot, RobotSpec):
         authored.update(robot.initial_pose_rad)
         robot = CompositeRobot.from_spec(robot)
     if not isinstance(robot, CompositeRobot):
-        raise TypeError("robot must be a CompositeRobot, RobotSpec, or modular robot YAML path")
-    if len(robot.gripper_controls) != 1:
-        raise ValueError("Automatic preparation requires one gripper")
-    gripper, control = next(iter(robot.gripper_controls.items()))
+        raise TypeError("robot must be a CompositeRobot, RobotSpec, or embodiment path/ID")
+    options = dict(manipulation or {})
+    allowed = {"gripper", "gripper_id", "tool_link", "tool_from_grasp", "grasp_contact_center",
+               "grasp_max_width", "grasp_collision_boxes"}
+    if options.keys() - allowed:
+        raise ValueError(f"Unknown manipulation metadata: {sorted(options.keys() - allowed)}")
+    gripper = options.get("gripper")
+    if gripper is None and len(robot.gripper_controls) == 1:
+        gripper = next(iter(robot.gripper_controls))
+    if gripper is None and len(robot.gripper_controls) > 1:
+        raise ValueError("Select a gripper in manipulation metadata for Cartesian planning")
+    if gripper is not None and gripper not in robot.gripper_controls:
+        raise ValueError(f"Unknown gripper control: {gripper}")
     module = robot.voxel.modules.get(gripper) if robot.voxel is not None else None
     profile = getattr(module, "profile", None)
-    if profile not in ("gloria_m", "piper_hand"):
-        raise ValueError("Automatic preparation supports gloria_m and piper_hand")
+    gripper_id = options.get("gripper_id", profile or "unconfigured")
+    default_tool_link = gripper_tool_link(robot, gripper) if gripper is not None else None
+    tool_link = options.get("tool_link")
+    if tool_link is None:
+        if gripper is not None:
+            tool_link = default_tool_link
+        elif "tool" in robot.frames:
+            tool_link = robot.frames["tool"].parent_link_id
+        else:
+            raise ValueError("Provide manipulation.tool_link for a robot without a gripper/tool frame")
+    if tool_link not in {link.id for link in robot.links}:
+        raise ValueError(f"Unknown tool link: {tool_link}")
+    if (default_tool_link and tool_link != default_tool_link
+            and "tool_from_grasp" not in options and gripper_registration is None):
+        raise ValueError("Changing the tool link requires explicit tool_from_grasp calibration")
+    if profile and gripper_id != profile and "tool_from_grasp" not in options and gripper_registration is None:
+        raise ValueError("Changing the gripper asset requires explicit tool_from_grasp calibration")
     positions = dict(robot.joint_pose_zero().positions_rad)
-    positions.update(control.open_targets)
+    gripper_joints = set()
+    for control in robot.gripper_controls.values():
+        gripper_joints.update(control.open_targets)
+        positions.update(control.open_targets)
     positions.update(authored)
     if isinstance(mount, (str, Path)):
         if workspace is None:
@@ -230,36 +271,45 @@ def prepare_robot(*, robot, mount=None, cache_dir="./.cache", workspace=None,
         placement = validate_pose({"position": position, "quaternion_wxyz": quaternion})
     movable = [joint.id for joint in robot.joints if joint.type != "fixed"]
     active = list(active_joints) if active_joints is not None else [
-        name for name in movable if name not in control.open_targets]
+        name for name in movable if name not in gripper_joints]
+    if set(active) & gripper_joints or not set(active) <= set(movable):
+        raise ValueError("Active arm joints must exist and exclude physical gripper joints")
     mapping = dict(joint_map) if joint_map is not None else {name: name for name in active}
     if set(mapping) != set(active) or len(set(mapping.values())) != len(mapping):
         raise ValueError("joint_map must uniquely map exactly the active joints")
-    if profile == "gloria_m":
-        registration_path = Path(gripper_registration) if gripper_registration is not None else GLORIA_REGISTRATION
-        if not registration_path.is_file():
-            raise FileNotFoundError(f"Prepare Gloria assets first (docs/manipulation_tools.md): {registration_path}")
+    tool_from_grasp = pose([0, 0, 0], np.eye(3))
+    contact_center = max_width = None
+    # Legacy calibrated registrations and canonical module datasets are data
+    # adapters, not eligibility checks. Imported hands provide explicit metadata.
+    registration_path = Path(gripper_registration) if gripper_registration is not None else (
+        GLORIA_REGISTRATION if profile == gripper_id == "gloria_m" and "tool_from_grasp" not in options else None)
+    if registration_path is not None:
         gripper_data = json.loads(registration_path.read_text())
-        if gripper_data.get("id") != profile:
-            raise ValueError("Gripper registration must match the robot profile")
+        if gripper_data.get("id") != gripper_id:
+            raise ValueError("Gripper registration must match gripper_id")
         transform = np.asarray(gripper_data["frames"]["T_tool_grasp"])
         tool_from_grasp = pose(transform[:3, 3], transform[:3, :3])
         patches = np.asarray(gripper_data["geometry"]["contact_patches"]["open"])
         contact_center = patches.mean(axis=(0, 1)).tolist()
         max_width = float(abs(patches[0, :, 0].mean() - patches[1, :, 0].mean()))
-    else:
-        if gripper_registration is not None:
-            raise ValueError("Piper uses its installed canonical config, not a Gloria registration")
+    elif profile == gripper_id and robot.module_links.get((gripper, "world")) == tool_link:
         from byorobotsim.embodiment_data import embodiment_root
-        gripper_data = json.loads((embodiment_root() / "grippers" / profile / "config.json").read_text())
-        # Both the dataset URDF and learned grasps use the canonical world
-        # root: +Z approaches the object and X spans the opposing fingers.
-        # The sweep volume describes the usable inner gap, not the outer bbox.
-        tool_from_grasp = pose([0, 0, 0], np.eye(3))
-        contact_center = gripper_data["sweep_volume"]["offset"]
-        max_width = float(gripper_data["sweep_volume"]["extents"][0])
+        config_path = embodiment_root() / "grippers" / profile / "config.json"
+        if config_path.is_file():
+            gripper_data = json.loads(config_path.read_text())
+            # Width/contact heuristics apply only to calibrated parallel jaws.
+            if gripper_data.get("type") == "parallel_2f":
+                contact_center = gripper_data["sweep_volume"]["offset"]
+                max_width = float(gripper_data["sweep_volume"]["extents"][0])
+    if "tool_from_grasp" in options:
+        tool_from_grasp = validate_pose(options["tool_from_grasp"])
+    elif profile is None and "gripper_id" in options and registration_path is None:
+        raise ValueError("Imported grasp assets require explicit manipulation.tool_from_grasp calibration")
+    contact_center = options.get("grasp_contact_center", contact_center)
+    max_width = options.get("grasp_max_width", max_width)
     spec = {
         "asset_root": ".", "urdf": "robot.urdf", "base_link": robot.root_link,
-        "tool_link": gripper_tool_link(robot, gripper), "gripper_id": profile,
+        "tool_link": tool_link, "gripper_id": gripper_id,
         "active_joints": active, "default_joints": {name: positions[name] for name in active},
         "locked_joints": {name: positions[name] for name in movable if name not in active},
         "tool_from_grasp": tool_from_grasp,
@@ -273,9 +323,16 @@ def prepare_robot(*, robot, mount=None, cache_dir="./.cache", workspace=None,
             if not low <= positions[joint.id] <= high:
                 raise ValueError(f"Initial position outside limits: {joint.id}")
     metadata = {
-        "gripper_id": profile, "joint_map": mapping, "tool_from_grasp": tool_from_grasp,
+        "gripper_id": gripper_id, "joint_map": mapping, "tool_from_grasp": tool_from_grasp,
         "grasp_contact_center": contact_center, "grasp_max_width": max_width,
+        "grasp_enabled": bool(gripper is not None and (
+            registration_path is not None or "tool_from_grasp" in options
+            or (profile and robot.module_links.get((gripper, "world")) == tool_link))),
     }
+    if "grasp_collision_boxes" in options:
+        metadata["grasp_collision_boxes"] = options["grasp_collision_boxes"]
+    from .config import ManipulationConfig
+    ManipulationConfig(**metadata, kinematics_id="validation", world_from_base=placement)
     digest = hashlib.sha256(_json({
         "version": EXPORT_VERSION, "name": robot.name,
         "links": [asdict(link) for link in robot.links],

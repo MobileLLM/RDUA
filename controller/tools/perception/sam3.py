@@ -44,8 +44,8 @@ def sam3(tools, args, obs):
     texts = [text.strip() for text in args.get("texts", [args.get("text", "")])]
     if not texts or any(not text for text in texts):
         raise ToolError("SAM3 prompts must not be blank")
-    if 2 * max_objects * len(texts) > tools.artifacts.max_entries:
-        raise ToolError("ArtifactStore needs at least 2 * max_objects * prompt_count entries for SAM3 masks and points")
+    if 3 * max_objects * len(texts) > tools.artifacts.max_entries:
+        raise ToolError("ArtifactStore needs at least 3 * max_objects * prompt_count entries for SAM3 masks and points")
     if camera not in obs.get("camera_rgb", {}):
         raise ToolError(f"Missing RGB image for camera {camera}")
     pixels = np.asarray(obs["camera_rgb"][camera])
@@ -132,6 +132,12 @@ def segmentation_result(tools, args, obs, pixels, data, result):
                     points, frame_id=camera, world_from_object=world_from_camera,
                     observation_step=obs.get("observation_step"),
                 )
+                scene_points, scene_frame = masked_points(depth, ~mask, calibration,
+                    min_points=0, erode=False)
+                summary["scene_points_ref"] = tools.artifacts.store_points(
+                    scene_points, frame_id=camera, world_from_object=scene_frame,
+                    observation_step=obs.get("observation_step"), min_points=0)
+                summary["scene_point_count"] = len(scene_points)
                 summary["point_count"] = len(points)
                 world_points = points @ rotation(world_from_camera["quaternion_wxyz"]).T + world_from_camera["position"]
                 clouds.append({"label": f"{args['text']} #{index}", "points": world_points})

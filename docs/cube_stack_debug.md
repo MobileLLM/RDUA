@@ -1,8 +1,146 @@
 # Cube-stack planning investigation
 
-## October 12 planner simplification
+## Latest model-driven result
 
-Robot self-collision rejection is now disabled in standalone/batched IK and
+The standard evaluation runner with the standard planner/actor prompts,
+`gpt-6.1-sol` and high reasoning effort completed seed 0 in **235 control steps**,
+with `success: true` and return `1.0` (414 seconds including model calls and CUDA
+initialization). It used fresh GraspGenX predictions, centered the observed pinch,
+selected a -90-degree placement turn with a checked descent, recovered from two
+infeasible Cartesian carry requests with a joint-space carry, and adjusted the
+final descent from refreshed perception before releasing and retreating. There
+were no model validation/runner errors or recording errors. No grasp replay,
+physics changes, task-threshold changes or disabled collision checks were used.
+Independent action replay reproduced success with zero robot self-contacts sampled
+at control steps (`standard_success_contact_audit.json` in the investigation
+cache root). All 133 targeted controller, integration, native and HTTP tests pass.
+
+Report and video:
+`.cache/cube_stack_planning_fix/final_eval_6/byorobotsim/robosuite/cube_stack/20261018T172234.191813Z-6ee38f75-261e-41b9-843f-5d5f64a2fd4e/`.
+
+```sh
+PYTHONPATH=. .venv/bin/python -m evaluation \
+    --eval-config evaluation/configs/cube_stack.yaml \
+    --model gpt-6.1-sol --reasoning-effort high --no-viewer \
+    --manipulation-url http://127.0.0.1:18766 \
+    --max-consecutive-motion-failures 3 \
+    --log-dir .cache/cube_stack_planning_fix/final_eval_6
+```
+
+The isolated service on port 18766 was restarted with the final backend. The
+existing default service on 18765 was left running; restart it before using it
+to load the updated solver/planner settings.
+
+## October 18 connected grasp planning and fast iteration
+
+The latest failures mixed unreachable raw grasp endpoints with reachable poses
+whose IK branch could not complete the next Cartesian motion. Endpoint checks
+alone did not establish an executable pickup. A separate physical failure was a
+shallow pinch: the arm completed its motion, but the cube stayed on the table or
+slipped during transport.
+
+The native planner now seeds IK from both measured and nominal joints, wraps
+equivalent revolute solutions near the measured state, and deduplicates converged
+branches before testing continuations. It tries collision-checked direct paths,
+bounded nearby joint-space detours, and a nominal-posture detour before the native
+optimizer fallback. Cartesian paths refine failed intervals without switching to
+unconstrained joint motion. Batches try direct paths for every candidate before
+entering optimizer fallback only when no direct candidate succeeded, preserving
+model order in the returned results. Failure rows describe the bounded search;
+they do not prove a target is globally infeasible. Single searches have a
+15-second budget and batches
+share 30 seconds, bounded further by the request deadline; CUDA compilation and
+an individual native optimizer invocation can exceed that soft budget.
+
+`move_to.continuation` checks a sequence of Cartesian segments from a candidate
+endpoint on the same IK branch. Each entry is relative to the original grasp;
+`{}` denotes raw contact even if the initial target has an offset. Translated
+contacts therefore need their offset in every continuation entry. Only the
+initial motion is executed. Batch endpoint IK checks reject unreachable final
+continuations before running path searches. Actor guidance now screens all
+intended contact targets, checks approach/lift connectivity, and compares calibrated
+pad centers with observed bounds before committing to a pinch. Per-candidate
+centering offsets are calculated explicitly with Python and screened for all
+predictions; raw endpoint rejection cannot reject a translated target. Learned grasp
+poses and model order remain unchanged.
+
+Fixed pickup orientation was a further reachability restriction at the support.
+Height sweeps rejected most destination targets; rotating the held object and
+grasp together by -60 or -90 degrees made several of those same candidates
+reachable. `move_to.placement_yaw` now expresses this turn about the observed
+source bounds center around world +Z. It requires a support reference, preserves
+upright object orientation, and is explicit/opt-in. World offsets apply after
+the turn; source pinch-centering offsets must be rotated for placement. Actor
+guidance screens this option only when the task permits yaw changes.
+
+A later fresh model-driven pregrasp stalled against the elbow: independent
+replay found wrist-roll/elbow mesh contacts up to 1.32 mm deep. A padding sweep
+on the recorded action targets retained all 461 targets from the contact-free
+successful run at 1, 2 and 5 mm per link. At 5 mm it rejected the stalled route
+from its first observed contact; 10 mm also rejected 44 targets from the working
+route. The adapter now applies at least **5 mm native self-collision padding per
+link** to both IK and planning, including existing robot registrations. Larger
+authored margins are preserved. Scene sphere padding is unchanged. Solver/planner
+caches require a service restart to load the margin. Responses expose it under
+`collision_geometry.self_collision_margin_per_link_m`; it reduces this observed
+coverage gap without claiming exact mesh coverage.
+
+Use `--max-consecutive-motion-failures 3` with the evaluation runner for fast
+debugging. Three failed `move_to` calls without a successful motion query stop
+the controller before another model request and preserve the normal report and
+history. Perception, grasp resampling and replanning do not reset the count. The
+limit is opt-in and does not consume simulation steps for failed planning calls.
+
+A deterministic physical diagnostic completed seed 0 in **517 control steps**
+with `success: true` and return `1.0`:
+`.cache/cube_stack_planning_fix/diagnostic_deeper/report.json`. That diagnostic
+reused one recorded, unmodified learned grasp and applied observation-derived
+pinch translations; it is not a fresh model-driven evaluation. An independent
+contact audit sampled 11 robot-contact control steps with worst penetration
+0.155 mm. Native self-collision checks, task criteria and simulator physics stayed
+enabled/unchanged; collision spheres remain approximate mesh coverage.
+
+The subsequent diagnostic used **fresh GraspGenX predictions** with actual
+perception, native planning and physical execution, and completed seed 0 in
+**461 control steps**, `success: true`, return `1.0` (76.7 seconds including
+candidate screening). It selected a centered pinch after checking approach/lift
+and a -90-degree placement turn before moving. The report and video are in
+`.cache/cube_stack_planning_fix/diagnostic_fresh_4/`. This policy-driven diagnostic
+did not patch/replay the grasp service or alter physics/success thresholds.
+Independent action replay reproduced success with zero robot self-contacts
+sampled at control steps; evidence is in `fresh_success_contact_audit.json` in
+the same investigation cache root. This does not establish exact sphere coverage.
+
+With the final 5 mm per-link self-collision margin enabled, another fresh-grasp
+diagnostic completed seed 0 in **536 control steps**, `success: true`, return
+`1.0` (51.9 seconds including screening). It also checked a release continuation
+from the destination transport pose, and repeated that check during execution
+to select a branch that could descend. Report/video:
+`.cache/cube_stack_planning_fix/diagnostic_margin_2/`. Independent action replay
+again reproduced success with zero robot self-contacts sampled at control steps:
+`margin_success_contact_audit.json` in the investigation cache root.
+
+Verification of this implementation passed 93 controller/manipulation/grasp
+tests, 22 native motion tests, 16 HTTP tests and two early-stop integration tests.
+The wider evaluation-runner suite still has two unrelated tests referring to the
+obsolete workstation task `put_stapler_to_middle_drawer`.
+
+## October 18 native self-collision restoration
+
+Self-collision checking is enabled again directly in cuRobo's IK and motion
+planner. The adapter no longer zeroes the native metrics/graph self-collision
+constraints. Direct joint paths, Cartesian continuations, optimizer fallback
+paths and returned retimed targets retain native feasibility checks. Responses
+report `self_collision_check: enabled`; scene-free queries still check the robot
+against itself. Restart running services to recreate cached solvers/planners.
+
+This addresses the October 18 recorded wrist-roll/upper-arm collision. The
+historical October 12 behavior below is superseded. Collision geometry remains
+an approximation; enabling checks does not establish exact mesh coverage.
+
+## October 12 planner simplification (historical)
+
+Robot self-collision rejection was disabled in standalone/batched IK and
 trajectory planning. The independent backend and controller mesh checks have
 been removed from the planning/execution paths. Simulator contacts are unchanged;
 planned paths can therefore still encounter physical self-contact.

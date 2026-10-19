@@ -94,7 +94,7 @@ class CubeStackSetupTests(unittest.TestCase):
 
         self.assertEqual(result["steps"], 2)
         self.assertEqual({tool["name"] for tool in controllers[0].tools.descriptions()}, {
-            "perceive", "grasp", "ik", "trajectory", "inspect_joints", "command_joints",
+            "python", "perceive", "grasp", "move_to", "inspect_joints", "command_joints",
         })
         client.wait_ready.assert_called_once_with("test-robot")
         client.scene.assert_called_once()

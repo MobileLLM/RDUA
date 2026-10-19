@@ -97,25 +97,12 @@ def sensor_observation(env, obs, *, update_base=True):
             "near_m": frame.near_m, "far_m": frame.far_m,
         }
     result = {**obs, "camera_calibration": calibrations}
-    if update_base:
-        base = env.runtime.robot_link_pose(env.robot.root_link)
-        result["manipulation_obs"] = {"world_from_base": {
-            "position": list(base.position), "quaternion_wxyz": list(base.quaternion),
-        }}
-    if len(env.robot.gripper_controls) == 1:
-        gripper = next(iter(env.robot.gripper_controls))
-        tool_link = gripper_tool_link(env.robot, gripper)
-        if tool_link:
-            # Robot proprioception only: no object poses or task metrics.
-            tool = env.runtime.robot_link_pose(tool_link)
-            result.setdefault("manipulation_obs", {})["world_tool_pose"] = {
-                "position": list(tool.position), "quaternion_wxyz": list(tool.quaternion),
-            }
+    result["manipulation_obs"] = robot_proprioception(env, update_base=update_base)
     return result
 
 
 
-def camera_observation(env, obs, *, camera_ids, calibrated=False, update_base=False):
+def camera_observation(env, obs, *, camera_ids, calibrated=False, update_base=False, tool_link=None):
     """Capture selected task cameras without changing the task's sensor layout."""
     result = {**obs, "camera_rgb": {}, "camera_depth": {}}
     calibrations = {}
@@ -134,17 +121,40 @@ def camera_observation(env, obs, *, camera_ids, calibrated=False, update_base=Fa
             }
     if calibrated:
         result["camera_calibration"] = calibrations
-        if update_base:
-            base = env.runtime.robot_link_pose(env.robot.root_link)
-            result["manipulation_obs"] = {"world_from_base": {
-                "position": list(base.position), "quaternion_wxyz": list(base.quaternion),
-            }}
-        if len(env.robot.gripper_controls) == 1:
-            gripper = next(iter(env.robot.gripper_controls))
-            tool_link = gripper_tool_link(env.robot, gripper)
-            if tool_link:
-                tool = env.runtime.robot_link_pose(tool_link)
-                result.setdefault("manipulation_obs", {})["world_tool_pose"] = {
-                    "position": list(tool.position), "quaternion_wxyz": list(tool.quaternion),
-                }
+        result["manipulation_obs"] = robot_proprioception(env, update_base=update_base, tool_link=tool_link)
+    return result
+
+
+def robot_proprioception(env, *, update_base=True, tool_link=None):
+    """Read physical tool links and all gripper joints without task/object state."""
+    result = {}
+    if not env.robot.gripper_controls and tool_link is None:
+        frame = env.robot.frames.get("tool")
+        tool_link = frame.parent_link_id if frame is not None else None
+    if update_base:
+        base = env.runtime.robot_link_pose(env.robot.root_link)
+        result["world_from_base"] = {
+            "position": list(base.position), "quaternion_wxyz": list(base.quaternion),
+        }
+    joints = {joint.id: joint for joint in env.robot.joints}
+    states, tools = {}, {}
+    for name, control in env.robot.gripper_controls.items():
+        measured = {joint: env.runtime.get_joint_state(joint) for joint in control.open_targets}
+        states[name] = {
+            "joint_positions": {joint: float(state.position) for joint, state in measured.items()},
+            "joint_velocities": {joint: float(state.velocity) for joint, state in measured.items()},
+            "joint_ranges": {joint: list(joints[joint].control.position_limits)
+                             for joint in measured if joints[joint].control.position_limits is not None},
+            "joint_types": {joint: joints[joint].type for joint in measured},
+            "open_targets": dict(control.open_targets), "closed_targets": dict(control.closed_targets),
+        }
+        link = tool_link if len(env.robot.gripper_controls) == 1 and tool_link else gripper_tool_link(env.robot, name)
+        tool = env.runtime.robot_link_pose(link)
+        tools[name] = {"position": list(tool.position), "quaternion_wxyz": list(tool.quaternion)}
+    result.update(gripper_state=states, world_tool_poses=tools)
+    if len(tools) == 1:
+        result["world_tool_pose"] = next(iter(tools.values()))
+    elif tool_link:
+        tool = env.runtime.robot_link_pose(tool_link)
+        result["world_tool_pose"] = {"position": list(tool.position), "quaternion_wxyz": list(tool.quaternion)}
     return result

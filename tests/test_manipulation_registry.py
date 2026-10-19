@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import Mock
 
 from manipulation_tools.client import Client, ManipulationError, Result
-from manipulation_tools.contracts import Grasps, IK, Sam3Request, Sam3BatchRequest, Trajectory, TrajectoryBatch
+from manipulation_tools.contracts import Grasps, Sam3Request, Sam3BatchRequest, Trajectory, TrajectoryBatch
 import numpy as np
 from PIL import Image
 
@@ -61,6 +61,47 @@ def trajectory_response(targets=(0.1, 0.2), truncated=False, **overrides):
 
 
 class ManipulationRegistryTests(unittest.TestCase):
+    def test_motion_budget_rejects_long_plan_before_moving(self):
+        tools = ManipulationTools(self.config, client=self.client)
+        self.respond("/v1/trajectory", trajectory_response())
+        execution = tools.registry.start("move_to", {"final_pose": IDENTITY, "max_steps": 1}, context())
+        with self.assertRaisesRegex(ToolError, "exceeding the remaining motion cap"):
+            execution.advance(obs())
+        self.assertEqual(execution.action_steps, 0)
+
+    def test_motion_budget_includes_settling_without_false_success(self):
+        tools = ManipulationTools(self.config, client=self.client)
+        self.respond("/v1/trajectory", trajectory_response((.1,)))
+        execution = tools.registry.start("move_to", {"final_pose": IDENTITY, "max_steps": 2}, context())
+        self.assertIsNotNone(execution.advance(obs()).joint_targets)
+        self.assertIsNotNone(execution.advance(obs(.05)).joint_targets)
+        result = execution.advance(obs(.05)).result
+        self.assertEqual(result.status, "error")
+        self.assertTrue(result.output["motion_budget_exhausted"])
+        self.assertFalse(result.output["endpoint_reached"])
+        self.assertEqual(result.output["action_steps"], 2)
+
+    def test_explicit_clearance_tolerance_does_not_weaken_contact_default(self):
+        tools = ManipulationTools(replace(self.config, tool_position_tolerance=.003), client=self.client)
+        for extra, successful in [({"position_tolerance": .008}, True), ({}, False)]:
+            self.respond("/v1/trajectory", trajectory_response((.1,)))
+            execution = tools.registry.start("move_to", {"final_pose": IDENTITY, **extra}, context())
+            initial = obs()
+            initial["manipulation_obs"] = {"world_tool_pose": IDENTITY}
+            execution.advance(initial)
+            measured = obs(.1)
+            measured["manipulation_obs"] = {"world_tool_pose": translated(.006, 0, 0)}
+            tick = execution.advance(measured)
+            self.assertEqual(tick.result is not None, successful)
+
+    def test_explicit_pose_tolerance_requires_measured_pose(self):
+        tools = ManipulationTools(self.config, client=self.client)
+        execution = tools.registry.start("move_to", {
+            "final_pose": IDENTITY, "position_tolerance": .008,
+        }, context())
+        with self.assertRaisesRegex(ToolError, "require measured"):
+            execution.advance(obs())
+
     def test_depth_projection_excludes_background_at_mask_boundary(self):
         mask = np.zeros((12, 12), dtype=bool)
         mask[2:10, 2:10] = True
@@ -79,7 +120,7 @@ class ManipulationRegistryTests(unittest.TestCase):
     def test_stalled_endpoint_returns_early_without_weakening_tolerances(self):
         tools = ManipulationTools(replace(self.config, max_settle_steps=120), client=self.client)
         self.respond("/v1/trajectory", trajectory_response((0.1,), False))
-        execution = tools.registry.start("trajectory", {"final_pose": IDENTITY}, context())
+        execution = tools.registry.start("move_to", {"final_pose": IDENTITY}, context())
         execution.advance(obs())
         for _ in range(10):
             tick = execution.advance(obs(.05))
@@ -91,7 +132,7 @@ class ManipulationRegistryTests(unittest.TestCase):
     def test_relative_trajectory_uses_fresh_pose_once_across_chunks(self):
         self.respond("/v1/trajectory", trajectory_response((0.1,), True),
                      trajectory_response((0.2,), False))
-        execution = self.execution("trajectory", {
+        execution = self.execution("move_to", {
             "from_current": True, "offset_world": [0, -0.3, 0.08], "cartesian": True,
         })
         first = obs() | {"manipulation_obs": {"world_tool_pose": translated(1, 2, 3)}}
@@ -106,12 +147,12 @@ class ManipulationRegistryTests(unittest.TestCase):
 
     def test_relative_trajectory_requires_measurement_and_unambiguous_target(self):
         with self.assertRaises(ToolError):
-            self.execution("trajectory", {"from_current": True, "offset_world": [0, 0, .1]}).advance(obs())
+            self.execution("move_to", {"from_current": True, "offset_world": [0, 0, .1]}).advance(obs())
         for args in ({"from_current": True},
                      {"from_current": True, "offset_world": [0, 0, .1], "final_pose": IDENTITY},
                      {"from_current": False, "offset_world": [0, 0, .1]}):
             with self.subTest(args=args), self.assertRaises(AgentResponseError):
-                self.execution("trajectory", args)
+                self.execution("move_to", args)
         self.client.request.assert_not_called()
 
     def setUp(self):
@@ -132,7 +173,7 @@ class ManipulationRegistryTests(unittest.TestCase):
 
     def request(self, method, path, body=None):
         self.assertEqual(method, "POST")
-        contracts = {"/v1/sam3": Sam3Request, "/v1/sam3/batch": Sam3BatchRequest, "/v1/grasps": Grasps, "/v1/ik": IK, "/v1/trajectory": Trajectory, "/v1/trajectory/batch": TrajectoryBatch}
+        contracts = {"/v1/sam3": Sam3Request, "/v1/sam3/batch": Sam3BatchRequest, "/v1/grasps": Grasps, "/v1/trajectory": Trajectory, "/v1/trajectory/batch": TrajectoryBatch}
         contracts[path].model_validate(body)
         self.requests.append((path, deepcopy(body)))
         response = self.responses[path].popleft()
@@ -164,12 +205,12 @@ class ManipulationRegistryTests(unittest.TestCase):
 
     def test_registry_exposes_only_perceive_for_perception_and_rejects_unsafe_state_overrides(self):
         registry = create_manipulation_registry(self.config, client=self.client)
-        self.assertEqual({item["name"] for item in registry.descriptions()}, {"grasp", "trajectory", "ik", "perceive"})
-        for removed in ("sam3", "multiview", "fuse_detections"):
+        self.assertEqual({item["name"] for item in registry.descriptions()}, {"grasp", "move_to", "perceive", "python"})
+        for removed in ("sam3", "multiview", "fuse_detections", "ik", "trajectory"):
             with self.subTest(removed=removed), self.assertRaisesRegex(AgentResponseError, "Unknown tool"):
                 registry.start(removed, {}, context())
         for name, args in [
-            ("ik", {"targets": [IDENTITY], "current_joints": {"shoulder": 99}}),
+            ("move_to", {"final_pose": IDENTITY, "current_joints": {"shoulder": 99}}),
             ("trajectory", {"final_pose": IDENTITY, "kinematics_id": "other"}),
             ("sam3", {"camera": "front", "text": "cup", "image": "invented"}),
             ("grasp", {"points": [[0, 0, 0]] * 32}),
@@ -186,7 +227,6 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.respond("/v1/grasps", {"frame_id": "world", "grasps": [
             {"pose": translated(0, 0, 1), "confidence": 0.9},
         ]})
-        self.respond("/v1/ik", {"solutions": [{"index": 0, "success": True, "joints": {"shoulder": 0.1}}]})
         self.respond("/v1/trajectory/batch", {"trajectories": [trajectory_response(index=0)]})
         agents = ToolCheckAgents("front")
         controller = VLMController(context(), planner=agents, actor=agents, tools=self.tools.registry,
@@ -194,7 +234,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         controller.control(obs())
         self.assertTrue(controller.done)
         self.assertEqual(controller.state.steps, 0)
-        self.assertEqual([path for path, body in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/ik", "/v1/trajectory/batch"])
+        self.assertEqual([path for path, body in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/trajectory/batch"])
         self.assertFalse(controller.state.tool_history[-1]["output"]["trajectories"][0]["executed"])
         self.assertEqual(len(controller._tool_images), 2)
 
@@ -300,15 +340,25 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.respond("/v1/grasps", {"frame_id": "camera", "grasps": [
             {"pose": translated(0.01, 0.02, 0.13), "confidence": 0.9},
         ]})
-        grasp = self.execution("grasp", {"points_ref": source}).advance(obs()).result.output
+        grasp = self.execution("grasp", {"points_ref": source, "scene_points_ref": support}).advance(obs()).result.output
         args = {"grasp_ref": grasp["grasp_ref"], "grasp_index": 0}
-        approach = self.execution("trajectory", {**args, "pregrasp_distance": 0.08})
+        approach = self.execution("move_to", {**args, "pregrasp_distance": 0.08})
         np.testing.assert_allclose(approach.final_pose["position"], [1.01, 2.02, 2.95])
-        transport = self.execution("trajectory", {
+        transport = self.execution("move_to", {
             **args, "support_points_ref": support, "offset_world": [0, 0, 0.12],
         })
         np.testing.assert_allclose(transport.final_pose["position"], [1.21, 2.32, 3.203])
         self.assertEqual(transport.final_pose["quaternion_wxyz"], [1, 0, 0, 0])
+        turned = self.execution("move_to", {
+            **args, "support_points_ref": support, "placement_yaw": np.pi / 2,
+            "offset_world": [.1, 0, .12],
+        })
+        # Rotate about the source object center, then translate to the support.
+        # Explicit world offsets remain in world axes after the turn.
+        np.testing.assert_allclose(turned.final_pose["position"], [1.28, 2.31, 3.203])
+        np.testing.assert_allclose(turned.final_pose["quaternion_wxyz"], [2**-.5, 0, 0, 2**-.5])
+        with self.assertRaises(AgentResponseError):
+            self.execution("move_to", {**args, "placement_yaw": np.pi / 2})
         # Offsets must not mutate the stored grasp used by later descent/lift calls.
         np.testing.assert_allclose(self.tools.grasp_targets(grasp["grasp_ref"])[0]["position"],
                                    [1.01, 2.02, 3.03])
@@ -337,26 +387,27 @@ class ManipulationRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ToolError, "32"):
             masked_points(depth, np.ones((8, 8), dtype=bool), self.config.camera_calibrations["front"])
 
-    def test_sam_to_grasp_to_ik_uses_refs_frames_and_measured_joints(self):
+    def test_sam_to_grasp_to_move_to_uses_refs_frames_and_measured_joints(self):
         self.respond("/v1/sam3", self.sam_response())
         self.respond("/v1/grasps", {"frame_id": "front", "grasps": [
             {"pose": translated(0, 0, 1), "confidence": 0.9, "collision_status": "unchecked"},
         ]})
-        self.respond("/v1/ik", {"solutions": [{"index": 0, "success": True, "joints": {"shoulder": 0.4}}]})
+        self.respond("/v1/trajectory/batch", {"trajectories": [trajectory_response(index=0)]})
         segmentation = self.execution("sam3", {"camera": "front", "text": "cup"}).advance(obs()).result
         points_ref = segmentation.output["objects"][0]["points_ref"]
-        grasp = self.execution("grasp", {"points_ref": points_ref, "top_k": 1}).advance(obs()).result
+        grasp = self.execution("grasp", {"points_ref": points_ref,
+            "scene_points_ref": segmentation.output["objects"][0]["scene_points_ref"], "top_k": 1}).advance(obs()).result
         self.assertEqual(grasp.images[0].pixels.shape, (390, 960, 3))
         self.assertIn("front / XY, XZ, YZ", grasp.images[0].caption)
         self.assertEqual(self.requests[1][1]["frame_id"], "front")
         self.assertEqual(self.requests[1][1]["gripper_id"], "gloria_m")
         target = grasp.output["grasps"][0]["world_tool_pose"]
         np.testing.assert_allclose(target["position"], [0, 0, 2.9])
-        result = self.execution("ik", {"grasp_ref": grasp.output["grasp_ref"], "indices": [0]}).advance(obs(0.3)).result
+        result = self.execution("move_to", {"grasp_ref": grasp.output["grasp_ref"], "indices": [0], "execute": False}).advance(obs(0.3)).result
         self.assertEqual(result.status, "success")
         request = self.requests[2][1]
         self.assertEqual(request["current_joints"], {"shoulder": 0.3})
-        self.assertEqual(request["targets"], [target])
+        self.assertEqual(request["final_poses"], [target])
         self.assertEqual(request["world_from_base"], self.config.world_from_base)
         self.assertEqual(request["session_id"], "session")
 
@@ -367,25 +418,26 @@ class ManipulationRegistryTests(unittest.TestCase):
         np.testing.assert_allclose(compose(quarter_turn, inverse(quarter_turn))["position"], [0, 0, 0], atol=1e-14)
 
     def test_raw_point_cloud_requires_frame_and_applies_transform(self):
+        scene = self.tools.artifacts.store_points([[2, 0, 0]] * 32,
+            frame_id="world", world_from_object=IDENTITY)
         self.respond("/v1/grasps", {"frame_id": "object", "grasps": [{"pose": IDENTITY, "confidence": 1.0}]})
         result = self.execution("grasp", {
-            "points": [[0, 0, 0]] * 32, "frame_id": "object", "world_from_object": translated(1, 0, 0),
+            "scene_points_ref": scene, "points": [[0, 0, 0]] * 32, "frame_id": "object", "world_from_object": translated(1, 0, 0),
         }).advance(obs()).result
         np.testing.assert_allclose(result.output["grasps"][0]["world_tool_pose"]["position"], [1, 0, -0.1])
 
-    def test_no_grasp_or_ik_solution_is_an_error_result(self):
+    def test_no_grasp_is_an_error_result(self):
+        scene = self.tools.artifacts.store_points([[2, 0, 0]] * 32,
+            frame_id="world", world_from_object=IDENTITY)
         self.respond("/v1/grasps", {"frame_id": "object", "grasps": []})
         result = self.execution("grasp", {
-            "points": [[0, 0, 0]] * 32, "frame_id": "object", "world_from_object": IDENTITY,
+            "scene_points_ref": scene, "points": [[0, 0, 0]] * 32, "frame_id": "object", "world_from_object": IDENTITY,
         }).advance(obs()).result
-        self.assertEqual(result.status, "error")
-        self.respond("/v1/ik", {"solutions": [{"index": 0, "success": False, "joints": None}]})
-        result = self.execution("ik", {"targets": [IDENTITY]}).advance(obs()).result
         self.assertEqual(result.status, "error")
 
     def test_trajectory_plans_from_first_observation_and_replans_truncated_chunks(self):
         self.respond("/v1/trajectory", trajectory_response(truncated=True), trajectory_response((0.3,), False))
-        execution = self.execution("trajectory", {"final_pose": IDENTITY})
+        execution = self.execution("move_to", {"final_pose": IDENTITY})
         self.client.request.assert_not_called()
         self.assertEqual(execution.advance(obs()).joint_targets, {"arm/shoulder": 0.1})
         self.assertEqual(execution.advance(obs(0.09)).joint_targets, {"arm/shoulder": 0.2})
@@ -402,7 +454,7 @@ class ManipulationRegistryTests(unittest.TestCase):
     def test_trajectory_plan_only_and_grasp_target_selection(self):
         reference = self.tools.artifacts.put("grasps", {"grasps": [{"world_tool_pose": translated(0, 0, 1)}]})
         self.respond("/v1/trajectory", trajectory_response())
-        result = self.execution("trajectory", {
+        result = self.execution("move_to", {
             "grasp_ref": reference, "grasp_index": 0, "execute": False,
         }).advance(obs()).result
         self.assertFalse(result.output["executed"])
@@ -418,7 +470,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.respond("/v1/trajectory/batch", {"trajectories": [
             trajectory_response(index=0), trajectory_response((), index=1, success=False),
         ]})
-        tick = self.execution("trajectory", {
+        tick = self.execution("move_to", {
             "grasp_ref": reference, "indices": [2, 0], "execute": False,
         }).advance(obs())
         self.assertIsNone(tick.joint_targets)
@@ -435,7 +487,7 @@ class ManipulationRegistryTests(unittest.TestCase):
             "world_tool_pose": translated(0, 0, 1), "approach_direction_world": [0, 0, -1],
         }]})
         self.respond("/v1/trajectory", trajectory_response())
-        result = self.execution("trajectory", {
+        result = self.execution("move_to", {
             "grasp_ref": reference, "grasp_index": 0, "pregrasp_distance": 0.08,
             "offset_world": [0.1, 0, 0], "execute": False,
         }).advance(obs()).result
@@ -443,6 +495,48 @@ class ManipulationRegistryTests(unittest.TestCase):
         request = self.requests[0][1]
         self.assertEqual(request["final_pose"], translated(0.1, 0, 1.08))
         self.assertEqual(request["approach_pose"], translated(0.1, 0, 1))
+        self.assertFalse(result.output["contact_approach_executed"])
+        self.assertEqual(result.output["target_kind"], "pregrasp")
+        self.assertEqual(result.output["contact_pose"], request["approach_pose"])
+        continuation = result.output["contact_approach_args"]
+        self.assertNotIn("execute", continuation)
+        contact = self.execution("move_to", continuation)
+        self.assertEqual(contact.final_pose, request["approach_pose"])
+        self.assertTrue(contact.args["cartesian"])
+
+    def test_reached_pregrasp_still_requires_contact_before_closure(self):
+        reference = self.tools.artifacts.put("grasps", {"grasps": [{
+            "world_tool_pose": translated(0, 0, 1), "approach_direction_world": [0, 0, -1],
+        }]})
+        self.respond("/v1/trajectory", trajectory_response((.1,)))
+        execution = self.execution("move_to", {
+            "grasp_ref": reference, "grasp_index": 0, "pregrasp_distance": .04,
+        })
+        execution.advance(obs())
+        measured = obs(.1) | {"manipulation_obs": {"world_tool_pose": translated(0, 0, 1.04)}}
+        result = execution.advance(measured).result
+        self.assertEqual(result.status, "success")
+        self.assertTrue(result.output["endpoint_reached"])
+        self.assertFalse(result.output["contact_approach_executed"])
+        self.assertAlmostEqual(result.output["measured_distance_to_contact_m"], .04)
+        self.assertEqual(result.output["action_steps"], 1)
+        self.assertEqual(len(self.requests), 1)
+
+    def test_failed_pregrasp_reports_measured_contact_gap(self):
+        reference = self.tools.artifacts.put("grasps", {"grasps": [{
+            "world_tool_pose": translated(0, 0, 1), "approach_direction_world": [0, 0, -1],
+        }]})
+        self.respond("/v1/trajectory", trajectory_response((.1,)))
+        execution = self.execution("move_to", {
+            "grasp_ref": reference, "grasp_index": 0, "pregrasp_distance": .04, "max_steps": 1,
+        })
+        execution.advance(obs())
+        measured = obs(.05) | {"manipulation_obs": {"world_tool_pose": translated(0, 0, 1.08)}}
+        result = execution.advance(measured).result
+        self.assertEqual(result.status, "error")
+        self.assertFalse(result.output["endpoint_reached"])
+        self.assertFalse(result.output["contact_approach_executed"])
+        self.assertAlmostEqual(result.output["measured_distance_to_contact_m"], .08)
 
     def test_trajectory_batch_rejects_execution_and_ambiguous_targets(self):
         for args in (
@@ -452,7 +546,7 @@ class ManipulationRegistryTests(unittest.TestCase):
             {"grasp_ref": "g", "indices": [0, 0], "execute": False},
         ):
             with self.subTest(args=args), self.assertRaises(AgentResponseError):
-                self.execution("trajectory", args)
+                self.execution("move_to", args)
         self.client.request.assert_not_called()
 
     def test_pregrasp_batch_preserves_approach_order(self):
@@ -463,18 +557,46 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.respond("/v1/trajectory/batch", {"trajectories": [
             trajectory_response(index=0), trajectory_response(index=1),
         ]})
-        self.execution("trajectory", {
+        result = self.execution("move_to", {
             "grasp_ref": reference, "indices": [2, 0], "pregrasp_distance": 0.08, "execute": False,
-        }).advance(obs())
+        }).advance(obs()).result
         request = self.requests[0][1]
         self.assertEqual(request["final_poses"], [translated(2, 0, .08), translated(0, 0, .08)])
         self.assertEqual(request["approach_poses"], [translated(2, 0, 0), translated(0, 0, 0)])
+        for row, selected in zip(result.output["trajectories"], [2, 0]):
+            self.assertEqual(row["target_kind"], "pregrasp")
+            self.assertFalse(row["contact_approach_executed"])
+            self.assertEqual(row["contact_approach_args"]["grasp_index"], selected)
+            self.assertEqual(row["contact_pose"], translated(selected, 0, 0))
 
     def test_trajectory_failure_reports_service_reason_before_moving(self):
         self.respond("/v1/trajectory", trajectory_response((), success=False,
             failure_reason="Try a shorter pregrasp distance"))
         with self.assertRaisesRegex(ToolError, "No valid trajectory.*shorter pregrasp"):
-            self.execution("trajectory", {"final_pose": IDENTITY}).advance(obs())
+            self.execution("move_to", {"final_pose": IDENTITY}).advance(obs())
+
+    def test_continuation_batch_uses_original_grasp_and_selected_order(self):
+        reference = self.tools.artifacts.put("grasps", {"grasps": [
+            {"world_tool_pose": translated(index, 0, 0)} for index in range(3)
+        ]})
+        self.respond("/v1/trajectory/batch", {"trajectories": [
+            trajectory_response(index=0), trajectory_response(index=1),
+        ]})
+        self.execution("move_to", {
+            "grasp_ref": reference, "indices": [2, 0], "offset_world": [0, 0, .04],
+            "continuation": [{}, {"offset_world": [0, 0, .03]}], "execute": False,
+        }).advance(obs())
+        request = self.requests[0][1]
+        self.assertEqual(request["continuation_pose_sequences"], [
+            [translated(2, 0, 0), translated(2, 0, .03)],
+            [translated(0, 0, 0), translated(0, 0, .03)],
+        ])
+
+    def test_single_execution_sends_the_same_continuation(self):
+        self.respond("/v1/trajectory", trajectory_response())
+        self.execution("move_to", {"final_pose": IDENTITY,
+            "continuation": [{"offset_world": [0, 0, .05]}]}).advance(obs())
+        self.assertEqual(self.requests[0][1]["continuation_poses"], [translated(0, 0, .05)])
 
     def test_trajectory_batch_validates_rows_and_path_limits(self):
         for rows in ([], [trajectory_response(index=1)],
@@ -483,14 +605,14 @@ class ManipulationRegistryTests(unittest.TestCase):
             with self.subTest(rows=rows):
                 self.respond("/v1/trajectory/batch", {"trajectories": rows})
                 with self.assertRaises(ToolError):
-                    self.execution("trajectory", {"targets": [IDENTITY], "execute": False}).advance(obs())
+                    self.execution("move_to", {"targets": [IDENTITY], "execute": False}).advance(obs())
         self.respond("/v1/trajectory/batch", {"trajectories": [trajectory_response((), index=0, success=False)]})
-        result = self.execution("trajectory", {"targets": [IDENTITY], "execute": False}).advance(obs()).result
+        result = self.execution("move_to", {"targets": [IDENTITY], "execute": False}).advance(obs()).result
         self.assertEqual(result.status, "error")
 
     def test_trajectory_settling_is_bounded_and_does_not_claim_success(self):
         self.respond("/v1/trajectory", trajectory_response((0.1,), False))
-        execution = self.execution("trajectory", {"final_pose": IDENTITY})
+        execution = self.execution("move_to", {"final_pose": IDENTITY})
         for _ in range(3):
             self.assertIsNotNone(execution.advance(obs()).joint_targets)
         result = execution.advance(obs()).result
@@ -500,7 +622,7 @@ class ManipulationRegistryTests(unittest.TestCase):
     def test_measured_tool_pose_and_joints_must_both_reach_target(self):
         self.tools.config = replace(self.config, tool_position_tolerance=0.003)
         self.respond("/v1/trajectory", trajectory_response((0.1,), False))
-        execution = self.execution("trajectory", {"final_pose": IDENTITY})
+        execution = self.execution("move_to", {"final_pose": IDENTITY})
         execution.advance(obs())
         measured = obs(0.1)
         measured['manipulation_obs'] = {'world_tool_pose': translated(0.02, 0, 0)}
@@ -514,6 +636,20 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.assertEqual(result.status, 'success')
         self.assertAlmostEqual(result.output['pose_errors']['position_m'], 0.001)
 
+    def test_stationary_tool_pose_can_complete_with_nullspace_joint_error(self):
+        self.tools.config = replace(self.config, tool_position_tolerance=0.003)
+        self.respond("/v1/trajectory", trajectory_response((0.1,), False))
+        execution = self.execution("move_to", {"final_pose": IDENTITY})
+        execution.advance(obs())
+        measured = obs(.08)
+        measured["manipulation_obs"] = {"world_tool_pose": translated(.001, 0, 0)}
+        measured["joint_velocity"] = np.array([0, .2])
+        self.assertIsNotNone(execution.advance(measured).joint_targets)
+        measured["joint_velocity"] = np.zeros(2)
+        result = execution.advance(measured).result
+        self.assertEqual(result.status, "success")
+        self.assertGreater(result.output["joint_errors"]["shoulder"], self.config.joint_tolerance)
+
     def test_bad_trajectories_are_rejected_before_any_action(self):
         for response in [
             trajectory_response((), success=False), trajectory_response(()),
@@ -524,11 +660,11 @@ class ManipulationRegistryTests(unittest.TestCase):
             with self.subTest(response=response):
                 self.respond("/v1/trajectory", response)
                 with self.assertRaises(ToolError):
-                    self.execution("trajectory", {"final_pose": IDENTITY}).advance(obs())
+                    self.execution("move_to", {"final_pose": IDENTITY}).advance(obs())
 
     def test_registry_service_error_enters_controller_history(self):
-        self.respond("/v1/ik", ManipulationError("deadline_exceeded", "Service timed out", True))
-        actor = FakeActor({"action": "tool", "tool": "ik", "args": {"targets": [IDENTITY]}}, finish())
+        self.respond("/v1/trajectory", ManipulationError("deadline_exceeded", "Service timed out", True))
+        actor = FakeActor({"action": "tool", "tool": "move_to", "args": {"final_pose": IDENTITY}}, finish())
         controller = VLMController(
             context(), planner=FakePlanner(plan("check")), actor=actor, tools=self.tools.registry,
             initial_logical_actions={"arm/gripper": 1},
@@ -548,7 +684,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         self.respond("/v1/trajectory", trajectory_response((0.1,), False))
         actor = FakeActor(
             {"action": "tool", "tool": "close", "args": {}},
-            {"action": "tool", "tool": "trajectory", "args": {"final_pose": IDENTITY}}, finish(),
+            {"action": "tool", "tool": "move_to", "args": {"final_pose": IDENTITY}}, finish(),
         )
         controller = VLMController(
             context(), planner=FakePlanner(plan("move")), actor=actor, tools=self.tools.registry,
@@ -571,7 +707,7 @@ class ManipulationRegistryTests(unittest.TestCase):
         metadata["max_steps"] = 1
         controller = VLMController(
             metadata, planner=FakePlanner(plan("move")),
-            actor=FakeActor({"action": "tool", "tool": "trajectory", "args": {"final_pose": IDENTITY}}),
+            actor=FakeActor({"action": "tool", "tool": "move_to", "args": {"final_pose": IDENTITY}}),
             tools=self.tools.registry, initial_logical_actions={"arm/gripper": 1},
         )
         controller.control(obs())
@@ -582,9 +718,9 @@ class ManipulationRegistryTests(unittest.TestCase):
 
     def test_missing_or_stale_artifacts_and_missing_joints_fail_explicitly(self):
         with self.assertRaisesRegex(ToolError, "expired"):
-            self.execution("grasp", {"points_ref": "missing"}).advance(obs())
+            self.execution("grasp", {"points_ref": "missing", "scene_points_ref": "missing"}).advance(obs())
         with self.assertRaisesRegex(ToolError, "measured joints"):
-            self.execution("ik", {"targets": [IDENTITY]}).advance({"joint_position": []})
+            self.execution("move_to", {"final_pose": IDENTITY}).advance({"joint_position": []})
         self.client.request.assert_not_called()
         store = ArtifactStore(max_entries=1)
         reference = store.put("mask", np.zeros((2, 2)))
@@ -592,19 +728,19 @@ class ManipulationRegistryTests(unittest.TestCase):
         with self.assertRaises(ToolError):
             store.get(reference, "mask")
 
-    def test_ik_preserves_selected_grasp_indices_and_dynamic_base_pose(self):
+    def test_move_to_preserves_selected_grasp_indices_and_dynamic_base_pose(self):
         reference = self.tools.artifacts.put("grasps", {"grasps": [
             {"world_tool_pose": translated(index, 0, 0)} for index in range(3)
         ]})
-        self.respond("/v1/ik", {"solutions": [
-            {"index": 0, "success": True, "joints": {"shoulder": 0.1}},
-            {"index": 1, "success": False, "joints": None},
+        self.respond("/v1/trajectory/batch", {"trajectories": [
+            trajectory_response(index=0),
+            trajectory_response((), index=1, success=False),
         ]})
         observation = obs()
         observation["manipulation_obs"] = {"world_from_base": translated(3, 4, 5)}
-        result = self.execution("ik", {"grasp_ref": reference, "indices": [2, 0]}).advance(observation).result
+        result = self.execution("move_to", {"grasp_ref": reference, "indices": [2, 0], "execute": False}).advance(observation).result
         self.assertEqual(result.output["grasp_indices"], [2, 0])
-        self.assertEqual(self.requests[0][1]["targets"], [translated(2, 0, 0), translated(0, 0, 0)])
+        self.assertEqual(self.requests[0][1]["final_poses"], [translated(2, 0, 0), translated(0, 0, 0)])
         self.assertEqual(self.requests[0][1]["world_from_base"], translated(3, 4, 5))
 
     def test_sam3_rejects_malformed_masks_and_insufficient_artifact_capacity(self):
@@ -623,18 +759,17 @@ class ManipulationRegistryTests(unittest.TestCase):
 
         self.tools = ManipulationTools(replace(self.config, max_chunks=1), client=self.client)
         self.respond("/v1/trajectory", trajectory_response((0.1,), True))
-        execution = self.execution("trajectory", {"final_pose": IDENTITY})
+        execution = self.execution("move_to", {"final_pose": IDENTITY})
         execution.advance(obs())
         with self.assertRaisesRegex(ToolError, "max_chunks"):
             execution.advance(obs(0.1))
         self.assertEqual(len(self.requests), 1)
 
-    def test_actor_can_chain_all_four_tools_using_history_artifact_references(self):
+    def test_actor_can_chain_all_three_tools_using_history_artifact_references(self):
         self.respond("/v1/sam3/batch", {"results": [self.sam_response() | {"index": 0, "image_index": 0, "text_index": 0, "text": "cup"}]})
         self.respond("/v1/grasps", {"frame_id": "world", "grasps": [
             {"pose": IDENTITY, "confidence": 0.9, "collision_status": "unchecked"},
         ]})
-        self.respond("/v1/ik", {"solutions": [{"index": 0, "success": True, "joints": {"shoulder": 0.1}}]})
         self.respond("/v1/trajectory", trajectory_response((0.1,), False))
 
         class ChainingActor:
@@ -644,11 +779,11 @@ class ManipulationRegistryTests(unittest.TestCase):
                     return {"action": "tool", "tool": "perceive", "args": {"cameras": ["front"], "texts": ["cup"]}}
                 if history[-1]["tool"] == "perceive":
                     reference = history[-1]["output"]["results"][0]["objects"][0]["points_ref"]
-                    return {"action": "tool", "tool": "grasp", "args": {"points_ref": reference}}
+                    scene = history[-1]["output"]["results"][0]["objects"][0]["scene_points_ref"]
+                    return {"action": "tool", "tool": "grasp", "args": {
+                        "points_ref": reference, "scene_points_ref": scene}}
                 if history[-1]["tool"] == "grasp":
-                    return {"action": "tool", "tool": "ik", "args": {"grasp_ref": history[-1]["output"]["grasp_ref"]}}
-                if history[-1]["tool"] == "ik":
-                    return {"action": "tool", "tool": "trajectory", "args": {
+                    return {"action": "tool", "tool": "move_to", "args": {
                         "grasp_ref": history[-1]["output"]["grasp_ref"], "grasp_index": 0,
                     }}
                 return finish()
@@ -659,11 +794,11 @@ class ManipulationRegistryTests(unittest.TestCase):
         )
         action = controller.control(obs())
         np.testing.assert_allclose(action["arm"], [-1, 0.05])
-        self.assertEqual([path for path, _ in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/ik", "/v1/trajectory"])
+        self.assertEqual([path for path, _ in self.requests], ["/v1/sam3/batch", "/v1/grasps", "/v1/trajectory"])
         controller.on_step(obs(0.1))
         controller.control(obs(0.1))
         self.assertTrue(controller.done)
-        self.assertEqual([item["status"] for item in controller.state.tool_history], ["success"] * 4)
+        self.assertEqual([item["status"] for item in controller.state.tool_history], ["success"] * 3)
 
 
 if __name__ == "__main__":

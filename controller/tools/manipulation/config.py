@@ -28,11 +28,19 @@ class ManipulationConfig:
     tool_rotation_tolerance: float = 0.03
     grasp_contact_center: list[float] | None = None
     grasp_max_width: float | None = None
+    grasp_collision_boxes: list[dict] | None = None
     robot_registration: dict | None = None
+    grasp_enabled: bool = True
 
     def __post_init__(self):
-        if not self.kinematics_id or self.gripper_id not in {"gloria_m", "franka_panda", "piper_hand"}:
-            raise ValueError("Provide a registered kinematics_id and supported gripper_id")
+        from manipulation_tools.contracts import GripperID
+        from pydantic import TypeAdapter
+
+        if not self.kinematics_id:
+            raise ValueError("Provide a registered kinematics_id")
+        TypeAdapter(GripperID).validate_python(self.gripper_id)
+        if type(self.grasp_enabled) is not bool:
+            raise ValueError("grasp_enabled must be a boolean")
         if not self.joint_map or len(set(self.joint_map.values())) != len(self.joint_map):
             raise ValueError("joint_map must uniquely map service joint names to observation/action IDs")
         if any(not isinstance(name, str) or not name for pair in self.joint_map.items() for name in pair):

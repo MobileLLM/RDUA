@@ -68,8 +68,47 @@ class PerceiveTests(unittest.TestCase):
                     self.tools.artifacts.get(detection['mask_ref'], 'mask')
                     self.tools.artifacts.get(detection['points_ref'], 'points')
         self.respond('/v1/grasps', {'frame_id': 'world', 'grasps': []})
-        self.execution('grasp', {'points_ref': result.output['results'][0]['objects'][0]['points_ref']}).advance(observation)
+        self.execution('grasp', {key: result.output['results'][0]['objects'][0][key]
+            for key in ('points_ref', 'scene_points_ref')}).advance(observation)
         self.assertEqual(self.requests[-1][1]['frame_id'], 'world')
+
+    def test_scene_excludes_only_selected_mask_and_fuses_saved_background(self):
+        cameras, texts = ['front', 'wrist'], ['cube']
+        observation = self.observation(cameras)
+        batch = self.batch(cameras, texts)
+        for row in batch['results']:
+            objects = []
+            for start in (0, 4):
+                mask = np.zeros((8, 8), dtype=np.uint8)
+                mask[:, start:start + 4] = 255
+                buffer = BytesIO()
+                Image.fromarray(mask).save(buffer, format='PNG')
+                objects.append({'box': [start, 0, start + 4, 8], 'score': .9,
+                    'mask': base64.b64encode(buffer.getvalue()).decode()})
+            row['objects'] = objects
+        self.respond('/v1/sam3/batch', batch)
+        result = self.execution('perceive', {'cameras': cameras, 'texts': texts,
+            'association': 'none'}).advance(observation).result
+        row = result.output['results'][0]
+        first, second = row['views'][0]['detections']
+        scene = self.tools.artifacts.world_points(first['scene_points_ref'])
+        other = self.tools.artifacts.world_points(second['points_ref'])
+        np.testing.assert_allclose(scene, other)
+        self.assertEqual(len(scene), 32)
+        fused = self.execution('fuse_detections', {'perception_ref': result.output['perception_ref'],
+            'detection_ids': [first['detection_id'], row['views'][1]['detections'][0]['detection_id']]
+        }).advance({}).result
+        np.testing.assert_allclose(self.tools.artifacts.world_points(fused.output['scene_points_ref']),
+            np.concatenate([scene, scene]))
+        self.assertEqual(self.tools.artifacts.get(fused.output['scene_points_ref'], 'points')['observation_step'], 17)
+
+    def test_full_image_object_has_empty_scene_artifact(self):
+        self.respond('/v1/sam3/batch', self.batch(['front'], ['cube']))
+        result = self.execution('perceive', {'cameras': ['front'], 'texts': ['cube']}).advance(
+            self.observation(['front'])).result
+        obj = result.output['results'][0]['objects'][0]
+        self.assertEqual(obj['scene_point_count'], 0)
+        self.assertEqual(self.tools.artifacts.world_points(obj['scene_points_ref']).shape, (0, 3))
 
     def test_cache_reprojects_current_depth_and_moving_camera(self):
         cameras, texts = ['front'], ['cup']

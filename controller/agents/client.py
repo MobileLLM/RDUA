@@ -21,6 +21,31 @@ from .models import (
 from .prompts import ACTOR_PROMPT, PLANNER_PROMPT, actor_payload, planner_payload
 
 
+def parse_json_object(text: str) -> dict[str, Any]:
+    """Parse one JSON object and recover a provider duplicated it verbatim."""
+    if not isinstance(text, str):
+        raise AgentResponseError("Model did not return valid JSON")
+    decoder = json.JSONDecoder()
+    try:
+        value, end = decoder.raw_decode(text.lstrip())
+    except (TypeError, ValueError) as exc:
+        raise AgentResponseError("Model did not return valid JSON") from exc
+    if not isinstance(value, dict):
+        raise AgentResponseError("Model must return a JSON object")
+    remainder = text.lstrip()[end:].strip()
+    if remainder:
+        # A few Responses-compatible gateways have emitted the same complete
+        # json_object twice. Accept only an exact duplicate; never ignore
+        # arbitrary trailing prose or a second conflicting object.
+        try:
+            duplicate, duplicate_end = decoder.raw_decode(remainder)
+        except (TypeError, ValueError) as exc:
+            raise AgentResponseError("Model did not return valid JSON") from exc
+        if duplicate != value or remainder[duplicate_end:].strip():
+            raise AgentResponseError("Model did not return valid JSON")
+    return value
+
+
 class OpenAIAgentClient:
     """Use an explicitly selected vision model, finite timeout, and JSON output."""
 
@@ -101,7 +126,7 @@ class OpenAIAgentClient:
                 model=self.model, instructions=instructions,
                 input=[{"role": "user", "content": content}],
                 text={"format": {"type": "json_object"}},
-                max_output_tokens=self.max_output_tokens, store=False,
+                max_output_tokens=self.max_output_tokens, store=False, stream=False,
                 **({"reasoning": {"effort": self.reasoning_effort}}
                    if self.reasoning_effort is not None else {}),
             )
@@ -124,13 +149,7 @@ class OpenAIAgentClient:
             for part in getattr(output, "content", ()):
                 if getattr(part, "type", None) == "refusal":
                     raise AgentResponseError(f"Model refused: {part.refusal}")
-        try:
-            payload = json.loads(response.output_text)
-        except (TypeError, ValueError) as exc:
-            raise AgentResponseError("Model did not return valid JSON") from exc
-        if not isinstance(payload, dict):
-            raise AgentResponseError("Model must return a JSON object")
-        return payload
+        return parse_json_object(response.output_text)
 
 
 class PlannerAgent:

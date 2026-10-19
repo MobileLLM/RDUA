@@ -19,6 +19,16 @@ def add_joint_tools(registry, context, initial_logical_actions):
 
     def inspect(obs):
         positions = dict(zip(context["joint_ids"], map(float, obs["joint_position"]), strict=True))
+        gripper_state = obs.get("manipulation_obs", {}).get("gripper_state", {})
+        gripper_motion = {}
+        for name, state in gripper_state.items():
+            velocities, limits = state.get("joint_velocities", {}), state.get("joint_ranges", {})
+            if velocities and all(joint in limits for joint in velocities):
+                thresholds = {joint: .1 * (limits[joint][1] - limits[joint][0]) for joint in velocities}
+                gripper_motion[name] = {
+                    "motion_settled": all(abs(value) <= thresholds[joint] for joint, value in velocities.items()),
+                    "velocity_thresholds": thresholds,
+                    "note": "Residual motion below 10% of full joint stroke per second; not proof of retention."}
         return ToolResult("success", {
             "joint_positions": positions, "joint_target_ranges": ranges,
             **{
@@ -26,7 +36,7 @@ def add_joint_tools(registry, context, initial_logical_actions):
                 for key in ("joint_velocity", "joint_effort") if key in obs
             },
             "gripper_commands": dict(logical),
-            "gripper_state": obs.get("manipulation_obs", {}).get("gripper_state", {}),
+            "gripper_state": gripper_state, "gripper_motion": gripper_motion,
             "world_tool_pose": obs.get("manipulation_obs", {}).get("world_tool_pose"),
         })
 
@@ -85,6 +95,8 @@ def add_joint_tools(registry, context, initial_logical_actions):
         "When available, gripper_state reports measured finger positions, velocities, and ranges. "
         "A close command is not completed closure. If fingers are still closing, continue physical "
         "closure before lifting; stopped fingers alone do not prove object retention. "
+        "gripper_motion.motion_settled distinguishes negligible residual drift from ongoing "
+        "closure; when settled, verify retention with the next useful motion instead of more holds. "
         "No collision planning is performed.",
         {
             "type": "object", "additionalProperties": False,

@@ -37,6 +37,7 @@ DECISION_SCHEMA = {
         }),
         object_schema({"action": {"const": "finish"}, "reason": TEXT_SCHEMA}),
         object_schema({"action": {"const": "replan"}, "reason": TEXT_SCHEMA}),
+        object_schema({"action": {"const": "abort"}, "reason": TEXT_SCHEMA}),
     ],
 }
 
@@ -89,16 +90,24 @@ class ReplanDecision:
     action: Literal["replan"] = field(default="replan", init=False)
 
 
-ActorDecision = ToolDecision | FinishDecision | ReplanDecision
+@dataclass(frozen=True)
+class AbortDecision:
+    reason: str
+    action: Literal["abort"] = field(default="abort", init=False)
+
+
+ActorDecision = ToolDecision | FinishDecision | ReplanDecision | AbortDecision
 
 
 def parse_decision(value: Any) -> ActorDecision:
-    payload = asdict(value) if isinstance(value, (ToolDecision, FinishDecision, ReplanDecision)) else value
+    payload = asdict(value) if isinstance(value, (ToolDecision, FinishDecision, ReplanDecision, AbortDecision)) else value
     validate_response(payload, DECISION_SCHEMA)
     if payload["action"] == "tool":
         return ToolDecision(payload["tool"], payload["args"])
     if payload["action"] == "finish":
         return FinishDecision(payload["reason"])
+    if payload["action"] == "abort":
+        return AbortDecision(payload["reason"])
     return ReplanDecision(payload["reason"])
 
 

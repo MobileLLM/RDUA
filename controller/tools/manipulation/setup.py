@@ -40,6 +40,7 @@ def setup_manipulation(*, prepared: PreparedRobot, server_url="http://127.0.0.1:
     )
     client = client or Client(server_url, read_timeout=max(125, execution.deadline_seconds + 5))
     client.ready()
+    client.check_trajectory_support()
     record = client.register(**prepared.registration)
     ready = client.wait_ready(record["kinematics_id"])
     if scene is not None and ready.data.get("collision_ready") is False:

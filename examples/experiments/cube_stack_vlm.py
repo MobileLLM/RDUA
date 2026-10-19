@@ -44,26 +44,27 @@ Plan to act, inspect the outcome, and correct failures; do not finish while stil
    multiple objects are needed from the same observation to share image encoding.
    Use returned points_ref values; missing depth or ambiguous detections require
    another observation, not invented coordinates.
-2. For these upright, axis-aligned cubes, call grasp with the red cube points_ref
-   and strategy="axis_aligned_box", then ik with the returned grasp_ref.
+2. Call grasp with the red cube points_ref, its paired scene_points_ref,
+   collision_threshold=0.002, num_grasps=128 and top_k=64.
+   Screen contact endpoints with move_to and execute=false before planning approaches.
    Choose a reachable candidate using the returned grasp_indices mapping. Inspect
    the labeled segmentation and grasp previews alongside current camera images.
-   Batch candidate checks in one ik call using grasp_ref and optional indices.
-   To compare candidate paths, use trajectory with grasp_ref, indices, execute=false.
-   Check the reachable candidates again with ik using support_points_ref=green
+   Batch candidate checks in one move_to call using grasp_ref, optional indices, and execute=false.
+   To compare candidate paths, use move_to with grasp_ref, indices, execute=false.
+   Check the reachable candidates again with move_to using execute=false, support_points_ref=green
    points_ref and offset_world=[0,0,0.05]; also check release with offset_world=[0,0,0.02].
    Also check the source overhead pose with offset_world=[0,0,0.04].
    Choose a candidate feasible at contact, overhead, and destination before moving.
-   Start with the earliest feasible candidate; proposals prioritize reachable radial approaches.
-   Prefer a downward tilted approach with horizontal jaw closing axis, checking IK.
+   Returned candidates preserve model order; confidence does not rank arm reachability.
+   Prefer a downward tilted approach with horizontal jaw closing axis, checking motion feasibility.
    Use modest clearances: excessive height can be unreachable for this compact arm.
    The compact arm may self-collide in a straight-down pose; try the tilted candidates
    first. Confidence alone does not establish feasibility.
-3. Use trajectory for arm motion; it executes and continues truncated chunks
+3. Use move_to for arm motion; it executes and continues truncated chunks
    automatically. Reach a pregrasp before approaching the chosen grasp pose.
    Use command_joints with empty joint_deltas to open/close the gripper, then lift
    and verify that the red cube follows the hand. Do not use joint nudges as a
-   substitute for available trajectory planning.
+   substitute for available motion planning.
    Use grasp_ref/grasp_index with offset_world=[0,0,0.04] for an overhead pregrasp,
    then the same references without offset for contact. Use speed_scale=0.35
    on the initial overhead move, contact approach, and lift. Close with
@@ -81,7 +82,7 @@ Plan to act, inspect the outcome, and correct failures; do not finish while stil
    If the available outputs do not establish a placement pose, request replanning
    rather than claiming the task is solved.
    After verifying the lift, segment the green cube again. To transport, use
-   trajectory with the ORIGINAL successful red grasp_ref/grasp_index,
+   move_to with the ORIGINAL successful red grasp_ref/grasp_index,
    support_points_ref set to the new green points_ref, and offset_world=[0,0,0.05].
    For carrying and release use speed_scale=1. To descend, repeat with
    support_points_ref and offset_world=[0,0,0.02]. This leaves a small release
@@ -93,22 +94,22 @@ Plan to act, inspect the outcome, and correct failures; do not finish while stil
 5. Keep perception and motion calls in the same pick/place subgoal when their
    artifact references are needed; previous subgoal history is also retained.
 A grasp preview shows native pose axes, not gripper geometry or collision proof.
-The default trajectory mode plans endpoint motion. cartesian=true instead requires
+The default move_to mode plans endpoint motion. cartesian=true instead requires
 a continuous Cartesian path. Respect the reported collision scope. Tool success
 is not task success.
 """
 
 
 class ToolCheckAgents:
-    """Exercise real segmentation, grasp, IK, and planning without executing motion."""
+    """Exercise real segmentation, grasp, and motion planning without executing motion."""
 
     def __init__(self, camera):
         self.camera = camera
 
     def plan(self, context):
         return {"subgoals": [{
-            "id": "tool_check", "detail": "Check cube perception, grasping, IK, and trajectory planning.",
-            "success_criteria": "All four service tools return usable results; no stacking claim.",
+            "id": "tool_check", "detail": "Check cube perception, grasping and motion planning.",
+            "success_criteria": "All three service tools return usable results; no stacking claim.",
         }]}
 
     def decide(self, context):
@@ -121,15 +122,12 @@ class ToolCheckAgents:
             objects = history[0]["output"]["results"][0]["objects"]
             if len(objects) != 1 or "points_ref" not in objects[0]:
                 raise RuntimeError("Tool check requires exactly one red cube with calibrated depth")
-            name, args = "grasp", {"points_ref": objects[0]["points_ref"], "top_k": 8}
+            name, args = "grasp", {"points_ref": objects[0]["points_ref"],
+                                   "scene_points_ref": objects[0]["scene_points_ref"], "top_k": 8}
         elif len(history) == 2:
-            name, args = "ik", {"grasp_ref": history[1]["output"]["grasp_ref"]}
-        elif len(history) == 3:
-            output = history[2]["output"]
-            indices = [output["grasp_indices"][item["index"]] for item in output["solutions"] if item["success"]]
-            name, args = "trajectory", {"grasp_ref": output["grasp_ref"], "indices": indices, "execute": False}
+            name, args = "move_to", {"grasp_ref": history[1]["output"]["grasp_ref"], "execute": False}
         else:
-            return {"action": "finish", "reason": "Segmentation, grasp, IK, and planning checked; no motion executed."}
+            return {"action": "finish", "reason": "Segmentation, grasp, and motion planning checked; no motion executed."}
         return {"action": "tool", "tool": name, "args": args}
 
 
@@ -198,7 +196,7 @@ def main(argv=None, *, task_id="cube_stack", default_cameras=("table_overview",)
     checks = parser.add_mutually_exclusive_group()
     checks.add_argument("--smoke", action="store_true", help="Real simulator, hold-only agents, no API calls")
     checks.add_argument("--tool-check", action="store_true",
-                        help="Real SAM3/grasp/IK/trajectory planning calls, no model or motion execution")
+                        help="Real SAM3/grasp/move_to planning calls, no model or motion execution")
     parser.add_argument("--no-viewer", action="store_true")
     parser.add_argument("--log-dir", type=Path, help="Save model/tool events and camera snapshots for reproducible debugging")
     parser.add_argument("--exit-on-end", action="store_true", help="Close the viewer when the episode ends")

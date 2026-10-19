@@ -69,6 +69,24 @@ class FakeActor:
 
 
 class VLMControllerTests(unittest.TestCase):
+    def test_abort_is_failure_without_motion_or_false_completed_subgoal(self):
+        events = []
+        reason = "Remaining budget cannot cover contact, closure, lift and placement"
+        decision = {"action": "abort", "reason": reason}
+        self.assertEqual(parse_decision(decision).action, "abort")
+        controller = VLMController(metadata(max_steps=4), planner=FakePlanner(plan("pick")),
+                                   actor=FakeActor(decision), tools=ToolRegistry(), observer=events.append,
+                                   initial_logical_actions={"gripper": -1.0})
+        controller.control(observation())
+        self.assertTrue(controller.done)
+        self.assertEqual(controller.state.status, "failed")
+        self.assertEqual(controller.stop_reason, reason)
+        self.assertEqual(controller.state.steps, 0)
+        self.assertEqual(controller.state.episode_history[-1]["event"], "abort")
+        self.assertNotIn("action", [event["event"] for event in events])
+        controller.on_episode_end("controller_done", observation())
+        self.assertEqual(controller.state.status, "failed")
+
     def test_scene_uses_measured_gripper_joints(self):
         controller = self.controller(FakePlanner(), FakeActor())
         scene = controller._robot_scene(observation() | {
@@ -335,6 +353,35 @@ class VLMControllerTests(unittest.TestCase):
         controller = self.controller(FakePlanner(plan("inspect")), actor, [tool])
         controller.control(observation())
         self.assertEqual(actor.contexts[-1].tool_history[0]["status"], "error")
+
+    def test_motion_failure_limit_stops_before_another_actor_call(self):
+        decision = {"action": "tool", "tool": "move_to", "args": {}}
+        actor = FakeActor(*([decision] * 3))
+        tool = ToolDefinition("move_to", "Move", {"type": "object"},
+                              lambda args, context: PerceptionExecution(
+                                  lambda obs: ToolResult("error", error="No valid trajectory")))
+        controller = self.controller(FakePlanner(plan("pick")), actor, [tool],
+                                     max_consecutive_motion_failures=3)
+        controller.control(observation())
+        self.assertTrue(controller.done)
+        self.assertEqual(controller.state.status, "failed")
+        self.assertEqual(len(actor.contexts), 3)
+        self.assertEqual(controller.state.steps, 0)
+        self.assertIn("3 consecutive failed move_to", controller.stop_reason)
+        self.assertEqual(controller.state.episode_history[-1]["event"], "abort")
+
+    def test_successful_motion_resets_failure_limit(self):
+        decision = {"action": "tool", "tool": "move_to", "args": {}}
+        results = iter([ToolResult("error", error="blocked"), ToolResult("success"),
+                        ToolResult("error", error="blocked"), ToolResult("error", error="blocked")])
+        actor = FakeActor(*([decision] * 4))
+        tool = ToolDefinition("move_to", "Move", {"type": "object"},
+                              lambda args, context: PerceptionExecution(lambda obs: next(results)))
+        controller = self.controller(FakePlanner(plan("pick")), actor, [tool],
+                                     max_consecutive_motion_failures=2)
+        controller.control(observation())
+        self.assertTrue(controller.done)
+        self.assertEqual(len(actor.contexts), 4)
 
     def test_infrastructure_errors_surface(self):
         controller = self.controller(FakePlanner(RuntimeError("Bad credentials")), FakeActor())

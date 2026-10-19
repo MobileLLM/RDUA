@@ -87,14 +87,14 @@ def main(argv=None):
         objects = [item for item in detected["results"][0]["objects"] if item.get("points_ref")]
         if not objects:
             raise RuntimeError("No depth-backed bowl detection")
-        grasps = call("grasp", {"points_ref": objects[0]["points_ref"], "num_grasps": 32, "top_k": 8})
+        grasps = call("grasp", {"points_ref": objects[0]["points_ref"],
+                                "scene_points_ref": objects[0]["scene_points_ref"], "num_grasps": 32, "top_k": 8})
         if not grasps["grasps"]:
             raise RuntimeError("Learned grasp sampler returned no candidates")
         initial = deepcopy(obs["manipulation_obs"]["world_tool_pose"])
         target = deepcopy(initial)
         target["position"][2] += 0.02
-        call("ik", {"targets": [target]})
-        motion = call("trajectory", {"final_pose": target, "cartesian": True})
+        motion = call("move_to", {"final_pose": target, "cartesian": True})
         measured = obs["manipulation_obs"]["world_tool_pose"]
         position_error = float(np.linalg.norm(np.asarray(measured["position"]) - target["position"]))
         delta_rotation = rotation(measured["quaternion_wxyz"]).T @ rotation(target["quaternion_wxyz"])

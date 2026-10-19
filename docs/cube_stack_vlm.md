@@ -94,8 +94,8 @@ To exercise the actual manipulation service without model credentials:
 uv run --locked python -m examples.experiments.cube_stack_vlm --tool-check
 ```
 
-This runs `perceive` on the red and green cubes, passes its cloud to `grasp`, checks the candidates
-with `ik`, and calls `trajectory` with `execute: false`. It displays the resulting
+This runs `perceive` on the red and green cubes, passes its cloud to `grasp`, and checks candidate plans
+with `move_to` and `execute: false`. It displays the resulting
 previews and fails explicitly on missing/ambiguous geometry or service errors.
 It checks tool integration; it neither executes the planned motion nor stacks cubes.
 It requires the same running service and prepared robot/gripper assets as normal mode.
@@ -116,8 +116,8 @@ address is localhost. Headless rendering defaults to `MUJOCO_GL=egl`; set
 
 ## Motion tools
 
-Normal runs automatically register `perceive`, `grasp`, `ik`, and
-`trajectory`, plus
+Normal runs automatically register `perceive`, `grasp`, and
+`move_to`, plus
 `inspect_joints` and `command_joints`. Joint commands apply
 bounded relative physical joint changes (at most 0.15 per joint) for 1–10 control
 steps, using the environment's normalized absolute action space. Gripper commands

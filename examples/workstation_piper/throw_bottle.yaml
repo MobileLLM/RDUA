@@ -1,0 +1,11 @@
+benchmark: byorobotsim
+task_suite: workstation_assistant
+task: throw_bottle_to_trash
+robot: robot.yaml
+mount: mount.yaml
+layout: layout01
+style: style01
+seed: 0
+steps: 1000
+control_timestep: 0.05
+physics_timestep: 0.00025

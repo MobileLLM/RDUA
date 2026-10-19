@@ -36,9 +36,14 @@ def definition(tools):
     return ToolDefinition("perceive",
         "Segment 1-4 current cameras for 1-4 texts in ONE SAM3 batch request. max_objects is per "
         "camera/prompt (default 8). Returns ordered prompt results, per-view masks, and object "
-        "points_refs in world metres for grasp. Auto association conservatively fuses matching "
+        "points_refs in world metres and paired scene_points_ref clouds excluding only that object "
+        "for mandatory grasp collision filtering. Other objects and support surfaces remain. Scene clouds "
+        "cover associated cameras only and contain observed surfaces, not hidden geometry. Auto association conservatively fuses matching "
         "surfaces within each prompt; ambiguous detections stay separate. Single-view objects "
         "remain usable. Missing depth returns masks only. Use association=none to disable grouping. "
+        "Segmentation confidence measures a mask proposal, not verified object identity. For similar "
+        "items, retain multiple detections and compare visible attributes with the requested name "
+        "instead of assuming a guessed color or expected location identifies the target. "
         "Inspect previews and retry with a more specific prompt or selected cameras when ambiguous. IDs are snapshot-local.",
         PERCEIVE, lambda args, context: PerceptionExecution(lambda obs: perceive(tools, args, obs)))
 
@@ -47,7 +52,7 @@ def fuse_definition(tools):
     return ToolDefinition("fuse_detections",
         "Fuse explicitly selected detections from one perception_ref after inspecting previews. "
         "Select the same physical object, one detection per camera and one text prompt. "
-        "Uses stored snapshot geometry without a new observation or SAM3 request. Returns points_ref for grasp.",
+        "Uses stored snapshot geometry without a new observation or SAM3 request. Returns points_ref and scene_points_ref for grasp.",
         FUSE, lambda args, context: PerceptionExecution(lambda obs: fuse_detections(tools, args)))
 
 
@@ -87,7 +92,7 @@ def batch_segment(tools, cameras, texts, args, obs):
                 or len(row["objects"]) > maximum):
             raise ToolError("Malformed SAM3 camera/text batch mapping or object count")
     # Budget actual detections, including masks, source clouds, output clouds, and snapshot.
-    if 3 * sum(len(row["objects"]) for row in rows) + 1 > tools.artifacts.max_entries:
+    if 5 * sum(len(row["objects"]) for row in rows) + 1 > tools.artifacts.max_entries:
         raise ToolError("ArtifactStore capacity insufficient for perception; reduce max_objects, cameras, or texts")
     return pixels, response, key
 
@@ -108,6 +113,18 @@ def cloud_summary(tools, clouds, voxel_size, observation_step):
         "bounds_center": ((lower + upper) / 2).tolist(), "extent": (upper - lower).tolist(),
         "note": "Observed surfaces only; hidden object geometry is not reconstructed.",
     }}, stored
+
+
+def scene_summary(tools, members, observation_step):
+    """Combine per-view mask complements, never subtract all detected objects."""
+    references = [member.get("scene_points_ref") for member in members]
+    if not all(references):
+        return {"scene_points_unavailable": "Selected views lack calibrated scene depth"}
+    points = np.concatenate([tools.artifacts.world_points(ref) for ref in references])
+    reference = tools.artifacts.store_points(points, frame_id="world", world_from_object=IDENTITY,
+        observation_step=observation_step, min_points=0)
+    return {"scene_points_ref": reference,
+            "scene_point_count": len(tools.artifacts.get(reference, "points")["points"])}
 
 
 def camera_previews(previews):
@@ -143,7 +160,7 @@ def perceive(tools, args, obs):
             view["detections"].append(summary)
             detection = {**summary, "camera": camera}
             snapshot["detections"][identity] = {"camera": camera, "text_index": text_index,
-                "points_ref": item.get("points_ref"), "mask_ref": item["mask_ref"]}
+                "points_ref": item.get("points_ref"), "scene_points_ref": item.get("scene_points_ref"), "mask_ref": item["mask_ref"]}
             if "points_ref" in item:
                 cloud = tools.artifacts.get(item["points_ref"], "points")
                 transform = cloud["world_from_object"]
@@ -172,6 +189,7 @@ def perceive(tools, args, obs):
             if clouds:
                 geometry, points = cloud_summary(tools, clouds, args.get("voxel_size", 0.002), obs.get("observation_step"))
                 summary.update(geometry)
+                summary.update(scene_summary(tools, members, obs.get("observation_step")))
                 scenes.append({"label": f"{result['text']} {summary['object_id']}", "points": points})
             else:
                 summary["points_unavailable"] = members[0]["points_unavailable"]
@@ -199,6 +217,7 @@ def fuse_detections(tools, args):
         raise ToolError("Selected detection has no calibrated depth cloud")
     clouds = [tools.artifacts.get(item["points_ref"], "points") for item in selected]
     summary, points = cloud_summary(tools, clouds, args.get("voxel_size", 0.002), snapshot["observation_step"])
+    summary.update(scene_summary(tools, selected, snapshot["observation_step"]))
     return ToolResult("success", {**summary, "perception_ref": args["perception_ref"],
         "detection_ids": args["detection_ids"], "observation_step": snapshot["observation_step"],
         "association_status": "manual"}, scene={"clouds": [{"label": "Selected object", "points": points}],

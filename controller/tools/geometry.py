@@ -57,7 +57,7 @@ def inverse(value):
     })
 
 
-def masked_points(depth, mask, calibration):
+def masked_points(depth, mask, calibration, *, min_points=32, erode=True):
     """Use optical camera coordinates: x right, y down, z forward in metres."""
     try:
         depth = np.asarray(depth, dtype=float)
@@ -78,11 +78,11 @@ def masked_points(depth, mask, calibration):
         # remains; preserve thin handles that have no usable eroded interior.
         interior = binary_erosion(mask, border_value=1)
         depth_valid = np.isfinite(depth) & (depth > near) & (depth < far)
-        projection_mask = interior if np.count_nonzero(interior & depth_valid) >= 32 else mask
+        projection_mask = interior if erode and np.count_nonzero(interior & depth_valid) >= 32 else mask
         valid = projection_mask & depth_valid
         rows, columns = np.nonzero(valid)
-        if len(rows) < 32:
-            raise ValueError("fewer than 32 valid masked depth pixels")
+        if len(rows) < min_points:
+            raise ValueError(f"fewer than {min_points} valid masked depth pixels")
         indices = np.linspace(0, len(rows) - 1, min(len(rows), 16384), dtype=int)
         rows, columns = rows[indices], columns[indices]
         pixels = np.column_stack((columns, rows, np.ones(len(rows))))

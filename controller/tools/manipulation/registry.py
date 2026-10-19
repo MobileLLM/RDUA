@@ -7,9 +7,10 @@ import json
 from manipulation_tools.client import Client, ManipulationError
 
 from ..artifacts import ArtifactStore
+from .. import python_tool
 from ..geometry import measured_joints, pose
 from ..grasping import predict_grasp
-from ..motion import ik, trajectory
+from ..motion import move_to
 from ..perception import sam3, perceive
 from ..protocol import ToolError
 from ..registry import ToolRegistry
@@ -27,10 +28,10 @@ class ManipulationTools:
         self.artifacts = artifacts if artifacts is not None else ArtifactStore()
         self.segmentation_cache = OrderedDict()
         self.registry = ToolRegistry([
+            python_tool.definition(self),
             perceive.definition(self),
-            predict_grasp.definition(self),
-            ik.definition(self),
-            trajectory.definition(self),
+            *([predict_grasp.definition(self)] if config.grasp_enabled else []),
+            move_to.definition(self),
         ])
 
     def call(self, method, **kwargs):
@@ -68,11 +69,8 @@ class ManipulationTools:
     def grasp_targets(self, reference, indices=None):
         return predict_grasp.grasp_targets(self, reference, indices)
 
-    def ik(self, args, obs, context):
-        return ik.ik(self, args, obs, context)
-
-    def trajectory(self, args, context):
-        return trajectory.trajectory(self, args, context)
+    def move_to(self, args, context):
+        return move_to.move_to(self, args, context)
 
 
 def create_manipulation_registry(config: ManipulationConfig, *, client=None, artifacts=None) -> ToolRegistry:

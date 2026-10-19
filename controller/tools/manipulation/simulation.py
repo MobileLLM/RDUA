@@ -14,7 +14,7 @@ from ..geometry import compose, rotation
 from .preparation import prepare_robot, pose
 
 
-def prepare_environment_robot(env, cache_dir="./.cache", *, gripper_registration=None):
+def prepare_environment_robot(env, cache_dir="./.cache", *, gripper_registration=None, manipulation=None):
     """Prepare one resolved robot using authored defaults and mounting."""
     if len(env.action_ids_by_robot) != 1:
         raise ValueError("Automatic manipulation setup requires one robot")
@@ -22,8 +22,9 @@ def prepare_environment_robot(env, cache_dir="./.cache", *, gripper_registration
         robot=env.robot, mount=env.mounts, workspace=env.workspace,
         initial_joints=env.initial_pose.positions_rad,
         active_joints=[joint for ids in env.action_ids_by_robot.values() for joint in ids
-                       if joint in env.initial_pose.positions_rad],
-        cache_dir=cache_dir, gripper_registration=gripper_registration,
+                       if joint in env.initial_pose.positions_rad
+                       and not any(joint in control.open_targets for control in env.robot.gripper_controls.values())],
+        cache_dir=cache_dir, gripper_registration=gripper_registration, manipulation=manipulation,
     )
 
 

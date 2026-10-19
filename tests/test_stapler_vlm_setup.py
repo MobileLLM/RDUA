@@ -61,7 +61,7 @@ class StaplerSetupTests(unittest.TestCase):
                     patch("examples.experiments.cube_stack_setup.GLORIA_REGISTRATION", gripper), \
                     patch("examples.experiments.put_stapler_to_middle_drawer.setup.Client", return_value=client):
                 tools = setup_manipulation(env, observation, server_url="http://localhost:9999", directory=cache)
-                self.assertIn("trajectory", {tool["name"] for tool in tools.descriptions()})
+                self.assertIn("move_to", {tool["name"] for tool in tools.descriptions()})
                 self.assertTrue(list(Path(cache).glob("robots/*/registration.json")))
                 self.assertFalse(list(Path(cache).rglob("manipulation-config.json")))
             client.wait_ready.assert_called_once_with("stapler-robot")

@@ -190,7 +190,7 @@ function toolResult(parent, record) {
         jointResult(parent, output);
         return;
     }
-    if (record.tool === "trajectory") {
+    if (record.tool === "move_to") {
         trajectoryResult(parent, output);
         return;
     }
