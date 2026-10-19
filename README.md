@@ -33,7 +33,7 @@ The runner uses the task's own instruction, existing cameras, and standard plann
 actor prompts, without task-specific guidance or simulator modifications. By default,
 it prepares the resolved robot in `./.cache`, registers it with the manipulation
 service, creates a fresh static collision scene/session, and enables perception,
-grasp, IK, trajectory, and joint tools. Repeated runs reuse robot exports and
+grasp, move_to, and joint tools. Repeated runs reuse robot exports and
 service preparation; runtime scene IDs and settings are not stored in the cache.
 Mesh collisions are exported as convex hulls to match MuJoCo; visual meshes are
 preserved. Automatic execution uses full chunks up to 1024 steps, a 0.8 rad/s
@@ -58,8 +58,8 @@ are mutually exclusive.
 Tasks without packaged hardware require `robot` and `mount` paths in the
 YAML environment config, alongside `task_suite`, `task`, `layout`, and `style`.
 Use `cameras` to select views and `steps` to limit simulation steps in that file.
-Controller and viewer options stay on the CLI: `--no-viewer` for headless use,
-`--exit-on-end` to close the viewer when done, and `--log-dir PATH` to save events,
+The viewer closes automatically when the episode ends. Controller and viewer
+options stay on the CLI: `--no-viewer` for headless use and `--log-dir PATH` to save events,
 snapshots, and the report. See [evaluation configuration](evaluation/README.md).
 
 The 3D viewer displays registered collision obstacles with transparency. Use its

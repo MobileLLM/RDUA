@@ -21,6 +21,35 @@ class EvaluationRunnerTests(unittest.TestCase):
             path.write_text(yaml.safe_dump({"benchmark": "byorobotsim", **environment}))
             return main(["--eval-config", str(path), "--model", "test", *flags])
 
+    def test_motion_failure_limit_saves_report_without_consuming_step_budget(self):
+        from controller.tools import ToolRegistry, ToolDefinition, PerceptionExecution, ToolResult
+        registry = ToolRegistry([ToolDefinition("move_to", "Move", {"type": "object"},
+            lambda args, context: PerceptionExecution(lambda obs: ToolResult("error", error="No valid trajectory")))])
+
+        def complete(client, instructions, payload, image_groups):
+            if client.role == "planner":
+                return {"subgoals": [{"id": "pick", "detail": "Pick", "success_criteria": "Cube lifted"}]}
+            return {"action": "tool", "tool": "move_to", "args": {}}
+
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}), \
+                patch("controller.agents.client.OpenAIAgentClient.complete", complete), \
+                patch("controller.tools.ToolRegistry", return_value=registry):
+            report = self.evaluate({"task_suite": "robosuite", "task": "cube_stack", "steps": 100},
+                ["--no-viewer", "--joint-tools-only", "--log-dir", directory,
+                 "--max-consecutive-motion-failures", "3"])
+            self.assertEqual(report["controller_status"], "failed")
+            self.assertEqual(report["steps"], 0)
+            self.assertEqual(report["tool_calls"], {"move_to": 3})
+            self.assertEqual(json.loads((Path(report["log_dir"]) / "report.json").read_text()), report)
+
+    def test_motion_failure_limit_rejects_zero_before_environment_setup(self):
+        with patch("evaluation.runner.RemoteEnvironment") as environment:
+            with self.assertRaises(SystemExit):
+                self.evaluate({"task_suite": "robosuite", "task": "cube_stack"},
+                              ["--max-consecutive-motion-failures", "0"])
+            environment.assert_not_called()
+
     def test_real_tasks_use_native_instructions_and_only_standard_prompts(self):
         for suite, task, configured in (("robosuite", "cube_stack", False),
                                         ("robosuite", "cube_stack", True),
@@ -73,7 +102,7 @@ class EvaluationRunnerTests(unittest.TestCase):
                     self.assertEqual(payload["instruction"], calls[0][2]["instruction"])
                     expected = {"inspect_joints", "command_joints"}
                     if configured:
-                        expected |= {"perceive", "grasp", "ik", "trajectory"}
+                        expected |= {"python", "perceive", "grasp", "move_to"}
                     self.assertEqual({tool["name"] for tool in payload["available_tools"]}, expected)
 
     def test_automatic_setup_reuses_cache_and_creates_fresh_sessions(self):
@@ -113,7 +142,8 @@ class EvaluationRunnerTests(unittest.TestCase):
             viewer.__enter__.return_value = viewer
             viewer.url = "http://localhost:test"
             with patch("controller.viewer.server.ControllerViewer", return_value=viewer):
-                self.evaluate(environment, [arg for arg in cube_args if arg != "--no-viewer"] + ["--exit-on-end"])
+                self.evaluate(environment, [arg for arg in cube_args if arg != "--no-viewer"])
+            viewer.__exit__.assert_called_once()
             viewer.configure_obstacles.assert_called_once_with(client.scene.call_args.kwargs["obstacles"])
             viewer.configure_robot.assert_called_once()
             self.assertEqual(cached, {p: p.stat().st_mtime_ns for p in Path(cache).glob("robots/*/robot.urdf")})
@@ -132,7 +162,7 @@ class EvaluationRunnerTests(unittest.TestCase):
         self.assertEqual(client.wait_ready.call_count, 3)
         self.assertEqual(len(seen_tools), 3)
         for names in seen_tools:
-            self.assertEqual(names, {"perceive", "grasp", "ik", "trajectory",
+            self.assertEqual(names, {"python", "perceive", "grasp", "move_to",
                                      "inspect_joints", "command_joints"})
 
     def test_automatic_observations_include_current_base_and_tool_pose(self):
@@ -140,7 +170,8 @@ class EvaluationRunnerTests(unittest.TestCase):
         base = SimpleNamespace(position=[1, 2, 3], quaternion=[1, 0, 0, 0])
         tool = SimpleNamespace(position=[4, 5, 6], quaternion=[1, 0, 0, 0])
         env = SimpleNamespace(
-            robot=SimpleNamespace(root_link="base", gripper_controls={"hand": object()},
+            robot=SimpleNamespace(root_link="base", joints=[],
+                                  gripper_controls={"hand": SimpleNamespace(open_targets={}, closed_targets={})},
                                   module_links={("hand", "tool0"): "tool"}),
             runtime=SimpleNamespace(robot_link_pose=lambda name: base if name == "base" else tool),
             camera_frame=lambda camera: np.zeros((2, 2, 3), dtype=np.uint8),

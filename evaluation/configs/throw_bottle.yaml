@@ -6,6 +6,6 @@ mount: workstation_robot/mount.yaml
 layout: layout01
 style: style01
 seed: 0
-steps: 1000
+steps: 600
 control_timestep: 0.05
 physics_timestep: 0.00025

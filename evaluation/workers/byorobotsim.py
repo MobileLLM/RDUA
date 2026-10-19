@@ -19,8 +19,11 @@ def environment_context(env, info, *, task_suite, task, steps, control_timestep,
                 "high": space.high.tolist(), "dtype": str(space.dtype),
                 "joint_target_ranges": {
                     joint: list(env.target_range(joint))
-                    for joint in env.action_ids_by_robot[robot] if joint in env.joint_ids
+                    for joint in env.action_ids_by_robot[robot]
+                    if joint in env.joint_ids and joint not in env.robot.gripper_controls
                 },
+                "gripper_ids": [name for name in env.action_ids_by_robot[robot]
+                                if name in env.robot.gripper_controls],
             } for robot, space in env.action_space.spaces.items()
         },
     }
@@ -40,7 +43,7 @@ class BYORobotSimEnvironment:
             raise ValueError(f"Unknown task {suite}/{task}; available tasks: {list(tasks)}")
         control = options.get("control_timestep", 0.05)
         physics = options.get("physics_timestep", 0.00025)
-        steps = options.get("steps", 1000)
+        steps = options.get("steps", 1000 if suite == "door_manipulation" else 600)
         if any(not math.isfinite(v) or v <= 0 for v in (control, physics, steps)):
             raise ValueError("Timesteps and steps must be finite and positive")
         if control < physics or not math.isclose(control / physics, round(control / physics), abs_tol=1e-7, rel_tol=0):
@@ -68,11 +71,23 @@ class BYORobotSimEnvironment:
             self.context = environment_context(self.env, info, task_suite=suite, task=task, steps=steps,
                                                control_timestep=control, camera_ids=self.cameras)
             self.context["benchmark"] = {"name": "byorobotsim", "seed": seed}
+            import yaml
+            hardware = Path(options["robot"]) if options.get("robot") else None
+            document = yaml.safe_load(hardware.read_text()) if hardware and hardware.suffix in {".yaml", ".yml"} else {}
+            self.manipulation = (document or {}).get("manipulation") or {}
+            if not isinstance(self.manipulation, dict):
+                raise ValueError("Robot manipulation metadata must be a mapping")
+            self.tool_link = self.manipulation.get("tool_link")
+            if self.tool_link is None and self.manipulation.get("gripper") is not None:
+                from controller.tools.manipulation.grippers import gripper_tool_link
+                self.tool_link = gripper_tool_link(self.env.robot, self.manipulation["gripper"])
             if options.get("export_robot", True):
                 from controller.tools.manipulation.simulation import prepare_environment_robot, static_obstacles
-                prepared = prepare_environment_robot(self.env, options.get("cache_dir", asset_directory))
+                prepared = prepare_environment_robot(self.env, options.get("cache_dir", asset_directory),
+                                                     manipulation=self.manipulation)
                 self.description = {"registration": prepared.registration, "metadata": prepared.metadata,
                                     "world_from_base": prepared.world_from_base}
+                self.tool_link = prepared.registration["tool_link"]
                 if options.get("export_scene", True):
                     self.obstacles = static_obstacles(self.env)
             from evaluation.logger.config import configuration_value
@@ -97,7 +112,8 @@ class BYORobotSimEnvironment:
     def observation(self, obs):
         from controller.simulation import camera_observation
         public = {key: obs[key] for key in ("joint_position", "joint_velocity") if key in obs}
-        return camera_observation(self.env, public, camera_ids=self.cameras, calibrated=True, update_base=True)
+        return camera_observation(self.env, public, camera_ids=self.cameras, calibrated=True, update_base=True,
+                                  tool_link=self.tool_link)
 
     def step(self, action):
         if not self.env.action_space.contains(action):

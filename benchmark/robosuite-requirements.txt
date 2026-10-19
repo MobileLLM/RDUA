@@ -1,0 +1,11 @@
+# Simulation-only Python 3.10 worker; independent of LIBERO and the controller.
+robosuite==1.4.0
+mujoco==2.3.7
+numpy==1.23.5
+scipy==1.10.1
+numba==0.58.1
+opencv-python==4.6.0.66
+Pillow==11.3.0
+# Undeclared robosuite 1.4 logging and camera utility dependencies.
+termcolor==2.4.0
+h5py==3.11.0

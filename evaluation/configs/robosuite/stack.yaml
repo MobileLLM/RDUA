@@ -1,0 +1,12 @@
+benchmark: robosuite
+task_suite: robosuite
+task: Stack
+robot: ur5
+seed: 0
+steps: 600
+settle_steps: 10
+control_frequency: 20
+image_size: 256
+cameras:
+    - agentview
+    - robot0_eye_in_hand

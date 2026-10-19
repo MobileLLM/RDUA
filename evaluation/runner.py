@@ -25,6 +25,8 @@ def run(eval_config, args):
     config = normalize_config(eval_config)
     if not args.model:
         raise ValueError("Provide --model or OPENAI_MODEL")
+    if args.max_consecutive_motion_failures is not None and args.max_consecutive_motion_failures < 1:
+        raise ValueError("--max-consecutive-motion-failures must be positive")
     for value in (args.worker_timeout, args.model_timeout):
         if not math.isfinite(value) or value <= 0:
             raise ValueError("Timeouts must be finite and positive")
@@ -121,11 +123,12 @@ def run(eval_config, args):
             actor=ActorAgent(clients["actor"], send_subgoal_start_images=args.actor_send_subgoal_start_images),
             tools=registry, observer=observer, initial_logical_actions=initial_logical,
             joint_feedback_gain=args.joint_feedback_gain, joint_feedback_limit=args.joint_feedback_limit,
+            max_consecutive_motion_failures=args.max_consecutive_motion_failures,
         )
         start = time.monotonic()
         report = run_episode(env, controller, env.initial_observation, env.initial_info, observer=observer)
         histories = [entry.get("tool_history", ()) for entry in controller.state.episode_history
-                     if entry["event"] in {"finish", "replan"}]
+                     if entry["event"] in {"finish", "replan", "abort"}]
         calls = {item["call_id"]: item for history in [*histories, controller.state.tool_history] for item in history}
         report["statistics"] = statistics.snapshot()
         report.update(wall_seconds=time.monotonic() - start, task=env.context["task_id"],
@@ -138,13 +141,6 @@ def run(eval_config, args):
         report["recording_errors"] = recorder.errors
         write_json(log_dir / "report.json", report)
         print(json.dumps(report, indent=4), flush=True)
-        if viewer and not args.exit_on_end:
-            print("Episode ended; press Ctrl+C to close the viewer.", flush=True)
-            try:
-                while True:
-                    time.sleep(0.25)
-            except KeyboardInterrupt:
-                pass
         return report
 
 
@@ -160,6 +156,8 @@ def build_parser():
     parser.add_argument("--model-timeout", type=float, default=90)
     parser.add_argument("--reasoning-effort", default="medium",
                         choices=("default", "none", "minimal", "low", "medium", "high", "xhigh"))
+    parser.add_argument("--max-consecutive-motion-failures", type=int,
+                        help="Stop and save the report after this many failed move_to calls; disabled by default")
     parser.add_argument("--actor-send-subgoal-start-images", action="store_true")
     parser.add_argument("--joint-feedback-gain", type=float, default=0.1)
     parser.add_argument("--joint-feedback-limit", type=float, default=0.08)
@@ -178,7 +176,6 @@ def build_parser():
     parser.add_argument("--no-viewer", action="store_true")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--exit-on-end", action="store_true")
     parser.add_argument("--log-dir", type=Path, default=ROOT / ".log",
                         help="Log root; runs are nested under benchmark/suite/task/timestamp-uuid")
     return parser

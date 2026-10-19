@@ -1,0 +1,14 @@
+benchmark: libero-pro
+# Task logic perturbation; run benchmark/setup_libero_pro_data.py first.
+task_suite: libero_object_swap
+data_root: ../../../.cache/data/libero-pro-data
+task: '4'
+seed: 0
+steps: 600
+settle_steps: 10
+control_frequency: 20
+image_size: 512
+init_state_index: 0
+cameras:
+    - agentview
+    - robot0_eye_in_hand

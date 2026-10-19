@@ -12,7 +12,7 @@ import numpy as np
 from controller.tools.manipulation.preparation import (
     MujocoRobot, describe_mujoco_robot, mujoco_static_obstacles, mujoco_tool_from_gripper, pose,
 )
-from controller.tools.geometry import compose, rotation
+from controller.tools.geometry import compose, inverse, rotation
 
 
 def panda_tool_from_grasp(model, gripper, tool_site):
@@ -41,6 +41,55 @@ def panda_tool_from_grasp(model, gripper, tool_site):
         "quaternion_wxyz": [1, 0, 0, 0],
     }
     return compose(mujoco_tool_from_gripper(model, gripper.root_body, tool_site), root_from_grasp)
+
+
+def gripper_collision_boxes(model, gripper, tool_site, tool_from_grasp):
+    """Known robot geometry at its registered open aperture, not scene geometry."""
+    from scipy.spatial import ConvexHull
+
+    root = model.body_name2id(gripper.root_body)
+    root_from_grasp = compose(inverse(mujoco_tool_from_gripper(model, gripper.root_body, tool_site)),
+                              tool_from_grasp)
+    boxes = []
+    for geom in range(model.ngeom):
+        if not (model.geom_contype[geom] or model.geom_conaffinity[geom]):
+            continue
+        body = int(model.geom_bodyid[geom])
+        chain = []
+        while body not in (0, root):
+            chain.append(body)
+            body = int(model.body_parentid[body])
+        if body != root:
+            continue
+        kind = int(model.geom_type[geom])
+        if kind == 6:
+            lower, upper = -model.geom_size[geom], model.geom_size[geom]
+        elif kind == 7:
+            mesh = int(model.geom_dataid[geom])
+            start, count = int(model.mesh_vertadr[mesh]), int(model.mesh_vertnum[mesh])
+            vertices = model.mesh_vert[start:start + count]
+            lower, upper = vertices.min(axis=0), vertices.max(axis=0)
+        else:
+            continue
+        corners = np.array([[x, y, z] for x in (lower[0], upper[0])
+                            for y in (lower[1], upper[1]) for z in (lower[2], upper[2])])
+        if kind == 7:
+            corners = np.asarray(vertices, dtype=float).copy()
+        corners = corners @ rotation(model.geom_quat[geom]).T + model.geom_pos[geom]
+        for body in chain:
+            for joint in range(int(model.body_jntadr[body]), int(model.body_jntadr[body] + model.body_jntnum[body])):
+                if int(model.jnt_type[joint]) != 2:
+                    raise ValueError("Gripper envelope requires fixed or sliding finger joints")
+                limits = model.jnt_range[joint]
+                corners += model.jnt_axis[joint] * limits[np.argmax(np.abs(limits))]
+            corners = corners @ rotation(model.body_quat[body]).T + model.body_pos[body]
+        corners = (corners - root_from_grasp["position"]) @ rotation(root_from_grasp["quaternion_wxyz"])
+        box = {"min": corners.min(axis=0).tolist(), "max": corners.max(axis=0).tolist()}
+        # A rotated mesh bounding box includes empty corners. Keep its actual
+        # convex collision hull for the narrow phase instead of rejecting them.
+        box["planes"] = np.unique(np.round(ConvexHull(corners).equations, 8), axis=0).tolist()
+        boxes.append(box)
+    return boxes
 
 
 class LiberoEnvironment:
@@ -217,7 +266,9 @@ class LiberoEnvironment:
             locked_joints=locked,
             metadata={"gripper_id": "franka_panda", "joint_map": {name: name for name in self.joints},
                       "tool_from_grasp": tool_from_grasp,
-                      "grasp_contact_center": [0, 0, 0.1034], "grasp_max_width": 0.08},
+                      "grasp_contact_center": [0, 0, 0.1034], "grasp_max_width": 0.08,
+                      "grasp_collision_boxes": gripper_collision_boxes(
+                          self.model, self.robot.gripper, self.tool_site, tool_from_grasp)},
             world_from_base=self._body_pose(self.root_body),
             # Match robosuite's renderer: group 0 collision proxies are hidden.
             visual_groups={1, 2, 3, 4, 5},

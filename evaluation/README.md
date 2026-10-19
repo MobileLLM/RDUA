@@ -1,9 +1,10 @@
 # Remote evaluation
 
-Both benchmarks use one runner and isolated simulator workers:
+All benchmarks use one runner and isolated simulator workers:
 
 ```sh
 uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml --model MODEL --joint-tools-only --no-viewer
+uv run python -m evaluation --eval-config evaluation/configs/robosuite/lift.yaml --model MODEL --joint-tools-only --no-viewer
 uv run python -m evaluation --eval-config evaluation/configs/libero-pro.yaml --model MODEL --joint-tools-only --no-viewer
 ```
 
@@ -30,15 +31,66 @@ The [BYORobotSim example](configs/cube_stack.yaml) selects cube stacking;
 [throw_bottle.yaml](configs/throw_bottle.yaml) select workstation tasks using
 `workstation_robot/robot.yaml` and `workstation_robot/mount.yaml`, with layout01
 and style01. They use all available workspace and robot cameras by default.
-The [LIBERO-Pro example](configs/libero-pro.yaml) selects `libero_spatial/0`.
+The [LIBERO-Pro example](configs/libero-pro.yaml) selects `libero_goal_task/2`
+with task logic perturbations. The [position example](configs/libero-pro-position.yaml)
+selects `libero_goal_swap/2` with object positions swapped. Run
+`python3 benchmark/setup_libero_pro_data.py` from the repository root to install
+their assets into `.cache/data/libero-pro-data` before evaluation.
 Task, seed, step budget, camera selection, physics settings, hardware, and
 benchmark asset paths belong in this file. LIBERO-Pro automatically uses the
 bundled `benchmark/libero-pro` submodule; no `repository` setting is needed.
-Use `data_root` only for an external perturbation dataset. Relative environment paths resolve
+Use `data_root` to select the downloaded perturbation dataset. Relative environment paths resolve
 beside the config file. Dictionary configs passed to `run(eval_config, args)`
 resolve relative to the repository root.
 
 ## Runtime arguments
+
+Evaluate the robosuite single-arm suite with a selected robot:
+
+```sh
+uv run python evaluation/eval_robosuite.py --robot iiwa --model MODEL --no-viewer --num-workers 2
+```
+
+The default suite is `Lift Stack NutAssembly PickPlace Door`. Use `--tasks Lift
+Stack` and `--seeds 0 1 2` to select episodes. `--eval-config` defaults to
+`configs/robosuite/lift.yaml`; `--robot` overrides its `robot` field, which accepts
+`panda`, `ur5` (upstream UR5e), or `iiwa`. For a single episode, set `robot` and
+`task` in YAML and use `python -m evaluation --eval-config ...`. Robosuite robot
+names remain names when loading YAML; BYORobotSim robot files still resolve as
+paths. All supported robosuite arms use PandaGripper for automatic manipulation.
+Its worker defaults to `benchmark/.venv-robosuite/bin/python`.
+
+The suite preserves the base environment options, forwards runner flags, and
+saves per-task reports plus `results.json` and `scores.txt` under
+`--log-dir/robosuite-batch/`. Execution failures count in the success denominator
+and cause a nonzero exit. See [setup and validation](../benchmark/README.md#install-and-run-robosuite).
+
+Sweep all 60 LIBERO-Pro combinations (10 task indices, object/goal/spatial,
+and task/swap perturbations) with:
+
+```sh
+uv run python -m evaluation.eval_libero_pro --model MODEL --no-viewer --num-workers 8
+```
+
+The batch evaluator accepts the runner's other arguments. `--eval-config` is
+optional and defaults to `evaluation/configs/libero-pro.yaml`; it supplies
+environment settings such as data root, seed, steps, cameras, and initial state.
+Use `--suites goal object` to evaluate those two families, `--variants task` or
+`--variants swap` for one perturbation, and `--tasks 0 1 4` for selected indices.
+Defaults still cover all 60 combinations. Repeated selectors are deduplicated;
+percentages use only the selected evaluations (unselected groups have no samples).
+The sweep replaces `task_suite` and `task`. Explicit BDDL or initial-state file
+overrides are rejected. Eight evaluations run concurrently by default;
+`--num_workers` also works. A tqdm bar tracks completed evaluations, successes,
+and errors. With viewers enabled, each evaluation uses a distinct port starting
+at `--port` (8080 by default).
+
+The final table reports success percentages for each suite's Pos (`swap`) and
+Task (`task`) variants, plus Overall Pos, Task, and All. Each suite/variant has
+10 evaluations, using one configured initial state per task. Failed runs count
+as unsuccessful, and the batch exits with a nonzero status if any run fails to
+execute. Batch artifacts live under `--log-dir/libero-pro-batch/`: `results.json`,
+`scores.txt`, and per-evaluation `output.log` plus normal runner logs.
 
 Controller, viewer, manipulation, worker process, and output settings are CLI
 arguments, never part of `eval_config`. Run `python -m evaluation --help` for all
@@ -49,8 +101,8 @@ options.
 - Worker: `--worker-python`, `--worker-timeout`, `--worker-adapter module:factory`.
   BYORobotSim defaults to the current interpreter; LIBERO-Pro defaults to
   `benchmark/.venv-libero-pro/bin/python`. Interpreter symlinks are preserved.
-- Viewer: `--no-viewer`, `--host`, `--port`, `--exit-on-end`. The viewer is enabled
-  by default and stays open after the episode unless `--exit-on-end` is given.
+- Viewer: `--no-viewer`, `--host`, `--port`. The viewer is enabled
+  by default and closes automatically when the episode ends.
 - Manipulation: automatic by default; `--joint-tools-only` bypasses the service,
   or `--manipulation-config FILE` uses an existing registered configuration.
   These modes are mutually exclusive. `--manipulation-url`, `--cache-dir`, and
@@ -60,8 +112,14 @@ options.
   `--log-dir DIR` overrides the log **root**, retaining the nested run layout.
   CLI paths resolve from the working directory; the default `.log` is at the repository root.
 
-The benchmark-specific CLIs and `solve_task.py` were removed. Use this runner
-for every benchmark. The previous codesign evaluator remains under
+For short debugging iterations, add `--max-consecutive-motion-failures 3`.
+The controller stops after three failed `move_to` calls without a successful
+motion query between them, including across perception calls or replanning.
+It saves the normal report, events and recording so the failure can be fixed
+before starting another run. The limit is disabled by default.
+
+Single episodes use this runner for every benchmark; suite scripts dispatch it
+for each selected episode. The previous codesign evaluator remains under
 `codesign/evaluation`. Shared serialization lives in `protocol.py` and is used
 by both the remote environment client and worker server.
 

@@ -8,6 +8,8 @@ WORKERS = {
     "byorobotsim": ("evaluation.workers.byorobotsim:BYORobotSimEnvironment", None),
     "libero-pro": ("evaluation.workers.libero_pro:LiberoEnvironment",
                    ROOT / "benchmark/.venv-libero-pro/bin/python"),
+    "robosuite": ("evaluation.workers.robosuite:RobosuiteEnvironment",
+                  ROOT / "benchmark/.venv-robosuite/bin/python"),
 }
 PATH_OPTIONS = ("data_root", "bddl_file", "init_state_file", "robot", "mount")
 
@@ -37,6 +39,8 @@ def normalize_config(config, *, base=ROOT):
         raise ValueError(f"eval_config contains non-environment fields: {sorted(forbidden)}; use CLI flags")
     result = dict(config)
     for key in PATH_OPTIONS:
+        if key == "robot" and result["benchmark"] == "robosuite":
+            continue
         if result.get(key) is not None:
             path = Path(result[key]).expanduser()
             result[key] = str(path if path.is_absolute() else (base / path).absolute())

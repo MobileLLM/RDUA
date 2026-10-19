@@ -1,5 +1,68 @@
 # Benchmark evaluation
 
+BYORobotSim, LIBERO-Pro, and robosuite share the config-driven controller runner
+and isolated simulator worker protocol.
+
+## Install and run robosuite
+
+Robosuite uses a separate, pinned Python 3.10 runtime. Its simulator and task
+assets come from the PyPI package; no LIBERO checkout or dataset is needed.
+
+```sh
+uv venv --python 3.10 benchmark/.venv-robosuite
+uv pip install --python benchmark/.venv-robosuite/bin/python \
+    -r benchmark/robosuite-requirements.txt
+
+# One episode; edit task, robot, seed, and budget in the YAML.
+uv run python -m evaluation --eval-config evaluation/configs/robosuite/lift.yaml \
+    --model MODEL --joint-tools-only --no-viewer
+
+# The five-task single-arm suite for one robot.
+uv run python evaluation/eval_robosuite.py --robot ur5 \
+    --model MODEL --joint-tools-only --no-viewer --num-workers 2
+```
+
+The YAML `robot` field accepts `panda`, `ur5` / `ur5e`, or `iiwa`, including the
+upstream spellings `Panda`, `UR5e`, and `IIWA`. `ur5` selects robosuite's **UR5e**.
+All three arms use **PandaGripper**, including UR5e and IIWA, so automatic
+manipulation can use the existing calibrated `franka_panda` grasp profile.
+Omit `--joint-tools-only` to enable automatic preparation and the manipulation
+service. The action interface uses normalized absolute joint targets with the
+native `JOINT_POSITION` controller, rather than robosuite's usual OSC actions.
+Reports record the actual robot, gripper, version, and seed.
+
+The suite covers `Lift`, `Stack`, `NutAssembly`, `PickPlace`, and `Door`.
+Use `--tasks Lift Stack --seeds 0 1 2` for a subset with multiple seeds.
+Single-object `NutAssembly*` and `PickPlace*` variants are also accepted as tasks.
+Each supported task has a YAML in `evaluation/configs/robosuite/`, including
+`stack.yaml`, `nut_assembly.yaml`, `pick_place.yaml`, `door.yaml`, and the
+single-object variants. Select one with `--eval-config` for an individual episode.
+Wipe's specialized gripper and two-arm environments are outside this adapter's
+scope. Task instructions are authored in `evaluation/robosuite_tasks.py`;
+termination uses robosuite's native success predicates.
+
+Both `python -m evaluation.eval_robosuite` and direct script execution work.
+`--eval-config` defaults to `evaluation/configs/robosuite/lift.yaml` for the suite;
+its robot and seed apply unless overridden by `--robot` and `--seeds`.
+Other environment options are preserved. Runtime arguments are forwarded to
+the shared runner, and viewers use distinct ports. Batch artifacts are written
+to `--log-dir/robosuite-batch/`: per-job configs, logs and reports, `results.json`,
+and a success-rate table in `scores.txt`. Execution errors count as unsuccessful
+and cause a nonzero batch exit; task failure alone does not.
+
+Verify without model credentials or a GPU manipulation service:
+
+```sh
+uv run python -m unittest tests.test_eval_robosuite
+ROBOSUITE_PYTHON="$PWD/benchmark/.venv-robosuite/bin/python" \
+    uv run python -m unittest tests.test_robosuite_integration
+```
+
+The integration checks use real simulator subprocesses for all three robots,
+check RGB-D, absolute holds and moves, and exported URDF forward kinematics, then exercise
+a single YAML episode and the complete suite CLI against a local model-response
+stub. They check execution and reporting, not learned task-solving performance.
+
 The controller runs in the repository's Python environment. BYORobotSim runs
 in a separate worker; LIBERO-Pro runs in its own Python 3.10 worker. Both expose
 the same observation and normalized absolute-joint action contract to
@@ -26,10 +89,31 @@ would discard the environment.
 
 The submodule is the [official LIBERO-Pro repository](https://github.com/Zxy-MLlab/LIBERO-PRO),
 pinned by the parent repository's gitlink. Base LIBERO tasks ship with it.
-Download perturbation `bddl_files` and `init_files` from the
-[official dataset](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro) to evaluate
-Pro variants. Put both directories under a separate data root and pass
-`"data_root": "/path/to/libero_data"` in the environment config. Missing files fail explicitly; the runner
+Download the compatible suite assets from the
+[official dataset](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro) with:
+
+```sh
+python3 benchmark/setup_libero_pro_data.py
+```
+
+The script needs only Python 3 and downloads `bddl_files` and `init_files` to
+`.cache/data/libero-pro-data`, which is ignored by Git. It pins the dataset
+revision, checks published SHA-256 hashes or Git blob IDs, and skips files already verified on
+subsequent runs. Use `--data-root /path/to/libero_data` for another location,
+then set `data_root` in your evaluation config to match. Paths in YAML resolve
+relative to the YAML file. The dataset card and revision are saved beside the
+assets. The newer nested seven-case extension is excluded because its custom
+parser/evaluation integration is absent from the pinned simulator submodule.
+
+`evaluation/configs/libero-pro.yaml` selects task logic perturbations through
+`libero_goal_task`, task index `2`. For position perturbations through object
+swapping, use `evaluation/configs/libero-pro-position.yaml`, which selects
+`libero_goal_swap`. These configs evaluate separate perturbation types; they
+do not combine them or sweep tasks or initial states. Change `task` and
+`init_state_index` to evaluate other cases. The older upstream `*_temp_x0.1`
+position-magnitude folders are not present in this pinned dataset revision.
+
+Missing files fail explicitly; the runner
 never substitutes an unperturbed task. Use upstream suite names such as
 `libero_spatial_task`, `libero_spatial_swap`, `libero_goal_lan`,
 `libero_object_object`, or `libero_10_env`.
@@ -41,6 +125,7 @@ Both benchmarks use the [shared config-driven runner and protocol](../evaluation
 ```sh
 uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml --model MODEL
 uv run python -m evaluation --eval-config evaluation/configs/libero-pro.yaml --model MODEL
+uv run python -m evaluation --eval-config evaluation/configs/libero-pro-position.yaml --model MODEL
 ```
 
 Initialize BYORobotSim with `git submodule update --init benchmark/byorobotsim`
@@ -50,7 +135,8 @@ manipulation is the default. Environment settings belong directly in the config,
 `init_state_file` for LIBERO-Pro perturbations. `task` accepts a name or suite index.
 
 Controller, viewer, worker, manipulation, and logging settings are CLI flags.
-The benchmark-specific CLIs have been removed.
+Single episodes use the shared runner; suite scripts dispatch that runner for
+each selected episode.
 
 LIBERO defaults to automatic manipulation preparation: exports the actual
 compiled robot into a content-addressed URDF cache and registers it with

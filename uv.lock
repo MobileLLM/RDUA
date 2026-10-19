@@ -52,6 +52,7 @@ dependencies = [
     { name = "imageio", extra = ["ffmpeg"] },
     { name = "jsonschema" },
     { name = "matplotlib" },
+    { name = "mjviser" },
     { name = "modelscope" },
     { name = "mujoco" },
     { name = "numpy" },
@@ -76,6 +77,7 @@ requires-dist = [
     { name = "imageio", extras = ["ffmpeg"], specifier = ">=2.37,<3" },
     { name = "jsonschema", specifier = ">=4.23,<5" },
     { name = "matplotlib", specifier = ">=3.5.0" },
+    { name = "mjviser", specifier = ">=0.0.14,<0.1" },
     { name = "modelscope", specifier = ">=1.40,<2" },
     { name = "mujoco", specifier = ">=3.0.0" },
     { name = "mujoco-warp", marker = "extra == 'cuda'", specifier = ">=3.14,<3.15" },
@@ -1245,6 +1247,22 @@ wheels = [
 ]
 
 [[package]]
+name = "mjviser"
+version = "0.0.14"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mujoco" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "trimesh" },
+    { name = "viser" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1d/e4/eef89b279fb1811b5f120a99ac9284c32ff2ca4fad5e6f5c93035f72ba9a/mjviser-0.0.14.tar.gz", hash = "sha256:ebde2203dab89959a13ae549b4d3e5e5cf9eb69de11a1a2fd759cbe8f8c641f3", size = 29576, upload-time = "2026-05-07T03:35:13.128Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9c/c2/4534d678ad1b3f7dee6fd83110112800287be21ba007d988abb9ddc8e0ac/mjviser-0.0.14-py3-none-any.whl", hash = "sha256:4b09f8e90506fc4a71d76fc628872147157947e9292428213ab78cfe137c9a26", size = 32296, upload-time = "2026-05-07T03:35:14.252Z" },
+]
+
+[[package]]
 name = "mobilizeanything"
 version = "0.1.0"
 source = { virtual = "." }
@@ -1259,6 +1277,7 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "python-fcl" },
     { name = "pyyaml" },
+    { name = "tqdm" },
     { name = "yourdfpy" },
 ]
 
@@ -1279,6 +1298,7 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.2,<2" },
     { name = "python-fcl", specifier = ">=0.7,<0.8" },
     { name = "pyyaml", specifier = ">=6.0,<7" },
+    { name = "tqdm", specifier = ">=4.67,<5" },
     { name = "viser", extras = ["urdf"], marker = "extra == 'visualization'", specifier = ">=1.1,<2" },
     { name = "yourdfpy", specifier = ">=0.0.56,<0.1" },
 ]
