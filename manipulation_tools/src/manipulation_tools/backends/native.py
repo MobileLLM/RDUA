@@ -16,16 +16,10 @@ from manipulation_tools.server.worker import ServiceError
 # that endpoint's joint targets, even with perfect joint tracking.
 PLANNING_POSITION_TOLERANCE = 0.001
 PLANNING_ROTATION_TOLERANCE = 0.01
-
-
-def disable_rollout_self_collision(rollout):
-    """The pinned cuRobo flag omits metrics and graph feasibility rollouts.
-
-    Disable their self-collision weights before solver/CUDA graph creation;
-    scene clearance and joint-limit constraints remain active.
-    """
-    for costs in rollout.get_cost_manager_configs():
-        costs.disable_self_collision()
+# Inscribed sphere fits need clearance for mesh corners and tracking error.
+# A 5mm margin per link rejected the observed wrist/elbow stall while retaining
+# every action target of the independently contact-free cube-stack diagnostic.
+SELF_COLLISION_LINK_MARGIN = 0.005
 
 
 def matrix(pose):
@@ -44,6 +38,27 @@ def pose_dict(transform):
     from scipy.spatial.transform import Rotation
     x, y, z, w = Rotation.from_matrix(transform[:3, :3]).as_quat()
     return {'position': transform[:3, 3].tolist(), 'quaternion_wxyz': [float(w), float(x), float(y), float(z)]}
+
+
+def installed_grippers():
+    """Fingerprint all configured learned grippers installed in the asset package."""
+    from graspgenx.x_grippers import resolve_gripper_asset_dir
+    import gripper_descriptions
+    from manipulation_tools.contracts import GripperID
+    from pydantic import TypeAdapter
+
+    result = []
+    for name in sorted(gripper_descriptions.list_grippers()):
+        TypeAdapter(GripperID).validate_python(name)
+        root = Path(resolve_gripper_asset_dir(name))
+        if not (root / 'config.json').is_file():
+            continue
+        hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+                  for path in sorted(root.rglob('*')) if path.is_file() and '__pycache__' not in str(path)}
+        version = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+        result.append({'gripper_id': name, 'version': version, 'frame_id': 'grasp',
+                       'contact_policy': 'forbid_all', 'assets': hashes})
+    return result
 
 
 class NativeBackend:
@@ -91,13 +106,7 @@ class NativeBackend:
         from graspgenx.utils.checkpoint_io import load_model_cfg
         self.cfg = load_model_cfg(str(checkpoints/'release/gen'), str(checkpoints/'release/dis'))
         self.model = load_grasp_gen_model(self.cfg)
-        self.grippers = []
-        from graspgenx.x_grippers import resolve_gripper_asset_dir
-        for name in ('franka_panda', 'gloria_m', 'piper_hand'):
-            root = Path(resolve_gripper_asset_dir(name))
-            hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in str(p)}
-            version = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
-            self.grippers.append({'gripper_id': name, 'version': version, 'frame_id': 'grasp', 'contact_policy': 'forbid_all', 'assets': hashes})
+        self.grippers = installed_grippers()
         torch.cuda.synchronize()
         self.load_seconds = time.monotonic() - started
         self.ready = True
@@ -163,6 +172,22 @@ class NativeBackend:
         self._solver(record)
         return record
 
+    def _planning_robot(self, record):
+        """Apply the same native self-clearance to new and cached registrations."""
+        import yaml
+        path = self.storage.root/'robots'/record['kinematics_id']/'robot.yml'
+        document = yaml.safe_load(path.read_text())
+        kin = document.get('robot_cfg', document)['kinematics']
+        padding = kin.get('self_collision_buffer') or {}
+        kin['self_collision_buffer'] = {name: max(padding.get(name, 0.), SELF_COLLISION_LINK_MARGIN)
+            for name in kin['collision_link_names']}
+        return document
+
+    @staticmethod
+    def _collision_geometry(record):
+        return (record.get('collision_geometry') or {}) | {
+            'self_collision_margin_per_link_m': SELF_COLLISION_LINK_MARGIN}
+
     def _solver(self, record, batch_size=1):
         identity = record['kinematics_id']
         capacity = 1 << (batch_size - 1).bit_length()
@@ -171,14 +196,13 @@ class NativeBackend:
             self.solvers.move_to_end(key)
             return self.solvers[key]
         from curobo.inverse_kinematics import InverseKinematics, InverseKinematicsCfg
-        path = self.storage.root/'robots'/identity/'robot.yml'
         # A far-away placeholder allocates world collision storage even before a scene is supplied.
-        config = InverseKinematicsCfg.create(robot=str(path), num_seeds=32, use_cuda_graph=True,
-            self_collision_check=False,
+        # Keep native self-collision costs and feasibility checks active.
+        config = InverseKinematicsCfg.create(robot=self._planning_robot(record), num_seeds=32, use_cuda_graph=True,
+            self_collision_check=True,
             position_tolerance=PLANNING_POSITION_TOLERANCE, orientation_tolerance=PLANNING_ROTATION_TOLERANCE,
             scene_model={'cuboid': {'_empty': {'dims': [.001, .001, .001], 'pose': [1000, 1000, 1000, 1, 0, 0, 0]}}},
             collision_cache={'obb': 128, 'mesh': 128}, max_batch_size=capacity)
-        disable_rollout_self_collision(config.core_cfg.metrics_rollout_config)
         solver = InverseKinematics(config)
         self.solvers[key] = solver
         while len(self.solvers) > self.runtime.solver_cache:
@@ -197,31 +221,76 @@ class NativeBackend:
                 self.samplers.popitem(last=False)
         self.samplers.move_to_end(name)
         sampler = self.samplers[name]
-        grasps, scores = sampler.run_inference(np.array(request.points, dtype=np.float32), sampler,
-            num_grasps=request.num_grasps, topk_num_grasps=min(request.top_k, request.num_grasps),
-            min_grasps=1, max_tries=1, remove_outliers=False)
-        if not torch.isfinite(grasps).all() or not torch.isfinite(scores).all():
-            raise RuntimeError('nonfinite grasp inference')
-        predicted = grasps.detach().cpu().numpy()
-        predicted_scores = scores.detach().cpu().numpy().reshape(-1)
+        filtering = bool(request.filter_collisions and request.scene_pc)
+        max_attempts = 4 if filtering else 1
+        predicted, predicted_scores, retained_indices = [], [], []
+        generated_count = rejected_count = duplicate_count = surplus_count = 0
+        for attempt in range(max_attempts):
+            # Filter the full model batch before applying the requested output cap.
+            grasps, scores = sampler.run_inference(np.array(request.points, dtype=np.float32), sampler,
+                num_grasps=request.num_grasps,
+                topk_num_grasps=request.num_grasps if filtering else min(request.top_k, request.num_grasps),
+                min_grasps=1, max_tries=1, remove_outliers=False)
+            if not torch.isfinite(grasps).all() or not torch.isfinite(scores).all():
+                raise RuntimeError('nonfinite grasp inference')
+            batch = grasps.detach().cpu().numpy()
+            batch_scores = scores.detach().cpu().numpy().reshape(-1)
+            offset = generated_count
+            generated_count += len(batch)
+            keep = np.ones(len(batch), dtype=bool)
+            if filtering and len(batch):
+                from graspgenx.utils.collision_filter import filter_colliding_grasps
+                keep = filter_colliding_grasps(
+                    scene_pc=np.asarray(request.scene_pc, dtype=np.float32),
+                    grasp_poses=batch,
+                    gripper_collision_mesh=sampler.get_gripper_info().collision_mesh,
+                    collision_threshold=request.collision_threshold,
+                    batch_size=4,
+                )
+                rejected_count += int(np.count_nonzero(~keep))
+            for index in np.flatnonzero(keep):
+                grasp = batch[index]
+                # Repeated predictions must not fill the quota with the same pose.
+                if filtering and any(np.allclose(grasp, old, rtol=0, atol=1e-6) for old in predicted):
+                    duplicate_count += 1
+                    continue
+                if len(predicted) >= request.top_k:
+                    surplus_count += 1
+                    continue
+                predicted.append(grasp)
+                predicted_scores.append(batch_scores[index])
+                retained_indices.append(offset + int(index))
+            if len(predicted) >= request.top_k:
+                break
+        collision_status = 'observed_clear' if filtering else 'unchecked'
         return {'frame_id': request.frame_id, 'grasps': [
-            dict(pose=pose_dict(g), confidence=float(s), collision_status='unchecked')
-            for g, s in zip(predicted, predicted_scores)]}
+            dict(pose=pose_dict(g), confidence=float(s), collision_status=collision_status)
+            for g, s in zip(predicted, predicted_scores)],
+            'prediction_indices': retained_indices,
+            'collision_filter': {'enabled': request.filter_collisions,
+                'scene_point_count': len(request.scene_pc or []),
+                'generated_count': generated_count, 'returned_count': len(predicted),
+                'rejected_count': rejected_count, 'duplicate_count': duplicate_count,
+                'surplus_count': surplus_count, 'requested_count': request.top_k,
+                'sampling_attempts': attempt + 1, 'max_sampling_attempts': max_attempts,
+                'target_met': len(predicted) == request.top_k,
+                'shortfall_count': max(0, request.top_k - len(predicted)),
+                'collision_threshold': request.collision_threshold,
+                'scope': 'sampled gripper surface vs observed scene at final pose only'}}
 
     def _planner(self, record, control_frequency):
         identity = record['kinematics_id']
         key = (identity, control_frequency)
         if key not in self.planners:
             from curobo.motion_planner import MotionPlanner, MotionPlannerCfg
-            config = MotionPlannerCfg.create(robot=str(self.storage.root/'robots'/identity/'robot.yml'),
-                self_collision_check=False,
+            # Native IK, TrajOpt, metrics and graph rollouts retain their
+            # self-collision checks, including our direct/Cartesian paths.
+            config = MotionPlannerCfg.create(robot=self._planning_robot(record),
+                self_collision_check=True,
                 position_tolerance=PLANNING_POSITION_TOLERANCE, orientation_tolerance=PLANNING_ROTATION_TOLERANCE,
                 scene_model={'cuboid': {'_empty': {'dims': [.001]*3, 'pose': [1000, 1000, 1000, 1, 0, 0, 0]}}},
                 collision_cache={'obb': 128, 'mesh': 128}, use_cuda_graph=True,
                 interpolation_dt=1./control_frequency, interpolation_buffer_size=1000)
-            for solver_config in (config.ik_solver_config, config.trajopt_solver_config):
-                disable_rollout_self_collision(solver_config.core_cfg.metrics_rollout_config)
-            disable_rollout_self_collision(config.graph_planner_config.rollout_config)
             self.planners[key] = MotionPlanner(config)
             while len(self.planners) > self.runtime.solver_cache:
                 _, evicted = self.planners.popitem(last=False)
@@ -229,12 +298,15 @@ class NativeBackend:
         self.planners.move_to_end(key)
         return self.planners[key]
 
-    def trajectory(self, request, record, scene, candidates=None):
+    def trajectory(self, request, record, scene, candidates=None, endpoint_failure=None, deadline=None,
+                   allow_optimizer=True):
         import numpy as np
         import torch
         from curobo.types import Pose, GoalToolPose, JointState
         from .trajectory import action_chunk
         planner = self._planner(record, request.control_frequency)
+        self._planning_deadline = (time.monotonic() + min(15., request.deadline_seconds * .8)
+                                   if deadline is None else deadline)
         planner.update_world(self.world(scene, request.world_from_base))
         spec = record['spec']
         names = list(planner.kinematics.joint_names)
@@ -257,31 +329,51 @@ class NativeBackend:
         response = {'success': False, 'action_chunk': [], 'total_steps': 0, 'truncated': False,
             'duration_seconds': 0., 'control_frequency': request.control_frequency,
             'max_joint_angle_target_change': request.max_joint_angle_target_change,
-            'collision_status': 'no_valid_solution', 'self_collision_check': 'disabled',
+            'collision_status': 'no_valid_solution', 'self_collision_check': 'enabled',
             'failure_reason': ('Planning failed: no feasible path to the requested pose within the search budget. '
-                               'Check reachability, scene obstacles, or try an intermediate waypoint.'),
-            'collision_geometry': record.get('collision_geometry'),
+                               'Check reachability, self-collision, scene obstacles, or try an intermediate waypoint.'),
+            'collision_geometry': self._collision_geometry(record),
             'scene_id': scene['scene_id'] if scene else None, 'scene_revision': scene['revision'] if scene else None}
-        if request.approach_pose is not None:
+        if endpoint_failure is not None:
+            response['failure_reason'] = endpoint_failure
+            return response
+        if time.monotonic() >= self._planning_deadline:
+            response['failure_reason'] = 'Planning search budget exhausted; choose another candidate or split the checks.'
+            return response
+        if candidates is not None and not len(candidates):
             response['failure_reason'] = (
-                'No feasible path with a Cartesian continuation to the grasp; '
-                'try a shorter pregrasp distance or another grasp.')
+                'No collision-free IK solution found for the requested endpoint. '
+                'Trajectory optimization was skipped; choose another pose or grasp orientation.')
+            return response
+        if request.approach_pose is not None or request.continuation_poses:
+            response['failure_reason'] = (
+                'No feasible path with the requested Cartesian continuation; '
+                'try different clearance poses or another grasp.')
         elif request.cartesian:
             response['failure_reason'] = (
-                'No continuous feasible Cartesian path (IK, joint continuity, or scene clearance); '
+                'No continuous feasible Cartesian path (IK, joint continuity, self-collision, or scene clearance); '
                 'endpoint IK alone does not validate the path. Try an intermediate waypoint or another grasp. Keep Cartesian motion '
                 'while carrying an object.')
         goal_tools = GoalToolPose.from_poses({spec['tool_link']: goal}, num_goalset=1)
         continuation = None
-        if request.approach_pose is not None:
-            approach = pose_dict(inverse @ matrix(request.approach_pose))
-            approach_goal = Pose(
-                position=torch.tensor([approach['position']], device='cuda', dtype=torch.float32),
-                quaternion=torch.tensor([approach['quaternion_wxyz']], device='cuda', dtype=torch.float32))
+        subsequent = ([request.approach_pose] if request.approach_pose is not None else [])
+        subsequent += request.continuation_poses or []
+        if subsequent:
+            continuation_goals = []
+            for target_pose in subsequent:
+                local_pose = pose_dict(inverse @ matrix(target_pose))
+                continuation_goals.append(Pose(
+                    position=torch.tensor([local_pose['position']], device='cuda', dtype=torch.float32),
+                    quaternion=torch.tensor([local_pose['quaternion_wxyz']], device='cuda', dtype=torch.float32)))
 
             def continuation(target):
                 state = JointState.from_position(target.reshape(1, -1).contiguous(), joint_names=names)
-                return self._cartesian_path(planner, approach_goal, state, names, record) is not None
+                for next_goal in continuation_goals:
+                    path = self._cartesian_path(planner, next_goal, state, names, record)
+                    if path is None:
+                        return False
+                    state = JointState.from_position(path[-1:].contiguous(), joint_names=names)
+                return True
 
         positions = (self._cartesian_path(planner, goal, current, names, record)
                      if request.cartesian else self._direct_path(
@@ -289,7 +381,10 @@ class NativeBackend:
                          continuation=continuation))
         check_continuation = request.cartesian or positions is None
         if positions is None:
-            if request.cartesian:
+            if time.monotonic() >= self._planning_deadline:
+                response['failure_reason'] = 'Planning search budget exhausted; choose another candidate or split the checks.'
+                return response
+            if request.cartesian or not allow_optimizer:
                 return response
             # The default PRM fallback can occupy the single GPU worker for
             # minutes after the HTTP deadline. Bound each request; the caller
@@ -305,7 +400,7 @@ class NativeBackend:
         if not torch.isfinite(positions).all() or positions.shape[0] == 0:
             raise RuntimeError('invalid trajectory output')
         if continuation is not None and check_continuation and not continuation(positions[-1]):
-            response['failure_reason'] = 'Pregrasp is reachable, but its IK branch cannot continue to the grasp.'
+            response['failure_reason'] = 'Endpoint is reachable, but its IK branch cannot follow the requested Cartesian continuation.'
             return response
         final_state = JointState.from_position(positions[-1:].contiguous(), joint_names=names)
         actual = planner.compute_kinematics(final_state).tool_poses.get_link_pose(spec['tool_link'])
@@ -326,10 +421,10 @@ class NativeBackend:
         checks = torch.tensor([[row.get(name, values[name]) for name in names]
             for row in [request.current_joints] + chunk['action_chunk']], device='cuda', dtype=torch.float32)
         if not bool(planner.graph_planner.check_samples_feasibility(positions).all().item()):
-            response['failure_reason'] = 'Planned path violates scene clearance or joint limits.'
+            response['failure_reason'] = 'Planned path violates self-collision, scene clearance, or joint limits.'
             return response
         if not bool(planner.graph_planner.check_samples_feasibility(checks).all().item()):
-            response['failure_reason'] = 'Retimed action targets violate scene clearance or joint limits.'
+            response['failure_reason'] = 'Retimed action targets violate self-collision, scene clearance, or joint limits.'
             return response
         response.pop('failure_reason', None)
         return response | chunk | {'success': True, 'collision_status': 'clear' if scene else 'unchecked'}
@@ -345,7 +440,8 @@ class NativeBackend:
         import torch
         import xml.etree.ElementTree as ET
         if candidates is None:
-            solution = planner.ik_solver.solve_pose(goal, current_state=current, return_seeds=16)
+            solution = planner.ik_solver.solve_pose(goal, current_state=current, return_seeds=16,
+                seed_config=self._ik_seeds(current, names, record))
             positions = solution.js_solution.reorder(names).position.reshape(-1, len(names))
             candidates = positions[solution.success.reshape(-1)]
         else:
@@ -362,16 +458,79 @@ class NativeBackend:
                 lower, upper = record['limits'][name]
                 candidates[:, index] = torch.where((wrapped >= lower) & (wrapped <= upper), wrapped, candidates[:, index])
         order = torch.argsort(torch.linalg.vector_norm(candidates - start, dim=-1))
+        # IK seeds frequently converge to the same branch. Do not repeat an
+        # entire continuation search for sub-milliradian variants of it.
+        distinct = []
         for index in order:
+            if not distinct or not bool((torch.amax(torch.abs(
+                    candidates[distinct] - candidates[index]), dim=1) < .001).any().item()):
+                distinct.append(int(index.item()))
+        order = torch.tensor(distinct, device=start.device, dtype=torch.long)
+        continuation_results = {}
+
+        def continues(index, target):
+            if continuation is None:
+                return True
+            key = int(index.item())
+            if key not in continuation_results:
+                continuation_results[key] = continuation(target)
+            return continuation_results[key]
+
+        def segment(a, b):
+            count = max(2, int(torch.ceil(torch.max(torch.abs(b - a)) / 0.025).item()) + 1)
+            fraction = torch.linspace(0, 1, count, device=start.device, dtype=start.dtype)
+            return a + fraction[:, None] * (b - a)
+
+        for index in order:
+            if time.monotonic() >= getattr(self, '_planning_deadline', float('inf')):
+                return None
             target = candidates[index]
             if max_joint_jump is not None and torch.max(torch.abs(target - start)).item() > max_joint_jump:
                 continue
-            count = max(2, int(torch.ceil(torch.max(torch.abs(target - start)) / 0.025).item()) + 1)
-            fraction = torch.linspace(0, 1, count, device=start.device, dtype=start.dtype)
-            path = start + fraction[:, None] * (target - start)
+            path = segment(start, target)
             if (bool(planner.graph_planner.check_samples_feasibility(path).all().item())
-                    and (continuation is None or continuation(target))):
+                    and continues(index, target)):
                 return path
+        # Two reachable poses can require different routes around the robot or
+        # scene. Try nearby two-leg detours before returning through the nominal
+        # posture, which can unnecessarily invert a carried object. Never use
+        # joint-space detours for a Cartesian continuation.
+        if max_joint_jump is None:
+            directions = torch.eye(len(names), device=start.device, dtype=start.dtype)
+            deviations = torch.cat([directions * scale for scale in (.35, -.35, .7, -.7, 1.2, -1.2)])
+            lower = start.new_tensor([record['limits'][name][0] for name in names])
+            upper = start.new_tensor([record['limits'][name][1] for name in names])
+            for index in order[:4]:
+                if continuation_results.get(int(index.item())) is False:
+                    continue
+                target = candidates[index]
+                waypoints = (start + target) / 2 + deviations
+                for waypoint in waypoints:
+                    if time.monotonic() >= getattr(self, '_planning_deadline', float('inf')):
+                        return None
+                    if not bool(((waypoint >= lower) & (waypoint <= upper)).all().item()):
+                        continue
+                    first, second = segment(start, waypoint), segment(waypoint, target)
+                    path = torch.cat((first, second[1:]))
+                    if (bool(planner.graph_planner.check_samples_feasibility(path).all().item())
+                            and continues(index, target)):
+                        return path
+        defaults = spec.get('default_joints', {}) | spec.get('locked_joints', {})
+        if max_joint_jump is None and all(name in defaults for name in names):
+            waypoint = start.new_tensor([defaults[name] for name in names])
+            first = segment(start, waypoint)
+            if bool(planner.graph_planner.check_samples_feasibility(first).all().item()):
+                order = torch.argsort(torch.linalg.vector_norm(candidates - waypoint, dim=-1))
+                for index in order:
+                    if time.monotonic() >= getattr(self, '_planning_deadline', float('inf')):
+                        return None
+                    if continuation_results.get(int(index.item())) is False:
+                        continue
+                    target = candidates[index]
+                    second = segment(waypoint, target)
+                    if (bool(planner.graph_planner.check_samples_feasibility(second).all().item())
+                            and continues(index, target)):
+                        return torch.cat((first, second[1:]))
         return None
 
     def _cartesian_path(self, planner, goal, current, names, record):
@@ -398,17 +557,34 @@ class NativeBackend:
             return None
         interpolate = Slerp([0, 1], rotations)
         paths = [current.position.reshape(-1, len(names))[:1]]
-        for fraction in np.linspace(0, 1, count + 1)[1:]:
+        fractions = list(np.linspace(0, 1, count + 1)[1:])
+        previous = 0.
+        attempts = 0
+        while fractions:
+            if time.monotonic() >= getattr(self, '_planning_deadline', float('inf')):
+                return None
+            fraction = fractions.pop(0)
+            attempts += 1
+            if attempts > 400:
+                return None
             quaternion = interpolate(fraction).as_quat()[[3, 0, 1, 2]].copy()
-            target = Pose(position=torch.tensor([start_position + fraction * (end_position - start_position)],
+            target = Pose(position=torch.tensor((start_position + fraction * (end_position - start_position))[None],
                           device='cuda', dtype=torch.float32),
                           quaternion=torch.tensor(quaternion[None], device='cuda', dtype=torch.float32))
             segment = self._direct_path(planner, GoalToolPose.from_poses({tool_link: target}, num_goalset=1),
                                         current, names, record, max_joint_jump=0.4)
             if segment is None:
-                return None
+                # Near a singularity a short tool displacement can require a
+                # large joint change. Refine the same straight path rather
+                # than treating the sampling interval as proof of infeasibility.
+                interval = fraction - previous
+                if interval <= 1 / (count * 16):
+                    return None
+                fractions[:0] = [previous + interval / 2, fraction]
+                continue
             paths.append(segment[1:])
             current = JointState.from_position(segment[-1:].contiguous(), joint_names=names)
+            previous = fraction
         return torch.cat(paths)
 
     def world(self, scene, world_from_base):
@@ -431,6 +607,17 @@ class NativeBackend:
             boxes.append(Cuboid(name='_empty', dims=[.001]*3, pose=[1000, 1000, 1000, 1, 0, 0, 0]))
         return Scene(cuboid=boxes, sphere=spheres, mesh=meshes)
 
+    @staticmethod
+    def _ik_seeds(current, names, record):
+        """Keep local continuity without depending on one measured-pose IK basin."""
+        import torch
+        defaults = record['spec'].get('default_joints', {}) | record['spec'].get('locked_joints', {})
+        if not all(name in defaults for name in names):
+            return None
+        measured = current.position.reshape(-1, len(names))
+        nominal = measured.new_tensor([defaults[name] for name in names]).expand_as(measured)
+        return torch.stack((measured, nominal), dim=1)
+
     def _batch_ik(self, request, record, scene, targets, return_seeds=1):
         import numpy as np
         import torch
@@ -447,7 +634,8 @@ class NativeBackend:
         goal = Pose(position=torch.tensor([p['position'] for p in local], device='cuda', dtype=torch.float32),
             quaternion=torch.tensor([p['quaternion_wxyz'] for p in local], device='cuda', dtype=torch.float32))
         result = solver.solve_pose(GoalToolPose.from_poses({spec['tool_link']: goal}, num_goalset=1),
-            current_state=current, return_seeds=return_seeds)
+            current_state=current, return_seeds=return_seeds,
+            seed_config=self._ik_seeds(current, names, record))
         return solver, goal, result
 
     def ik(self, request, record, scene):
@@ -476,7 +664,7 @@ class NativeBackend:
                 'joints': {n: values[n] for n in spec['active_joints']} if success else None,
                 'position_error_m': pe, 'rotation_error_rad': re,
                 'collision_status': ('clear' if success else 'no_valid_solution') if scene else 'unchecked',
-                'self_collision_check': 'disabled', 'collision_geometry': record.get('collision_geometry') if scene else None})
+                'self_collision_check': 'enabled', 'collision_geometry': self._collision_geometry(record) if scene else None})
         return {'solutions': rows, 'scene_id': scene['scene_id'] if scene else None,
                 'scene_revision': scene['revision'] if scene else None}
 
@@ -484,19 +672,52 @@ class NativeBackend:
         """Plan independent alternatives from one measured start; never chain endpoints."""
         from manipulation_tools.contracts import Trajectory
         candidates = None
+        contact_valid = None
+        continuation_valid = None
         if not request.cartesian:
+            if request.approach_poses is not None:
+                _, _, contact = self._batch_ik(request, record, scene, request.approach_poses)
+                contact_valid = contact.success.reshape(len(request.final_poses), -1).any(dim=1).tolist()
+            if request.continuation_pose_sequences is not None:
+                _, _, endpoints = self._batch_ik(request, record, scene,
+                    [sequence[-1] for sequence in request.continuation_pose_sequences])
+                continuation_valid = endpoints.success.reshape(len(request.final_poses), -1).any(dim=1).tolist()
             _, _, result = self._batch_ik(request, record, scene, request.final_poses, return_seeds=16)
             names = list(self._planner(record, request.control_frequency).kinematics.joint_names)
             positions = result.js_solution.reorder(names).position.reshape(len(request.final_poses), -1, len(names))
             valid = result.success.reshape(len(request.final_poses), -1)
             candidates = [row[mask] for row, mask in zip(positions, valid)]
-        common = request.model_dump(exclude={'final_poses', 'final_pose', 'approach_poses', 'approach_pose'})
-        return {'trajectories': [
-            self.trajectory(Trajectory(**common, final_pose=target,
-                approach_pose=None if request.approach_poses is None else request.approach_poses[index]), record, scene,
-                candidates=None if candidates is None else candidates[index]) | {'index': index}
-            for index, target in enumerate(request.final_poses)
-        ]}
+        common = request.model_dump(exclude={'final_poses', 'final_pose', 'approach_poses', 'approach_pose',
+                                            'continuation_poses', 'continuation_pose_sequences'})
+        deadline = time.monotonic() + min(30., request.deadline_seconds * .8)
+        queries = [Trajectory(**common, final_pose=target,
+                approach_pose=None if request.approach_poses is None else request.approach_poses[index],
+                continuation_poses=None if request.continuation_pose_sequences is None
+                    else request.continuation_pose_sequences[index])
+            for index, target in enumerate(request.final_poses)]
+        failures = [(
+                    'No collision-free IK solution found for the contact endpoint. '
+                    'Shortening the pregrasp cannot fix this contact pose; sample another grasp.'
+                    if contact_valid is not None and not contact_valid[index] else
+                    'No collision-free IK solution found for the final continuation endpoint; choose another grasp.'
+                    if continuation_valid is not None and not continuation_valid[index] else None)
+            for index in range(len(queries))]
+        # A difficult early candidate must not enter TrajOpt before later
+        # candidates get their cheap direct-path checks. Keep model order in
+        # the response while deferring optimizer fallback to a second pass.
+        rows = [self.trajectory(query, record, scene,
+                    candidates=None if candidates is None else candidates[index],
+                    endpoint_failure=failures[index], deadline=deadline, allow_optimizer=False) | {'index': index}
+                for index, query in enumerate(queries)]
+        if not request.cartesian and not any(row['success'] for row in rows):
+            for index, query in enumerate(queries):
+                if time.monotonic() >= deadline:
+                    break
+                if rows[index]['success'] or failures[index] is not None or not len(candidates[index]):
+                    continue
+                rows[index] = self.trajectory(query, record, scene, candidates=candidates[index],
+                    deadline=deadline) | {'index': index}
+        return {'trajectories': rows}
 
     def filter_grasps(self, request, generated, scene):
         """Check the declared open-gripper mesh against all frozen scene obstacles."""

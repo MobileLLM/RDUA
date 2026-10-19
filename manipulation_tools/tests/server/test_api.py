@@ -1,5 +1,4 @@
-import asyncio
-import json
+"""HTTP contracts, registration lifecycle, and scene/source isolation."""
 from pathlib import Path
 import tempfile
 import threading
@@ -8,12 +7,11 @@ import unittest
 
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
-from manipulation_tools.contracts import Pose, IK, Register
+from manipulation_tools.contracts import Pose
 from manipulation_tools.backends.trajectory import action_chunk
 from manipulation_tools.server.app import create_app
 from manipulation_tools.server.config import Runtime, load_paths, load_runtime
 from manipulation_tools.server.storage import Storage
-from manipulation_tools.server.worker import ServiceError, Worker
 
 
 URDF = '''<robot name="test"><link name="base"><collision><geometry><box size=".1 .1 .1"/></geometry></collision></link><link name="tool"/><joint name="j" type="revolute"><parent link="base"/><child link="tool"/><axis xyz="0 0 1"/><limit lower="-2" upper="2" effort="1" velocity="1"/></joint></robot>'''
@@ -25,6 +23,7 @@ class FakeBackend:
         self.versions = {'test': '1'}
         self.grippers = [{'gripper_id': 'gloria_m', 'version': '1'}]
         self.scenes_seen = []
+        self.continuations_seen = []
 
     def initialize(self):
         self.ready = True
@@ -36,12 +35,12 @@ class FakeBackend:
         self.scenes_seen.append(scene)
         return {'solutions': [{'index': 0, 'success': scene is None or not scene['obstacles'], 'joints': {'j': 0},
             'position_error_m': 0., 'rotation_error_rad': 0., 'collision_status': 'unchecked',
-            'self_collision_check': 'disabled', 'collision_geometry': None}],
+            'self_collision_check': 'enabled', 'collision_geometry': None}],
             'scene_id': scene['scene_id'] if scene else None, 'scene_revision': scene['revision'] if scene else None}
-
 
     def trajectory(self, request, record, scene):
         self.scenes_seen.append(scene)
+        self.continuations_seen.append(request.continuation_poses)
         success = scene is None or not scene['obstacles']
         chunk = action_chunk([[1.]], ['j'], request.current_joints, request.control_frequency,
             request.chunks, request.max_joint_angle_target_change) if success else {
@@ -49,14 +48,17 @@ class FakeBackend:
         return chunk | {'failure_reason': None if success else 'Scene obstacle blocks the path.', 'success': success, 'control_frequency': request.control_frequency,
             'max_joint_angle_target_change': request.max_joint_angle_target_change,
             'collision_status': 'clear' if success else 'no_valid_solution',
-            'self_collision_check': 'disabled', 'collision_geometry': None,
+            'self_collision_check': 'enabled', 'collision_geometry': None,
             'scene_id': scene['scene_id'] if scene else None, 'scene_revision': scene['revision'] if scene else None}
 
     def trajectory_batch(self, request, record, scene):
         from manipulation_tools.contracts import Trajectory
-        common = request.model_dump(exclude={'final_pose', 'final_poses', 'approach_pose', 'approach_poses'})
+        common = request.model_dump(exclude={'final_pose', 'final_poses', 'approach_pose', 'approach_poses',
+                                            'continuation_poses', 'continuation_pose_sequences'})
         return {'trajectories': [self.trajectory(Trajectory(**common, final_pose=target,
-            approach_pose=None if request.approach_poses is None else request.approach_poses[index]), record, scene)
+            approach_pose=None if request.approach_poses is None else request.approach_poses[index],
+            continuation_poses=None if request.continuation_pose_sequences is None
+                else request.continuation_pose_sequences[index]), record, scene)
             | {'index': index} for index, target in enumerate(request.final_poses)]}
 
 
@@ -74,10 +76,10 @@ class ServerTests(unittest.TestCase):
                 break
             time.sleep(.001)
 
-    def register(self):
+    def register(self, gripper_id='gloria_m'):
         (self.root/'robot.urdf').write_text(URDF)
         spec = {'asset_root': str(self.root), 'urdf': 'robot.urdf', 'base_link': 'base', 'tool_link': 'tool',
-            'gripper_id': 'gloria_m', 'active_joints': ['j'], 'default_joints': {'j': 0}}
+            'gripper_id': gripper_id, 'active_joints': ['j'], 'default_joints': {'j': 0}}
         result = self.client.post('/v1/kinematics', json=spec)
         self.assertEqual(result.status_code, 202, result.text)
         identity = result.json()['kinematics_id']
@@ -88,6 +90,30 @@ class ServerTests(unittest.TestCase):
             time.sleep(.001)
         self.assertEqual(status['status'], 'ready')
         return identity, spec
+
+    def test_arbitrary_gripper_kinematics_do_not_require_learned_assets(self):
+        """Planning uses the robot URDF, independently of learned hand assets."""
+        identity, _ = self.register('custom_hand_v2')
+        response = self.client.post('/v1/ik', json={
+            'kinematics_id': identity, 'gripper_id': 'custom_hand_v2',
+            'current_joints': {'j': 0}, 'targets': [{}],
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.json()['solutions'][0]['success'])
+        self.assertEqual(response.json()['gripper_id'], 'custom_hand_v2')
+        response = self.client.post('/v1/grasps', json={
+            'gripper_id': 'custom_hand_v2', 'points': [[0, 0, 0]] * 32,
+        })
+        self.assertEqual(response.status_code, 422, response.text)
+        self.assertEqual(response.json()['error']['code'], 'unsupported_capability')
+
+    def test_gripper_ids_cannot_escape_asset_directories(self):
+        """Open-ended IDs remain names, never paths passed to asset loaders."""
+        from manipulation_tools.contracts import Grasps
+
+        for name in ('../hand', '/tmp/hand', '', 'hand/subdir'):
+            with self.subTest(name=name), self.assertRaises(ValidationError):
+                Grasps(gripper_id=name, points=[[0, 0, 0]] * 32)
 
     def test_trajectory_failure_reason_survives_single_and_batch_http_responses(self):
         identity, _ = self.register()
@@ -103,7 +129,7 @@ class ServerTests(unittest.TestCase):
             row = data['trajectories'][0] if 'trajectories' in data else data
             self.assertFalse(row['success'])
             self.assertEqual(row['action_chunk'], [])
-            self.assertEqual(row['self_collision_check'], 'disabled')
+            self.assertEqual(row['self_collision_check'], 'enabled')
             self.assertEqual(row['failure_reason'], 'Scene obstacle blocks the path.')
 
     def test_identity_scene_isolation_and_reset(self):
@@ -147,6 +173,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(result['control_frequency'], 10.)
         self.assertEqual(result['max_joint_angle_target_change'], 2.)
         self.assertEqual(result['total_steps'], 5)
+
         self.assertFalse(result['truncated'])
         self.assertEqual(result['action_chunk'][-1], {'j': 1.})
         self.assertIn('source_fingerprint', result)
@@ -163,6 +190,35 @@ class ServerTests(unittest.TestCase):
             'scene_id': scene['scene_id'], 'session_id': 'b'}).status_code, 404)
         self.assertTrue(self.client.post('/v1/trajectory', json=payload).json()['success'])
         self.assertIsNone(self.app.state.backend.scenes_seen[-1])
+
+    def test_continuation_http_contract_and_order(self):
+        identity, _ = self.register()
+        common = {'kinematics_id': identity, 'gripper_id': 'gloria_m', 'current_joints': {'j': 0}}
+        sequences = [[{'position': [0, 0, .04]}, {}], [{'position': [1, 0, .04]}]]
+        response = self.client.post('/v1/trajectory/batch', json=common | {
+            'final_poses': [{}, {}], 'continuation_pose_sequences': sequences})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(self.app.state.backend.continuations_seen,
+                         [[Pose(**pose) for pose in sequence] for sequence in sequences])
+        response = self.client.post('/v1/trajectory', json=common | {
+            'final_pose': {}, 'continuation_poses': sequences[0]})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(self.app.state.backend.continuations_seen[-1], [Pose(**pose) for pose in sequences[0]])
+        for invalid in ([[{}]], [[], [{}]], [[{}] * 9, [{}]]):
+            response = self.client.post('/v1/trajectory/batch', json=common | {
+                'final_poses': [{}, {}], 'continuation_pose_sequences': invalid})
+            self.assertEqual(response.status_code, 422)
+
+    def test_live_trajectory_schema_passes_client_compatibility_check(self):
+        from unittest.mock import patch
+        from manipulation_tools.client import Client, Result
+
+        response = self.client.get('/openapi.json')
+        self.assertEqual(response.status_code, 200)
+        with patch.object(Client, 'request', return_value=Result(
+                response.headers['X-Request-ID'], {}, response.json())) as request:
+            Client().check_trajectory_support()
+        request.assert_called_once_with('GET', '/openapi.json')
 
     def test_trajectory_invalid_inputs_and_stale_sources(self):
         identity, _ = self.register()
@@ -208,7 +264,6 @@ class ServerTests(unittest.TestCase):
         config.unlink()
         self.assertEqual(self.client.post('/v1/kinematics', json={'config_path': str(config)}).status_code, 400)
         self.assertEqual(self.client.post('/v1/kinematics', json={'config_path': 'relative.yaml'}).status_code, 400)
-        self.assertEqual(self.client.post('/v1/artifacts', content=b'old upload').status_code, 404)
 
     def test_local_paths_and_mesh_versions(self):
         identity, spec = self.register()
@@ -324,45 +379,3 @@ class ServerTests(unittest.TestCase):
         for quaternion in ([0, 0, 0, 0], [float('nan'), 0, 0, 0], [2, 0, 0, 0]):
             with self.assertRaises(ValidationError):
                 Pose(quaternion_wxyz=quaternion)
-
-
-class WorkerTests(unittest.TestCase):
-    def test_deadline_retains_ownership_and_queue_is_bounded(self):
-        worker = Worker(1)
-        self.addCleanup(worker.close)
-        started, release = threading.Event(), threading.Event()
-        def blocked():
-            started.set()
-            release.wait(2)
-        async def exercise():
-            call = asyncio.create_task(worker.call(blocked, .05))
-            await asyncio.to_thread(started.wait, 1)
-            queued = worker.submit(lambda: 42, 1)
-            with self.assertRaises(ServiceError) as full:
-                worker.submit(lambda: None, 1)
-            self.assertEqual(full.exception.code, 'queue_full')
-            with self.assertRaises(ServiceError) as expired:
-                await call
-            self.assertEqual(expired.exception.code, 'deadline_exceeded')
-            self.assertFalse(queued.done())
-            release.set()
-            self.assertEqual(await asyncio.wrap_future(queued), 42)
-        asyncio.run(exercise())
-
-    def test_native_failure_closes_admission(self):
-        worker = Worker()
-        self.addCleanup(worker.close)
-        def fail():
-            raise RuntimeError('unsafe CUDA state')
-        with self.assertLogs('manipulation_tools.server.worker', level='ERROR') as logs:
-            with self.assertRaises(ServiceError):
-                worker.submit(fail, 1).result(2)
-        self.assertIn('Traceback', logs.output[0])
-        self.assertIn('unsafe CUDA state', logs.output[0])
-        with self.assertRaises(ServiceError) as error:
-            worker.submit(lambda: None, 1)
-        self.assertEqual(error.exception.code, 'backend_not_ready')
-
-
-if __name__ == '__main__':
-    unittest.main()

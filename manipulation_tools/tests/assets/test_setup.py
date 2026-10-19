@@ -13,7 +13,7 @@ from manipulation_tools.server.setup import inspect_paths
 
 class SetupTests(unittest.TestCase):
     def test_default_gloria_source_is_self_contained_and_matches_provenance(self):
-        project = Path(__file__).resolve().parents[1]
+        project = Path(__file__).resolve().parents[2]
         source = load_paths(project / "configs/local.yaml").gloria_source
         self.assertEqual(source, project / "assets/grippers/gloria_m")
         manifest = json.loads((source / "manifest.json").read_text())
@@ -94,7 +94,7 @@ class SetupTests(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
 
     def test_client_import_has_no_third_party_dependencies(self):
-        source = Path(__file__).resolve().parents[1] / "src"
+        source = Path(__file__).resolve().parents[2] / "src"
         code = (
             "import sys; "
             f"sys.path.insert(0, {str(source)!r}); "
@@ -104,7 +104,3 @@ class SetupTests(unittest.TestCase):
         )
         result = subprocess.run([sys.executable, "-S", "-c", code], capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-
-
-if __name__ == "__main__":
-    unittest.main()

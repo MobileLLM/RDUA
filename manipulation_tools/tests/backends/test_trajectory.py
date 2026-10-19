@@ -57,7 +57,3 @@ class ActionChunkTests(unittest.TestCase):
         for path in ([[math.nan]], [[math.inf]], [[0., 1.]]):
             with self.assertRaises(ValueError):
                 action_chunk(path, ['joint'], {'joint': 0.}, 10., 16, 2.)
-
-
-if __name__ == '__main__':
-    unittest.main()

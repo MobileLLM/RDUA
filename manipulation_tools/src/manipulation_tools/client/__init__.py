@@ -52,7 +52,8 @@ class Client:
                     error = {'message': str(error)}
                 raise ManipulationError(error.get('code', 'http_error'), error.get('message', response.reason),
                     error.get('retryable', False), payload.get('request_id'), response.status)
-            return Result(payload.pop('request_id'), payload.pop('versions', {}), payload)
+            return Result(payload.pop('request_id', response.getheader('X-Request-ID', '')),
+                payload.pop('versions', {}), payload)
         except (OSError, http.client.HTTPException) as exc:
             raise ManipulationError('transport_error', str(exc), False) from exc
         finally:
@@ -63,6 +64,27 @@ class Client:
 
     def ready(self):
         return self.request('GET', '/health/ready')
+
+    def check_trajectory_support(self):
+        """Reject stale service schemas before starting an agent episode."""
+        schema = self.request('GET', '/openapi.json').data
+        for path, field in (('/v1/trajectory', 'continuation_poses'),
+                            ('/v1/trajectory/batch', 'continuation_pose_sequences')):
+            try:
+                body = schema['paths'][path]['post']['requestBody']['content']['application/json']['schema']
+                if '$ref' in body:
+                    reference = body['$ref']
+                    if not reference.startswith('#/components/schemas/'):
+                        raise ValueError('unsupported schema reference')
+                    body = schema['components']['schemas'][reference.rsplit('/', 1)[1]]
+                supported = field in body['properties']
+            except (KeyError, TypeError, ValueError, AttributeError):
+                supported = False
+            if not supported:
+                raise ManipulationError('incompatible_server',
+                    f'Manipulation service at {self.url.geturl()} does not advertise {field} '
+                    f'for POST {path}. Restart manipulation-server from the current checkout '
+                    'before starting the controller.', False)
 
     def grippers(self):
         return self.request('GET', '/v1/grippers')

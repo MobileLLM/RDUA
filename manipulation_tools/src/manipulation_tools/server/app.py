@@ -15,28 +15,38 @@ from manipulation_tools.contracts import Sam3Request, Sam3Response, Sam3BatchReq
 from .config import load_paths, load_runtime
 from .storage import Storage, digest, load_robot_file
 from .worker import Worker, ServiceError
+from .gpu_pool import GpuPool, Replica, RoutedBackend, available_devices
 
 
 def create_app(config, backend_factory=None, sam3_factory=None):
     paths, runtime = load_paths(config), load_runtime(config)
     storage = Storage(paths.data_dir/'service', runtime)
-    worker = Worker(runtime.queue_capacity)
+    devices = available_devices()
     if backend_factory is None:
         from manipulation_tools.backends.native import NativeBackend
         backend_factory = NativeBackend
-    backend = backend_factory(paths, runtime, storage)
     if sam3_factory is None:
         from manipulation_tools.backends.sam3 import Sam3Backend
         sam3_factory = Sam3Backend
-    segmentation = sam3_factory(paths, runtime)
+    if devices:
+        worker = GpuPool([Replica(device, paths, runtime, storage.root, backend_factory, sam3_factory)
+            for device in devices], runtime.queue_capacity)
+        backend = RoutedBackend(worker)
+        segmentation = RoutedBackend(worker, 'sam3')
+    else:
+        worker = Worker(runtime.queue_capacity)
+        backend = backend_factory(paths, runtime, storage)
+        segmentation = sam3_factory(paths, runtime)
 
     @asynccontextmanager
     async def lifespan(app):
         # Startup returns immediately: liveness remains available during model loading.
-        startup = worker.submit(backend.initialize, 300)
+        startup = worker.start() if devices else worker.submit(backend.initialize, 300)
         app.state.startup = startup
-        yield
-        await asyncio.to_thread(worker.close, runtime.shutdown_seconds)
+        try:
+            yield
+        finally:
+            await asyncio.to_thread(worker.close, runtime.shutdown_seconds)
 
     app = FastAPI(title='Manipulation service', version='1.0', lifespan=lifespan)
     app.state.storage, app.state.worker, app.state.backend = storage, worker, backend
@@ -101,8 +111,12 @@ def create_app(config, backend_factory=None, sam3_factory=None):
         return result
 
     def result_versions(spec, record=None):
-        gripper = next(g for g in backend.grippers if g['gripper_id'] == spec.gripper_id)
-        value = {'gripper_id': spec.gripper_id, 'gripper_version': gripper['version']}
+        gripper = next((g for g in backend.grippers if g['gripper_id'] == spec.gripper_id), None)
+        if gripper is None and record is None:
+            raise ServiceError('unsupported_capability',
+                               f'No learned grasp assets installed for gripper {spec.gripper_id!r}', 422)
+        value = {'gripper_id': spec.gripper_id,
+                 'gripper_version': gripper['version'] if gripper else record['source_fingerprint']}
         if record:
             value.update(kinematics_id=record['kinematics_id'], kinematics_version=record['version'], source_fingerprint=record['source_fingerprint'])
         return value
@@ -116,7 +130,12 @@ def create_app(config, backend_factory=None, sam3_factory=None):
         ok = backend.ready and not worker.failure and not worker.closed
         return JSONResponse(envelope(request, {'ready': bool(ok), 'backends': {'graspgenx': bool(ok), 'curobo': bool(ok),
             'sam3': bool(ok and segmentation.ready)},
-            'error': worker.failure, 'queue_depth': len(worker.jobs), 'model_load_seconds': getattr(backend, 'load_seconds', None)}), status_code=200 if ok else 503)
+            'error': worker.failure, 'queue_depth': len(worker.jobs), 'model_load_seconds': getattr(backend, 'load_seconds', None),
+            'devices': [{'device': replica.device,
+                'ready': replica.metadata['ready'] and not worker.failure and not worker.closed,
+                'cached_kinematics': replica.metadata['cached_kinematics'],
+                'model_load_seconds': replica.metadata['load_seconds']}
+                for replica in worker.replicas] if devices else []}), status_code=200 if ok else 503)
 
     @app.get('/v1/grippers')
     async def grippers(request: Request):
@@ -162,7 +181,7 @@ def create_app(config, backend_factory=None, sam3_factory=None):
                     storage.save_robot(record)
                 return record
             # Admission succeeds before publishing registration; lock prevents a preparation race.
-            future = worker.submit(prepare, 300)
+            future = worker.submit(prepare, 300, affinity=identity)
             storage.robots[identity] = record
             storage.save_robot(record)
             def completed(future):
@@ -225,15 +244,17 @@ def create_app(config, backend_factory=None, sam3_factory=None):
     @app.post('/v1/grasps', response_model=GraspResponse)
     async def grasps(spec: Grasps, request: Request):
         ensure_ready()
+        versions = result_versions(spec)
         result = await worker.call(lambda: backend.grasps(spec), min(spec.deadline_seconds, runtime.deadline_seconds))
-        return envelope(request, result | result_versions(spec))
+        return envelope(request, result | versions)
 
     @app.post('/v1/ik', response_model=IKResponse)
     async def ik(spec: IK, request: Request):
         with storage.lock:
             record, scene = identities(spec)
         started = time.monotonic()
-        result = await worker.call(lambda: solve(backend.ik, spec, record, scene), min(spec.deadline_seconds, runtime.deadline_seconds))
+        result = await worker.call(lambda: solve(backend.ik, spec, record, scene), min(spec.deadline_seconds, runtime.deadline_seconds),
+            affinity=spec.kinematics_id)
         return envelope(request, result | result_versions(spec, record) | {'elapsed_seconds': time.monotonic()-started})
 
     @app.post('/v1/trajectory', response_model=TrajectoryResponse)
@@ -242,7 +263,7 @@ def create_app(config, backend_factory=None, sam3_factory=None):
             record, scene = identities(spec)
         started = time.monotonic()
         result = await worker.call(lambda: solve(backend.trajectory, spec, record, scene),
-            min(spec.deadline_seconds, runtime.deadline_seconds))
+            min(spec.deadline_seconds, runtime.deadline_seconds), affinity=spec.kinematics_id)
         return envelope(request, result | result_versions(spec, record) | {'elapsed_seconds': time.monotonic()-started})
 
     @app.post('/v1/trajectory/batch', response_model=TrajectoryBatchResponse)
@@ -251,7 +272,7 @@ def create_app(config, backend_factory=None, sam3_factory=None):
             record, scene = identities(spec)
         started = time.monotonic()
         result = await worker.call(lambda: solve(backend.trajectory_batch, spec, record, scene),
-            min(spec.deadline_seconds, runtime.deadline_seconds))
+            min(spec.deadline_seconds, runtime.deadline_seconds), affinity=spec.kinematics_id)
         elapsed = time.monotonic() - started
         return envelope(request, {'trajectories': [
             envelope(request, row | result_versions(spec, record) | {'elapsed_seconds': elapsed})
@@ -261,7 +282,8 @@ def create_app(config, backend_factory=None, sam3_factory=None):
     async def reachable(spec: Reachable, request: Request):
         with storage.lock:
             record, scene = identities(spec)
-        result = await worker.call(lambda: solve(backend.reachable, spec, record, scene), min(spec.deadline_seconds, runtime.deadline_seconds))
+        result = await worker.call(lambda: solve(backend.reachable, spec, record, scene), min(spec.deadline_seconds, runtime.deadline_seconds),
+            affinity=spec.kinematics_id)
         return envelope(request, result | result_versions(spec, record))
 
     return app

@@ -1,3 +1,4 @@
+"""SAM3 HTTP, client encoding, and backend behavior without model weights."""
 import base64
 from io import BytesIO
 from pathlib import Path
@@ -54,12 +55,14 @@ class FakeSegmentation:
             for index, text in enumerate(spec.texts)]}
 
 
-class Sam3Tests(unittest.TestCase):
+class Sam3TestCase(unittest.TestCase):
     def setUp(self):
         temp = self.enterContext(tempfile.TemporaryDirectory())
         self.config = Path(temp) / 'config.yaml'
         self.config.write_text('paths:\n    data_dir: data\n    curobo: c\n    graspgenx: g\n    gloria_source: m\n')
 
+
+class Sam3HttpTests(Sam3TestCase):
     def client(self, factory=FakeSegmentation):
         app = create_app(self.config, CoreBackend, factory)
         client = self.enterContext(TestClient(app))
@@ -81,17 +84,6 @@ class Sam3Tests(unittest.TestCase):
         self.assertEqual(body['request_id'], response.headers['X-Request-ID'])
         self.assertTrue(client.get('/health/ready').json()['backends']['sam3'])
 
-    def test_invalid_inputs_do_not_poison_worker(self):
-        client, app = self.client()
-        valid = {'image': encoded_image(), 'text': 'object'}
-        for change in ({'text': ' '}, {'image': '!'}, {'image': base64.b64encode(b'bad').decode()},
-                {'confidence_threshold': 1.1}, {'confidence_threshold': -1}, {'max_objects': 101},
-                {'max_objects': 0}, {'deadline_seconds': 0}, {'unknown': 1}):
-            with self.subTest(change=change):
-                self.assertEqual(client.post('/v1/sam3', json=valid | change).status_code, 422)
-                self.assertIsNone(app.state.worker.failure)
-        self.assertEqual(client.post('/v1/sam3', json=valid).status_code, 200)
-
     def test_batch_endpoint_preserves_prompts_and_envelope(self):
         client, app = self.client()
         response = client.post('/v1/sam3/batch', json={
@@ -105,32 +97,106 @@ class Sam3Tests(unittest.TestCase):
         self.assertTrue(all(row['mask_format'] == 'png_base64' for row in body['results']))
         self.assertIsNone(app.state.worker.failure)
 
-    def test_invalid_batches_do_not_poison_worker(self):
+    def test_multi_image_endpoint_returns_eight_indexed_pairs(self):
         client, app = self.client()
-        valid = {'image': encoded_image(), 'texts': ['object', 'table']}
-        for change in ({'texts': []}, {'texts': ['object'] * 5}, {'texts': [' ']},
-                       {'texts': ['x' * 513]}, {'texts': 'object'}, {'texts': ['object', None]},
-                       {'text': 'object'}, {'image': '!'}, {'max_objects': 0}):
-            with self.subTest(change=change):
-                self.assertEqual(client.post('/v1/sam3/batch', json=valid | change).status_code, 422)
-                self.assertIsNone(app.state.worker.failure)
-        self.assertEqual(client.post('/v1/sam3/batch', json=valid).status_code, 200)
+        response = client.post('/v1/sam3/batch', json={
+            'images': [encoded_image((7 + i, 5 + i)) for i in range(4)],
+            'texts': [' red cube ', 'green cube']})
+        self.assertEqual(response.status_code, 200, response.text)
+        rows = response.json()['results']
+        self.assertEqual(len(rows), 8)
+        for index, row in enumerate(rows):
+            self.assertEqual((row['index'], row['image_index'], row['text_index']), (index, index // 2, index % 2))
+            self.assertEqual((row['width'], row['height']), (7 + index // 2, 5 + index // 2))
+        self.assertIsNone(app.state.worker.failure)
 
-    def test_batch_client_sends_image_once(self):
+    def test_invalid_inputs_do_not_poison_worker(self):
+        client, app = self.client()
+        single = {'image': encoded_image(), 'text': 'object'}
+        batch = {'image': encoded_image(), 'texts': ['object', 'table']}
+        multi = {'images': [encoded_image()], 'texts': ['cup']}
+        cases = (
+            ('/v1/sam3', single, (
+                {'text': ' '}, {'image': '!'}, {'image': base64.b64encode(b'bad').decode()},
+                {'confidence_threshold': 1.1}, {'confidence_threshold': -1}, {'max_objects': 101},
+                {'max_objects': 0}, {'deadline_seconds': 0}, {'unknown': 1})),
+            ('/v1/sam3/batch', batch, (
+                {'texts': []}, {'texts': ['object'] * 5}, {'texts': [' ']},
+                {'texts': ['x' * 513]}, {'texts': 'object'}, {'texts': ['object', None]},
+                {'text': 'object'}, {'image': '!'}, {'max_objects': 0})),
+            ('/v1/sam3/batch', multi, (
+                {'images': []}, {'images': [encoded_image()] * 5}, {'image': encoded_image()},
+                {'images': ['!']}, {'images': None}, {'texts': [' ']}, {'texts': ['cup'] * 5})),
+        )
+        for endpoint, valid, changes in cases:
+            for change in changes:
+                with self.subTest(endpoint=endpoint, valid=valid.keys(), change=change):
+                    response = client.post(endpoint, json=valid | change)
+                    self.assertEqual(response.status_code, 422, response.text)
+                    self.assertIsNone(app.state.worker.failure)
+            self.assertEqual(client.post(endpoint, json=valid).status_code, 200)
+
+    def test_missing_checkpoint_is_recoverable(self):
+        with patch.dict('os.environ', {'SAM3_CHECKPOINT': str(self.config.parent / 'missing.pt')}):
+            client, app = self.client(Sam3Backend)
+            response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': 'object'})
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()['error']['code'], 'sam3_unavailable')
+        self.assertIsNone(app.state.worker.failure)
+        self.assertEqual(client.get('/health/ready').status_code, 200)
+
+    def test_empty_detections(self):
+        class Empty(FakeSegmentation):
+            def segment(self, spec):
+                return super().segment(spec) | {'objects': []}
+        client, _ = self.client(Empty)
+        response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': 'object'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['objects'], [])
+
+
+class Sam3ClientTests(Sam3TestCase):
+    def test_encodes_bytes_and_paths_in_one_request(self):
         raw = base64.b64decode(encoded_image())
-        client = Client()
         path = self.config.parent / 'image.png'
         path.write_bytes(raw)
+        client = Client()
+        texts = ['red cube', 'green cube']
         for image in (raw, path):
-            with patch.object(client, 'request') as request:
-                client.sam3_batch(image, ['red cube', 'green cube'], max_objects=3)
-            request.assert_called_once()
-            method, endpoint, body = request.call_args.args
-            self.assertEqual((method, endpoint), ('POST', '/v1/sam3/batch'))
-            self.assertEqual(base64.b64decode(body['image']), raw)
-            self.assertEqual(body['texts'], ['red cube', 'green cube'])
-            self.assertEqual(body['max_objects'], 3)
+            for batch in (False, True):
+                with self.subTest(image=type(image).__name__, batch=batch):
+                    with patch.object(client, 'request') as request:
+                        if batch:
+                            client.sam3_batch(image, texts, max_objects=3)
+                        else:
+                            client.sam3(image, 'object', max_objects=3)
+                    request.assert_called_once()
+                    method, endpoint, body = request.call_args.args
+                    self.assertEqual(method, 'POST')
+                    self.assertEqual(endpoint, '/v1/sam3/batch' if batch else '/v1/sam3')
+                    self.assertEqual(base64.b64decode(body['image']), raw)
+                    self.assertEqual(body['max_objects'], 3)
+                    if batch:
+                        self.assertEqual(body['texts'], texts)
+                    else:
+                        self.assertEqual(body['text'], 'object')
 
+    def test_multiple_images_use_one_request(self):
+        client = Client()
+        raw = base64.b64decode(encoded_image())
+        with patch.object(client, 'request') as request:
+            client.sam3_batch(images=[raw] * 4, texts=['cup', 'table'])
+        request.assert_called_once()
+        method, endpoint, body = request.call_args.args
+        self.assertEqual((method, endpoint), ('POST', '/v1/sam3/batch'))
+        self.assertEqual(body['images'], [encoded_image()] * 4)
+        self.assertEqual(body['texts'], ['cup', 'table'])
+        self.assertNotIn('image', body)
+        with self.assertRaises(ValueError):
+            client.sam3_batch(image=raw, images=[raw], texts=['cup'])
+
+
+class Sam3BackendTests(Sam3TestCase):
     def test_batch_encodes_once_and_isolates_prompt_state(self):
         try:
             import torch
@@ -175,40 +241,6 @@ class Sam3Tests(unittest.TestCase):
                 self.assertEqual(mask.getpixel((0, 0)), expected)
             backend.segment_batch(spec)
             self.assertEqual(backend.processor.images, 2)
-
-    def test_multi_image_endpoint_returns_eight_indexed_pairs(self):
-        client, app = self.client()
-        response = client.post('/v1/sam3/batch', json={
-            'images': [encoded_image((7 + i, 5 + i)) for i in range(4)],
-            'texts': [' red cube ', 'green cube']})
-        self.assertEqual(response.status_code, 200, response.text)
-        rows = response.json()['results']
-        self.assertEqual(len(rows), 8)
-        for index, row in enumerate(rows):
-            self.assertEqual((row['index'], row['image_index'], row['text_index']), (index, index // 2, index % 2))
-            self.assertEqual((row['width'], row['height']), (7 + index // 2, 5 + index // 2))
-        self.assertIsNone(app.state.worker.failure)
-
-    def test_multi_image_validation_and_client_one_request(self):
-        client, app = self.client()
-        valid = {'images': [encoded_image()], 'texts': ['cup']}
-        for change in ({'images': []}, {'images': [encoded_image()] * 5}, {'image': encoded_image()},
-                       {'images': ['!']}, {'images': None}, {'texts': [' ']}, {'texts': ['cup'] * 5}):
-            with self.subTest(change=change):
-                self.assertEqual(client.post('/v1/sam3/batch', json=valid | change).status_code, 422)
-                self.assertIsNone(app.state.worker.failure)
-        sdk = Client()
-        raw = base64.b64decode(encoded_image())
-        with patch.object(sdk, 'request') as request:
-            sdk.sam3_batch(images=[raw] * 4, texts=['cup', 'table'])
-        request.assert_called_once()
-        method, endpoint, body = request.call_args.args
-        self.assertEqual((method, endpoint), ('POST', '/v1/sam3/batch'))
-        self.assertEqual(len(body['images']), 4)
-        self.assertEqual(body['texts'], ['cup', 'table'])
-        self.assertNotIn('image', body)
-        with self.assertRaises(ValueError):
-            sdk.sam3_batch(image=raw, images=[raw], texts=['cup'])
 
     def test_native_batch_encodes_images_and_texts_once_and_grounds_all_pairs(self):
         try:
@@ -261,29 +293,10 @@ class Sam3Tests(unittest.TestCase):
                 backend.segment_batch(Sam3BatchRequest(images=[encoded_image(), '!'], texts=['cup']))
         initialize.assert_not_called()
 
-    def test_missing_checkpoint_is_recoverable(self):
-        with patch.dict('os.environ', {'SAM3_CHECKPOINT': str(self.config.parent / 'missing.pt')}):
-            client, app = self.client(Sam3Backend)
-            response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': 'object'})
-        self.assertEqual(response.status_code, 503)
-        self.assertEqual(response.json()['error']['code'], 'sam3_unavailable')
-        self.assertIsNone(app.state.worker.failure)
-        self.assertEqual(client.get('/health/ready').status_code, 200)
-
     def test_pixel_limit(self):
         with self.assertRaises(ServiceError) as caught:
             decode_image(encoded_image((2049, 2048)))
         self.assertEqual(caught.exception.status, 422)
-
-    def test_client_encodes_local_bytes(self):
-        raw = base64.b64decode(encoded_image())
-        client = Client()
-        with patch.object(client, 'request') as request:
-            client.sam3(raw, 'object', max_objects=3)
-        args = request.call_args.args
-        self.assertEqual(args[:2], ('POST', '/v1/sam3'))
-        self.assertEqual(base64.b64decode(args[2]['image']), raw)
-        self.assertEqual(args[2]['max_objects'], 3)
 
     def test_adapter_sorts_limits_and_encodes_binary_masks(self):
         try:
@@ -319,15 +332,3 @@ class Sam3Tests(unittest.TestCase):
         self.assertEqual(mask.getpixel((2, 1)), 255)
         self.assertEqual(mask.getpixel((0, 0)), 0)
 
-    def test_empty_detections(self):
-        class Empty(FakeSegmentation):
-            def segment(self, spec):
-                return super().segment(spec) | {'objects': []}
-        client, _ = self.client(Empty)
-        response = client.post('/v1/sam3', json={'image': encoded_image(), 'text': 'object'})
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()['objects'], [])
-
-
-if __name__ == '__main__':
-    unittest.main()

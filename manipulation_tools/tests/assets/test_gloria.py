@@ -10,7 +10,7 @@ try:
 except ModuleNotFoundError:
     prepare = None
 
-SOURCE = Path(__file__).resolve().parents[1] / 'assets/grippers/gloria_m'
+SOURCE = Path(__file__).resolve().parents[2] / 'assets/grippers/gloria_m'
 
 
 @unittest.skipUnless(prepare is not None, 'Requires optional geometry dependencies')
@@ -34,7 +34,7 @@ class GloriaTests(unittest.TestCase):
 
     def test_geometry_and_frames(self):
         import importlib.util
-        path = Path(__file__).resolve().parents[1]/'scripts/validate_gloria_m.py'
+        path = Path(__file__).resolve().parents[2]/'scripts/validate_gloria_m.py'
         spec = importlib.util.spec_from_file_location('validate_gloria', path)
         validation = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(validation)

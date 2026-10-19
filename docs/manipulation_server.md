@@ -21,6 +21,13 @@ uses the default port 8765. Use one process, without `--workers` or reload.
 until initialization succeeds. Native failures close GPU admission until restart.
 Open `/docs` for interactive request schemas, or `/openapi.json` for the API.
 
+Restart the service after changing its Python code, including request contracts;
+an editable install does not reload a running process. Controller setup checks
+the live trajectory schemas for `continuation_poses` and
+`continuation_pose_sequences` and stops with `incompatible_server` if they are
+missing. Repeated `malformed_input` / `extra_forbidden` errors for these fields
+mean the service is running an older schema; restart it using the command above.
+
 Run the actual modular workstation example in the **simulation** environment:
 
 ```bash
@@ -242,8 +249,12 @@ from colliding sample configurations.
 `forbid_all` is the only supported scene-contact policy. Successful scene-aware
 IK means the fitted robot spheres passed native world checks at that
 configuration. It does not prove a collision-free trajectory. No scene means
-world collisions are explicitly `unchecked`. Robot self-collision checks are disabled
-in IK and trajectory planning; responses report `self_collision_check: disabled`.
+world collisions are explicitly `unchecked`. Native cuRobo self-collision checks
+remain enabled in standalone/batched IK, trajectory optimization and graph
+feasibility, including direct paths, Cartesian continuations and retimed action
+targets. Responses report `self_collision_check: enabled`, even without a scene.
+Self-collision uses the fitted spheres and declared structural exclusions; it
+does not establish exact mesh-level clearance.
 World state is replaced for **every** operation, including scene-free queries.
 
 Reachable grasps first check the open native gripper collision mesh against the

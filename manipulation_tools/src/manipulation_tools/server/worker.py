@@ -19,6 +19,7 @@ class Job:
     function: object
     future: Future
     expires: float
+    affinity: str | None = None
 
 
 class Worker:
@@ -31,7 +32,7 @@ class Worker:
         self.thread = threading.Thread(target=self._run, name='manipulation-gpu', daemon=True)
         self.thread.start()
 
-    def submit(self, function, deadline):
+    def submit(self, function, deadline, affinity=None):
         with self.condition:
             if self.closed or self.failure:
                 raise ServiceError('backend_not_ready', self.failure or 'shutting down', 503)
@@ -44,13 +45,13 @@ class Worker:
             if len(self.jobs) >= self.capacity:
                 raise ServiceError('queue_full', 'GPU queue is full', 429, True)
             future = Future()
-            self.jobs.append(Job(function, future, now + deadline))
-            self.condition.notify()
+            self.jobs.append(Job(function, future, now + deadline, affinity))
+            self.condition.notify_all()
             return future
 
-    async def call(self, function, deadline, on_done=None):
+    async def call(self, function, deadline, on_done=None, affinity=None):
         try:
-            future = self.submit(function, deadline)
+            future = self.submit(function, deadline, affinity=affinity)
         except Exception:
             if on_done:
                 on_done()

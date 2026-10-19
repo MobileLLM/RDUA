@@ -6,7 +6,7 @@ import math
 Finite = Annotated[float, Field(allow_inf_nan=False)]
 FilePath = Annotated[str, Field(min_length=1, max_length=4096)]
 Name = Annotated[str, Field(min_length=1, max_length=128, pattern=r'^[A-Za-z0-9_.:/-]+$')]
-GripperID = Literal['franka_panda', 'gloria_m', 'piper_hand']
+GripperID = Annotated[str, Field(min_length=1, max_length=128, pattern=r'^[A-Za-z0-9_][A-Za-z0-9_.-]*$')]
 
 
 class Contract(BaseModel):
@@ -132,6 +132,15 @@ class Grasps(Operation):
     points: list[tuple[Finite, Finite, Finite]] = Field(min_length=32, max_length=16384)
     num_grasps: int = Field(default=32, ge=1, le=128)
     top_k: int = Field(default=16, ge=1, le=64)
+    filter_collisions: bool = False
+    scene_pc: list[tuple[Finite, Finite, Finite]] | None = Field(default=None, max_length=16384)
+    collision_threshold: float = Field(default=0.02, gt=0, le=0.1, allow_inf_nan=False)
+
+    @model_validator(mode='after')
+    def collision_scene(self):
+        if self.filter_collisions and self.scene_pc is None:
+            raise ValueError('filter_collisions requires scene_pc in the object point-cloud frame')
+        return self
 
 
 class IK(Operation):
@@ -171,6 +180,7 @@ class Trajectory(Operation):
     current_pose: Pose | None = None
     final_pose: Pose
     approach_pose: Pose | None = None
+    continuation_poses: list[Pose] | None = Field(default=None, min_length=1, max_length=8)
     world_from_base: Pose = Field(default_factory=Pose)
     scene_id: Name | None = None
     session_id: Name | None = None
@@ -189,13 +199,20 @@ class Trajectory(Operation):
 class TrajectoryBatch(Trajectory):
     final_pose: None = None
     approach_pose: None = None
+    continuation_poses: None = None
     final_poses: list[Pose] = Field(min_length=1, max_length=64)
     approach_poses: list[Pose] | None = Field(default=None, min_length=1, max_length=64)
+    continuation_pose_sequences: list[list[Pose]] | None = Field(default=None, min_length=1, max_length=64)
 
     @model_validator(mode='after')
     def matching_approaches(self):
         if self.approach_poses is not None and len(self.approach_poses) != len(self.final_poses):
             raise ValueError('approach_poses must match final_poses')
+        if self.continuation_pose_sequences is not None:
+            if len(self.continuation_pose_sequences) != len(self.final_poses):
+                raise ValueError('continuation_pose_sequences must match final_poses')
+            if any(not 1 <= len(sequence) <= 8 for sequence in self.continuation_pose_sequences):
+                raise ValueError('each continuation sequence must contain 1 to 8 poses')
         return self
 
 
@@ -208,7 +225,7 @@ class Response(BaseModel):
 class Grasp(Contract):
     pose: Pose
     confidence: Finite
-    collision_status: Literal['unchecked']
+    collision_status: Literal['unchecked', 'observed_clear']
 
 
 class GraspResponse(Response):

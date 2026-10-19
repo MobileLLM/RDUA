@@ -33,7 +33,7 @@ CUDA_VISIBLE_DEVICES=1 uv run --project manipulation_tools --extra server --extr
 The downloader uses the checkpoint revision in `backends.json` and writes
 `data/checkpoints/sam3/sam3.pt` plus provenance. Set `SAM3_CHECKPOINT` to an
 existing trusted local checkpoint to use it instead. The server never downloads
-weights during a request. It loads SAM3 lazily on the first valid `/v1/sam3` request
+weights during a request. In the default single-GPU mode, it loads SAM3 lazily on the first valid `/v1/sam3` request
 and reuses the model in the existing serialized GPU queue. Missing installation
 or weights return `503 sam3_unavailable` without disabling the manipulation
 backends. `/health/ready` includes a separate `backends.sam3` flag, initially false;
@@ -154,6 +154,20 @@ and `quaternion_wxyz`. `world_from_base` defaults to identity. Optional
 `current_joints` are required because a Cartesian pose does not identify the
 robot's joint configuration.
 
+Native IK and planning retain self-collision checks with at least 5 mm padding
+per collision link, preserving larger authored margins. This padding also
+applies to cached robot descriptions when solvers are recreated; restart the
+service after changing backend code. Scene sphere padding is unchanged. The
+margin is reported in `collision_geometry.self_collision_margin_per_link_m`.
+Inscribed collision spheres remain an approximation of the meshes.
+
+Optional `continuation_poses` screens up to eight subsequent Cartesian targets
+while selecting the endpoint IK branch. The checks chain from the preceding
+check's joints and do not add those motions to the returned action chunk. Use
+this to verify contact, lift and placement before committing to a grasp.
+`Client.trajectory_batch` accepts `continuation_pose_sequences`, one sequence
+per `final_poses` entry, preserving the requested candidate order.
+
 Defaults are `control_frequency=10` Hz, `chunks=16` target samples, and
 `max_joint_angle_target_change=2` rad/s. The first target is applied one control
 period after the supplied current joints. Every target change, including the
@@ -167,9 +181,10 @@ to replan the next chunk. A failed plan returns `success=false` and no actions.
 
 Register box, sphere, or mesh obstacles using `Client.scene`, then pass its
 `scene_id` and owning `session_id` to the planner. Omitting a scene clears any
-previous planner world. Planning disables robot self-collision checks and checks
-sampled trajectories and returned targets against the robot's collision-sphere
-model, not exact continuous mesh collision. Target-rate bounds do not guarantee
+previous planner world. Native cuRobo self-collision checks remain enabled in IK,
+trajectory optimization and graph feasibility, including scene-free requests.
+Sampled trajectories and returned targets are checked against the robot's
+collision-sphere model, not exact continuous mesh collision. Target-rate bounds do not guarantee
 physical motor velocities, accelerations, or safe hardware execution.
 
 The Franka demo now records empty-scene and obstacle-aware plans:
@@ -214,7 +229,7 @@ server URL is `http://127.0.0.1:18765`; the viewer uses port 8081. The walkthrou
 shows empty-scene IK, a warm repeat, scene omission, trajectory targets, Gloria M
 grasp generation on a free-floating 4 cm cube, and ranked reachable grasps. The
 cube is only a grasp input, not a scene collision obstacle. Robot self-collision
-checking is disabled. `--skip-grasps` runs just IK and trajectories; the
+checking remains enabled. `--skip-grasps` runs just IK and trajectories; the
 trajectory defaults and flags match the Franka demo. Generated bundles and
 reports stay under the ignored `manipulation_tools/data/validation/armbot_server`.
 
@@ -308,8 +323,45 @@ CUDA_VISIBLE_DEVICES=1 uv run --project manipulation_tools --extra server --extr
     --output manipulation_tools/data/backend-validation.json
 ```
 
-Select an available GPU with `CUDA_VISIBLE_DEVICES`; the process uses logical GPU
-0. Setup requires Git LFS, a C/C++ build toolchain for SharedArray, and an NVIDIA
+For multiple GPUs, set `CUDA_AVAILABLE_DEVICES` to a comma-separated list of
+physical GPU indices (or GPU/MIG UUIDs):
+
+```bash
+CUDA_AVAILABLE_DEVICES=0,1 uv run --project manipulation_tools --extra server --extra gpu --extra sam3 --locked \
+    manipulation-server --config manipulation_tools/configs/local.yaml
+```
+
+This starts one isolated process per selected GPU. Each process sees its assigned
+GPU as logical `cuda:0` and initializes GraspGenX, cuRobo, and SAM3 at startup.
+Readiness waits for all replicas, including SAM3; missing SAM3 assets fail startup
+in this mode. Robot-specific cuRobo solvers and planners are created when a robot
+is prepared or used, then retained in each GPU's bounded caches. Registration
+prepares the shared robot configuration once; another GPU can load it without
+repeating robot preparation.
+
+Requests share one bounded queue (`runtime.queue_capacity` counts waiting requests
+across all GPUs). Each GPU runs one request at a time. For IK, trajectories,
+and reachable grasps, dispatch prefers an idle GPU whose cuRobo cache contains the
+same `kinematics_id`. When that GPU is busy, another idle GPU can serve the request
+and cache that robot too. Ties and requests without a robot ID use the least-used
+idle GPU. Affinity follows actual cache residency, including evictions;
+`runtime.solver_cache` and `runtime.sampler_cache` apply separately to each GPU.
+Batches remain one job on one GPU; parallelism is across requests.
+
+Deadlines include queue time. Timing out a running request does not release its
+GPU until native execution finishes. A fatal native error fails the service closed
+until restart. `/health/ready` reports each selected device and its cached
+kinematics IDs. Shutdown drains waiting jobs, allows running work the configured
+grace period, and stops the GPU processes.
+
+`CUDA_AVAILABLE_DEVICES` takes precedence over `runtime.device`. If
+`CUDA_VISIBLE_DEVICES` is also set, the selected physical IDs/UUIDs must be a subset
+of it. An empty, duplicate, or malformed list is rejected. Setting just one device
+also uses this process-isolated, eager-loading mode. With the variable unset, the
+existing single-GPU mode and lazy SAM3 loading remain unchanged: select its GPU
+with `CUDA_VISIBLE_DEVICES` and keep `runtime.device: 0`.
+
+Setup requires Git LFS, a C/C++ build toolchain for SharedArray, and an NVIDIA
 driver compatible with CUDA 12.4. cuRobo uses its CUDA runtime compilation backend.
 The server environment pins PyTorch 2.6.0 and torchvision 0.21.0 from the CUDA 12.4
 index. The environment is separate from both the simulator and old sibling venvs.
@@ -444,7 +496,9 @@ reuse CUDA graphs.
 ordered `trajectories` array, each entry carrying its `index`, `success`, action
 chunk, and collision metadata. All alternatives start at the supplied measured
 joints; they are not sequential waypoints. Ordinary joint-path candidates share
-one batched IK solve; collision checks and fallback planning remain per path.
+one batched IK solve. Direct collision-checked paths are tried for all candidates
+before optimizer fallback; fallback runs only if no direct candidate succeeded.
+Failure rows reflect this bounded search rather than a proof of infeasibility.
 Cartesian paths retain sequential segment solving to preserve IK continuity.
 The existing request deadline applies to the entire batch.
 
