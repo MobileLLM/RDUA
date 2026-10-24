@@ -89,6 +89,7 @@ class SceneRequest(Contract):
 
 
 class Operation(Contract):
+    seed: Annotated[int, Field(strict=True, ge=0, le=4294967295)] | None = None
     deadline_seconds: Annotated[float, Field(gt=0, le=300, allow_inf_nan=False)] = 120
 
 

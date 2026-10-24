@@ -34,6 +34,34 @@ class NativeGraspTests(unittest.TestCase):
         }):
             return self.backend.grasps(self.request)
 
+    def test_seed_replays_after_other_requests_and_sampler_eviction(self):
+        import random
+        import trimesh
+
+        self.backend.cfg = self.backend.model = None
+        self.request = self.request.model_copy(update={
+            'seed': 42, 'filter_collisions': True, 'scene_pc': [[10., 10., 10.]], 'top_k': 3})
+        self.sampler.get_gripper_info.return_value = SimpleNamespace(
+            collision_mesh=trimesh.creation.box())
+
+        def predict(*args, **kwargs):
+            poses = self.predicted.clone()
+            poses[:, :3, 3] = torch.rand(3, 3) + np.random.random() + random.random()
+            return poses, self.scores
+
+        self.sampler.run_inference.side_effect = predict
+        checker = Mock(return_value=np.ones(3, dtype=bool))
+        with patch.dict(sys.modules, {'graspgenx.utils.collision_filter':
+                SimpleNamespace(filter_colliding_grasps=checker)}):
+            first = self.call()
+            surface = checker.call_args.kwargs['gripper_surface_points'].copy()
+            self.request.seed = 91
+            self.assertNotEqual(first, self.call())
+            self.backend.samplers.clear()
+            self.request.seed = 42
+            self.assertEqual(first, self.call())
+            np.testing.assert_array_equal(surface, checker.call_args.kwargs['gripper_surface_points'])
+
     def test_supported_grippers_preserve_predicted_poses_scores_and_order(self):
         for name in ('gloria_m', 'franka_panda', 'piper_hand'):
             with self.subTest(gripper=name):

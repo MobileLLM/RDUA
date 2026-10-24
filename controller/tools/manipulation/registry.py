@@ -35,6 +35,10 @@ class ManipulationTools:
         ])
 
     def call(self, method, **kwargs):
+        if self.config.seed is not None and method in {
+            "grasps", "reachable_grasps", "ik", "trajectory", "trajectory_batch", "sam3", "sam3_batch",
+        }:
+            kwargs.setdefault("seed", self.config.seed)
         try:
             result = getattr(self.client, method)(**kwargs)
         except ManipulationError as exc:

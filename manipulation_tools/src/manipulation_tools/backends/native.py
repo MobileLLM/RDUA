@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 
+from .randomness import seed_randomness
 from manipulation_tools.server.storage import relative
 from manipulation_tools.server.worker import ServiceError
 
@@ -188,17 +189,21 @@ class NativeBackend:
         return (record.get('collision_geometry') or {}) | {
             'self_collision_margin_per_link_m': SELF_COLLISION_LINK_MARGIN}
 
-    def _solver(self, record, batch_size=1):
+    def _solver(self, record, batch_size=1, seed=None):
         identity = record['kinematics_id']
         capacity = 1 << (batch_size - 1).bit_length()
-        key = (identity, capacity)
+        key = (identity, capacity, seed)
         if key in self.solvers:
             self.solvers.move_to_end(key)
+            if seed is not None:
+                self.solvers[key].reset_seed()
+                seed_randomness(seed)
             return self.solvers[key]
         from curobo.inverse_kinematics import InverseKinematics, InverseKinematicsCfg
         # A far-away placeholder allocates world collision storage even before a scene is supplied.
         # Keep native self-collision costs and feasibility checks active.
         config = InverseKinematicsCfg.create(robot=self._planning_robot(record), num_seeds=32, use_cuda_graph=True,
+            random_seed=123 if seed is None else seed,
             self_collision_check=True,
             position_tolerance=PLANNING_POSITION_TOLERANCE, orientation_tolerance=PLANNING_ROTATION_TOLERANCE,
             scene_model={'cuboid': {'_empty': {'dims': [.001, .001, .001], 'pose': [1000, 1000, 1000, 1, 0, 0, 0]}}},
@@ -208,6 +213,9 @@ class NativeBackend:
         while len(self.solvers) > self.runtime.solver_cache:
             _, evicted = self.solvers.popitem(last=False)
             evicted.destroy()
+        if seed is not None:
+            solver.reset_seed()
+            seed_randomness(seed)
         return solver
 
     def grasps(self, request):
@@ -221,7 +229,15 @@ class NativeBackend:
                 self.samplers.popitem(last=False)
         self.samplers.move_to_end(name)
         sampler = self.samplers[name]
+        # Reset after lazy construction so cold and warm sampler calls agree.
+        seed_randomness(request.seed)
         filtering = bool(request.filter_collisions and request.scene_pc)
+        collision_options = {}
+        if filtering and request.seed is not None:
+            import trimesh
+            surface, _ = trimesh.sample.sample_surface(
+                sampler.get_gripper_info().collision_mesh, 2000, seed=request.seed)
+            collision_options['gripper_surface_points'] = surface
         max_attempts = 4 if filtering else 1
         predicted, predicted_scores, retained_indices = [], [], []
         generated_count = rejected_count = duplicate_count = surplus_count = 0
@@ -246,6 +262,7 @@ class NativeBackend:
                     gripper_collision_mesh=sampler.get_gripper_info().collision_mesh,
                     collision_threshold=request.collision_threshold,
                     batch_size=4,
+                    **collision_options,
                 )
                 rejected_count += int(np.count_nonzero(~keep))
             for index in np.flatnonzero(keep):
@@ -278,14 +295,15 @@ class NativeBackend:
                 'collision_threshold': request.collision_threshold,
                 'scope': 'sampled gripper surface vs observed scene at final pose only'}}
 
-    def _planner(self, record, control_frequency):
+    def _planner(self, record, control_frequency, seed=None):
         identity = record['kinematics_id']
-        key = (identity, control_frequency)
+        key = (identity, control_frequency, seed)
         if key not in self.planners:
             from curobo.motion_planner import MotionPlanner, MotionPlannerCfg
             # Native IK, TrajOpt, metrics and graph rollouts retain their
             # self-collision checks, including our direct/Cartesian paths.
             config = MotionPlannerCfg.create(robot=self._planning_robot(record),
+                random_seed=123 if seed is None else seed,
                 self_collision_check=True,
                 position_tolerance=PLANNING_POSITION_TOLERANCE, orientation_tolerance=PLANNING_ROTATION_TOLERANCE,
                 scene_model={'cuboid': {'_empty': {'dims': [.001]*3, 'pose': [1000, 1000, 1000, 1, 0, 0, 0]}}},
@@ -296,6 +314,9 @@ class NativeBackend:
                 _, evicted = self.planners.popitem(last=False)
                 evicted.destroy()
         self.planners.move_to_end(key)
+        if seed is not None:
+            self.planners[key].reset_seed()
+            seed_randomness(seed)
         return self.planners[key]
 
     def trajectory(self, request, record, scene, candidates=None, endpoint_failure=None, deadline=None,
@@ -304,7 +325,7 @@ class NativeBackend:
         import torch
         from curobo.types import Pose, GoalToolPose, JointState
         from .trajectory import action_chunk
-        planner = self._planner(record, request.control_frequency)
+        planner = self._planner(record, request.control_frequency, seed=request.seed)
         self._planning_deadline = (time.monotonic() + min(15., request.deadline_seconds * .8)
                                    if deadline is None else deadline)
         planner.update_world(self.world(scene, request.world_from_base))
@@ -622,7 +643,7 @@ class NativeBackend:
         import numpy as np
         import torch
         from curobo.types import Pose, GoalToolPose, JointState
-        solver = self._solver(record, len(targets))
+        solver = self._solver(record, len(targets), seed=request.seed)
         solver.update_world(self.world(scene, request.world_from_base))
         spec = record['spec']
         inverse = np.linalg.inv(matrix(request.world_from_base))
@@ -683,7 +704,8 @@ class NativeBackend:
                     [sequence[-1] for sequence in request.continuation_pose_sequences])
                 continuation_valid = endpoints.success.reshape(len(request.final_poses), -1).any(dim=1).tolist()
             _, _, result = self._batch_ik(request, record, scene, request.final_poses, return_seeds=16)
-            names = list(self._planner(record, request.control_frequency).kinematics.joint_names)
+            planner = self._planner(record, request.control_frequency, seed=request.seed)
+            names = list(planner.kinematics.joint_names)
             positions = result.js_solution.reorder(names).position.reshape(len(request.final_poses), -1, len(names))
             valid = result.success.reshape(len(request.final_poses), -1)
             candidates = [row[mask] for row, mask in zip(positions, valid)]
@@ -759,7 +781,7 @@ class NativeBackend:
                 'scene_id': scene['scene_id'], 'scene_revision': scene['revision']}
         spec = IK(kinematics_id=request.kinematics_id, gripper_id=request.gripper_id, targets=targets,
             current_joints=request.current_joints, world_from_base=request.world_from_base,
-            scene_id=request.scene_id, session_id=request.session_id)
+            scene_id=request.scene_id, session_id=request.session_id, seed=request.seed)
         solutions = self.ik(spec, record, scene)['solutions']
         pairs = []
         for grasp, solution, target in zip(generated, solutions, targets):

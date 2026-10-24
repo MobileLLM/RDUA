@@ -99,7 +99,7 @@ class NativeBatchTests(unittest.TestCase):
         request = IK(**self.common, targets=[{'position': [i, 0, 0]} for i in range(3)])
         with patch.dict(sys.modules, {'curobo.types': types}), patch.object(torch, 'tensor', cpu_tensor):
             self.backend._batch_ik(request, self.record, None, request.targets)
-        self.backend._solver.assert_called_once_with(self.record, 3)
+        self.backend._solver.assert_called_once_with(self.record, 3, seed=None)
         solver.solve_pose.assert_called_once()
         args, kwargs = solver.solve_pose.call_args
         self.assertEqual(args[0].position.tolist(), [[0., 0., 0.], [1., 0., 0.], [2., 0., 0.]])

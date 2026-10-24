@@ -10,6 +10,7 @@ import subprocess
 import warnings
 from dataclasses import replace
 
+from .randomness import seed_randomness
 from manipulation_tools.server.worker import ServiceError
 
 
@@ -88,6 +89,7 @@ class Sam3Backend:
         # Decode the entire request before touching GPU state.
         images = [decode_image(encoded) for encoded in spec.images]
         self.initialize()
+        seed_randomness(spec.seed)
         import torch
         from torch.nn.functional import interpolate
 
@@ -128,6 +130,7 @@ class Sam3Backend:
         # Validate before model initialization; bad input must not poison the worker.
         image = decode_image(spec.image)
         self.initialize()
+        seed_randomness(spec.seed)
         import torch
 
         rows = []

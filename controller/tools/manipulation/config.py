@@ -31,11 +31,14 @@ class ManipulationConfig:
     grasp_collision_boxes: list[dict] | None = None
     robot_registration: dict | None = None
     grasp_enabled: bool = True
+    seed: int | None = None
 
     def __post_init__(self):
         from manipulation_tools.contracts import GripperID
         from pydantic import TypeAdapter
 
+        if self.seed is not None and (type(self.seed) is not int or not 0 <= self.seed <= 4294967295):
+            raise ValueError("seed must be an integer between 0 and 4294967295, or None")
         if not self.kinematics_id:
             raise ValueError("Provide a registered kinematics_id")
         TypeAdapter(GripperID).validate_python(self.gripper_id)

@@ -514,3 +514,30 @@ Batch trajectories require `execute=false`; choose a successful candidate and
 execute it with the existing `grasp_ref`/`grasp_index` or `final_pose` interface,
 which replans from fresh measured state. A batch with some failures still returns
 successful candidates; a batch with no successful candidates is a tool error.
+
+### Reproducible sampling
+
+Inference and planning requests accept an optional `seed` (integer from 0 to
+4294967295). For example, pass `seed=42` to `Client.grasps`, `sam3`, `sam3_batch`,
+`ik`, `trajectory`, `trajectory_batch`, or `reachable_grasps`. Omit it or pass
+`None` to retain the previous behavior. Controller callers can set
+`ExecutionConfig(seed=42)` when calling `setup_manipulation`, or set
+`ManipulationConfig(seed=42)` directly; the controller forwards it to these
+operations. Restart the service to load this implementation.
+
+GraspGenX samples point indices and diffusion noise, so unseeded calls can
+produce different grasps. Seeded calls reset Python, NumPy, and PyTorch RNGs
+after lazy sampler construction and explicitly seed gripper collision-surface
+sampling. Retry batches advance the RNG within a request rather than repeating
+the same grasps. SAM3 image inference already uses evaluation mode without
+intentional sampling; the seed is available for consistent request handling.
+cuRobo has a default random seed, but persistent solvers advance their sampling
+state. Explicitly seeded requests use caches separated by seed and reset the
+native solver/planner sampling streams, including graph state, before solving.
+
+This controls randomness; it does **not** promise bitwise determinism for every
+GPU operation or across hardware/software versions. Use identical inputs,
+checkpoints, robot geometry, scene, request batching, and software/hardware for
+replay. CUDA kernels, solver warmup/cache state, and planning wall-clock limits
+can still affect results; a seed does not remove deadlines. `num_seeds` in
+cuRobo describes the number of optimization starting points, not the RNG seed.

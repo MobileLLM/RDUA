@@ -14,6 +14,7 @@ from .registry import create_manipulation_registry
 class ExecutionConfig:
     """Planning and execution policy, independent of cached robot geometry."""
 
+    seed: int | None = None
     deadline_seconds: float = 120.0
     chunks: int = 16
     max_chunks: int = 32
