@@ -1,9 +1,0 @@
-schema_version: '1.0'
-robots:
-    assistant:
-        robot: robot
-        mounts:
-            desktop:
-                role: primary
-                robot_frame: base
-                region: robot_mount_1
