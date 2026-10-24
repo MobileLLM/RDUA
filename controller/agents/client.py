@@ -134,21 +134,22 @@ class OpenAIAgentClient:
             publish(self.observer, "model_error", **metadata, error=str(exc),
                     duration_seconds=time.monotonic() - started)
             raise
+        # Reasoning and other non-message output items may have null content.
+        refusals = [
+            part.refusal for output in response.output
+            for part in (getattr(output, "content", None) or ())
+            if getattr(part, "type", None) == "refusal"
+        ]
         publish(self.observer, "model_response", **metadata,
                 duration_seconds=time.monotonic() - started,
                 usage=response.usage.model_dump() if response.usage is not None else None,
                 status=response.status, text=response.output_text,
-                response=response.model_dump() if hasattr(response, "model_dump") else None, refusals=[
-                    part.refusal for output in response.output
-                    for part in getattr(output, "content", ())
-                    if getattr(part, "type", None) == "refusal"
-                ])
+                response=response.model_dump() if hasattr(response, "model_dump") else None,
+                refusals=refusals)
         if response.status != "completed":
             raise AgentResponseError(f"Model response was {response.status}")
-        for output in response.output:
-            for part in getattr(output, "content", ()):
-                if getattr(part, "type", None) == "refusal":
-                    raise AgentResponseError(f"Model refused: {part.refusal}")
+        if refusals:
+            raise AgentResponseError(f"Model refused: {refusals[0]}")
         return parse_json_object(response.output_text)
 
 

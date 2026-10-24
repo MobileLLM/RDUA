@@ -37,7 +37,7 @@ class AgentClientTests(unittest.TestCase):
         self.assertEqual(self.requests[-1]["reasoning"], {"effort": "low"})
 
     def client(self, payload, *, status="completed", content=None, http_status=200,
-               transport_failures=0, max_retries=0):
+               transport_failures=0, max_retries=0, output_prefix=()):
         self.requests = []
 
         def respond(request):
@@ -58,7 +58,7 @@ class AgentClientTests(unittest.TestCase):
             response = {
                 "id": "resp_test", "created_at": 0, "model": "test-vision", "object": "response",
                 "status": status,
-                "output": [{"id": "msg_test", "type": "message", "role": "assistant",
+                "output": [*output_prefix, {"id": "msg_test", "type": "message", "role": "assistant",
                             "status": "completed", "content": content if content is not None else [
                                 {"type": "output_text", "text": payload, "annotations": []},
                             ]}],
@@ -70,6 +70,37 @@ class AgentClientTests(unittest.TestCase):
         sdk = OpenAI(api_key="test-only", http_client=httpx.Client(transport=httpx.MockTransport(respond)))
         self.addCleanup(sdk.close)
         return OpenAIAgentClient("test-vision", client=sdk, timeout=5, max_retries=max_retries)
+
+    def test_reasoning_items_with_optional_content_preserve_response_handling(self):
+        payload = '{"action":"finish","reason":"Object held"}'
+        for reasoning in (
+            {"id": "rs_test", "type": "reasoning", "summary": []},
+            {"id": "rs_test", "type": "reasoning", "summary": [], "content": None},
+        ):
+            for status, content, error in (
+                ("completed", None, None),
+                ("incomplete", None, "Model response was incomplete"),
+                ("completed", [{"type": "refusal", "refusal": "Cannot comply"}],
+                 "Model refused: Cannot comply"),
+            ):
+                with self.subTest(reasoning=reasoning, status=status, content=content):
+                    client = self.client(payload, status=status, content=content,
+                                         output_prefix=(reasoning,))
+                    events = []
+                    client.observer = events.append
+                    context = ActorContext(
+                        "Move", (), self.images(20, 4),
+                        Subgoal("grasp", "Grasp object", "Object held"), (), (),
+                    )
+                    if error is None:
+                        self.assertEqual(ActorAgent(client).decide(context).action, "finish")
+                    else:
+                        with self.assertRaisesRegex(AgentResponseError, error):
+                            ActorAgent(client).decide(context)
+                    self.assertEqual(events[-1]["event"], "model_response")
+                    self.assertEqual(events[-1]["refusals"],
+                                     ["Cannot comply"] if content else [])
+                    self.assertEqual(events[-1]["response"]["output"][0]["type"], "reasoning")
 
     def test_transport_failure_retries_same_observation_before_returning_decision(self):
         client = self.client('{"action":"finish","reason":"Object held"}',
