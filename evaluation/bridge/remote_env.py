@@ -34,7 +34,7 @@ class RemoteEnvironment:
         try:
             self._process = subprocess.Popen(
                 command,
-                pass_fds=(child.fileno(),), env=environment, cwd=Path(__file__).resolve().parents[1],
+                pass_fds=(child.fileno(),), env=environment, cwd=Path(__file__).resolve().parents[2],
             )
             child.close()
             reply = self._request("initialize", options=dict(options), asset_directory=self._temporary.name)

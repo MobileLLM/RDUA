@@ -1,0 +1,11 @@
+# Upright +z surface; optimized over this layout and the full task suite.
+schema_version: '1.0'
+robots:
+    assistant:
+        robot: robot
+        mounts:
+            base:
+                role: primary
+                robot_frame: base
+                region: upper_counter
+                position_uv_m: [-0.41623, -0.255]

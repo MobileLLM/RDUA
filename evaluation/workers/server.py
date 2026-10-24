@@ -5,7 +5,7 @@ import importlib
 import socket
 import traceback
 
-from evaluation.protocol import receive, send
+from evaluation.bridge.protocol import receive, send
 
 
 def serve(connection, factory):

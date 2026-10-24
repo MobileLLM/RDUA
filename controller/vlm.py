@@ -349,7 +349,7 @@ class VLMController(BaseController):
                 duration_seconds=time.monotonic() - self._tool_started,
             )
             self.state.active_tool = None
-        self.state.status = "budget_exhausted" if reason in {"step_limit", "time_limit"} else "stopped"
+        self.state.status = "budget_exhausted" if reason in {"step_limit", "time_limit", "wall_time_limit"} else "stopped"
         self.state.stop_reason = reason
         self.state.episode_history.append({
             "event": "episode_end", "reason": reason, "step": self.state.steps,

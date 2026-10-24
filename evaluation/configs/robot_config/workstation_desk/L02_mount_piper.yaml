@@ -1,0 +1,11 @@
+# Upright surface; collision and reach calibration starts with throw_bottle_to_trash.
+schema_version: '1.0'
+robots:
+    assistant:
+        robot: robot
+        mounts:
+            base:
+                role: primary
+                robot_frame: base
+                region: robot_mount_1
+                position_uv_m: [-0.1255, 0.38]

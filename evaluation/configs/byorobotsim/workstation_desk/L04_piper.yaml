@@ -1,0 +1,12 @@
+benchmark: byorobotsim
+task_suite: workstation_assistant
+task: throw_bottle_to_trash
+robot: ../../robot_config/workstation_desk/L04_robot_piper.yaml
+mount: ../../robot_config/workstation_desk/L04_mount_piper.yaml
+layout: layout04
+style: style01
+seed: 0
+steps: 600
+control_timestep: 0.05
+physics_timestep: 0.00025
+cameras: [camera_1, camera_2, camera_3]

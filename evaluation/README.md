@@ -1,15 +1,33 @@
 # Remote evaluation
 
-All benchmarks use one runner and isolated simulator workers:
+All benchmarks use one runner and isolated simulator workers. The examples use
+`OPENAI_MODEL` from the environment or repository `.env` file, automatic
+manipulation, and the live viewer (enabled by default on port 8080). Configure
+model credentials and start the [manipulation service](../docs/manipulation_server.md)
+before running them:
 
 ```sh
-uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml --model MODEL --joint-tools-only --no-viewer
-uv run python -m evaluation --eval-config evaluation/configs/robosuite/lift.yaml --model MODEL --joint-tools-only --no-viewer
-uv run python -m evaluation --eval-config evaluation/configs/libero-pro.yaml --model MODEL --joint-tools-only --no-viewer
+uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml
+uv run python -m evaluation --eval-config evaluation/configs/robosuite/lift.yaml
+uv run python -m evaluation --eval-config evaluation/configs/libero-pro.yaml
 ```
 
 Direct execution via `python evaluation/runner.py` also works. See
 [benchmark setup](../benchmark/README.md) for simulator installation and assets.
+
+## Directory layout
+
+The root contains the `eval_*.py` suite entrypoints, `runner.py`, this README,
+and Python package files (`__init__.py` and `__main__.py`, which enables
+`python -m evaluation`). Supporting code is grouped by purpose:
+
+- `configs/`: environment YAML files, robot/mount assets, and `loader.py` for
+  loading and normalizing environment configs.
+- `bridge/`: the remote environment client and shared worker wire protocol.
+- `workers/`: simulator adapters, the worker server, and robosuite task metadata.
+- `logger/`: recording, configuration snapshots, and the history viewer.
+- `tools/`: setup validation utilities. Run mount checks with
+  `uv run python -m evaluation.tools.validate_mounts`.
 
 ## Environment config
 
@@ -48,7 +66,7 @@ resolve relative to the repository root.
 Evaluate the robosuite single-arm suite with a selected robot:
 
 ```sh
-uv run python evaluation/eval_robosuite.py --robot iiwa --model MODEL --no-viewer --num-workers 2
+uv run python evaluation/eval_robosuite.py --robot iiwa --num-workers 2
 ```
 
 The default suite is `Lift Stack NutAssembly PickPlace Door`. Use `--tasks Lift
@@ -69,7 +87,7 @@ Sweep all 60 LIBERO-Pro combinations (10 task indices, object/goal/spatial,
 and task/swap perturbations) with:
 
 ```sh
-uv run python -m evaluation.eval_libero_pro --model MODEL --no-viewer --num-workers 8
+uv run python -m evaluation.eval_libero_pro --num-workers 8
 ```
 
 The batch evaluator accepts the runner's other arguments. `--eval-config` is
@@ -101,6 +119,10 @@ options.
 - Worker: `--worker-python`, `--worker-timeout`, `--worker-adapter module:factory`.
   BYORobotSim defaults to the current interpreter; LIBERO-Pro defaults to
   `benchmark/.venv-libero-pro/bin/python`. Interpreter symlinks are preserved.
+- Episode budget: `--wall-time-limit SECONDS` defaults to 300 seconds, including
+  model and tool calls. Setup and cleanup are excluded. Expiration saves the
+  report and recording with `reason: wall_time_limit` and `success: false`.
+  Enforcement requires a POSIX main thread; suite scripts run episodes in separate processes.
 - Viewer: `--no-viewer`, `--host`, `--port`. The viewer is enabled
   by default and closes automatically when the episode ends.
 - Manipulation: automatic by default; `--joint-tools-only` bypasses the service,
@@ -120,7 +142,7 @@ before starting another run. The limit is disabled by default.
 
 Single episodes use this runner for every benchmark; suite scripts dispatch it
 for each selected episode. The previous codesign evaluator remains under
-`codesign/evaluation`. Shared serialization lives in `protocol.py` and is used
+`codesign/evaluation`. Shared serialization lives in `bridge/protocol.py` and is used
 by both the remote environment client and worker server.
 
 ## Wire protocol version 2
@@ -233,7 +255,20 @@ that observation. Cameras appear in a two-column grid (one column on small scree
 Videos have normal playback/seek controls, and raw artifacts can
 be downloaded. Refresh runs to see newly completed evaluations. Videos finalize when
 the run ends, before the live viewer's optional wait. There is no 3D reconstruction
-in history mode. `python -m evaluation.viewer` is also supported.
+in history mode. Use `python -m evaluation.logger` to start the history viewer.
+
+The same server provides batch viewers at `/libero-pro` and `/byorobotsim`.
+Select a batch run ID first to see statistics for that run. LIBERO-Pro reports
+success rates by task suite (including the task/swap variant), then filters
+rollouts by task suite → task → seed. BYORobotSim reports success rates for each
+task suite and robot, then filters by task suite → robot → layout → style → task
+→ seed. Both reuse the conversation, video playback, configuration and downloads
+from the individual episode viewer. Batch jobs also offer their worker output
+and evaluation YAML, including jobs that failed before recording an episode.
+Execution errors count as unsuccessful; pending jobs are shown separately and
+excluded from success rates. Refresh runs to update batch statistics and retain
+the selected rollout. Batch folders are discovered under the selected log root's
+`libero-pro-batch/` and `byorobotsim-batch/` directories.
 
 Configuration snapshots preserve settings and robot/mount descriptions, but do not
 bundle external mesh files, simulator installations, or remote manipulation services.

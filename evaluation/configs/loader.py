@@ -3,7 +3,7 @@
 import yaml
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WORKERS = {
     "byorobotsim": ("evaluation.workers.byorobotsim:BYORobotSimEnvironment", None),
     "libero-pro": ("evaluation.workers.libero_pro:LiberoEnvironment",

@@ -15,7 +15,7 @@ from tqdm import tqdm
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from evaluation.config import ROOT, load_config
+from evaluation.configs.loader import ROOT, load_config
 from evaluation.runner import build_parser as runner_parser
 
 

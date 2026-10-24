@@ -15,8 +15,8 @@ from tqdm import tqdm
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from evaluation.config import ROOT, load_config
-from evaluation.robosuite_tasks import SUITE_TASKS, robot_name, task_name
+from evaluation.configs.loader import ROOT, load_config
+from evaluation.workers.robosuite import SUITE_TASKS, robot_name, task_name
 from evaluation.runner import build_parser as runner_parser
 
 

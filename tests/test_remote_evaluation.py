@@ -13,9 +13,9 @@ from unittest.mock import patch
 
 import numpy as np
 
-from evaluation.protocol import MAX_MESSAGE_BYTES, VERSION, receive, send
-from evaluation.config import ROOT, load_config, normalize_config
-from evaluation.remote_env import RemoteEnvironment
+from evaluation.bridge.protocol import MAX_MESSAGE_BYTES, VERSION, receive, send
+from evaluation.configs.loader import ROOT, load_config, normalize_config
+from evaluation.bridge.remote_env import RemoteEnvironment
 from evaluation.workers.server import serve
 
 
@@ -98,7 +98,7 @@ class WorkerLifecycleTests(unittest.TestCase):
                     children.append(child)
                     return child
 
-                with patch("evaluation.remote_env.subprocess.Popen", side_effect=launch):
+                with patch("evaluation.bridge.remote_env.subprocess.Popen", side_effect=launch):
                     with self.assertRaisesRegex(RuntimeError, "failed or timed out"):
                         RemoteEnvironment(python=sys.executable, options={}, worker=script, timeout=0.1)
                 self.assertIsNotNone(children[0].poll())
@@ -175,7 +175,7 @@ class ConfigTests(unittest.TestCase):
     def test_example_config_runs_real_byorobotsim_with_model_double(self):
         from evaluation.runner import main
 
-        def complete(client, instructions, payload, image_groups):
+        def complete(client, instructions, payload, image_groups, *, tools=()):
             self.assertTrue(image_groups)
             if client.role == "planner":
                 return {"subgoals": [{"id": "observe", "detail": "Observe", "success_criteria": "Observed"}]}

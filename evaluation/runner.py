@@ -16,18 +16,22 @@ if __package__ in (None, ""):
 
 from dotenv import load_dotenv
 
-from evaluation.config import ROOT, WORKERS, load_config, normalize_config
-from evaluation.remote_env import RemoteEnvironment
+from evaluation.configs.loader import ROOT, WORKERS, load_config, normalize_config
+from evaluation.bridge.remote_env import RemoteEnvironment
 
 
 def run(eval_config, args):
     """Evaluate an environment using runtime options from build_parser()."""
     config = normalize_config(eval_config)
+    if args.image_size is not None:
+        if args.image_size < 1:
+            raise ValueError("--image-size must be positive")
+        config["image_size"] = args.image_size
     if not args.model:
         raise ValueError("Provide --model or OPENAI_MODEL")
     if args.max_consecutive_motion_failures is not None and args.max_consecutive_motion_failures < 1:
         raise ValueError("--max-consecutive-motion-failures must be positive")
-    for value in (args.worker_timeout, args.model_timeout):
+    for value in (args.worker_timeout, args.model_timeout, args.wall_time_limit):
         if not math.isfinite(value) or value <= 0:
             raise ValueError("Timeouts must be finite and positive")
     if args.scene and (args.joint_tools_only or args.manipulation_config):
@@ -81,8 +85,10 @@ def run(eval_config, args):
         registry = ToolRegistry()
         if args.manipulation_config:
             from controller.tools.manipulation import ManipulationConfig, create_manipulation_registry
+            manipulation_config = json.loads(args.manipulation_config.read_text())
+            manipulation_config.setdefault("seed", config.get("seed"))
             registry = create_manipulation_registry(ManipulationConfig(
-                **json.loads(args.manipulation_config.read_text())))
+                **manipulation_config))
         elif not args.joint_tools_only:
             from controller.tools.manipulation import ExecutionConfig, RobotDescription, prepare_robot, setup_manipulation
             if env.robot_description is None:
@@ -93,6 +99,7 @@ def run(eval_config, args):
             registry = setup_manipulation(prepared=prepared,
                                           server_url=args.manipulation_url, scene=obstacles,
                                           execution=ExecutionConfig(
+                                              seed=config.get("seed"),
                                               chunks=args.chunks,
                                               max_joint_angle_target_change=args.max_joint_angle_target_change,
                                               joint_tolerance=args.joint_tolerance,
@@ -126,7 +133,8 @@ def run(eval_config, args):
             max_consecutive_motion_failures=args.max_consecutive_motion_failures,
         )
         start = time.monotonic()
-        report = run_episode(env, controller, env.initial_observation, env.initial_info, observer=observer)
+        report = run_episode(env, controller, env.initial_observation, env.initial_info, observer=observer,
+                             wall_time_limit=args.wall_time_limit)
         histories = [entry.get("tool_history", ()) for entry in controller.state.episode_history
                      if entry["event"] in {"finish", "replan", "abort"}]
         calls = {item["call_id"]: item for history in [*histories, controller.state.tool_history] for item in history}
@@ -151,6 +159,11 @@ def build_parser():
     parser.add_argument("--worker-python", type=Path, help="Simulator interpreter; defaults to the benchmark environment")
     parser.add_argument("--worker-adapter", help="Override worker factory (module:factory)")
     parser.add_argument("--worker-timeout", type=float, default=180)
+    parser.add_argument("--wall-time-limit", type=float, default=300,
+                        help="Episode wall time budget in seconds, including model/tool calls (default: 300); "
+                             "excludes setup and cleanup; requires a POSIX main thread")
+    parser.add_argument("--image-size", "--image_size", type=int,
+                        help="Square camera image size in pixels; overrides YAML (BYORobotSim default: 512)")
     parser.add_argument("--model", default=os.environ.get("OPENAI_MODEL"))
     parser.add_argument("--actor-model")
     parser.add_argument("--model-timeout", type=float, default=90)

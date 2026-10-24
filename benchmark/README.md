@@ -3,6 +3,11 @@
 BYORobotSim, LIBERO-Pro, and robosuite share the config-driven controller runner
 and isolated simulator worker protocol.
 
+The evaluation examples use `OPENAI_MODEL` from the environment or the repository
+`.env` file, automatic manipulation, and the live viewer (enabled by default on
+port 8080). Configure model credentials and start the
+[manipulation service](../docs/manipulation_server.md) before running them.
+
 ## Install and run robosuite
 
 Robosuite uses a separate, pinned Python 3.10 runtime. Its simulator and task
@@ -14,12 +19,10 @@ uv pip install --python benchmark/.venv-robosuite/bin/python \
     -r benchmark/robosuite-requirements.txt
 
 # One episode; edit task, robot, seed, and budget in the YAML.
-uv run python -m evaluation --eval-config evaluation/configs/robosuite/lift.yaml \
-    --model MODEL --joint-tools-only --no-viewer
+uv run python -m evaluation --eval-config evaluation/configs/robosuite/lift.yaml
 
 # The five-task single-arm suite for one robot.
-uv run python evaluation/eval_robosuite.py --robot ur5 \
-    --model MODEL --joint-tools-only --no-viewer --num-workers 2
+uv run python evaluation/eval_robosuite.py --robot ur5 --num-workers 2
 ```
 
 The YAML `robot` field accepts `panda`, `ur5` / `ur5e`, or `iiwa`, including the
@@ -38,7 +41,7 @@ Each supported task has a YAML in `evaluation/configs/robosuite/`, including
 `stack.yaml`, `nut_assembly.yaml`, `pick_place.yaml`, `door.yaml`, and the
 single-object variants. Select one with `--eval-config` for an individual episode.
 Wipe's specialized gripper and two-arm environments are outside this adapter's
-scope. Task instructions are authored in `evaluation/robosuite_tasks.py`;
+scope. Task instructions are authored in `evaluation/workers/robosuite.py`;
 termination uses robosuite's native success predicates.
 
 Both `python -m evaluation.eval_robosuite` and direct script execution work.
@@ -123,9 +126,9 @@ never substitutes an unperturbed task. Use upstream suite names such as
 Both benchmarks use the [shared config-driven runner and protocol](../evaluation/README.md):
 
 ```sh
-uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml --model MODEL
-uv run python -m evaluation --eval-config evaluation/configs/libero-pro.yaml --model MODEL
-uv run python -m evaluation --eval-config evaluation/configs/libero-pro-position.yaml --model MODEL
+uv run python -m evaluation --eval-config evaluation/configs/cube_stack.yaml
+uv run python -m evaluation --eval-config evaluation/configs/libero-pro.yaml
+uv run python -m evaluation --eval-config evaluation/configs/libero-pro-position.yaml
 ```
 
 Initialize BYORobotSim with `git submodule update --init benchmark/byorobotsim`

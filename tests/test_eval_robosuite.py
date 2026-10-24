@@ -11,10 +11,9 @@ from unittest.mock import patch
 
 import yaml
 
-from evaluation.config import ROOT, WORKERS, load_config, normalize_config
+from evaluation.configs.loader import ROOT, WORKERS, load_config, normalize_config
 from evaluation.eval_robosuite import build_parser, evaluate_job, main, runner_arguments, score_table
-from evaluation.robosuite_tasks import SUITE_TASKS, robot_name
-from evaluation.workers.robosuite import RobosuiteEnvironment
+from evaluation.workers.robosuite import RobosuiteEnvironment, SUITE_TASKS, robot_name
 
 
 class RobosuiteConfigTests(unittest.TestCase):

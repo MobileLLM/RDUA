@@ -61,6 +61,7 @@ class BYORobotSimEnvironment:
                 gym_config=RobotGymnasiumConfig(
                     control_timestep=control, max_episode_time_sec=steps * control,
                     enable_visual=True, visual_observation_camera_ids=tuple(cameras),
+                    image_size=options.get("image_size", 512),
                     allow_privileged_obs=False, joint_action_space="absolute_joint",
                 ),
             )
@@ -96,7 +97,7 @@ class BYORobotSimEnvironment:
                 "initial_pose": self.env.initial_pose, "workspace_selection": self.env.workspace_selection,
                 "task": self.env.task_document,
                 "control_timestep": control, "physics_timestep": physics, "steps": steps,
-                "seed": seed, "cameras": self.cameras,
+                "seed": seed, "cameras": self.cameras, "image_size": self.env.gym_config.image_size,
             })
             self.initial = self.observation(obs)
             self.initial_info = self.info(info)

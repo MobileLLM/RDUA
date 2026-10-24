@@ -1,8 +1,8 @@
 benchmark: libero-pro
 # Task logic perturbation; run benchmark/setup_libero_pro_data.py first.
-task_suite: libero_object_swap
+task_suite: libero_goal_swap
 data_root: ../../../.cache/data/libero-pro-data
-task: '4'
+task: '0'
 seed: 0
 steps: 600
 settle_steps: 10

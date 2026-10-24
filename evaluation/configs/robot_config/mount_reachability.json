@@ -1,0 +1,2391 @@
+{
+    "method": "Joint-limited sampled grasp-center reach; optimize worst and mean miss over suite spawns, approaches, goals, opened drawers and handles. Bounds include full native base footprint plus 5 mm margin. No collision-free path or grasp-orientation guarantee.",
+    "seed": 0,
+    "reach_samples": 65536,
+    "position_ik_tolerance_m": 0.01,
+    "selections": [
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout01",
+            "robot": "franka",
+            "region": "robot_mount_2",
+            "position_uv_m": [
+                -0.14092,
+                -0.04147
+            ],
+            "world_base_position_m": [
+                0.68408,
+                -0.23147,
+                0.75
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 25,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.1847425689223224,
+            "unreached_targets": [
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.82,
+                        0.030000000000000002,
+                        0.158
+                    ],
+                    "error_m": 0.16289096983196785
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.82,
+                        -0.25000000000000006,
+                        0.158
+                    ],
+                    "error_m": 0.17906657792348477
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.82,
+                        -0.05,
+                        0.139
+                    ],
+                    "error_m": 0.1847425689223224
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.82,
+                        -0.05,
+                        0.23900000000000002
+                    ],
+                    "error_m": 0.08514660721807701
+                },
+                {
+                    "target": "lamp/switch_bezel_x_-1_collision/closed",
+                    "position_m": [
+                        -0.133,
+                        0.22000000000000003,
+                        0.77875
+                    ],
+                    "error_m": 0.03468147361545514
+                },
+                {
+                    "target": "lamp/switch_bezel_y_-1_collision/closed",
+                    "position_m": [
+                        -0.12,
+                        0.203,
+                        0.77875
+                    ],
+                    "error_m": 0.01584771754236558
+                },
+                {
+                    "target": "lamp/switch_bezel_x_1_collision/closed",
+                    "position_m": [
+                        -0.107,
+                        0.22000000000000003,
+                        0.77875
+                    ],
+                    "error_m": 0.013145121947144735
+                },
+                {
+                    "target": "lamp/switch_bezel_y_1_collision/closed",
+                    "position_m": [
+                        -0.12,
+                        0.23700000000000002,
+                        0.77875
+                    ],
+                    "error_m": 0.03189332848328633
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout01",
+            "robot": "piper",
+            "region": "robot_mount_2",
+            "position_uv_m": [
+                -0.20003,
+                -0.05291
+            ],
+            "world_base_position_m": [
+                0.6249699999999999,
+                -0.24291000000000001,
+                0.75
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 23,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.2540959743730559,
+            "unreached_targets": [
+                {
+                    "target": "throw_bottle_to_trash/goal/trash_bin_interior",
+                    "position_m": [
+                        0.25,
+                        -0.72,
+                        0.44
+                    ],
+                    "error_m": 0.06602452846554602
+                },
+                {
+                    "target": "put_speaker_from_shelf3_to_desk/approach/speaker",
+                    "position_m": [
+                        0.825,
+                        0.19,
+                        1.5310000000000001
+                    ],
+                    "error_m": 0.07759790547003445
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.82,
+                        0.030000000000000002,
+                        0.158
+                    ],
+                    "error_m": 0.23683375609305576
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.82,
+                        -0.25000000000000006,
+                        0.158
+                    ],
+                    "error_m": 0.24048402294487292
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.82,
+                        -0.05,
+                        0.139
+                    ],
+                    "error_m": 0.2540959743730559
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.82,
+                        -0.05,
+                        0.23900000000000002
+                    ],
+                    "error_m": 0.15394617134553182
+                },
+                {
+                    "target": "lamp/switch_bezel_x_-1_collision/closed",
+                    "position_m": [
+                        -0.133,
+                        0.22000000000000003,
+                        0.77875
+                    ],
+                    "error_m": 0.1580892618401404
+                },
+                {
+                    "target": "lamp/switch_bezel_y_-1_collision/closed",
+                    "position_m": [
+                        -0.12,
+                        0.203,
+                        0.77875
+                    ],
+                    "error_m": 0.13828234049277296
+                },
+                {
+                    "target": "lamp/switch_bezel_x_1_collision/closed",
+                    "position_m": [
+                        -0.107,
+                        0.22000000000000003,
+                        0.77875
+                    ],
+                    "error_m": 0.13820066917845328
+                },
+                {
+                    "target": "lamp/switch_bezel_y_1_collision/closed",
+                    "position_m": [
+                        -0.12,
+                        0.23700000000000002,
+                        0.77875
+                    ],
+                    "error_m": 0.1581676554038121
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout02",
+            "robot": "franka",
+            "region": "robot_mount_1",
+            "position_uv_m": [
+                0.28092,
+                0.32533
+            ],
+            "world_base_position_m": [
+                0.51092,
+                0.17533,
+                0.75
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 24,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.33248766776325794,
+            "unreached_targets": [
+                {
+                    "target": "put_book_from_shelf1_to_desk/pick/notebook",
+                    "position_m": [
+                        0.95,
+                        0.3,
+                        0.171
+                    ],
+                    "error_m": 0.1667297955664807
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/approach/notebook",
+                    "position_m": [
+                        0.95,
+                        0.3,
+                        0.271
+                    ],
+                    "error_m": 0.06917458552921615
+                },
+                {
+                    "target": "put_stapler_from_desk_to_drawer2/goal/drawer_middle",
+                    "position_m": [
+                        0.94,
+                        0.91,
+                        0.448
+                    ],
+                    "error_m": 0.1229989164838974
+                },
+                {
+                    "target": "put_stapler_from_desk_to_drawer2/open_goal/drawer_middle",
+                    "position_m": [
+                        0.6599999999999999,
+                        0.91,
+                        0.448
+                    ],
+                    "error_m": 0.05122902742789059
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.94,
+                        0.91,
+                        0.16799999999999998
+                    ],
+                    "error_m": 0.33248766776325794
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.6599999999999999,
+                        0.91,
+                        0.16799999999999998
+                    ],
+                    "error_m": 0.27685945578699894
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.86,
+                        0.91,
+                        0.149
+                    ],
+                    "error_m": 0.3266418816294001
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.86,
+                        0.91,
+                        0.249
+                    ],
+                    "error_m": 0.24470968070556828
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/goal/shelf_bottom",
+                    "position_m": [
+                        0.95,
+                        0.3,
+                        0.19
+                    ],
+                    "error_m": 0.14814608020108422
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout02",
+            "robot": "piper",
+            "region": "robot_mount_1",
+            "position_uv_m": [
+                0.3765,
+                0.38
+            ],
+            "world_base_position_m": [
+                0.6065,
+                0.23,
+                0.75
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 17,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.3741647979607721,
+            "unreached_targets": [
+                {
+                    "target": "throw_bottle_to_trash/goal/trash_bin_interior",
+                    "position_m": [
+                        -0.05,
+                        0.36,
+                        0.44
+                    ],
+                    "error_m": 0.15004110480535798
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/pick/notebook",
+                    "position_m": [
+                        0.95,
+                        0.3,
+                        0.171
+                    ],
+                    "error_m": 0.2251237914318232
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/approach/notebook",
+                    "position_m": [
+                        0.95,
+                        0.3,
+                        0.271
+                    ],
+                    "error_m": 0.1256982598044853
+                },
+                {
+                    "target": "put_eraser_from_drawer1_to_desk/pick/eraser",
+                    "position_m": [
+                        0.86,
+                        0.91,
+                        0.5990000000000001
+                    ],
+                    "error_m": 0.05387200412996013
+                },
+                {
+                    "target": "put_eraser_from_drawer1_to_desk/approach/eraser",
+                    "position_m": [
+                        0.86,
+                        0.91,
+                        0.6990000000000001
+                    ],
+                    "error_m": 0.014060456107293466
+                },
+                {
+                    "target": "put_stapler_from_desk_to_drawer2/goal/drawer_middle",
+                    "position_m": [
+                        0.94,
+                        0.91,
+                        0.448
+                    ],
+                    "error_m": 0.1660082074955525
+                },
+                {
+                    "target": "put_stapler_from_desk_to_drawer2/open_goal/drawer_middle",
+                    "position_m": [
+                        0.6599999999999999,
+                        0.91,
+                        0.448
+                    ],
+                    "error_m": 0.11042173840600493
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.94,
+                        0.91,
+                        0.16799999999999998
+                    ],
+                    "error_m": 0.3741647979607721
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.6599999999999999,
+                        0.91,
+                        0.16799999999999998
+                    ],
+                    "error_m": 0.33389780039722566
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.86,
+                        0.91,
+                        0.149
+                    ],
+                    "error_m": 0.37238641920482474
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.86,
+                        0.91,
+                        0.249
+                    ],
+                    "error_m": 0.2899254323328385
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/goal/shelf_bottom",
+                    "position_m": [
+                        0.95,
+                        0.3,
+                        0.19
+                    ],
+                    "error_m": 0.20621954367139536
+                },
+                {
+                    "target": "lamp/switch_bezel_x_-1_collision/closed",
+                    "position_m": [
+                        -0.133,
+                        -0.39999999999999997,
+                        0.77875
+                    ],
+                    "error_m": 0.24099038034698755
+                },
+                {
+                    "target": "lamp/switch_bezel_y_-1_collision/closed",
+                    "position_m": [
+                        -0.12,
+                        -0.417,
+                        0.77875
+                    ],
+                    "error_m": 0.2423474790837823
+                },
+                {
+                    "target": "lamp/switch_bezel_x_1_collision/closed",
+                    "position_m": [
+                        -0.107,
+                        -0.39999999999999997,
+                        0.77875
+                    ],
+                    "error_m": 0.22144180461238094
+                },
+                {
+                    "target": "lamp/switch_bezel_y_1_collision/closed",
+                    "position_m": [
+                        -0.12,
+                        -0.383,
+                        0.77875
+                    ],
+                    "error_m": 0.22018062672105884
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout03",
+            "robot": "franka",
+            "region": "robot_mount_3",
+            "position_uv_m": [
+                -0.14092,
+                0.00481
+            ],
+            "world_base_position_m": [
+                0.6290800000000001,
+                -0.42019,
+                0.65
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 26,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.12007458664928157,
+            "unreached_targets": [
+                {
+                    "target": "throw_bottle_to_trash/goal/trash_bin_interior",
+                    "position_m": [
+                        -0.25,
+                        -0.44,
+                        0.44
+                    ],
+                    "error_m": 0.0893304306544501
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/pick/notebook",
+                    "position_m": [
+                        0.76,
+                        -0.175,
+                        0.101
+                    ],
+                    "error_m": 0.12007458664928157
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/approach/notebook",
+                    "position_m": [
+                        0.76,
+                        -0.175,
+                        0.201
+                    ],
+                    "error_m": 0.02878896789961905
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.75,
+                        -0.65,
+                        0.14526
+                    ],
+                    "error_m": 0.0767496015428129
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.47,
+                        -0.65,
+                        0.14526
+                    ],
+                    "error_m": 0.07579138988542412
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.65,
+                        0.12626
+                    ],
+                    "error_m": 0.09743426575958125
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/goal/shelf_bottom",
+                    "position_m": [
+                        0.76,
+                        -0.175,
+                        0.12
+                    ],
+                    "error_m": 0.10107940396836045
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout03",
+            "robot": "piper",
+            "region": "robot_mount_3",
+            "position_uv_m": [
+                -0.21966,
+                0.04386
+            ],
+            "world_base_position_m": [
+                0.55034,
+                -0.38114,
+                0.65
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 25,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.19209199502135038,
+            "unreached_targets": [
+                {
+                    "target": "throw_bottle_to_trash/goal/trash_bin_interior",
+                    "position_m": [
+                        -0.25,
+                        -0.44,
+                        0.44
+                    ],
+                    "error_m": 0.18065893882703365
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/pick/notebook",
+                    "position_m": [
+                        0.76,
+                        -0.175,
+                        0.101
+                    ],
+                    "error_m": 0.19209199502135038
+                },
+                {
+                    "target": "put_book_from_shelf1_to_desk/approach/notebook",
+                    "position_m": [
+                        0.76,
+                        -0.175,
+                        0.201
+                    ],
+                    "error_m": 0.09210533507151046
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.75,
+                        -0.65,
+                        0.14526
+                    ],
+                    "error_m": 0.14973685213907534
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.47,
+                        -0.65,
+                        0.14526
+                    ],
+                    "error_m": 0.14757468457907516
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.65,
+                        0.12626
+                    ],
+                    "error_m": 0.16664073682902314
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.65,
+                        0.22626000000000002
+                    ],
+                    "error_m": 0.06714443488408442
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/goal/shelf_bottom",
+                    "position_m": [
+                        0.76,
+                        -0.175,
+                        0.12
+                    ],
+                    "error_m": 0.17308477833431565
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout04",
+            "robot": "franka",
+            "region": "robot_mount_2",
+            "position_uv_m": [
+                -0.15551,
+                -0.06283
+            ],
+            "world_base_position_m": [
+                0.5694899999999999,
+                -0.60033,
+                0.75
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 29,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.18277236161605054,
+            "unreached_targets": [
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.75,
+                        -0.91,
+                        0.158
+                    ],
+                    "error_m": 0.1658475490201156
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.47,
+                        -0.91,
+                        0.158
+                    ],
+                    "error_m": 0.16349625837395576
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.91,
+                        0.139
+                    ],
+                    "error_m": 0.18277236161605054
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.91,
+                        0.23900000000000002
+                    ],
+                    "error_m": 0.0828260351959971
+                }
+            ]
+        },
+        {
+            "workspace": "workstation_desk",
+            "layout": "layout04",
+            "robot": "piper",
+            "region": "robot_mount_2",
+            "position_uv_m": [
+                -0.21747,
+                -0.08842
+            ],
+            "world_base_position_m": [
+                0.50753,
+                -0.62592,
+                0.75
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 23,
+            "targets": 33,
+            "worst_position_ik_error_m": 0.25515531234228583,
+            "unreached_targets": [
+                {
+                    "target": "put_speaker_from_shelf3_to_desk/pick/speaker",
+                    "position_m": [
+                        0.865,
+                        -0.95,
+                        1.441
+                    ],
+                    "error_m": 0.010232108968688584
+                },
+                {
+                    "target": "put_speaker_from_shelf3_to_desk/approach/speaker",
+                    "position_m": [
+                        0.865,
+                        -0.95,
+                        1.541
+                    ],
+                    "error_m": 0.08899268469529431
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/goal/drawer_bottom",
+                    "position_m": [
+                        0.75,
+                        -0.91,
+                        0.158
+                    ],
+                    "error_m": 0.24066297072345866
+                },
+                {
+                    "target": "put_card_box_from_shelf2_to_drawer3/open_goal/drawer_bottom",
+                    "position_m": [
+                        0.47,
+                        -0.91,
+                        0.158
+                    ],
+                    "error_m": 0.2348465213590413
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/pick/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.91,
+                        0.139
+                    ],
+                    "error_m": 0.25515531234228583
+                },
+                {
+                    "target": "put_book_from_drawer3_to_shelf1/approach/notebook",
+                    "position_m": [
+                        0.67,
+                        -0.91,
+                        0.23900000000000002
+                    ],
+                    "error_m": 0.15537827396537085
+                },
+                {
+                    "target": "lamp/switch_bezel_x_-1_collision/closed",
+                    "position_m": [
+                        0.1473256679483108,
+                        0.12357937240827371,
+                        0.77875
+                    ],
+                    "error_m": 0.10184268152499124
+                },
+                {
+                    "target": "lamp/switch_bezel_y_-1_collision/closed",
+                    "position_m": [
+                        0.1566891548367309,
+                        0.1043355392846368,
+                        0.77875
+                    ],
+                    "error_m": 0.08058170808971703
+                },
+                {
+                    "target": "lamp/switch_bezel_x_1_collision/closed",
+                    "position_m": [
+                        0.17280739897218308,
+                        0.11841396980760213,
+                        0.77875
+                    ],
+                    "error_m": 0.08651252531667407
+                },
+                {
+                    "target": "lamp/switch_bezel_y_1_collision/closed",
+                    "position_m": [
+                        0.163443912083763,
+                        0.13765780293123903,
+                        0.77875
+                    ],
+                    "error_m": 0.10776626308143224
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout01",
+            "robot": "franka",
+            "region": "upper_counter",
+            "position_uv_m": [
+                -0.07635,
+                -0.20033
+            ],
+            "world_base_position_m": [
+                -0.003850000000000006,
+                0.09966999999999998,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 47,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.3281895286040191,
+            "unreached_targets": [
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        -0.62,
+                        0.352,
+                        0.36
+                    ],
+                    "error_m": 0.16427623757811302
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        -0.62,
+                        0.352,
+                        0.46
+                    ],
+                    "error_m": 0.07777416270618172
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        0.32,
+                        0.172,
+                        0.42260188835
+                    ],
+                    "error_m": 0.010403487640588318
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        0.32,
+                        0.16299999999999998,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.3281895286040191
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        0.32,
+                        0.16299999999999998,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.2282984405280053
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        0.32,
+                        0.172,
+                        0.4084916788
+                    ],
+                    "error_m": 0.024690863457323717
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        0.64,
+                        -0.3320000000000001,
+                        0.58
+                    ],
+                    "error_m": 0.05304395411589625
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.7792857967337452,
+                        -0.4332411537222706,
+                        0.55
+                    ],
+                    "error_m": 0.19747724112380852
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout01",
+            "robot": "piper",
+            "region": "upper_counter",
+            "position_uv_m": [
+                -0.01939,
+                -0.12624
+            ],
+            "world_base_position_m": [
+                0.05310999999999999,
+                0.17376,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 35,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.3984795272094343,
+            "unreached_targets": [
+                {
+                    "target": "get_milk_from_fridge/pick/milk_bottle",
+                    "position_m": [
+                        -0.62,
+                        0.04724999999999999,
+                        0.5389090888
+                    ],
+                    "error_m": 0.1686312460485217
+                },
+                {
+                    "target": "get_milk_from_fridge/approach/milk_bottle",
+                    "position_m": [
+                        -0.62,
+                        0.04724999999999999,
+                        0.6389090888
+                    ],
+                    "error_m": 0.09596203958747379
+                },
+                {
+                    "target": "get_banana_from_fridge/pick/banana",
+                    "position_m": [
+                        -0.62,
+                        0.352,
+                        0.692540291905661
+                    ],
+                    "error_m": 0.06983297896530706
+                },
+                {
+                    "target": "get_banana_from_fridge/approach/banana",
+                    "position_m": [
+                        -0.62,
+                        0.352,
+                        0.792540291905661
+                    ],
+                    "error_m": 0.020034553491963716
+                },
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        -0.62,
+                        0.352,
+                        0.36
+                    ],
+                    "error_m": 0.2932792212166936
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        -0.62,
+                        0.352,
+                        0.46
+                    ],
+                    "error_m": 0.2374603168884622
+                },
+                {
+                    "target": "heat_bento/goal/microwave_placement",
+                    "position_m": [
+                        -0.66425,
+                        0.206,
+                        0.9690000000000001
+                    ],
+                    "error_m": 0.015565355262398784
+                },
+                {
+                    "target": "get_heated_food_from_microwave/pick/bento_box",
+                    "position_m": [
+                        -0.66425,
+                        0.206,
+                        0.9500000000000001
+                    ],
+                    "error_m": 0.016186762401065306
+                },
+                {
+                    "target": "get_heated_food_from_microwave/approach/bento_box",
+                    "position_m": [
+                        -0.66425,
+                        0.206,
+                        1.05
+                    ],
+                    "error_m": 0.01854779981556006
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        0.32,
+                        0.172,
+                        0.42260188835
+                    ],
+                    "error_m": 0.08047936593268572
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        0.32,
+                        0.16299999999999998,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.3984795272094343
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        0.32,
+                        0.16299999999999998,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.2985043743779562
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        0.32,
+                        0.172,
+                        0.4084916788
+                    ],
+                    "error_m": 0.0945743839082614
+                },
+                {
+                    "target": "get_cutlery_set/pick/knife",
+                    "position_m": [
+                        0.73,
+                        0.25425,
+                        0.7134790516
+                    ],
+                    "error_m": 0.013517010066259529
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.64,
+                        -0.052000000000000046,
+                        0.58
+                    ],
+                    "error_m": 0.057566842450621165
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        0.64,
+                        -0.3320000000000001,
+                        0.58
+                    ],
+                    "error_m": 0.16583512380283028
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        0.64,
+                        -0.3320000000000001,
+                        0.735
+                    ],
+                    "error_m": 0.08611706578287487
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.7709716059215079,
+                        -0.3133058751542289,
+                        1.01
+                    ],
+                    "error_m": 0.22259502125907815
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/closed",
+                    "position_m": [
+                        -0.435,
+                        -0.09000000000000001,
+                        0.55
+                    ],
+                    "error_m": 0.03565963454996683
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.7792857967337452,
+                        -0.4332411537222706,
+                        0.55
+                    ],
+                    "error_m": 0.39766052735366114
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout02",
+            "robot": "franka",
+            "region": "upper_counter",
+            "position_uv_m": [
+                0.06702,
+                0.20033
+            ],
+            "world_base_position_m": [
+                0.36702,
+                0.5003299999999999,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 44,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.3400431831055719,
+            "unreached_targets": [
+                {
+                    "target": "get_milk_from_fridge/pick/milk_bottle",
+                    "position_m": [
+                        0.96,
+                        0.04724999999999999,
+                        0.5389090888
+                    ],
+                    "error_m": 0.06285029023418995
+                },
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        0.96,
+                        0.352,
+                        0.36
+                    ],
+                    "error_m": 0.13998611731907604
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        0.96,
+                        0.352,
+                        0.46
+                    ],
+                    "error_m": 0.05097540300460365
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        0.172,
+                        0.752,
+                        0.42260188835000007
+                    ],
+                    "error_m": 0.021926475177439418
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        0.16299999999999998,
+                        0.752,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.3400431831055719
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        0.16299999999999998,
+                        0.752,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.2400442656220211
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        0.172,
+                        0.752,
+                        0.4084916788
+                    ],
+                    "error_m": 0.03603663124710952
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        -0.3320000000000001,
+                        1.072,
+                        0.58
+                    ],
+                    "error_m": 0.15007409211538877
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        -0.3320000000000001,
+                        1.072,
+                        0.735
+                    ],
+                    "error_m": 0.06533940101636414
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/closed",
+                    "position_m": [
+                        1.145,
+                        -0.09000000000000001,
+                        0.55
+                    ],
+                    "error_m": 0.2262089075061349
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        0.8007142032662548,
+                        -0.4332411537222706,
+                        0.55
+                    ],
+                    "error_m": 0.2696476630819845
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout02",
+            "robot": "piper",
+            "region": "upper_counter",
+            "position_uv_m": [
+                0.03193,
+                0.18653
+            ],
+            "world_base_position_m": [
+                0.33193,
+                0.48653,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 36,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.3991894272471267,
+            "unreached_targets": [
+                {
+                    "target": "get_milk_from_fridge/pick/milk_bottle",
+                    "position_m": [
+                        0.96,
+                        0.04724999999999999,
+                        0.5389090888
+                    ],
+                    "error_m": 0.18527738738460303
+                },
+                {
+                    "target": "get_milk_from_fridge/approach/milk_bottle",
+                    "position_m": [
+                        0.96,
+                        0.04724999999999999,
+                        0.6389090888
+                    ],
+                    "error_m": 0.12501918189095737
+                },
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        0.96,
+                        0.352,
+                        0.36
+                    ],
+                    "error_m": 0.24262945885590043
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        0.96,
+                        0.352,
+                        0.46
+                    ],
+                    "error_m": 0.15919083448459412
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        0.172,
+                        0.752,
+                        0.42260188835000007
+                    ],
+                    "error_m": 0.08085438263306746
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        0.16299999999999998,
+                        0.752,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.3988817923763816
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        0.16299999999999998,
+                        0.752,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.2989570001283364
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        0.172,
+                        0.752,
+                        0.4084916788
+                    ],
+                    "error_m": 0.09494800712722505
+                },
+                {
+                    "target": "get_cutlery_set/pick/spoon",
+                    "position_m": [
+                        0.25425,
+                        1.1620000000000001,
+                        0.705387376
+                    ],
+                    "error_m": 0.016291490307798757
+                },
+                {
+                    "target": "coffee_machine/root_head_above_button_collision/closed",
+                    "position_m": [
+                        0.022499999999999992,
+                        1.122,
+                        1.226
+                    ],
+                    "error_m": 0.012363425548544782
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/closed",
+                    "position_m": [
+                        -0.052000000000000046,
+                        1.072,
+                        0.58
+                    ],
+                    "error_m": 0.10862864976321952
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        -0.3320000000000001,
+                        1.072,
+                        0.58
+                    ],
+                    "error_m": 0.25715989769970254
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/closed",
+                    "position_m": [
+                        -0.052000000000000046,
+                        1.072,
+                        0.735
+                    ],
+                    "error_m": 0.018987416224169062
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        -0.3320000000000001,
+                        1.072,
+                        0.735
+                    ],
+                    "error_m": 0.18900941676043012
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/closed",
+                    "position_m": [
+                        1.061,
+                        -0.040999999999999995,
+                        1.01
+                    ],
+                    "error_m": 0.1652669167042301
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/open",
+                    "position_m": [
+                        0.809028394078492,
+                        -0.3133058751542289,
+                        1.01
+                    ],
+                    "error_m": 0.19666900260958828
+                },
+                {
+                    "target": "microwave/knob_power_knob_collision/closed",
+                    "position_m": [
+                        1.14,
+                        -0.0030000000000000027,
+                        1.04
+                    ],
+                    "error_m": 0.2114577421581456
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/closed",
+                    "position_m": [
+                        1.145,
+                        -0.09000000000000001,
+                        0.55
+                    ],
+                    "error_m": 0.3680338544678147
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        0.8007142032662548,
+                        -0.4332411537222706,
+                        0.55
+                    ],
+                    "error_m": 0.3991894272471267
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout03",
+            "robot": "franka",
+            "region": "upper_counter",
+            "position_uv_m": [
+                -0.33092,
+                -0.20033
+            ],
+            "world_base_position_m": [
+                -0.54092,
+                0.74967,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 26,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.4108868190180387,
+            "unreached_targets": [
+                {
+                    "target": "get_milk_from_fridge/pick/milk_bottle",
+                    "position_m": [
+                        -0.74525,
+                        -0.18000000000000005,
+                        0.5389090888
+                    ],
+                    "error_m": 0.2142262201329266
+                },
+                {
+                    "target": "get_milk_from_fridge/approach/milk_bottle",
+                    "position_m": [
+                        -0.74525,
+                        -0.18000000000000005,
+                        0.6389090888
+                    ],
+                    "error_m": 0.15640397205146614
+                },
+                {
+                    "target": "get_banana_from_fridge/pick/banana",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.6925402919056609
+                    ],
+                    "error_m": 0.22505898556509846
+                },
+                {
+                    "target": "get_banana_from_fridge/approach/banana",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.7925402919056609
+                    ],
+                    "error_m": 0.18564041932221767
+                },
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.36
+                    ],
+                    "error_m": 0.4108868190180387
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.46
+                    ],
+                    "error_m": 0.34669038873803687
+                },
+                {
+                    "target": "heat_bento/goal/microwave_placement",
+                    "position_m": [
+                        -1.0410000000000001,
+                        -0.32925,
+                        0.9690000000000001
+                    ],
+                    "error_m": 0.2626767866309269
+                },
+                {
+                    "target": "get_heated_food_from_microwave/pick/bento_box",
+                    "position_m": [
+                        -1.0410000000000001,
+                        -0.32925,
+                        0.9500000000000001
+                    ],
+                    "error_m": 0.2663374827976888
+                },
+                {
+                    "target": "get_heated_food_from_microwave/approach/bento_box",
+                    "position_m": [
+                        -1.0410000000000001,
+                        -0.32925,
+                        1.05
+                    ],
+                    "error_m": 0.2503308411497938
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        -0.25,
+                        0.942,
+                        0.42260188835
+                    ],
+                    "error_m": 0.025495138374627583
+                },
+                {
+                    "target": "make_coffee/goal/coffee_machine_placement",
+                    "position_m": [
+                        0.4,
+                        0.735,
+                        0.952
+                    ],
+                    "error_m": 0.024412364495866402
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        -0.25,
+                        0.9329999999999999,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.3276875773443862
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        -0.25,
+                        0.9329999999999999,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.2300203030599339
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        -0.25,
+                        0.942,
+                        0.4084916788
+                    ],
+                    "error_m": 0.02580830574031775
+                },
+                {
+                    "target": "get_cutlery_set/pick/spoon",
+                    "position_m": [
+                        0.31000000000000005,
+                        0.89625,
+                        0.705387376
+                    ],
+                    "error_m": 0.045828969352021236
+                },
+                {
+                    "target": "get_cutlery_set/approach/spoon",
+                    "position_m": [
+                        0.31000000000000005,
+                        0.89625,
+                        0.805387376
+                    ],
+                    "error_m": 0.013575226466221607
+                },
+                {
+                    "target": "get_cutlery_set/pick/fork",
+                    "position_m": [
+                        0.4,
+                        0.89625,
+                        0.706570388
+                    ],
+                    "error_m": 0.12204300847333777
+                },
+                {
+                    "target": "get_cutlery_set/approach/fork",
+                    "position_m": [
+                        0.4,
+                        0.89625,
+                        0.806570388
+                    ],
+                    "error_m": 0.08057016433455247
+                },
+                {
+                    "target": "get_cutlery_set/pick/knife",
+                    "position_m": [
+                        0.49,
+                        0.89625,
+                        0.7134790516
+                    ],
+                    "error_m": 0.19930393226868037
+                },
+                {
+                    "target": "get_cutlery_set/approach/knife",
+                    "position_m": [
+                        0.49,
+                        0.89625,
+                        0.8134790516
+                    ],
+                    "error_m": 0.16087909675870612
+                },
+                {
+                    "target": "cabinet_left/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.09732504267094161,
+                        0.0712543360465493,
+                        0.66
+                    ],
+                    "error_m": 0.02771870291747343
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.4,
+                        0.5900000000000001,
+                        0.58
+                    ],
+                    "error_m": 0.19252959966420238
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        0.4,
+                        0.31,
+                        0.58
+                    ],
+                    "error_m": 0.2602199810692959
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.4,
+                        0.5900000000000001,
+                        0.735
+                    ],
+                    "error_m": 0.11143966132253187
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        0.4,
+                        0.31,
+                        0.735
+                    ],
+                    "error_m": 0.18766390550826234
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/closed",
+                    "position_m": [
+                        -0.794,
+                        -0.184,
+                        1.01
+                    ],
+                    "error_m": 0.03710330168415439
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.5216941248457712,
+                        -0.435971605921508,
+                        1.01
+                    ],
+                    "error_m": 0.25342536738914767
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/closed",
+                    "position_m": [
+                        -0.608,
+                        0.004999999999999949,
+                        0.55
+                    ],
+                    "error_m": 0.055297262867930914
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.2647588462777294,
+                        -0.3392857967337453,
+                        0.5500000000000002
+                    ],
+                    "error_m": 0.34850795393482564
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout03",
+            "robot": "piper",
+            "region": "upper_counter",
+            "position_uv_m": [
+                -0.41623,
+                -0.255
+            ],
+            "world_base_position_m": [
+                -0.62623,
+                0.695,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 19,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.4581010219820306,
+            "unreached_targets": [
+                {
+                    "target": "get_milk_from_fridge/pick/milk_bottle",
+                    "position_m": [
+                        -0.74525,
+                        -0.18000000000000005,
+                        0.5389090888
+                    ],
+                    "error_m": 0.2779715960882864
+                },
+                {
+                    "target": "get_milk_from_fridge/approach/milk_bottle",
+                    "position_m": [
+                        -0.74525,
+                        -0.18000000000000005,
+                        0.6389090888
+                    ],
+                    "error_m": 0.22601307750322958
+                },
+                {
+                    "target": "get_banana_from_fridge/pick/banana",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.6925402919056609
+                    ],
+                    "error_m": 0.28489875928087616
+                },
+                {
+                    "target": "get_banana_from_fridge/approach/banana",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.7925402919056609
+                    ],
+                    "error_m": 0.25578182474635164
+                },
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.36
+                    ],
+                    "error_m": 0.4581010219820306
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        -1.05,
+                        -0.18,
+                        0.46
+                    ],
+                    "error_m": 0.39632131177131635
+                },
+                {
+                    "target": "heat_bento/goal/microwave_placement",
+                    "position_m": [
+                        -1.0410000000000001,
+                        -0.32925,
+                        0.9690000000000001
+                    ],
+                    "error_m": 0.37008858873305045
+                },
+                {
+                    "target": "get_heated_food_from_microwave/pick/bento_box",
+                    "position_m": [
+                        -1.0410000000000001,
+                        -0.32925,
+                        0.9500000000000001
+                    ],
+                    "error_m": 0.37049252587943626
+                },
+                {
+                    "target": "get_heated_food_from_microwave/approach/bento_box",
+                    "position_m": [
+                        -1.0410000000000001,
+                        -0.32925,
+                        1.05
+                    ],
+                    "error_m": 0.3720291362015428
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        -0.25,
+                        0.942,
+                        0.42260188835
+                    ],
+                    "error_m": 0.10562742470114725
+                },
+                {
+                    "target": "get_mug_from_cabinet/approach/mug",
+                    "position_m": [
+                        -0.25,
+                        0.942,
+                        0.5226018883500001
+                    ],
+                    "error_m": 0.011164669814956998
+                },
+                {
+                    "target": "make_coffee/goal/coffee_machine_placement",
+                    "position_m": [
+                        0.4,
+                        0.735,
+                        0.952
+                    ],
+                    "error_m": 0.29243290887993056
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        -0.25,
+                        0.9329999999999999,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.4137877944325216
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        -0.25,
+                        0.9329999999999999,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.3156714346840365
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        -0.25,
+                        0.942,
+                        0.4084916788
+                    ],
+                    "error_m": 0.11910974823345623
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_2",
+                    "position_m": [
+                        -0.25,
+                        0.942,
+                        0.5084916788
+                    ],
+                    "error_m": 0.024355192587166417
+                },
+                {
+                    "target": "get_cutlery_set/pick/spoon",
+                    "position_m": [
+                        0.31000000000000005,
+                        0.89625,
+                        0.705387376
+                    ],
+                    "error_m": 0.26671396662208635
+                },
+                {
+                    "target": "get_cutlery_set/approach/spoon",
+                    "position_m": [
+                        0.31000000000000005,
+                        0.89625,
+                        0.805387376
+                    ],
+                    "error_m": 0.23891753428790277
+                },
+                {
+                    "target": "get_cutlery_set/pick/fork",
+                    "position_m": [
+                        0.4,
+                        0.89625,
+                        0.706570388
+                    ],
+                    "error_m": 0.34961498073212843
+                },
+                {
+                    "target": "get_cutlery_set/approach/fork",
+                    "position_m": [
+                        0.4,
+                        0.89625,
+                        0.806570388
+                    ],
+                    "error_m": 0.32551091888489203
+                },
+                {
+                    "target": "get_cutlery_set/pick/knife",
+                    "position_m": [
+                        0.49,
+                        0.89625,
+                        0.7134790516
+                    ],
+                    "error_m": 0.43223221896781155
+                },
+                {
+                    "target": "get_cutlery_set/approach/knife",
+                    "position_m": [
+                        0.49,
+                        0.89625,
+                        0.8134790516
+                    ],
+                    "error_m": 0.41178120288927295
+                },
+                {
+                    "target": "cabinet_left/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.09732504267094161,
+                        0.0712543360465493,
+                        0.66
+                    ],
+                    "error_m": 0.158198708525108
+                },
+                {
+                    "target": "coffee_machine/root_head_above_button_collision/closed",
+                    "position_m": [
+                        0.35000000000000003,
+                        0.6645,
+                        1.226
+                    ],
+                    "error_m": 0.2714369973222416
+                },
+                {
+                    "target": "coffee_machine/root_head_below_button_collision/closed",
+                    "position_m": [
+                        0.35000000000000003,
+                        0.6645,
+                        1.1615
+                    ],
+                    "error_m": 0.25783933730696057
+                },
+                {
+                    "target": "coffee_machine/button_brew_button_collision/closed",
+                    "position_m": [
+                        0.35000000000000003,
+                        0.6479999999999999,
+                        1.195
+                    ],
+                    "error_m": 0.2650449080039189
+                },
+                {
+                    "target": "coffee_machine/button_brew_button_collision/open",
+                    "position_m": [
+                        0.35000000000000003,
+                        0.6529999999999999,
+                        1.195
+                    ],
+                    "error_m": 0.2648224053619807
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.4,
+                        0.5900000000000001,
+                        0.58
+                    ],
+                    "error_m": 0.38466398931810825
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        0.4,
+                        0.31,
+                        0.58
+                    ],
+                    "error_m": 0.44313716611327214
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.4,
+                        0.5900000000000001,
+                        0.735
+                    ],
+                    "error_m": 0.3276497017294283
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        0.4,
+                        0.31,
+                        0.735
+                    ],
+                    "error_m": 0.39112657667462397
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/closed",
+                    "position_m": [
+                        -0.794,
+                        -0.184,
+                        1.01
+                    ],
+                    "error_m": 0.16260348268363722
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.5216941248457712,
+                        -0.435971605921508,
+                        1.01
+                    ],
+                    "error_m": 0.40106922236030385
+                },
+                {
+                    "target": "microwave/knob_power_knob_collision/closed",
+                    "position_m": [
+                        -0.8320000000000001,
+                        -0.10500000000000004,
+                        1.04
+                    ],
+                    "error_m": 0.09295966813068444
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/closed",
+                    "position_m": [
+                        -0.608,
+                        0.004999999999999949,
+                        0.55
+                    ],
+                    "error_m": 0.12178818591026673
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.2647588462777294,
+                        -0.3392857967337453,
+                        0.5500000000000002
+                    ],
+                    "error_m": 0.45536145760133084
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout04",
+            "robot": "franka",
+            "region": "upper_counter",
+            "position_uv_m": [
+                -0.14631,
+                -0.01625
+            ],
+            "world_base_position_m": [
+                -0.08381,
+                0.39875,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.30815738439559937,
+                0.18934087455272675
+            ],
+            "position_ik_reached": 46,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.3273032171695694,
+            "unreached_targets": [
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        -0.52,
+                        0.352,
+                        0.36
+                    ],
+                    "error_m": 0.09527981106408373
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        0.025,
+                        0.16299999999999998,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.3273032171695694
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        0.025,
+                        0.16299999999999998,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.22738624427585422
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        0.025,
+                        0.172,
+                        0.4084916788
+                    ],
+                    "error_m": 0.024045623694874767
+                },
+                {
+                    "target": "cabinet_left/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.131357645066119,
+                        -0.43928617648933715,
+                        0.668291339
+                    ],
+                    "error_m": 0.045702922573956035
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.52829133869,
+                        -0.05175020900000005,
+                        0.58
+                    ],
+                    "error_m": 0.04222058992103879
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        0.52829133869,
+                        -0.3317502090000001,
+                        0.58
+                    ],
+                    "error_m": 0.1892778358679759
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        0.52829133869,
+                        -0.3317502090000001,
+                        0.735
+                    ],
+                    "error_m": 0.11116247856420368
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.6792857967337452,
+                        -0.4332411537222706,
+                        0.55
+                    ],
+                    "error_m": 0.2642419461537357
+                }
+            ]
+        },
+        {
+            "workspace": "pantry",
+            "layout": "layout04",
+            "robot": "piper",
+            "region": "upper_counter",
+            "position_uv_m": [
+                -0.19955,
+                0.0018
+            ],
+            "world_base_position_m": [
+                -0.13705,
+                0.4168,
+                0.86
+            ],
+            "base_footprint_m": [
+                0.11699999868869781,
+                0.07999999821186066
+            ],
+            "position_ik_reached": 37,
+            "targets": 55,
+            "worst_position_ik_error_m": 0.39849552943005795,
+            "unreached_targets": [
+                {
+                    "target": "get_milk_from_fridge/pick/milk_bottle",
+                    "position_m": [
+                        -0.52,
+                        0.04724999999999999,
+                        0.5389090888
+                    ],
+                    "error_m": 0.032651258993679835
+                },
+                {
+                    "target": "get_bento_from_fridge/pick/bento_box",
+                    "position_m": [
+                        -0.52,
+                        0.352,
+                        0.36
+                    ],
+                    "error_m": 0.17358570802865161
+                },
+                {
+                    "target": "get_bento_from_fridge/approach/bento_box",
+                    "position_m": [
+                        -0.52,
+                        0.352,
+                        0.46
+                    ],
+                    "error_m": 0.10967635466805359
+                },
+                {
+                    "target": "get_mug_from_cabinet/pick/mug",
+                    "position_m": [
+                        0.025,
+                        0.172,
+                        0.42260188835
+                    ],
+                    "error_m": 0.08029892070349828
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_1",
+                    "position_m": [
+                        0.025,
+                        0.16299999999999998,
+                        0.10449167880000002
+                    ],
+                    "error_m": 0.39849552943005795
+                },
+                {
+                    "target": "stack_bowls_on_counter/approach/bowl_1",
+                    "position_m": [
+                        0.025,
+                        0.16299999999999998,
+                        0.20449167880000002
+                    ],
+                    "error_m": 0.2985208355936571
+                },
+                {
+                    "target": "stack_bowls_on_counter/pick/bowl_2",
+                    "position_m": [
+                        0.025,
+                        0.172,
+                        0.4084916788
+                    ],
+                    "error_m": 0.09440779446238502
+                },
+                {
+                    "target": "get_cutlery_set/pick/fork",
+                    "position_m": [
+                        0.52,
+                        0.25425,
+                        0.706570388
+                    ],
+                    "error_m": 0.01307019326923176
+                },
+                {
+                    "target": "get_cutlery_set/pick/knife",
+                    "position_m": [
+                        0.61,
+                        0.25425,
+                        0.7134790516
+                    ],
+                    "error_m": 0.08610525925520969
+                },
+                {
+                    "target": "get_cutlery_set/approach/knife",
+                    "position_m": [
+                        0.61,
+                        0.25425,
+                        0.8134790516
+                    ],
+                    "error_m": 0.04929957767926175
+                },
+                {
+                    "target": "cabinet_left/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.131357645066119,
+                        -0.43928617648933715,
+                        0.668291339
+                    ],
+                    "error_m": 0.1882203897100424
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.52829133869,
+                        -0.05175020900000005,
+                        0.58
+                    ],
+                    "error_m": 0.19729074404337218
+                },
+                {
+                    "target": "drawer_cabinet/lower_drawer_handle_collision/open",
+                    "position_m": [
+                        0.52829133869,
+                        -0.3317502090000001,
+                        0.58
+                    ],
+                    "error_m": 0.3578776798637283
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/closed",
+                    "position_m": [
+                        0.52829133869,
+                        -0.05175020900000005,
+                        0.735
+                    ],
+                    "error_m": 0.12195490036189605
+                },
+                {
+                    "target": "drawer_cabinet/upper_drawer_handle_collision/open",
+                    "position_m": [
+                        0.52829133869,
+                        -0.3317502090000001,
+                        0.735
+                    ],
+                    "error_m": 0.2988319083647382
+                },
+                {
+                    "target": "microwave/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.670971605921508,
+                        -0.11330587515422894,
+                        1.01
+                    ],
+                    "error_m": 0.01782605987501651
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/closed",
+                    "position_m": [
+                        -0.335,
+                        -0.09000000000000001,
+                        0.55
+                    ],
+                    "error_m": 0.02972837506509252
+                },
+                {
+                    "target": "refrigerator/door_door_handle_collision/open",
+                    "position_m": [
+                        -0.6792857967337452,
+                        -0.4332411537222706,
+                        0.55
+                    ],
+                    "error_m": 0.37808108575679766
+                }
+            ]
+        }
+    ],
+    "status": "Historical position-only survey. Workstation mounts were subsequently calibrated for throw_bottle_to_trash; see throw_bottle_mount_validation.json. Pantry selections are unchanged."
+}

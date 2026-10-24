@@ -1,5 +1,9 @@
 """Task-independent simulation lifecycle for VLM episodes."""
 
+from contextlib import contextmanager
+import math
+import signal
+import threading
 import time
 
 import numpy as np
@@ -9,7 +13,37 @@ from controller.viewer.events import publish
 from controller.tools.manipulation.grippers import gripper_tool_link
 
 
-def run_episode(env, controller, obs, info, *, observer=None, observation_adapter=None):
+class _WallTimeLimit(BaseException):
+    """Bypass model/tool exception handlers when the episode budget expires."""
+
+
+@contextmanager
+def _episode_deadline(seconds):
+    if seconds is None:
+        yield
+        return
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("Wall time limit must be finite and positive")
+    if threading.current_thread() is not threading.main_thread() or not hasattr(signal, "setitimer"):
+        raise ValueError("Wall time limits require a POSIX main thread")
+
+    def expire(signum, frame):
+        raise _WallTimeLimit()
+
+    previous_handler = signal.signal(signal.SIGALRM, expire)
+    started = time.monotonic()
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        if previous_timer[0]:
+            remaining = max(1e-6, previous_timer[0] - (time.monotonic() - started))
+            signal.setitimer(signal.ITIMER_REAL, remaining, previous_timer[1])
+
+
+def run_episode(env, controller, obs, info, *, observer=None, observation_adapter=None, wall_time_limit=None):
     """Respect controller completion and Gymnasium outcomes independently."""
     started = time.monotonic()
     execution_seconds = 0.0
@@ -35,36 +69,41 @@ def run_episode(env, controller, obs, info, *, observer=None, observation_adapte
     reason = "step_limit"
     terminated = truncated = False
     try:
-        if observation_adapter:
-            obs = observation_adapter(env, obs)
-        for _ in range(controller.max_steps):
-            if info.get("success") or info.get("failure"):
-                reason = "success" if info.get("success") else "task_failure"
-                break
-            action = controller.control(obs)
-            if controller.done:
-                reason = "controller_done"
-                break
-            if not env.action_space.contains(action):
-                raise ValueError("Controller action is outside the Gymnasium action space")
-            step_started = time.monotonic()
-            obs, reward, terminated, truncated, info = env.step(action)
-            execution_seconds += time.monotonic() - step_started
-            executed_steps += 1
+        with _episode_deadline(wall_time_limit):
             if observation_adapter:
                 obs = observation_adapter(env, obs)
-            controller.on_step(obs)
-            total_reward += float(reward)
-            publish(observer, "environment", steps=controller.state.steps,
-                    reward=float(reward), total_reward=total_reward, timing=timing(),
-                    success=bool(info.get("success", False)),
-                    terminated=bool(terminated), truncated=bool(truncated))
-            if info.get("success") or info.get("failure") or terminated or truncated:
-                reason = (
-                    "success" if info.get("success") else "task_failure" if info.get("failure") else
-                    "time_limit" if truncated else "terminated"
-                )
-                break
+            for _ in range(controller.max_steps):
+                if info.get("success") or info.get("failure"):
+                    reason = "success" if info.get("success") else "task_failure"
+                    break
+                action = controller.control(obs)
+                if controller.done:
+                    reason = "controller_done"
+                    break
+                if not env.action_space.contains(action):
+                    raise ValueError("Controller action is outside the Gymnasium action space")
+                step_started = time.monotonic()
+                obs, reward, terminated, truncated, info = env.step(action)
+                execution_seconds += time.monotonic() - step_started
+                executed_steps += 1
+                if observation_adapter:
+                    obs = observation_adapter(env, obs)
+                controller.on_step(obs)
+                total_reward += float(reward)
+                publish(observer, "environment", steps=controller.state.steps,
+                        reward=float(reward), total_reward=total_reward, timing=timing(),
+                        success=bool(info.get("success", False)),
+                        terminated=bool(terminated), truncated=bool(truncated))
+                if info.get("success") or info.get("failure") or terminated or truncated:
+                    reason = (
+                        "success" if info.get("success") else "task_failure" if info.get("failure") else
+                        "time_limit" if truncated else "terminated"
+                    )
+                    break
+    except _WallTimeLimit:
+        reason = "wall_time_limit"
+        truncated = True
+        info = dict(info, success=False)
     except BaseException as exc:
         reason = "interrupted" if isinstance(exc, KeyboardInterrupt) else "error"
         publish(observer, "runner_error", error=str(exc), error_type=type(exc).__name__)
