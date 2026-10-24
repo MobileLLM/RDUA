@@ -135,13 +135,15 @@ class RobotPreparationTests(unittest.TestCase):
             SceneRequest.model_validate(spec) and {"scene_id": "scene-" + spec["session_id"]})
         with patch("controller.tools.manipulation.setup.create_manipulation_registry") as registry:
             setup_manipulation(prepared=prepared, client=client, scene=[],
-                               server_url="http://localhost:9999", execution=ExecutionConfig(chunks=32))
+                               server_url="http://localhost:9999", execution=ExecutionConfig(chunks=32, seed=42))
             first = registry.call_args.args[0]
             setup_manipulation(prepared=prepared, client=client, scene=[], execution=ExecutionConfig(chunks=64))
             second = registry.call_args.args[0]
         self.assertEqual(first.kinematics_id, "registered")
         self.assertEqual(first.server_url, "http://localhost:9999")
         self.assertEqual(first.chunks, 32)
+        self.assertEqual(first.seed, 42)
+        self.assertIsNone(second.seed)
         self.assertEqual(second.chunks, 64)
         self.assertNotEqual(first.session_id, second.session_id)
         self.assertNotEqual(first.scene_id, second.scene_id)

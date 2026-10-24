@@ -16,7 +16,7 @@ from PIL import Image
 
 from controller.tools.manipulation import ExecutionConfig, RobotDescription, prepare_robot, setup_manipulation
 from controller.tools.geometry import rotation
-from evaluation.remote_env import RemoteEnvironment
+from evaluation.bridge.remote_env import RemoteEnvironment
 
 
 ROOT = Path(__file__).resolve().parents[1]

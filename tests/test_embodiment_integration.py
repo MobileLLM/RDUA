@@ -25,7 +25,7 @@ class EmbodimentIntegrationTests(unittest.TestCase):
         """Load the installed Piper articulation once for geometry checks."""
         from byorobotsim.sim.core import load_embodiment
 
-        cls.source = ROOT / "examples/workstation_piper/robot.yaml"
+        cls.source = ROOT / "evaluation/configs/robot_config/workstation_desk/L01_robot_piper.yaml"
         cls.embodiment = load_embodiment(cls.source)
 
     def test_imported_actions_and_feedback_close_both_fingers(self):
@@ -36,7 +36,7 @@ class EmbodimentIntegrationTests(unittest.TestCase):
         from controller.tools.registry import ToolRegistry
 
         with ThrowBottleToTrashTask(
-            robot_path=self.source, mount_path=self.source.with_name("mount.yaml"),
+            robot_path=self.source, mount_path=self.source.with_name("L01_mount_piper.yaml"),
             workspace_layout="layout01", workspace_style="style01", engine="mujoco",
             sim_config=SimulationConfig(headless=True, timestep=0.00025),
             gym_config=RobotGymnasiumConfig(control_timestep=0.05, joint_action_space="absolute_joint"),

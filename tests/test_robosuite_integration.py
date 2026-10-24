@@ -18,9 +18,9 @@ import yaml
 from controller.agents.prompts import PLANNER_PROMPT
 from controller.tools.manipulation import RobotDescription, prepare_robot
 from controller.tools.geometry import rotation
-from evaluation.config import ROOT, load_config
-from evaluation.remote_env import RemoteEnvironment
-from evaluation.robosuite_tasks import SUITE_TASKS
+from evaluation.configs.loader import ROOT, load_config
+from evaluation.bridge.remote_env import RemoteEnvironment
+from evaluation.workers.robosuite import SUITE_TASKS
 
 
 @contextmanager
