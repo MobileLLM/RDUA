@@ -9,9 +9,12 @@ import re
 from threading import Thread
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
-from evaluation.config import ROOT
+import yaml
+
+from evaluation.configs.loader import ROOT
 
 ASSETS = ROOT / "controller/viewer/assets"
+BATCH_BENCHMARKS = {"libero-pro", "byorobotsim"}
 
 
 def read_json(path, default):
@@ -29,6 +32,78 @@ def read_events(path):
                     yield json.loads(line)
                 except json.JSONDecodeError:
                     continue  # A running/interrupted recorder may have a partial final line.
+
+
+def batch_statistics(episodes):
+    completed = [episode for episode in episodes if episode["success"] is not None]
+    successes = sum(episode["success"] for episode in completed)
+    return dict(total=len(episodes), completed=len(completed), successes=successes,
+                errors=sum(bool(episode.get("error")) for episode in episodes),
+                pending=len(episodes) - len(completed),
+                success_rate=successes / len(completed) if completed else None)
+
+
+def batch_snapshot(root, directory, benchmark):
+    """Join planned jobs, batch results and recordings using portable job paths.
+
+    Stored absolute paths may refer to another machine. Discover recordings under
+    each job instead, and keep failed jobs without recordings in the denominator.
+    """
+    jobs = {}
+    for entry in read_json(directory / "manifest.json", []):
+        jobs[entry["episode"]] = {}
+    for result in read_json(directory / "results.json", []):
+        if benchmark == "libero-pro":
+            label = (f"libero_{result['suite']}_{result['variant']}/{result['task']}/"
+                     f"seed_{result.get('seed', 0)}")
+        else:
+            label = result["episode"]
+        jobs[label] = result
+    pattern = "*/*/seed_*/eval_config.yaml" if benchmark == "libero-pro" else "*/*/*/*/*/seed_*/eval_config.yaml"
+    for path in directory.glob(pattern):
+        jobs.setdefault(path.parent.relative_to(directory).as_posix(), {})
+    episodes = []
+    for label, result in sorted(jobs.items()):
+        job = (directory / label).resolve()
+        if not job.is_relative_to(directory) or not job.is_relative_to(root):
+            continue
+        parts = label.split("/")
+        if len(parts) != (3 if benchmark == "libero-pro" else 6):
+            continue
+        configs = sorted(path for path in job.glob("runs/*/*/*/*/config.json")
+                         if path.resolve().is_relative_to(job))
+        recording = configs[-1].parent if configs else None
+        report = read_json(recording / "report.json", {}) if recording else {}
+        environment = read_json(recording / "config.json", {}).get("environment", {}) if recording else {}
+        config_path = job / "eval_config.yaml"
+        if not environment and config_path.is_file() and config_path.resolve().is_relative_to(root):
+            try:
+                environment = yaml.safe_load(config_path.read_text()) or {}
+            except yaml.YAMLError:
+                environment = {}
+        error = result.get("error") or report.get("error")
+        success = result.get("success", report.get("success"))
+        success = False if error else success if type(success) is bool else None
+        episode = dict(task_suite=environment.get("task_suite", parts[0]), task=parts[-2],
+                       seed=parts[-1].removeprefix("seed_"), success=success, error=error,
+                       id=recording.relative_to(root).as_posix() if recording else None,
+                       label=label, reason=result.get("error") or report.get("reason"), files={})
+        if benchmark == "byorobotsim":
+            episode.update(robot=parts[1], layout=parts[2], style=parts[3])
+        for name in ("output.log", "eval_config.yaml"):
+            path = job / name
+            if path.is_file() and path.resolve().is_relative_to(root):
+                episode["files"][name] = "/files/" + quote(path.relative_to(root).as_posix(), safe="/")
+        episodes.append(episode)
+    group_keys = ("task_suite", "robot") if benchmark == "byorobotsim" else ("task_suite",)
+    groups = {}
+    for episode in episodes:
+        key = tuple(episode[field] for field in group_keys)
+        groups.setdefault(key, []).append(episode)
+    statistics = [dict(zip(group_keys, key), **batch_statistics(group))
+                  for key, group in sorted(groups.items())]
+    return dict(id=directory.name, benchmark=benchmark, episodes=episodes,
+                statistics=statistics, overall=batch_statistics(episodes))
 
 
 def snapshot(directory, run_id):
@@ -92,7 +167,22 @@ class HistoryViewer:
 
             def serve(self):
                 url = urlsplit(self.path)
-                if url.path == "/api/runs":
+                if url.path in {"/api/batches", "/api/batch"}:
+                    query = parse_qs(url.query)
+                    benchmark = query.get("benchmark", [""])[0]
+                    if benchmark not in BATCH_BENCHMARKS:
+                        raise ValueError("Unknown batch benchmark")
+                    batch_root = resolve(benchmark + "-batch")
+                    if url.path == "/api/batches":
+                        self.json([dict(id=path.name) for path in sorted(batch_root.glob("*"), reverse=True)
+                                   if path.is_dir() and path.resolve().is_relative_to(batch_root)])
+                    else:
+                        batch_id = query.get("id", [""])[0]
+                        directory = resolve(f"{benchmark}-batch/{batch_id}")
+                        if not batch_id or directory.parent != batch_root or not directory.is_dir():
+                            raise FileNotFoundError()
+                        self.json(batch_snapshot(root, directory, benchmark))
+                elif url.path == "/api/runs":
                     runs = []
                     for config in sorted(root.glob("*/*/*/*/config.json"), reverse=True):
                         if not config.resolve().is_relative_to(root):
@@ -110,7 +200,7 @@ class HistoryViewer:
                     self.json(snapshot(directory, run_id))
                 elif url.path.startswith("/files/"):
                     self.file(resolve(unquote(url.path.removeprefix("/files/"))))
-                elif url.path == "/":
+                elif url.path in {"/", "/libero-pro", "/byorobotsim", "/libero-pro/", "/byorobotsim/"}:
                     html = (ASSETS / "index.html").read_text()
                     html = html.replace('</head>', '<link rel="stylesheet" href="/history.css">'
                                         '<script src="/history.js" defer></script></head>')
