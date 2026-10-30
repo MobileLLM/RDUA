@@ -1,0 +1,173 @@
+{
+  "task": "put_culture_flask_from_sink_to_lower_shelf",
+  "workspace_type": "laboratory",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "scene_scope": "canonical_task_yaml; not randomized Gym resets",
+  "targets": [
+    {
+      "id": "overhead_cabinet_left_slide_closed",
+      "kind": "articulation",
+      "description": "Closed endpoint of overhead_cabinet/left_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "overhead_cabinet",
+        "link_id": "left_door",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.024,
+      "scene_state": [
+        {
+          "entity_id": "overhead_cabinet",
+          "joint_id": "left_slide",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "overhead_cabinet_left_slide_open",
+      "kind": "articulation",
+      "description": "Open endpoint of overhead_cabinet/left_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "overhead_cabinet",
+        "link_id": "left_door",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.024,
+      "scene_state": [
+        {
+          "entity_id": "overhead_cabinet",
+          "joint_id": "left_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "culture_flask_grasp",
+      "kind": "grasp",
+      "description": "Grasp culture_flask at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "culture_flask"
+      },
+      "pose": {
+        "position_m": [
+          0.0,
+          -0.0001750010869887575,
+          0.05999999865889563
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.07999999801470026,
+      "collision_bounds_m": [
+        [
+          -0.03799999900735013,
+          -0.03835000097751619,
+          0.0
+        ],
+        [
+          0.03799999900735013,
+          0.03799999880353867,
+          0.11999999731779126
+        ]
+      ]
+    },
+    {
+      "id": "culture_flask_place",
+      "kind": "place",
+      "description": "Place culture_flask in overhead_lower_shelf and release",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "overhead_lower_shelf",
+        "position_m": [
+          -0.32,
+          0.0001750010869887575,
+          -0.0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [
+        {
+          "entity_id": "overhead_cabinet",
+          "joint_id": "left_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.08,
+      "orientation_error_tol": 0.3490658503988659,
+      "frame": {
+        "entity_id": "culture_flask"
+      },
+      "pose": {
+        "position_m": [
+          0.0,
+          -0.0001750010869887575,
+          0.05999999865889563
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.07999999801470026,
+      "collision_bounds_m": [
+        [
+          -0.03799999900735013,
+          -0.03835000097751619,
+          0.0
+        ],
+        [
+          0.03799999900735013,
+          0.03799999880353867,
+          0.11999999731779126
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "task": "turn_off_lamp",
+  "workspace_type": "workstation_desk",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "targets": [
+    {
+      "id": "lamp_on",
+      "description": "Contact rocker at the on endpoint",
+      "kind": "articulation",
+      "frame": {
+        "entity_id": "lamp",
+        "link_id": "switch"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0.009,
+          0.006
+        ],
+        "quaternion_wxyz": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.0,
+      "scene_state": [
+        {
+          "entity_id": "lamp",
+          "joint_id": "switch_hinge",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.005,
+      "orientation_error_tol": 0.05,
+      "candidate_poses": [
+        {
+          "position_m": [
+            0,
+            0.009,
+            0.006
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.009,
+            0.006
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            0.9848077530122081,
+            0.0,
+            -0.17364817766693036
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.009,
+            0.006
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            0.9848077530122081,
+            0.0,
+            0.17364817766693036
+          ]
+        }
+      ],
+      "candidate_notes": "Three approach orientations about the same TCP: nominal, negative local-Y tilt, positive local-Y tilt. Shared scene state, opening, and tolerances; geometry proposals, not certified grasps."
+    },
+    {
+      "id": "lamp_off",
+      "description": "Contact rocker at the off endpoint",
+      "kind": "articulation",
+      "frame": {
+        "entity_id": "lamp",
+        "link_id": "switch"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0.009,
+          0.006
+        ],
+        "quaternion_wxyz": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.0,
+      "scene_state": [
+        {
+          "entity_id": "lamp",
+          "joint_id": "switch_hinge",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.005,
+      "orientation_error_tol": 0.05,
+      "candidate_poses": [
+        {
+          "position_m": [
+            0,
+            0.009,
+            0.006
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.009,
+            0.006
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            0.9848077530122081,
+            0.0,
+            -0.17364817766693036
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.009,
+            0.006
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            0.9848077530122081,
+            0.0,
+            0.17364817766693036
+          ]
+        }
+      ],
+      "candidate_notes": "Three approach orientations about the same TCP: nominal, negative local-Y tilt, positive local-Y tilt. Shared scene state, opening, and tolerances; geometry proposals, not certified grasps."
+    }
+  ]
+}

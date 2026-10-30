@@ -1,0 +1,173 @@
+{
+  "task": "hang_hanger_on_rod",
+  "workspace_type": "wardrobe_room",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "scene_scope": "canonical_task_yaml; not randomized Gym resets",
+  "targets": [
+    {
+      "id": "wardrobe_door_left_slide_closed",
+      "kind": "articulation",
+      "description": "Closed endpoint of wardrobe/door_left_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "wardrobe",
+        "link_id": "door_left",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.028,
+      "scene_state": [
+        {
+          "entity_id": "wardrobe",
+          "joint_id": "door_left_slide",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "wardrobe_door_left_slide_open",
+      "kind": "articulation",
+      "description": "Open endpoint of wardrobe/door_left_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "wardrobe",
+        "link_id": "door_left",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.028,
+      "scene_state": [
+        {
+          "entity_id": "wardrobe",
+          "joint_id": "door_left_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "hanger_grasp",
+      "kind": "grasp",
+      "description": "Grasp hanger at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "hanger"
+      },
+      "pose": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "quaternion_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "opening_m": 0.02,
+      "collision_bounds_m": [
+        [
+          -0.012000000250039227,
+          -0.1370801952588972,
+          0.013000000153397074
+        ],
+        [
+          0.012000000250039227,
+          0.1370801952588972,
+          0.21876941663874538
+        ]
+      ]
+    },
+    {
+      "id": "hanger_place",
+      "kind": "place",
+      "description": "Place hanger in rod_target and release",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "rod_target",
+        "position_m": [
+          0.0,
+          0.0,
+          -0.184
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [
+        {
+          "entity_id": "wardrobe",
+          "joint_id": "door_left_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.003,
+      "orientation_error_tol": 0.08726646259971647,
+      "frame": {
+        "entity_id": "hanger"
+      },
+      "pose": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "quaternion_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "opening_m": 0.02,
+      "collision_bounds_m": [
+        [
+          -0.012000000250039227,
+          -0.1370801952588972,
+          0.013000000153397074
+        ],
+        [
+          0.012000000250039227,
+          0.1370801952588972,
+          0.21876941663874538
+        ]
+      ]
+    }
+  ]
+}

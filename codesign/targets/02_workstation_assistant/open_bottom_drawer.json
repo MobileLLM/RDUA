@@ -1,0 +1,158 @@
+{
+  "task": "open_bottom_drawer",
+  "workspace_type": "workstation_desk",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "targets": [
+    {
+      "id": "bottom_drawer_closed",
+      "description": "Grasp bottom drawer handle at its closed endpoint",
+      "kind": "articulation",
+      "frame": {
+        "entity_id": "drawer_unit",
+        "link_id": "bottom",
+        "collision_name": "pull_collision"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0.0075,
+          0.01299038105676658
+        ],
+        "quaternion_wxyz": [
+          0.6830127018922192,
+          -0.18301270189221935,
+          -0.18301270189221935,
+          -0.6830127018922192
+        ]
+      },
+      "opening_m": 0.06,
+      "scene_state": [
+        {
+          "entity_id": "drawer_unit",
+          "joint_id": "bottom_slide",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453293,
+      "candidate_poses": [
+        {
+          "position_m": [
+            0,
+            0.0075,
+            0.01299038105676658
+          ],
+          "quaternion_wxyz": [
+            0.6830127018922193,
+            -0.18301270189221938,
+            -0.18301270189221938,
+            -0.6830127018922193
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.0075,
+            0.01299038105676658
+          ],
+          "quaternion_wxyz": [
+            0.6408563820557885,
+            -0.2988362387301199,
+            -0.2988362387301199,
+            -0.6408563820557885
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.0075,
+            0.01299038105676658
+          ],
+          "quaternion_wxyz": [
+            0.7044160264027587,
+            -0.06162841671621941,
+            -0.06162841671621941,
+            -0.7044160264027587
+          ]
+        }
+      ],
+      "candidate_notes": "Three approach orientations about the same TCP: nominal, negative local-Y tilt, positive local-Y tilt. Shared scene state, opening, and tolerances; geometry proposals, not certified grasps."
+    },
+    {
+      "id": "bottom_drawer_open",
+      "description": "Grasp bottom drawer handle at its open endpoint",
+      "kind": "articulation",
+      "frame": {
+        "entity_id": "drawer_unit",
+        "link_id": "bottom",
+        "collision_name": "pull_collision"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0.0075,
+          0.01299038105676658
+        ],
+        "quaternion_wxyz": [
+          0.6830127018922192,
+          -0.18301270189221935,
+          -0.18301270189221935,
+          -0.6830127018922192
+        ]
+      },
+      "opening_m": 0.06,
+      "scene_state": [
+        {
+          "entity_id": "drawer_unit",
+          "joint_id": "bottom_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453293,
+      "candidate_poses": [
+        {
+          "position_m": [
+            0,
+            0.0075,
+            0.01299038105676658
+          ],
+          "quaternion_wxyz": [
+            0.6830127018922193,
+            -0.18301270189221938,
+            -0.18301270189221938,
+            -0.6830127018922193
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.0075,
+            0.01299038105676658
+          ],
+          "quaternion_wxyz": [
+            0.6408563820557885,
+            -0.2988362387301199,
+            -0.2988362387301199,
+            -0.6408563820557885
+          ]
+        },
+        {
+          "position_m": [
+            0,
+            0.0075,
+            0.01299038105676658
+          ],
+          "quaternion_wxyz": [
+            0.7044160264027587,
+            -0.06162841671621941,
+            -0.06162841671621941,
+            -0.7044160264027587
+          ]
+        }
+      ],
+      "candidate_notes": "Three approach orientations about the same TCP: nominal, negative local-Y tilt, positive local-Y tilt. Shared scene state, opening, and tolerances; geometry proposals, not certified grasps."
+    }
+  ]
+}

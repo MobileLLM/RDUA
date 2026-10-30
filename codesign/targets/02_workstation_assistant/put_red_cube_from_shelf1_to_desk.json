@@ -1,0 +1,185 @@
+{
+  "task": "put_red_cube_from_shelf1_to_desk",
+  "workspace_type": "workstation_desk",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "targets": [
+    {
+      "id": "book_grasp",
+      "kind": "grasp",
+      "description": "Grasp the red cube from the side at its center, lift slightly, then withdraw from the shelf",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "frame": {
+        "entity_id": "book"
+      },
+      "pose": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          -0.7071067811865475,
+          0.7071067811865475,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.07,
+      "scene_state": [],
+      "collision_bounds_m": [
+        [
+          -0.03299999982118603,
+          -0.0329999998211861,
+          -0.032999999821186066
+        ],
+        [
+          0.03299999982118603,
+          0.0329999998211861,
+          0.032999999821186066
+        ]
+      ],
+      "approach": "shelf_side",
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.26179939,
+      "candidate_poses": [
+        {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            -0.7071067811865476,
+            0.7071067811865476,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            0.7071067811865476,
+            0.7071067811865475,
+            0.0
+          ]
+        }
+      ],
+      "candidate_notes": "C0 is a centered horizontal side grasp aligned with the cube faces. C1/C2 are top-down alternatives, not physically certified; check shelf and arm clearance."
+    },
+    {
+      "id": "book_place",
+      "kind": "place",
+      "description": "Place the red cube on/in desk_top and release",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "desk_top",
+        "position_m": [
+          -0.0,
+          -0.0,
+          0.032999999821186066
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "frame": {
+        "entity_id": "book"
+      },
+      "pose": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.07,
+      "scene_state": [],
+      "collision_bounds_m": [
+        [
+          -0.03299999982118603,
+          -0.0329999998211861,
+          -0.032999999821186066
+        ],
+        [
+          0.03299999982118603,
+          0.0329999998211861,
+          0.032999999821186066
+        ]
+      ],
+      "position_error_tol": 0.08,
+      "orientation_error_tol": 0.78539816,
+      "candidate_notes": "Nominal and +/-30 degree local-X approach rolls preserve the jaw closing axis and required opening. Support and fixture clearance must be validated for each candidate.",
+      "candidate_poses": [
+        {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            0.25881904510252074,
+            0.9659258262890683,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            -0.25881904510252074,
+            0.9659258262890683,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

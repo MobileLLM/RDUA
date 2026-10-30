@@ -1,0 +1,173 @@
+{
+  "task": "put_shoe_box_from_table_to_wardrobe_lower_shelf2",
+  "workspace_type": "wardrobe_room",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "scene_scope": "canonical_task_yaml; not randomized Gym resets",
+  "targets": [
+    {
+      "id": "wardrobe_door_left_slide_closed",
+      "kind": "articulation",
+      "description": "Closed endpoint of wardrobe/door_left_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "wardrobe",
+        "link_id": "door_left",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.028,
+      "scene_state": [
+        {
+          "entity_id": "wardrobe",
+          "joint_id": "door_left_slide",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "wardrobe_door_left_slide_open",
+      "kind": "articulation",
+      "description": "Open endpoint of wardrobe/door_left_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "wardrobe",
+        "link_id": "door_left",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.028,
+      "scene_state": [
+        {
+          "entity_id": "wardrobe",
+          "joint_id": "door_left_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "shoe_box_grasp",
+      "kind": "grasp",
+      "description": "Grasp shoe_box at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "shoe_box"
+      },
+      "pose": {
+        "position_m": [
+          -2.2696791043830267e-09,
+          -1.283845585398069e-09,
+          0.05539542857753288
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.17668518046060022,
+      "collision_bounds_m": [
+        [
+          -0.0863425924999792,
+          -0.14653632710860598,
+          -4.456021773791008e-09
+        ],
+        [
+          0.086342587960621,
+          0.1465363245409148,
+          0.11079086161108753
+        ]
+      ]
+    },
+    {
+      "id": "shoe_box_place",
+      "kind": "place",
+      "description": "Place shoe_box in lower_shelf_slot_2 and release",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "lower_shelf_slot_2",
+        "position_m": [
+          2.2696791043830267e-09,
+          1.283845585398069e-09,
+          4.456021773791008e-09
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [
+        {
+          "entity_id": "wardrobe",
+          "joint_id": "door_left_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.08,
+      "orientation_error_tol": 0.3490658503988659,
+      "frame": {
+        "entity_id": "shoe_box"
+      },
+      "pose": {
+        "position_m": [
+          -2.2696791043830267e-09,
+          -1.283845585398069e-09,
+          0.05539542857753288
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.17668518046060022,
+      "collision_bounds_m": [
+        [
+          -0.0863425924999792,
+          -0.14653632710860598,
+          -4.456021773791008e-09
+        ],
+        [
+          0.086342587960621,
+          0.1465363245409148,
+          0.11079086161108753
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "task": "stack_bowls_from_cabinet_to_counter",
+  "workspace_type": "pantry",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "scene_scope": "canonical_task_yaml; not randomized Gym resets",
+  "targets": [
+    {
+      "id": "cabinet_left_door_hinge_closed",
+      "kind": "articulation",
+      "description": "Closed endpoint of cabinet_left/door_hinge; also used in reverse for closure",
+      "frame": {
+        "entity_id": "cabinet_left",
+        "link_id": "door",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.022,
+      "scene_state": [
+        {
+          "entity_id": "cabinet_left",
+          "joint_id": "door_hinge",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "cabinet_left_door_hinge_open",
+      "kind": "articulation",
+      "description": "Open endpoint of cabinet_left/door_hinge; also used in reverse for closure",
+      "frame": {
+        "entity_id": "cabinet_left",
+        "link_id": "door",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.022,
+      "scene_state": [
+        {
+          "entity_id": "cabinet_left",
+          "joint_id": "door_hinge",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "bowl_1_grasp",
+      "kind": "grasp",
+      "description": "Grasp bowl_1 at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [
+        {
+          "entity_id": "cabinet_left",
+          "joint_id": "door_hinge",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "bowl_1"
+      },
+      "pose": {
+        "position_m": [
+          0.0001626934698122917,
+          9.16493131386531e-11,
+          6.892882913083279e-05
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      "opening_m": 0.13596969576973797,
+      "collision_bounds_m": [
+        [
+          -0.06582215826750609,
+          -0.06598484779321967,
+          -0.028491678671661864
+        ],
+        [
+          0.06614754520713068,
+          0.0659848479765183,
+          0.02862953632992353
+        ]
+      ]
+    },
+    {
+      "id": "bowl_1_place",
+      "kind": "place",
+      "description": "Place bowl_1 in counter_top as part of the ordered bowl stack",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "counter_top",
+        "position_m": [
+          -0.0001626934698122917,
+          -9.16493131386531e-11,
+          0.028491678671661864
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [],
+      "position_error_tol": 0.003,
+      "orientation_error_tol": 0.08726646259971647,
+      "frame": {
+        "entity_id": "bowl_1"
+      },
+      "pose": {
+        "position_m": [
+          0.0001626934698122917,
+          9.16493131386531e-11,
+          6.892882913083279e-05
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      "opening_m": 0.13596969576973797,
+      "collision_bounds_m": [
+        [
+          -0.06582215826750609,
+          -0.06598484779321967,
+          -0.028491678671661864
+        ],
+        [
+          0.06614754520713068,
+          0.0659848479765183,
+          0.02862953632992353
+        ]
+      ]
+    },
+    {
+      "id": "bowl_2_grasp",
+      "kind": "grasp",
+      "description": "Grasp bowl_2 at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [
+        {
+          "entity_id": "cabinet_left",
+          "joint_id": "door_hinge",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "bowl_2"
+      },
+      "pose": {
+        "position_m": [
+          0.0001626934698122917,
+          9.16493131386531e-11,
+          6.89288291308432e-05
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      "opening_m": 0.13596969576973797,
+      "collision_bounds_m": [
+        [
+          -0.06582215826750609,
+          -0.06598484779321967,
+          -0.028491678671661858
+        ],
+        [
+          0.06614754520713068,
+          0.0659848479765183,
+          0.028629536329923544
+        ]
+      ]
+    },
+    {
+      "id": "bowl_2_place",
+      "kind": "place",
+      "description": "Place bowl_2 in counter_top as part of the ordered bowl stack",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "counter_top",
+        "position_m": [
+          -0.0001626934698122917,
+          -9.16493131386531e-11,
+          0.08561289367324726
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [],
+      "position_error_tol": 0.003,
+      "orientation_error_tol": 0.08726646259971647,
+      "frame": {
+        "entity_id": "bowl_2"
+      },
+      "pose": {
+        "position_m": [
+          0.0001626934698122917,
+          9.16493131386531e-11,
+          6.89288291308432e-05
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      "opening_m": 0.13596969576973797,
+      "collision_bounds_m": [
+        [
+          -0.06582215826750609,
+          -0.06598484779321967,
+          -0.028491678671661858
+        ],
+        [
+          0.06614754520713068,
+          0.0659848479765183,
+          0.028629536329923544
+        ]
+      ]
+    },
+    {
+      "id": "bowl_3_grasp",
+      "kind": "grasp",
+      "description": "Grasp bowl_3 at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [
+        {
+          "entity_id": "cabinet_left",
+          "joint_id": "door_hinge",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "bowl_3"
+      },
+      "pose": {
+        "position_m": [
+          0.0001626934698122917,
+          9.16493131386531e-11,
+          6.892882913078768e-05
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      "opening_m": 0.13596969576973797,
+      "collision_bounds_m": [
+        [
+          -0.06582215826750609,
+          -0.06598484779321967,
+          -0.028491678671661913
+        ],
+        [
+          0.06614754520713068,
+          0.0659848479765183,
+          0.02862953632992349
+        ]
+      ]
+    },
+    {
+      "id": "bowl_3_place",
+      "kind": "place",
+      "description": "Place bowl_3 in counter_top as part of the ordered bowl stack",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "counter_top",
+        "position_m": [
+          -0.0001626934698122917,
+          -9.16493131386531e-11,
+          0.14273410867483272
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [],
+      "position_error_tol": 0.003,
+      "orientation_error_tol": 0.08726646259971647,
+      "frame": {
+        "entity_id": "bowl_3"
+      },
+      "pose": {
+        "position_m": [
+          0.0001626934698122917,
+          9.16493131386531e-11,
+          6.892882913078768e-05
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          0.7071067811865477,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      "opening_m": 0.13596969576973797,
+      "collision_bounds_m": [
+        [
+          -0.06582215826750609,
+          -0.06598484779321967,
+          -0.028491678671661913
+        ],
+        [
+          0.06614754520713068,
+          0.0659848479765183,
+          0.02862953632992349
+        ]
+      ]
+    }
+  ]
+}

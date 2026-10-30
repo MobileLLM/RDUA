@@ -1,0 +1,173 @@
+{
+  "task": "put_snack_box_from_top_drawer_to_counter",
+  "workspace_type": "pantry",
+  "frame_convention": "reference_T_tcp; metres; wxyz; Piper world-link TCP offset [0,0,0.13]",
+  "annotation_status": "geometry_authored_unverified",
+  "scene_scope": "canonical_task_yaml; not randomized Gym resets",
+  "targets": [
+    {
+      "id": "drawer_cabinet_upper_slide_closed",
+      "kind": "articulation",
+      "description": "Closed endpoint of drawer_cabinet/upper_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "drawer_cabinet",
+        "link_id": "upper",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.022,
+      "scene_state": [
+        {
+          "entity_id": "drawer_cabinet",
+          "joint_id": "upper_slide",
+          "fraction": 0
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "drawer_cabinet_upper_slide_open",
+      "kind": "articulation",
+      "description": "Open endpoint of drawer_cabinet/upper_slide; also used in reverse for closure",
+      "frame": {
+        "entity_id": "drawer_cabinet",
+        "link_id": "upper",
+        "interaction": "handle"
+      },
+      "pose": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "opening_m": 0.022,
+      "scene_state": [
+        {
+          "entity_id": "drawer_cabinet",
+          "joint_id": "upper_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.008,
+      "orientation_error_tol": 0.17453292519943295
+    },
+    {
+      "id": "snack_box_grasp",
+      "kind": "grasp",
+      "description": "Grasp snack_box at its source with access fixtures open",
+      "object_state": {
+        "kind": "spawn"
+      },
+      "scene_state": [
+        {
+          "entity_id": "drawer_cabinet",
+          "joint_id": "upper_slide",
+          "fraction": 1
+        }
+      ],
+      "position_error_tol": 0.01,
+      "orientation_error_tol": 0.2617993877991494,
+      "frame": {
+        "entity_id": "snack_box"
+      },
+      "pose": {
+        "position_m": [
+          -0.00016845358499995022,
+          8.496131000000628e-05,
+          4.84980000003965e-06
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.047647471815347675,
+      "collision_bounds_m": [
+        [
+          -0.021992189492673786,
+          -0.10104029391708905,
+          -0.04694860108839538
+        ],
+        [
+          0.021655282322673886,
+          0.10121021653708906,
+          0.04695830068839546
+        ]
+      ]
+    },
+    {
+      "id": "snack_box_place",
+      "kind": "place",
+      "description": "Place snack_box in counter_top and release",
+      "object_state": {
+        "kind": "placement",
+        "region_id": "counter_top",
+        "position_m": [
+          0.00016845358499995022,
+          -8.496131000000628e-05,
+          0.04694860108839538
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "scene_state": [],
+      "position_error_tol": 0.08,
+      "orientation_error_tol": 0.3490658503988659,
+      "frame": {
+        "entity_id": "snack_box"
+      },
+      "pose": {
+        "position_m": [
+          -0.00016845358499995022,
+          8.496131000000628e-05,
+          4.84980000003965e-06
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "opening_m": 0.047647471815347675,
+      "collision_bounds_m": [
+        [
+          -0.021992189492673786,
+          -0.10104029391708905,
+          -0.04694860108839538
+        ],
+        [
+          0.021655282322673886,
+          0.10121021653708906,
+          0.04695830068839546
+        ]
+      ]
+    }
+  ]
+}
