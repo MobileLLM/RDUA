@@ -13,7 +13,7 @@ import yaml
 
 from evaluation.configs.loader import ROOT
 
-ASSETS = ROOT / "controller/viewer/assets"
+ASSETS = ROOT / "utils/viewer/assets"
 BATCH_BENCHMARKS = {"libero-pro", "byorobotsim"}
 
 
@@ -206,8 +206,10 @@ class HistoryViewer:
                                         '<script src="/history.js" defer></script></head>')
                     html = html.replace('<body>', '<body data-history="true">')
                     self.body(html.encode(), "text/html")
-                elif url.path in {"/app.js", "/style.css", "/history.js", "/history.css"}:
+                elif url.path in {"/app.js", "/style.css", "/agent.js", "/history.js", "/history.css"}:
                     assets = Path(__file__).with_name("assets") if url.path in {"/history.js", "/history.css"} else ASSETS
+                    if url.path == "/agent.js":
+                        assets = ROOT / "controller/viewer/assets"
                     self.file(assets / url.path[1:])
                 else:
                     self.send_error(404)

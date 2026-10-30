@@ -6,14 +6,12 @@ from pathlib import Path
 import numpy as np
 
 
-class ControllerScene:
-    def __init__(self, *, host, port=0):
-        import viser
+from utils.viewer.scene import ViserScene
 
-        self.server = viser.ViserServer(host=host, port=port, label="Controller scene", verbose=False)
-        self.server.gui.configure_theme(dark_mode=True, show_logo=False,
-                                        show_share_button=False)
-        self.server.scene.set_up_direction("+z")
+
+class ControllerScene(ViserScene):
+    def __init__(self, *, host, port=0):
+        super().__init__(host=host, port=port, label="Controller scene")
         self.server.scene.add_grid("/ground", width=4, height=4, cell_size=0.1)
         self.server.scene.add_frame("/world", axes_length=0.15, axes_radius=0.003)
         self.base = self.server.scene.add_frame("/robot", show_axes=False)
@@ -175,6 +173,3 @@ class ControllerScene:
         geometry = ("waiting for object clouds" if self.step is None else
                     f"geometry step {self.step} · {self.cloud_count} clouds · {self.grasp_count} grasps")
         return {"port": self.server.get_port(), "status": f"{robot} · {self.obstacle_count} obstacles · {geometry}"}
-
-    def close(self):
-        self.server.stop()

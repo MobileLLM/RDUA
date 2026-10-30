@@ -6,28 +6,29 @@
     <title>MobilizeAnything · Agent live view</title>
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
+    <script src="/agent.js" defer></script>
 </head>
 <body>
     <header>
         <div><div class="eyebrow">MOBILIZE ANYTHING / LIVE VIEW</div><h1 id="instruction">Waiting for the agent…</h1></div>
         <span id="connection" class="badge">Connecting</span>
     </header>
-    <div class="statusbar"><strong id="activity">Waiting for an observation</strong><span id="status">Idle</span><span id="steps">Step 0</span><span id="revision">No plan yet</span><span id="models">Model —</span></div>
+    <div class="statusbar"><strong id="activity">Waiting for an observation</strong><span id="status">Idle</span><span id="steps">Step 0</span><span id="revision">Waiting</span><span id="models">Model —</span></div>
     <main>
         <section class="conversation panel" aria-label="Conversation history">
             <div class="panel-heading"><div><h2>Conversation & tools</h2><small id="history-label">Agent activity, oldest first</small></div><label><input id="follow" type="checkbox" checked> Follow live</label></div>
-            <div id="timeline"><p class="empty">Planner messages, actor decisions and tool results will appear here.</p></div>
+            <div id="timeline"><p class="empty">Agent messages and tool results will appear here.</p></div>
         </section>
         <aside>
             <section class="panel"><div class="panel-heading"><h2>Camera observation</h2><label>Camera <select id="camera" aria-label="Camera"></select></label></div><div class="camera-stage"><img id="frame" alt="Current robot camera observation" hidden><p id="camera-empty" class="empty">Waiting for a camera frame…</p></div><div id="camera-caption" class="caption">No observations yet</div></section>
-            <section class="panel"><div class="panel-heading"><h2>Subgoals</h2><span id="progress" class="badge">0 / 0</span></div><ol id="goals"><li class="empty">The planner has not created a plan yet.</li></ol></section>
-            <section class="panel feedback"><h2>Feedback & outcome</h2><p id="feedback">No feedback yet.</p><div id="statistics"></div><details><summary>Raw outcome</summary><pre id="outcome">Episode has not ended.</pre></details></section>
+            <section class="panel" id="progress-panel"><div class="panel-heading"><h2 id="progress-heading">Progress</h2><span id="progress" class="badge">0 / 0</span></div><ol id="goals"><li class="empty">Waiting for progress…</li></ol></section>
+            <section class="panel feedback"><h2>Feedback & outcome</h2><p id="feedback">No feedback yet.</p><div id="statistics"></div><details><summary>Raw outcome</summary><pre id="outcome">Run has not ended.</pre></details></section>
         </aside>
         <section class="panel reconstruction" aria-label="3D scene reconstruction">
             <div class="panel-heading"><h2>3D reconstruction</h2><a id="scene-link" target="_blank" rel="noopener" hidden>Expand ↗</a></div>
             <p id="scene-status" class="caption">Waiting for scene data…</p>
             <iframe id="scene" title="Orbitable robot, point clouds and grasp candidates" hidden></iframe>
-            <div class="caption">Drag to orbit · right-drag to pan · scroll to zoom. Clouds are last measured surfaces; grasps are collision unchecked.</div>
+            <div class="caption" id="scene-caption">Drag to orbit · right-drag to pan · scroll to zoom.</div>
         </section>
     </main>
 </body>
