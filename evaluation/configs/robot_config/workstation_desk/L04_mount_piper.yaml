@@ -1,4 +1,4 @@
-# Upright +z surface; optimized over this layout and the full task suite.
+# Upright desktop mount center; robot reach and collision calibration required.
 schema_version: '1.0'
 robots:
     assistant:
@@ -7,5 +7,5 @@ robots:
             base:
                 role: primary
                 robot_frame: base
-                region: robot_mount_2
-                position_uv_m: [-0.21747, -0.08842]
+                region: robot_mount_1
+                position_uv_m: [0.0, 0.0]
