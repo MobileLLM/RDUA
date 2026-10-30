@@ -154,6 +154,9 @@ class IK(Operation):
     scene_id: Name | None = None
     session_id: Name | None = None
     contact_policy: Literal['forbid_all'] = 'forbid_all'
+    return_best_effort: bool = False
+    position_tolerance_m: Annotated[float, Field(ge=0, allow_inf_nan=False)] = .005
+    rotation_tolerance_rad: Annotated[float, Field(ge=0, allow_inf_nan=False)] = .05
 
     @model_validator(mode='after')
     def scene_owner(self):
@@ -266,6 +269,15 @@ class Sam3BatchResponse(Response):
     elapsed_seconds: Finite
 
 
+class IKCandidate(Contract):
+    joints: dict[str, Finite]
+    pose_world: Pose
+    position_error_m: Finite
+    rotation_error_rad: Finite
+    feasible: bool
+    collision_status: Literal['unchecked', 'clear', 'no_valid_solution']
+
+
 class Solution(Contract):
     index: int
     success: bool
@@ -275,6 +287,7 @@ class Solution(Contract):
     collision_status: Literal['unchecked', 'clear', 'no_valid_solution']
     self_collision_check: Literal['enabled', 'disabled']
     collision_geometry: dict | None
+    best_effort: IKCandidate | None = None
 
 
 class IKResponse(Response):

@@ -200,6 +200,24 @@ immutable. Returned IK rows preserve target order, including failures. A failed
 IK row has `success: false` and `joints: null`; it is a normal HTTP 200 result.
 FK verification requires at most 5 mm position and 0.05 rad orientation error.
 
+Set `return_best_effort: true` on `/v1/ik` to also return a `best_effort` candidate,
+including when `success` is false. The service examines all 32 optimized seeds,
+prefers constraint-feasible endpoints, and minimizes the maximum normalized pose
+error using `position_tolerance_m` (default 0.005) and `rotation_tolerance_rad`
+(default 0.05). These non-negative tolerances rank candidates; they do not change
+the existing strict `success`/`joints` contract or disable collision avoidance.
+Zero ranking tolerances use machine epsilon as the normalization scale.
+
+The candidate contains named `joints`, world-frame registered-tool `pose_world`,
+`position_error_m`, `rotation_error_rad`, `feasible`, and `collision_status`.
+Feasibility includes native joint and collision constraints independently of
+pose convergence. If every seed is infeasible, the closest finite candidate is
+returned for diagnosis with `feasible: false`; never execute it as a valid solution.
+Without a scene, its world collision status remains `unchecked`. The result is
+the best sampled endpoint under this ranking, not a global optimum certificate.
+Codesign requests this option, independently verifies the resulting fingertip
+pose, and applies its own per-target tolerances before accepting the endpoint.
+
 The solver uses 32 seeds, one target at a time within a bounded batch. The API
 accepts 1–64 IK targets, 32–16384 cloud points, 1–128 samples and at most 64 returned
 grasps. Request deadlines include queue wait and are capped by configuration.

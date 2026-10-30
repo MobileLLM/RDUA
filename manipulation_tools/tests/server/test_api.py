@@ -146,6 +146,35 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.client.delete('/v1/kinematics/'+identity).status_code, 200)
         self.assertEqual(self.client.post('/v1/ik', json=payload).status_code, 404)
 
+    def test_failed_ik_best_effort_survives_http_contract(self):
+        from unittest.mock import patch
+        identity, _ = self.register()
+        scene = self.client.post('/v1/scenes', json={'session_id': 'best-effort', 'obstacles': []}).json()
+        candidate = dict(joints={'j': .3}, pose_world={'position': [.1, .2, .3], 'quaternion_wxyz': [1, 0, 0, 0]},
+                         position_error_m=.02, rotation_error_rad=.1, feasible=True, collision_status='clear')
+
+        def solve(request, record, resolved_scene):
+            self.assertTrue(request.return_best_effort)
+            self.assertEqual(request.position_tolerance_m, .03)
+            self.assertEqual(request.rotation_tolerance_rad, .2)
+            return dict(solutions=[dict(index=0, success=False, joints=None, position_error_m=.02,
+                rotation_error_rad=.1, collision_status='no_valid_solution', self_collision_check='enabled',
+                collision_geometry={}, best_effort=candidate)], scene_id=resolved_scene['scene_id'],
+                scene_revision=resolved_scene['revision'])
+
+        payload = dict(kinematics_id=identity, gripper_id='gloria_m', targets=[{}], current_joints={'j': 0},
+            scene_id=scene['scene_id'], session_id='best-effort', return_best_effort=True,
+            position_tolerance_m=.03, rotation_tolerance_rad=.2)
+        with patch.object(self.app.state.backend, 'ik', solve):
+            response = self.client.post('/v1/ik', json=payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        row = response.json()['solutions'][0]
+        self.assertFalse(row['success'])
+        self.assertIsNone(row['joints'])
+        self.assertEqual(row['best_effort'], candidate)
+        for key in ('position_tolerance_m', 'rotation_tolerance_rad'):
+            self.assertEqual(self.client.post('/v1/ik', json=payload | {key: -1}).status_code, 422)
+
     def test_trajectory_batch_contract_order_and_scene_isolation(self):
         identity, _ = self.register()
         body = {'kinematics_id': identity, 'gripper_id': 'gloria_m',

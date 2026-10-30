@@ -121,6 +121,57 @@ class NativeBatchTests(unittest.TestCase):
         self.assertIsNone(rows[1]['joints'])
         self.assertAlmostEqual(rows[2]['joints']['j'], .3)
 
+    def test_best_effort_ik_ranks_feasible_seeds_and_returns_world_pose(self):
+        from manipulation_tools.contracts import Solution
+        goal = SimpleNamespace(position=torch.zeros(3, 3, dtype=torch.float64),
+            quaternion=torch.tensor([[1., 0, 0, 0]] * 3, dtype=torch.float64))
+        distances = torch.tensor([[.001, .035, .02], [.001, .01, .1], [.0005, .03, .04]], dtype=torch.float64)
+        angles = torch.tensor([[0., .02, .08], [.2, .05, 0.], [.001, .1, .1]], dtype=torch.float64)
+        positions = torch.zeros(3, 3, 3, dtype=torch.float64)
+        positions[:, :, 0] = distances
+        quaternions = torch.zeros(3, 3, 4, dtype=torch.float64)
+        quaternions[:, :, 0] = torch.cos(angles / 2)
+        quaternions[:, :, 3] = torch.sin(angles / 2)
+        solver = Mock()
+        solver.kinematics.joint_names = ['j']
+        solver.kinematics.compute_kinematics.return_value.tool_poses.get_link_pose.return_value = SimpleNamespace(
+            position=positions, quaternion=quaternions)
+        result = SimpleNamespace(js_solution=Joints(torch.arange(9, dtype=torch.float64).reshape(3, 3, 1) / 10),
+            success=torch.tensor([[False] * 3, [False] * 3, [True, False, False]]),
+            feasible=torch.tensor([[False, True, True], [False] * 3, [True] * 3]))
+        self.backend._batch_ik = Mock(return_value=(solver, goal, result))
+        self.backend._collision_geometry = Mock(return_value={})
+        scene = {'scene_id': 'scene', 'revision': 'v1'}
+        request = IK(**self.common, targets=[{}] * 3, return_best_effort=True,
+            position_tolerance_m=.05, rotation_tolerance_rad=.1,
+            world_from_base={'position': [1, 2, 3], 'quaternion_wxyz': [2**-.5, 0, 0, 2**-.5]})
+        output = self.backend.ik(request, self.record, scene)
+        self.assertEqual(self.backend._batch_ik.call_args.kwargs['return_seeds'], 32)
+        rows = output['solutions']
+        for row in rows:
+            Solution(**row)
+        self.assertEqual([r['success'] for r in rows], [False, False, True])
+        self.assertIsNone(rows[0]['joints'])
+        candidate = rows[0]['best_effort']
+        self.assertAlmostEqual(candidate['joints']['j'], .1)
+        self.assertAlmostEqual(candidate['position_error_m'], .035)
+        self.assertAlmostEqual(candidate['rotation_error_rad'], .02)
+        self.assertTrue(candidate['feasible'])
+        self.assertEqual(candidate['collision_status'], 'clear')
+        torch.testing.assert_close(torch.tensor(candidate['pose_world']['position']), torch.tensor([1., 2.035, 3.]))
+        expected_angle = torch.tensor(torch.pi / 2 + .02, dtype=torch.float64)
+        expected_q = torch.tensor([torch.cos(expected_angle / 2), 0, 0, torch.sin(expected_angle / 2)])
+        torch.testing.assert_close(torch.tensor(candidate['pose_world']['quaternion_wxyz'], dtype=torch.float64), expected_q)
+        self.assertFalse(rows[1]['best_effort']['feasible'])
+        self.assertEqual(rows[1]['best_effort']['collision_status'], 'no_valid_solution')
+        self.assertAlmostEqual(rows[1]['best_effort']['joints']['j'], .4)
+        self.assertAlmostEqual(rows[2]['joints']['j'], .6)
+
+        # A nonfinite seed is skipped without losing a finite candidate for that target.
+        result.js_solution.position[0, 1, 0] = float('nan')
+        output = self.backend.ik(request, self.record, scene)
+        self.assertAlmostEqual(output['solutions'][0]['best_effort']['joints']['j'], .2)
+
     def test_ik_seeds_include_measured_and_nominal_for_each_batch_row(self):
         current = Joints(torch.tensor([[.2, .3], [.4, .5]]))
         record = {'spec': {'default_joints': {'b': 1., 'a': 2.}, 'locked_joints': {}}}

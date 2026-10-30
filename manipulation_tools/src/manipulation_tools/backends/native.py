@@ -21,6 +21,7 @@ PLANNING_ROTATION_TOLERANCE = 0.01
 # A 5mm margin per link rejected the observed wrist/elbow stall while retaining
 # every action target of the independently contact-free cube-stack diagnostic.
 SELF_COLLISION_LINK_MARGIN = 0.005
+IK_NUM_SEEDS = 32
 
 
 def matrix(pose):
@@ -202,7 +203,7 @@ class NativeBackend:
         from curobo.inverse_kinematics import InverseKinematics, InverseKinematicsCfg
         # A far-away placeholder allocates world collision storage even before a scene is supplied.
         # Keep native self-collision costs and feasibility checks active.
-        config = InverseKinematicsCfg.create(robot=self._planning_robot(record), num_seeds=32, use_cuda_graph=True,
+        config = InverseKinematicsCfg.create(robot=self._planning_robot(record), num_seeds=IK_NUM_SEEDS, use_cuda_graph=True,
             random_seed=123 if seed is None else seed,
             self_collision_check=True,
             position_tolerance=PLANNING_POSITION_TOLERANCE, orientation_tolerance=PLANNING_ROTATION_TOLERANCE,
@@ -662,7 +663,10 @@ class NativeBackend:
     def ik(self, request, record, scene):
         import numpy as np
         import torch
-        solver, goal, result = self._batch_ik(request, record, scene, request.targets)
+        if request.return_best_effort:
+            solver, goal, result = self._batch_ik(request, record, scene, request.targets, return_seeds=IK_NUM_SEEDS)
+        else:
+            solver, goal, result = self._batch_ik(request, record, scene, request.targets)
         spec = record['spec']
         names = list(solver.kinematics.joint_names)
         solution = result.js_solution.reorder(names)
@@ -670,6 +674,9 @@ class NativeBackend:
         count = len(request.targets)
         positions = actual.position.reshape(count, -1, 3)
         quaternions = actual.quaternion.reshape(count, -1, 4)
+        if request.return_best_effort:
+            return self._best_effort_ik_rows(request, record, scene, result, solution, names,
+                                            goal, positions, quaternions)
         errors = torch.linalg.vector_norm(positions - goal.position.reshape(count, 1, 3), dim=-1).amax(dim=1)
         dots = (quaternions * goal.quaternion.reshape(count, 1, 4)).sum(dim=-1).abs().clamp(max=1.)
         rotations = (2 * torch.acos(dots)).amax(dim=1)
@@ -688,6 +695,59 @@ class NativeBackend:
                 'self_collision_check': 'enabled', 'collision_geometry': self._collision_geometry(record) if scene else None})
         return {'solutions': rows, 'scene_id': scene['scene_id'] if scene else None,
                 'scene_revision': scene['revision'] if scene else None}
+
+    def _best_effort_ik_rows(self, request, record, scene, result, solution, names, goal, positions, quaternions):
+        """Rank all optimized seeds, preferring feasible endpoints over closer collisions.
+
+        Native convergence and constraint feasibility are independent. Preserve
+        the normal success/joints contract, and expose failed candidates separately.
+        This is the best sampled endpoint, not a global optimum certificate.
+        """
+        import numpy as np
+        import torch
+        count = len(request.targets)
+        errors = torch.linalg.vector_norm(positions - goal.position.reshape(count, 1, 3), dim=-1)
+        dots = (quaternions * goal.quaternion.reshape(count, 1, 4)).sum(dim=-1).abs().clamp(max=1.)
+        rotations = 2 * torch.acos(dots)
+        errors, rotations = errors.detach().cpu().numpy(), rotations.detach().cpu().numpy()
+        joints = solution.position.reshape(count, -1, len(names)).detach().cpu().numpy()
+        positions = positions.detach().cpu().numpy()
+        quaternions = quaternions.detach().cpu().numpy()
+        feasible = result.feasible.reshape(count, -1).detach().cpu().numpy().astype(bool)
+        successful = result.success.reshape(count, -1).detach().cpu().numpy().astype(bool)
+        world_from_base = matrix(request.world_from_base)
+        rows = []
+        for index in range(count):
+            finite = (np.isfinite(joints[index]).all(axis=-1) & np.isfinite(errors[index])
+                      & np.isfinite(rotations[index]) & np.isfinite(positions[index]).all(axis=-1)
+                      & np.isfinite(quaternions[index]).all(axis=-1))
+            choices = np.flatnonzero(finite & feasible[index])
+            if not len(choices):
+                choices = np.flatnonzero(finite)
+            if not len(choices):
+                raise RuntimeError('no finite IK candidate returned')
+            # Minimax normalized error ensures both requested tolerance limits
+            # pass if any returned feasible seed is within both limits.
+            scores = np.maximum(errors[index] / max(request.position_tolerance_m, np.finfo(float).eps),
+                                rotations[index] / max(request.rotation_tolerance_rad, np.finfo(float).eps))
+            selected = int(choices[np.argmin(scores[choices])])
+            pe, re = float(errors[index, selected]), float(rotations[index, selected])
+            valid = bool(feasible[index, selected])
+            success = bool(successful[index, selected]) and valid and pe <= .005 and re <= .05
+            values = dict(zip(names, joints[index, selected].tolist()))
+            values = {n: values[n] for n in record['spec']['active_joints']}
+            local_pose = dict(position=positions[index, selected].tolist(),
+                              quaternion_wxyz=quaternions[index, selected].tolist())
+            candidate = dict(joints=values, pose_world=pose_dict(world_from_base @ matrix(local_pose)),
+                position_error_m=pe, rotation_error_rad=re, feasible=valid,
+                collision_status=('clear' if valid else 'no_valid_solution') if scene else 'unchecked')
+            rows.append(dict(index=index, success=success, joints=values if success else None,
+                position_error_m=pe, rotation_error_rad=re,
+                collision_status=('clear' if success else 'no_valid_solution') if scene else 'unchecked',
+                self_collision_check='enabled', collision_geometry=self._collision_geometry(record) if scene else None,
+                best_effort=candidate))
+        return dict(solutions=rows, scene_id=scene['scene_id'] if scene else None,
+                    scene_revision=scene['revision'] if scene else None)
 
     def trajectory_batch(self, request, record, scene):
         """Plan independent alternatives from one measured start; never chain endpoints."""
