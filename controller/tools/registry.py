@@ -7,7 +7,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, ValidationError
 
-from ..agents.models import AgentResponseError
+from utils.agents.models import AgentResponseError
 from .protocol import ToolDefinition, ToolExecution
 
 

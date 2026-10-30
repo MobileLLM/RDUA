@@ -2,7 +2,7 @@
 
 import unittest
 
-from controller.agents.models import AgentResponseError
+from utils.agents.models import AgentResponseError
 from controller.tools import ToolError
 from tests.support.manipulation import (
     IDENTITY,

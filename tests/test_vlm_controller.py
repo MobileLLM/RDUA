@@ -6,7 +6,8 @@ from copy import deepcopy
 
 import numpy as np
 
-from controller.agents.models import AgentResponseError, Plan, parse_decision
+from utils.agents.models import AgentResponseError
+from controller.agents.models import Plan, parse_decision
 from controller.tools import (
     ActionSequence,
     PerceptionExecution,

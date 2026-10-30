@@ -9,7 +9,7 @@ import time
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from controller.viewer.events import publish
+from utils.viewer.events import publish
 from controller.tools.manipulation.grippers import gripper_tool_link
 
 

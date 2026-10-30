@@ -123,7 +123,7 @@ class EvaluationReportTests(EvaluationTestCase):
             patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}),
             patch("evaluation.runner.RemoteEnvironment", return_value=environment),
             patch("evaluation.logger.recording.imageio.get_writer"),
-            patch("controller.agents.client.OpenAIAgentClient.complete", complete),
+            patch("utils.agents.client.OpenAIAgentClient.complete", complete),
         ):
             report = self.evaluate(
                 {"task_suite": "robosuite", "task": "cube_stack", "steps": 100},
@@ -193,7 +193,7 @@ class EvaluationRunnerIntegrationTests(EvaluationTestCase):
         with (
             tempfile.TemporaryDirectory() as directory,
             patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}),
-            patch("controller.agents.client.OpenAIAgentClient.complete", complete),
+            patch("utils.agents.client.OpenAIAgentClient.complete", complete),
             patch("controller.tools.ToolRegistry", return_value=registry),
         ):
             report = self.evaluate(
@@ -289,7 +289,7 @@ class EvaluationRunnerIntegrationTests(EvaluationTestCase):
                 with (
                     patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}),
                     patch(
-                        "controller.agents.client.OpenAIAgentClient.complete", complete
+                        "utils.agents.client.OpenAIAgentClient.complete", complete
                     ),
                 ):
                     report = self.evaluate(
@@ -354,7 +354,7 @@ class EvaluationRunnerIntegrationTests(EvaluationTestCase):
         with (
             tempfile.TemporaryDirectory() as cache,
             patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}),
-            patch("controller.agents.client.OpenAIAgentClient.complete", complete),
+            patch("utils.agents.client.OpenAIAgentClient.complete", complete),
             patch(
                 "controller.tools.manipulation.preparation.GLORIA_REGISTRATION", gripper
             ),

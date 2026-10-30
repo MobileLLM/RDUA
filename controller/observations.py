@@ -5,7 +5,7 @@ from typing import Any
 
 import numpy as np
 
-from .agents.models import ImageObservation
+from utils.agents.models import ImageObservation
 
 
 class ObservationAdapter:

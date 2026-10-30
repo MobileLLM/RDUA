@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from controller.agents.models import AgentResponseError
+from utils.agents.models import AgentResponseError
 from controller.tools.geometry import compose
 from controller.tools.manipulation import ManipulationTools
 from controller.tools.motion.move_to import resolve_target

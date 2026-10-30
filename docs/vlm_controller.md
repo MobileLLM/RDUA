@@ -305,13 +305,14 @@ configuration, such as `OPENAI_MODEL`. No model or credentials are hardcoded.
 ```python
 import os
 
-from controller.agents import ActorAgent, OpenAIAgentClient, PlannerAgent
+from controller.agents import ActorAgent, PlannerAgent
+from utils.agents.client import OpenAIAgentClient
 from controller.vlm import VLMController
 from controller.tools import ToolRegistry
 
 
 def build_controller(context, tool_definitions, initial_logical_actions):
-    client = OpenAIAgentClient(os.environ["OPENAI_MODEL"], timeout=60, max_retries=0)
+    client = OpenAIAgentClient(os.environ["OPENAI_MODEL"], timeout=60)
     controller = VLMController(
         context,
         planner=PlannerAgent(client),
@@ -341,7 +342,10 @@ and validated locally. JSON mode allows arbitrary registered tool argument
 schemas; it does not promise server-side schema enforcement. Invalid responses,
 refusals, and incomplete output become bounded validation feedback. API errors
 such as authentication failures surface to the runner. Model requests use a
-finite timeout and zero SDK retries by default.
+finite timeout and three shared-client retries by default (four attempts total),
+covering transient transport failures, interrupted streams, incomplete responses,
+and malformed JSON. SDK-internal retries are disabled so these limits do not
+multiply. Set `max_retries=0` to disable shared-client retries.
 
 The four manipulation service tools are implemented in `controller/tools/manipulation`.
 See [Manipulation tool integration](vlm_manipulation_tools.md) for registry setup,
@@ -447,6 +451,7 @@ for both object and fingers; a short retention pull is not a completed opening.
 for models that do not accept a reasoning setting. Model images are bounded to
 1024 pixels on their longest side; old tool previews are omitted after the world
 advances. Original perception images and depth calibration are unchanged. Model
-requests have a 90-second timeout (`--model-timeout`) and one transient-error retry.
+requests have a 90-second timeout per attempt (`--model-timeout`) and up to three
+shared-client retries with backoff.
 Model events record request duration and usage, and episode reports
 include wall time, model-call counts, and tool-call counts.

@@ -10,10 +10,10 @@ import numpy as np
 from openai import APIConnectionError, AuthenticationError, OpenAI
 from PIL import Image
 
-from controller.agents import ActorAgent, OpenAIAgentClient, PlannerAgent
-from controller.agents.models import (
-    ActorContext, AgentResponseError, ImageObservation, PlannerContext, Subgoal,
-)
+from controller.agents import ActorAgent, PlannerAgent
+from utils.agents.client import OpenAIAgentClient
+from controller.agents.models import ActorContext, PlannerContext, Subgoal
+from utils.agents.models import AgentResponseError, ImageObservation
 
 
 class AgentClientTests(unittest.TestCase):
@@ -65,7 +65,9 @@ class AgentClientTests(unittest.TestCase):
             }
             if len(self.requests) <= transport_failures:
                 raise httpx.RemoteProtocolError("incomplete response body")
-            return httpx.Response(200, json=response)
+            event = {'type': f'response.{status}', 'sequence_number': 0, 'response': response}
+            return httpx.Response(200, headers={'content-type': 'text/event-stream'},
+                                  text='data: '+json.dumps(event)+'\n\n')
 
         sdk = OpenAI(api_key="test-only", http_client=httpx.Client(transport=httpx.MockTransport(respond)))
         self.addCleanup(sdk.close)
@@ -114,7 +116,7 @@ class AgentClientTests(unittest.TestCase):
         self.assertEqual(len(self.requests), 2)
         self.assertEqual(self.requests[0], self.requests[1])
         self.assertEqual([event["event"] for event in events],
-                         ["model_request", "model_response"])
+                         ["model_request", "model_error", "model_retry", "model_request", "model_response"])
 
     def test_transport_retry_limit_propagates_without_decision(self):
         for retries in (0, 1):
@@ -141,7 +143,7 @@ class AgentClientTests(unittest.TestCase):
         self.assertEqual(request["model"], "test-vision")
         self.assertEqual(request["text"]["format"]["type"], "json_object")
         self.assertFalse(request["store"])
-        self.assertFalse(request["stream"])
+        self.assertTrue(request["stream"])
         content = request["input"][0]["content"]
         self.assertEqual(json.loads(content[0]["text"])["instruction"], "Pick it up")
         self.assertEqual(json.loads(content[1]["text"])["observation_step"], 0)

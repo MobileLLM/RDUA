@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from controller.agents.models import AgentResponseError
+from utils.agents.models import AgentResponseError
 from controller.tools import ToolError
 from controller.tools.manipulation import ManipulationTools
 from tests.support.manipulation import (

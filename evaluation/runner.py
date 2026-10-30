@@ -43,7 +43,8 @@ def run(eval_config, args):
     python = Path(args.worker_python or python or sys.executable).expanduser().absolute()
     if not python.is_file():
         raise ValueError(f"Worker Python not found: {python}")
-    from controller.agents import ActorAgent, OpenAIAgentClient, PlannerAgent
+    from controller.agents import ActorAgent, PlannerAgent
+    from utils.agents.client import OpenAIAgentClient
     from controller.simulation import run_episode
     from controller.tools import ToolRegistry
     from controller.tools.motion.joints import add_joint_tools
@@ -122,7 +123,7 @@ def run(eval_config, args):
             clients[role] = OpenAIAgentClient(
                 (args.actor_model if role == "actor" else None) or args.model,
                 observer=observer, role=role, reasoning_effort=None if effort == "default" else effort,
-                timeout=args.model_timeout, max_retries=1,
+                timeout=args.model_timeout,
             )
             stack.callback(clients[role].close)
         controller = VLMController(

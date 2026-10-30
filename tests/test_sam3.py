@@ -9,7 +9,7 @@ from io import BytesIO
 import numpy as np
 from PIL import Image
 
-from controller.agents.models import AgentResponseError
+from utils.agents.models import AgentResponseError
 from controller.tools import ToolError
 from controller.tools.geometry import masked_points
 from controller.tools.manipulation import ArtifactStore, ManipulationTools

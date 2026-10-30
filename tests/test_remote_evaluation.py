@@ -188,7 +188,7 @@ class ConfigTests(unittest.TestCase):
             path = Path(directory) / "config.yaml"
             path.write_text(yaml.safe_dump(config))
             with patch.dict("os.environ", {"OPENAI_API_KEY": "test-only"}), \
-                    patch("controller.agents.client.OpenAIAgentClient.complete", complete):
+                    patch("utils.agents.client.OpenAIAgentClient.complete", complete):
                 report = main(["--eval-config", str(path), "--model", "test", "--no-viewer",
                                "--joint-tools-only", "--log-dir", directory])
             self.assertEqual(report["steps"], 1)

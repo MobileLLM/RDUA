@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 import imageio.v2 as imageio
 import numpy as np
 
-from controller.agents.models import ImageObservation
+from utils.agents.models import ImageObservation
 from evaluation.logger.recording import EpisodeRecorder, write_json
 from evaluation.logger.config import configuration_value, create_run_directory
 from evaluation.logger.viewer import HistoryViewer

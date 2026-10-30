@@ -53,9 +53,10 @@ def snapshot_config(directory, config, args, **runtime):
         if path:
             sources[key] = {"path": str(path), "content": Path(path).read_text()}
     from controller.agents.prompts import ACTOR_PROMPT, PLANNER_PROMPT
+    from utils.agents.client import DEFAULT_MAX_RETRIES
     write_json(directory / "config.json", {
         "environment": config, "controller": vars(args), "source_files": sources,
         "prompts": {"planner": PLANNER_PROMPT, "actor": ACTOR_PROMPT},
-        "model_defaults": {"max_output_tokens": 4096, "max_retries": 1, "image_max_side": 1024},
+        "model_defaults": {"max_output_tokens": 4096, "max_retries": DEFAULT_MAX_RETRIES, "image_max_side": 1024},
         **runtime,
     })

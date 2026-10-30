@@ -10,7 +10,7 @@ from urllib.request import urlopen
 import numpy as np
 from PIL import Image
 
-from controller.agents.models import ImageObservation
+from utils.agents.models import ImageObservation
 from controller.viewer.server import ControllerViewer
 from tests.support.agents import (
     FakeActor,

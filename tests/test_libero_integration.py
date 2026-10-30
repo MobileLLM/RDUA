@@ -165,7 +165,7 @@ class LiberoIntegrationTests(unittest.TestCase):
                 self.subTest(automatic=automatic),
                 tempfile.TemporaryDirectory() as logs,
                 patch.dict(os.environ, {"OPENAI_API_KEY": "test-only"}),
-                patch("controller.agents.client.OpenAIAgentClient.complete", complete),
+                patch("utils.agents.client.OpenAIAgentClient.complete", complete),
                 patch(
                     "controller.tools.manipulation.setup.Client", return_value=client
                 ),

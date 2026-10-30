@@ -8,11 +8,7 @@ import json
 from typing import Any, Literal, Protocol
 
 from jsonschema import Draft202012Validator, ValidationError
-import numpy as np
-
-
-class AgentResponseError(ValueError):
-    """A recoverable model response or decision validation error."""
+from utils.agents import models as agent_models
 
 
 def object_schema(properties: dict[str, Any]) -> dict[str, Any]:
@@ -47,7 +43,7 @@ def validate_response(value: Any, schema: dict[str, Any]) -> None:
         json.dumps(value, allow_nan=False)
         Draft202012Validator(schema).validate(value)
     except (TypeError, ValueError, ValidationError) as exc:
-        raise AgentResponseError(str(exc)) from exc
+        raise agent_models.AgentResponseError(str(exc)) from exc
 
 
 @dataclass(frozen=True)
@@ -67,7 +63,7 @@ class Plan:
         validate_response(payload, PLAN_SCHEMA)
         subgoals = [Subgoal(**item) for item in payload["subgoals"]]
         if len({item.id for item in subgoals}) != len(subgoals):
-            raise AgentResponseError("Subgoal IDs must be unique within a plan")
+            raise agent_models.AgentResponseError("Subgoal IDs must be unique within a plan")
         return cls(subgoals)
 
 
@@ -112,16 +108,9 @@ def parse_decision(value: Any) -> ActorDecision:
 
 
 @dataclass(frozen=True)
-class ImageObservation:
-    camera_id: str
-    step: int
-    pixels: np.ndarray
-
-
-@dataclass(frozen=True)
 class PlannerContext:
     instruction: str
-    images: tuple[ImageObservation, ...]
+    images: tuple[agent_models.ImageObservation, ...]
     replan_reason: str | None = None
     completed_subgoals: tuple[dict[str, Any], ...] = ()
     feedback: str | None = None
@@ -130,14 +119,14 @@ class PlannerContext:
 @dataclass(frozen=True)
 class ActorContext:
     instruction: str
-    start_images: tuple[ImageObservation, ...]
-    current_images: tuple[ImageObservation, ...]
+    start_images: tuple[agent_models.ImageObservation, ...]
+    current_images: tuple[agent_models.ImageObservation, ...]
     subgoal: Subgoal
     tool_history: tuple[dict[str, Any], ...]
     tools: tuple[dict[str, Any], ...]
     remaining_steps: int | None = None
     feedback: str | None = None
-    tool_images: tuple[ImageObservation, ...] = ()
+    tool_images: tuple[agent_models.ImageObservation, ...] = ()
     previous_tool_history: tuple[dict[str, Any], ...] = ()
     robot_state: dict[str, Any] = field(default_factory=dict)
 

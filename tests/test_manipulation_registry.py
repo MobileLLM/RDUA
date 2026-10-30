@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 from manipulation_tools.client import ManipulationError
 
-from controller.agents.models import AgentResponseError
+from utils.agents.models import AgentResponseError
 from controller.tools import ActionSequence, ToolDefinition, ToolError, ToolResult
 from controller.tools.manipulation import ArtifactStore, create_manipulation_registry
 from controller.vlm import VLMController
