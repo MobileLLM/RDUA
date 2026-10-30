@@ -1,0 +1,6001 @@
+{
+  "method": "Floating Piper, force-limited contact lift/transfer/release and joint-arc forward/return",
+  "limitations": [
+    "No arm IK",
+    "Transfers condition on open access fixtures",
+    "Full benchmark task sequence, controls, stack and stability window not certified"
+  ],
+  "passed": false,
+  "reports": [
+    {
+      "task": "turn_off_lamp",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "lamp_on",
+          "kind": "articulation",
+          "entity_id": "lamp",
+          "frame": {
+            "entity_id": "lamp",
+            "link_id": "switch"
+          },
+          "grasp_contacts": 0,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.2,
+          "return_position": 0.2,
+          "contact_steps": 0,
+          "passed": false,
+          "covered_target_ids": [
+            "lamp_on",
+            "lamp_off"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "8cc716ff9e8f828a867639b9aefc40880c86671ba77809d6babd5eb85cb45220"
+    },
+    {
+      "task": "open_top_drawer",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "top_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "top",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.41538013573403343,
+          "return_position": 0.003196965132543883,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "top_drawer_closed",
+            "top_drawer_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "a111447b51236b207a379a2a70c616097595175373641404b95f3730063f35a6"
+    },
+    {
+      "task": "open_middle_drawer",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "middle_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "middle",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.41538013573403393,
+          "return_position": 0.0031969651325439333,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "middle_drawer_closed",
+            "middle_drawer_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "52738a8c8423445e1370a2e74dbcf965606e5f2bcd9cddb1ebed9f23e6661bff"
+    },
+    {
+      "task": "open_bottom_drawer",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "bottom_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "bottom",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4153801357340337,
+          "return_position": 0.0031969651325438756,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "bottom_drawer_closed",
+            "bottom_drawer_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "feb38fbd236686f2f8992443a4ee11123775a7ed7fdccfe69926c8368648280a"
+    },
+    {
+      "task": "throw_bottle_to_trash",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "bottle_grasp",
+          "kind": "grasp",
+          "entity_id": "bottle",
+          "frame": {
+            "entity_id": "bottle"
+          },
+          "grasp_contacts": 12,
+          "lift_m": 0.10716505385798747,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.20086888972024758,
+            -0.00014505947188925893,
+            1.2279411776845257
+          ],
+          "after_transfer_position_m": [
+            0.2527568148871097,
+            -0.7215526128065027,
+            1.1809113987434812
+          ],
+          "final_position_m": [
+            0.24718939288433228,
+            -0.7794030265230636,
+            0.06151135066695803
+          ],
+          "goal_origin_m": [
+            0.25,
+            -0.72,
+            0.02
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.04044749221129551,
+              -0.1456619475372547,
+              -0.012782787327848839
+            ],
+            [
+              0.03482719093005071,
+              0.02684056872838403,
+              0.09580990292198906
+            ]
+          ],
+          "placement_target": "bottle_place",
+          "contained": false,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "bottle_grasp",
+            "bottle_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0c78dec8cf6f5a23a5436a20ac2197c22f5488195c617bd40a4ea4ee4727da33"
+    },
+    {
+      "task": "put_book_from_shelf1_to_desk",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "book_grasp",
+          "kind": "grasp",
+          "entity_id": "book",
+          "frame": {
+            "entity_id": "book"
+          },
+          "grasp_contacts": 0,
+          "lift_m": -2.483568906086475e-13,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.7206944920823878,
+            0.1899856869837474,
+            0.7813215721864561
+          ],
+          "after_transfer_position_m": [
+            0.72069449165006,
+            0.1899856869584042,
+            0.78132157218645
+          ],
+          "final_position_m": [
+            0.7206944914168958,
+            0.18998568645570538,
+            0.7813215721863301
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.9903582800577644,
+              0.08239373031103454,
+              0.0299323408766633
+            ],
+            [
+              1.151918577478562,
+              0.29737463193784036,
+              0.0831685534960318
+            ]
+          ],
+          "placement_target": "book_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "book_grasp",
+            "book_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "cd9e78144549c9a7b9413c15581604a478eb61ced16da2a8ea56ad4b4a55d287"
+    },
+    {
+      "task": "put_calculator_from_desk_to_shelf2",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "calculator_grasp",
+          "kind": "grasp",
+          "entity_id": "calculator",
+          "frame": {
+            "entity_id": "calculator"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.00454350923701885,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.350000034064348,
+            1.1844591936035623e-07,
+            0.7516516007723032
+          ],
+          "after_transfer_position_m": [
+            -0.35000003387737544,
+            1.1849815362347101e-07,
+            0.7516516007722914
+          ],
+          "final_position_m": [
+            -0.3500000335345638,
+            1.1850331580240599e-07,
+            0.7516516007723099
+          ],
+          "goal_origin_m": [
+            0.825,
+            0.19,
+            1.085
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.2716292247236942,
+              -0.24407630713303138,
+              -0.335067637132359
+            ],
+            [
+              -1.079082342299086,
+              -0.13592135225872495,
+              -0.312798507323228
+            ]
+          ],
+          "placement_target": "calculator_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "calculator_grasp",
+            "calculator_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "147eb63059ded821118d161bcd2159972a685b92a2bc1beb2bd08537769f2f2a"
+    },
+    {
+      "task": "put_speaker_from_shelf3_to_desk",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "speaker_grasp",
+          "kind": "grasp",
+          "entity_id": "speaker",
+          "frame": {
+            "entity_id": "speaker"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.09915071927988706,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8249960139104447,
+            0.190000456799434,
+            1.391083398220397
+          ],
+          "after_transfer_position_m": [
+            0.8249960143490237,
+            0.1900004567990737,
+            1.3910833982202955
+          ],
+          "final_position_m": [
+            0.8249960151912742,
+            0.19000045679907904,
+            1.3910833982202955
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.092347504414219,
+              0.14795666513026656,
+              0.6399323808841597
+            ],
+            [
+              1.25765379548363,
+              0.2322290684915025,
+              0.7425702455564327
+            ]
+          ],
+          "placement_target": "speaker_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "speaker_grasp",
+            "speaker_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "f6852ab37835bb861e263ea6ca112d485fa0af77775e1e4ef6af8c54a30b2efd"
+    },
+    {
+      "task": "put_eraser_from_drawer1_to_desk",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "top_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "top",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4153783783636896,
+          "return_position": 0.00326457073188506,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "top_drawer_closed",
+            "top_drawer_open"
+          ]
+        },
+        {
+          "target_id": "eraser_grasp",
+          "kind": "grasp",
+          "entity_id": "eraser",
+          "frame": {
+            "entity_id": "eraser"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11469217946266008,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8199764030641427,
+            -0.4699262796423768,
+            1.038523986130052
+          ],
+          "after_transfer_position_m": [
+            -0.3506596217813135,
+            0.003987934203211673,
+            1.0315528229458695
+          ],
+          "final_position_m": [
+            -0.34690493237012865,
+            -0.20287521373369194,
+            0.7774323657463519
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.05187507010872672,
+              -0.23966837111005623,
+              -6.763411794508123e-05
+            ],
+            [
+              0.05921839829727038,
+              -0.201063053434309,
+              0.05493236561122117
+            ]
+          ],
+          "placement_target": "eraser_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "eraser_grasp",
+            "eraser_place"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "663608b6144c4e612ca8adfbb7f4380e2a2b8f9cb2eba7672be6c4e5d2374e1a"
+    },
+    {
+      "task": "put_stapler_from_desk_to_drawer2",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "middle_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "middle",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.41538013573403376,
+          "return_position": 0.0031969651325439255,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "middle_drawer_closed",
+            "middle_drawer_open"
+          ]
+        },
+        {
+          "target_id": "stapler_grasp",
+          "kind": "grasp",
+          "entity_id": "stapler",
+          "frame": {
+            "entity_id": "stapler"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11388398825001089,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.3499642047056184,
+            -0.0001633699744430689,
+            1.15915818142285
+          ],
+          "after_transfer_position_m": [
+            0.8203576220439724,
+            -0.42696371572232816,
+            1.156353579687479
+          ],
+          "final_position_m": [
+            0.8188081738444711,
+            -0.2777235781075964,
+            0.377403609957221
+          ],
+          "goal_origin_m": [
+            0.82,
+            -0.3513360423201218,
+            0.378
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.019592784747737957,
+              0.001274307271198316,
+              -0.0028486448134487086
+            ],
+            [
+              0.017228344245545757,
+              0.14707066087767776,
+              0.07023105246244277
+            ]
+          ],
+          "placement_target": "stapler_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "stapler_grasp",
+            "stapler_place"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "b4a93f5c9d844e74ff33db820001f97c628c7bba0f7c5f45dc12f02b5b15b4be"
+    },
+    {
+      "task": "put_card_box_from_shelf2_to_drawer3",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "bottom_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "bottom",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4153801357340337,
+          "return_position": 0.0031969651325438756,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "bottom_drawer_closed",
+            "bottom_drawer_open"
+          ]
+        },
+        {
+          "target_id": "card_box_grasp",
+          "kind": "grasp",
+          "entity_id": "card_box",
+          "frame": {
+            "entity_id": "card_box"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11397253541572083,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8249918342377874,
+            0.18882103365703798,
+            1.084932361639513
+          ],
+          "after_transfer_position_m": [
+            0.8249919426968978,
+            0.1888209724974279,
+            1.0849323617454352
+          ],
+          "final_position_m": [
+            0.824992137416306,
+            0.18882086309826096,
+            1.0849323617454403
+          ],
+          "goal_origin_m": [
+            0.82,
+            -0.39,
+            0.098
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.04765341173443638,
+              0.5436019093368651,
+              0.9869316552609694
+            ],
+            [
+              0.057638127436975606,
+              0.6140395701145672,
+              1.0319330700152145
+            ]
+          ],
+          "placement_target": "card_box_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "card_box_grasp",
+            "card_box_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "76857af53ccb7c6e8439e9cc6ac96190f8fd9abfdce9ece63fd2556f7a9e9494"
+    },
+    {
+      "task": "put_remote_control_from_drawer3_to_shelf1",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "bottom_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "frame": {
+            "entity_id": "drawer_unit",
+            "link_id": "bottom",
+            "collision_name": "pull_collision"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4153777290711082,
+          "return_position": 0.0032601843877722502,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "bottom_drawer_closed",
+            "bottom_drawer_open"
+          ]
+        },
+        {
+          "target_id": "remote_control_grasp",
+          "kind": "grasp",
+          "entity_id": "remote_control",
+          "frame": {
+            "entity_id": "remote_control"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11397252369719603,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8192331615241318,
+            -0.48839965175035344,
+            1.069859149701524
+          ],
+          "after_transfer_position_m": [
+            1.0593172930804307,
+            -0.1396061112063989,
+            0.7717675416855166
+          ],
+          "final_position_m": [
+            1.0593172933711366,
+            -0.13960611140597898,
+            0.7717675416854578
+          ],
+          "goal_origin_m": [
+            0.825,
+            0.19,
+            0.78
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.1428611463462638,
+              -0.4242630078771162,
+              -0.030067595132322045
+            ],
+            [
+              0.32577948027190606,
+              -0.23495369993596968,
+              -0.00649144349676023
+            ]
+          ],
+          "placement_target": "remote_control_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "remote_control_grasp",
+            "remote_control_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "00e2c7a52afc15d95e5f30d47dcb14de5d51fef3025443a4687694a394977b7b"
+    },
+    {
+      "task": "open_side_cabinet_door",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "cabinet_left_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "cabinet_left",
+          "frame": {
+            "entity_id": "cabinet_left",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.052597316898659104,
+          "return_position": -0.004490640258210265,
+          "contact_steps": 150,
+          "passed": false,
+          "covered_target_ids": [
+            "cabinet_left_door_hinge_closed",
+            "cabinet_left_door_hinge_open"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ad7c9a1ccd7e290bd5800d1bfe30d08c5709b9d1f80fb21ddd90ce1935184dcc"
+    },
+    {
+      "task": "open_microwave_door",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "microwave_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "microwave",
+          "frame": {
+            "entity_id": "microwave",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.06166761555587834,
+          "return_position": -0.01001384713181229,
+          "contact_steps": 111,
+          "passed": false,
+          "covered_target_ids": [
+            "microwave_door_hinge_closed",
+            "microwave_door_hinge_open"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "d80b819c389bd7b3b5da85c3798533e7d2b62178eb900454575a14b5fbfa4109"
+    },
+    {
+      "task": "open_fridge_door",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "refrigerator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "refrigerator",
+          "frame": {
+            "entity_id": "refrigerator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4816482374152676,
+          "return_position": -0.013297224025313775,
+          "contact_steps": 472,
+          "passed": false,
+          "covered_target_ids": [
+            "refrigerator_door_hinge_closed",
+            "refrigerator_door_hinge_open"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "b6ef463093a3d46128f30ceb0f4c220da9bcf333c914935e28b2600d8939a211"
+    },
+    {
+      "task": "pantry_open_top_drawer",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "drawer_cabinet_upper_slide_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_cabinet",
+          "frame": {
+            "entity_id": "drawer_cabinet",
+            "link_id": "upper",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.2955449229856061,
+          "return_position": 0.0042996852678877885,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "drawer_cabinet_upper_slide_closed",
+            "drawer_cabinet_upper_slide_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "55965e0cf27109d2ca9fb49dd323520afa8ede85bc69635be2cd3357f8abc6f2"
+    },
+    {
+      "task": "pantry_open_bottom_drawer",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "drawer_cabinet_lower_slide_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_cabinet",
+          "frame": {
+            "entity_id": "drawer_cabinet",
+            "link_id": "lower",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.29554492298560686,
+          "return_position": 0.004299685267888679,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "drawer_cabinet_lower_slide_closed",
+            "drawer_cabinet_lower_slide_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "49af1c7e1432161e84140fd5a2f69340e6bcc42d8afc0a45fb23372a7cd99cf5"
+    },
+    {
+      "task": "put_snack_box_from_top_drawer_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "drawer_cabinet_upper_slide_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_cabinet",
+          "frame": {
+            "entity_id": "drawer_cabinet",
+            "link_id": "upper",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.29528986723984607,
+          "return_position": 0.0044466819217744815,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "drawer_cabinet_upper_slide_closed",
+            "drawer_cabinet_upper_slide_open"
+          ]
+        },
+        {
+          "target_id": "snack_box_grasp",
+          "kind": "grasp",
+          "entity_id": "snack_box",
+          "frame": {
+            "entity_id": "snack_box"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.10202653619329993,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.6401831505736586,
+            -0.0716411049342638,
+            1.1669405501037045
+          ],
+          "after_transfer_position_m": [
+            0.5854266594455081,
+            -0.048587031166954786,
+            0.7601509826933931
+          ],
+          "final_position_m": [
+            0.5854266429662887,
+            -0.048586728447894204,
+            0.7601511945461814
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.46497550063089554,
+              -0.37282535613683,
+              -0.201059022000601
+            ],
+            [
+              0.5608843991900655,
+              -0.3246850826277863,
+              0.001191488472966129
+            ]
+          ],
+          "placement_target": "snack_box_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "snack_box_grasp",
+            "snack_box_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "abb5af3c14ea0b95af9aff1b29649f50a2345242f0d8902adf590bcb219ae11d"
+    },
+    {
+      "task": "put_ketchup_from_cabinet_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "cabinet_left_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "cabinet_left",
+          "frame": {
+            "entity_id": "cabinet_left",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.05259731690763765,
+          "return_position": -0.0044906402582037585,
+          "contact_steps": 150,
+          "passed": false,
+          "covered_target_ids": [
+            "cabinet_left_door_hinge_closed",
+            "cabinet_left_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "ketchup_grasp",
+          "kind": "grasp",
+          "entity_id": "ketchup",
+          "frame": {
+            "entity_id": "ketchup"
+          },
+          "grasp_contacts": 12,
+          "lift_m": 0.059368252372621444,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.32011377201897245,
+            0.17199315542045407,
+            0.6457173675124296
+          ],
+          "after_transfer_position_m": [
+            0.32011377166034805,
+            0.17199315542045138,
+            0.645717367511786
+          ],
+          "final_position_m": [
+            0.32011377101269833,
+            0.17199315542044552,
+            0.6457173675117863
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.20797432891126594,
+              -0.15671980129491228,
+              -0.29005713335650696
+            ],
+            [
+              0.2872532131146224,
+              -0.09928862136419661,
+              -0.13845984211992035
+            ]
+          ],
+          "placement_target": "ketchup_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "ketchup_grasp",
+            "ketchup_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ad733d3ade105b9de3ba0310e184b77c1f6ba41dc483e5ec361ceea4383ce7dd"
+    },
+    {
+      "task": "put_milk_from_fridge_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "refrigerator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "refrigerator",
+          "frame": {
+            "entity_id": "refrigerator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.481648237452445,
+          "return_position": -0.013297224025245694,
+          "contact_steps": 472,
+          "passed": false,
+          "covered_target_ids": [
+            "refrigerator_door_hinge_closed",
+            "refrigerator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "milk_box_grasp",
+          "kind": "grasp",
+          "entity_id": "milk_box",
+          "frame": {
+            "entity_id": "milk_box"
+          },
+          "grasp_contacts": 12,
+          "lift_m": 0.09969274498158509,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.6900005738977236,
+            0.3519930629266994,
+            0.3204071847090629
+          ],
+          "after_transfer_position_m": [
+            -0.6900005740098808,
+            0.3519930627749053,
+            0.32040718470774926
+          ],
+          "final_position_m": [
+            -0.6900005743365499,
+            0.3519930622883013,
+            0.3204071847077495
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.802851919698215,
+              0.011287264104835715,
+              -0.5410571336550942
+            ],
+            [
+              -0.7221483969072182,
+              0.09269826997981528,
+              -0.37886432655096497
+            ]
+          ],
+          "placement_target": "milk_box_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "milk_box_grasp",
+            "milk_box_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "173f47c1dc1127cd6d70a238d877dd4c05a85a0092a59c1493729ebffbce69b2"
+    },
+    {
+      "task": "put_banana_from_fridge_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "refrigerator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "refrigerator",
+          "frame": {
+            "entity_id": "refrigerator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4816482374153982,
+          "return_position": -0.013297224025313739,
+          "contact_steps": 472,
+          "passed": false,
+          "covered_target_ids": [
+            "refrigerator_door_hinge_closed",
+            "refrigerator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "banana_grasp",
+          "kind": "grasp",
+          "entity_id": "banana",
+          "frame": {
+            "entity_id": "banana"
+          },
+          "grasp_contacts": 0,
+          "lift_m": -1.6653345369377348e-15,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.618997542703801,
+            0.3582153623127326,
+            0.612274494041342
+          ],
+          "after_transfer_position_m": [
+            -0.6190259193801647,
+            0.3581986657726706,
+            0.6122744940414139
+          ],
+          "final_position_m": [
+            -0.6190770012272763,
+            0.3581686185064753,
+            0.612274494041414
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.7550370555608485,
+              -0.01678728726059342,
+              -0.3249124596972929
+            ],
+            [
+              -0.6290530120293358,
+              0.13431103832985092,
+              -0.1742429969000202
+            ]
+          ],
+          "placement_target": "banana_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "banana_grasp",
+            "banana_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "f8b1ee4ffba586baf91a9d98372d84cae1cdd26a144546e59b9f3d38b7155d01"
+    },
+    {
+      "task": "put_food_bowl_from_fridge_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "refrigerator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "refrigerator",
+          "frame": {
+            "entity_id": "refrigerator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4816482374152603,
+          "return_position": -0.013297224025313767,
+          "contact_steps": 472,
+          "passed": false,
+          "covered_target_ids": [
+            "refrigerator_door_hinge_closed",
+            "refrigerator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "food_bowl_grasp",
+          "kind": "grasp",
+          "entity_id": "food_bowl",
+          "frame": {
+            "entity_id": "food_bowl"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.00831842576388131,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.6199999638211996,
+            0.35199947750034294,
+            0.3189429103182179
+          ],
+          "after_transfer_position_m": [
+            -0.619999963821273,
+            0.35199947703431356,
+            0.3189429103182179
+          ],
+          "final_position_m": [
+            -0.6199999638214113,
+            0.35199947619230143,
+            0.3189429103182179
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.776743526324177,
+              -0.03209313245846668,
+              -0.5410570861707467
+            ],
+            [
+              -0.60825640131864,
+              0.13609208485773439,
+              -0.46829619869281747
+            ]
+          ],
+          "placement_target": "food_bowl_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "food_bowl_grasp",
+            "food_bowl_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "9b90f8b5762ac2d3b1985cec7024309de6f465617538fa0d8f3b8b875bb38225"
+    },
+    {
+      "task": "heat_food_bowl_from_fridge_in_microwave",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "refrigerator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "refrigerator",
+          "frame": {
+            "entity_id": "refrigerator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4816482374152603,
+          "return_position": -0.013297224025313767,
+          "contact_steps": 472,
+          "passed": false,
+          "covered_target_ids": [
+            "refrigerator_door_hinge_closed",
+            "refrigerator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "microwave_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "microwave",
+          "frame": {
+            "entity_id": "microwave",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.06166761555590182,
+          "return_position": -0.010013847131812185,
+          "contact_steps": 111,
+          "passed": false,
+          "covered_target_ids": [
+            "microwave_door_hinge_closed",
+            "microwave_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "food_bowl_grasp",
+          "kind": "grasp",
+          "entity_id": "food_bowl",
+          "frame": {
+            "entity_id": "food_bowl"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.00831842576388131,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.6199999638212234,
+            0.35199947750033755,
+            0.3189429103182179
+          ],
+          "after_transfer_position_m": [
+            -0.6199999638213559,
+            0.35199947703437595,
+            0.3189429103182179
+          ],
+          "final_position_m": [
+            -0.6199999638217876,
+            0.35199947619240535,
+            0.3189429103182179
+          ],
+          "goal_origin_m": [
+            -0.66425,
+            0.206,
+            0.909
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.03999352632455322,
+              0.06190686754163724,
+              -0.5900570861707464
+            ],
+            [
+              0.12849359868098365,
+              0.23009208485783808,
+              -0.517296198692818
+            ]
+          ],
+          "placement_target": "food_bowl_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "food_bowl_grasp",
+            "food_bowl_place"
+          ]
+        },
+        {
+          "target_id": "microwave_power_knob_released",
+          "kind": "articulation",
+          "entity_id": "microwave",
+          "frame": {
+            "entity_id": "microwave",
+            "link_id": "knob",
+            "interaction": "control"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0422930275288955,
+          "return_position": 0.003116789422335858,
+          "contact_steps": 2000,
+          "passed": false,
+          "covered_target_ids": [
+            "microwave_power_knob_released",
+            "microwave_power_knob_activated"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "4f52efc7d2a41f864caa255283e4086c6dca5a9de8d386d813fb85209afb87a1"
+    },
+    {
+      "task": "put_food_bowl_from_microwave_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "microwave_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "microwave",
+          "frame": {
+            "entity_id": "microwave",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.06166761555590182,
+          "return_position": -0.010013847131812185,
+          "contact_steps": 111,
+          "passed": false,
+          "covered_target_ids": [
+            "microwave_door_hinge_closed",
+            "microwave_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "food_bowl_grasp",
+          "kind": "grasp",
+          "entity_id": "food_bowl",
+          "frame": {
+            "entity_id": "food_bowl"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.008359907139716016,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.664238847087319,
+            0.20081957576340612,
+            0.9089420981699526
+          ],
+          "after_transfer_position_m": [
+            -0.6642388433289802,
+            0.20081861393962577,
+            0.9089420980729427
+          ],
+          "final_position_m": [
+            -0.6642388365661529,
+            0.20081688249644136,
+            0.9089420978982811
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.8209811063421687,
+              -0.1832810497162911,
+              0.0489344257258858
+            ],
+            [
+              -0.6524965443016182,
+              -0.015091804246098572,
+              0.1217106642696143
+            ]
+          ],
+          "placement_target": "food_bowl_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "food_bowl_grasp",
+            "food_bowl_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "9698409d43b33afd2fda7dcb43f93fff0c775ac244fa9783948eeecc93b5deab"
+    },
+    {
+      "task": "put_mug_from_cabinet_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "cabinet_left_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "cabinet_left",
+          "frame": {
+            "entity_id": "cabinet_left",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0525973168986596,
+          "return_position": -0.004490640258210177,
+          "contact_steps": 150,
+          "passed": false,
+          "covered_target_ids": [
+            "cabinet_left_door_hinge_closed",
+            "cabinet_left_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "mug_grasp",
+          "kind": "grasp",
+          "entity_id": "mug",
+          "frame": {
+            "entity_id": "mug"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.10981192780767457,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.319999972788252,
+            0.17198803950002556,
+            0.33894286242574606
+          ],
+          "after_transfer_position_m": [
+            0.31999997278757014,
+            0.17198804000117146,
+            0.3389428624256473
+          ],
+          "final_position_m": [
+            0.31999997278757164,
+            0.17198804090416472,
+            0.3389428624256476
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.20964668074079323,
+              -0.18593130590752427,
+              -0.5210571394158074
+            ],
+            [
+              0.2853532648343502,
+              -0.07009261230006308,
+              -0.44433334773289745
+            ]
+          ],
+          "placement_target": "mug_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "mug_grasp",
+            "mug_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ec4069db6d8d499620c11854d854ef8e6514ec550d705f68542a3b2e039b73ef"
+    },
+    {
+      "task": "put_mug_from_counter_to_coffee_machine",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "mug_grasp",
+          "kind": "grasp",
+          "entity_id": "mug",
+          "frame": {
+            "entity_id": "mug"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11325927267965441,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.07249986298205156,
+            0.2999982369881323,
+            1.2680057308800208
+          ],
+          "after_transfer_position_m": [
+            0.6400328227617178,
+            0.09280154368552386,
+            1.2595519180744414
+          ],
+          "final_position_m": [
+            0.6400432146415358,
+            0.0932832762713764,
+            1.4491879540041264
+          ],
+          "goal_origin_m": [
+            0.64,
+            0.093,
+            0.892
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.03842801173684085,
+              -0.05807592213764,
+              0.5571544125074209
+            ],
+            [
+              0.0385241621839687,
+              0.05860455761976041,
+              0.6339452735156327
+            ]
+          ],
+          "placement_target": "mug_place",
+          "contained": true,
+          "supported": false,
+          "released": false,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "mug_grasp",
+            "mug_place"
+          ]
+        },
+        {
+          "target_id": "coffee_machine_brew_button_released",
+          "kind": "articulation",
+          "entity_id": "coffee_machine",
+          "frame": {
+            "entity_id": "coffee_machine",
+            "link_id": "button",
+            "interaction": "control"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.014530271749795935,
+          "return_position": 0.010406183812021583,
+          "contact_steps": 2000,
+          "passed": false,
+          "covered_target_ids": [
+            "coffee_machine_brew_button_released",
+            "coffee_machine_brew_button_activated"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "84f4e8589b21222b8108c0baaa324c9e68692c7c62491e5b935414259e790409"
+    },
+    {
+      "task": "stack_bowls_from_cabinet_to_counter",
+      "suite": "pantry_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "cabinet_left_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "cabinet_left",
+          "frame": {
+            "entity_id": "cabinet_left",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.05259731695942961,
+          "return_position": -0.004490640258099913,
+          "contact_steps": 150,
+          "passed": false,
+          "covered_target_ids": [
+            "cabinet_left_door_hinge_closed",
+            "cabinet_left_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "bowl_1_grasp",
+          "kind": "grasp",
+          "entity_id": "bowl_1",
+          "frame": {
+            "entity_id": "bowl_1"
+          },
+          "grasp_contacts": 11,
+          "lift_m": 0.0011623687885245412,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.3280884090860023,
+            0.15985829781767333,
+            0.0634421220039089
+          ],
+          "after_transfer_position_m": [
+            0.328089232133184,
+            0.15986202178434733,
+            0.06344212200386985
+          ],
+          "limitation": "Ordered stack execution requires a sequential multi-object probe",
+          "final_position_m": [
+            0.3280907137107055,
+            0.15986872491000703,
+            0.06344212200384233
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.18956608901403638,
+              -0.20633174233732668,
+              -0.8250979865035238
+            ],
+            [
+              0.3219407412859294,
+              -0.07392974202584973,
+              -0.7678799535786708
+            ]
+          ],
+          "placement_target": "bowl_1_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "bowl_1_grasp",
+            "bowl_1_place"
+          ]
+        },
+        {
+          "target_id": "bowl_2_grasp",
+          "kind": "grasp",
+          "entity_id": "bowl_2",
+          "frame": {
+            "entity_id": "bowl_2"
+          },
+          "grasp_contacts": 11,
+          "lift_m": 0.0011624871134385262,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.3280884082891613,
+            0.1688585102889201,
+            0.36744212200386667
+          ],
+          "after_transfer_position_m": [
+            0.3280892312442062,
+            0.16886223428125452,
+            0.36744212200386317
+          ],
+          "limitation": "Ordered stack execution requires a sequential multi-object probe",
+          "final_position_m": [
+            0.3280907126592366,
+            0.16886893743902676,
+            0.3674421220038592
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.18956448427610562,
+              -0.19733313002529368,
+              -0.5210979865044612
+            ],
+            [
+              0.32194234389483617,
+              -0.06492792134519443,
+              -0.46387995357769823
+            ]
+          ],
+          "placement_target": "bowl_2_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "bowl_2_grasp",
+            "bowl_2_place"
+          ]
+        },
+        {
+          "target_id": "bowl_3_grasp",
+          "kind": "grasp",
+          "entity_id": "bowl_3",
+          "frame": {
+            "entity_id": "bowl_3"
+          },
+          "grasp_contacts": 11,
+          "lift_m": 0.0011623635453202885,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.32808843495346557,
+            0.16885812692506005,
+            0.5984421220038666
+          ],
+          "after_transfer_position_m": [
+            0.32808925800657207,
+            0.16886185089388137,
+            0.5984421220038635
+          ],
+          "limitation": "Ordered stack execution requires a sequential multi-object probe",
+          "final_position_m": [
+            0.32809073959666885,
+            0.16886855401537954,
+            0.5984421220038584
+          ],
+          "goal_origin_m": [
+            0.0725,
+            0.3,
+            0.86
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.18956623491904045,
+              -0.19733179347324054,
+              -0.29009798650441376
+            ],
+            [
+              0.321940647154796,
+              -0.06493003327300467,
+              -0.23287995357774738
+            ]
+          ],
+          "placement_target": "bowl_3_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "bowl_3_grasp",
+            "bowl_3_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "b46a7cd661d60ef789941717b1289a6c67ac515b7defce3a0cb28d42492cc966"
+    },
+    {
+      "task": "open_drawer_a",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.21226050944595623,
+          "return_position": 0.0016367181780032574,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_left_slide_closed",
+            "dressing_table_drawer_left_slide_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "a754fe35271f1fa0fa89e73992ef5053005353c50e755ac77d5bb4f2ba44f65e"
+    },
+    {
+      "task": "open_drawer_b",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_right_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_right",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.21226050944597308,
+          "return_position": 0.001636718178020133,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_right_slide_closed",
+            "dressing_table_drawer_right_slide_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "dbe99f67a193bd2184ac497f72411bd916029a3b3fbfb3db09a192e13bf5519c"
+    },
+    {
+      "task": "open_left_wardrobe_door",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.4122823073665209,
+          "return_position": 0.002855485783740245,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "7bc7265af0217ef674983599dce83ab9256d714c93b01474279b5e522fe500cb"
+    },
+    {
+      "task": "put_tissue_package_from_table_to_drawer_a",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.21226050944598976,
+          "return_position": 0.0016367181780368807,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_left_slide_closed",
+            "dressing_table_drawer_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "tissue_package_grasp",
+          "kind": "grasp",
+          "entity_id": "tissue_package",
+          "frame": {
+            "entity_id": "tissue_package"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11249809875023786,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8523359453840325,
+            2.497335339267113,
+            1.145985579119178
+          ],
+          "after_transfer_position_m": [
+            0.9026341850747498,
+            2.192686583545791,
+            1.1418792222393903
+          ],
+          "final_position_m": [
+            0.9036665623544352,
+            2.19421332664926,
+            0.5947564687831232
+          ],
+          "goal_origin_m": [
+            0.9,
+            2.2220000177999366,
+            0.595
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.03767172985881062,
+              -0.043641341482449914,
+              -0.0007314247013525677
+            ],
+            [
+              0.030979236138812483,
+              0.0988903651802584,
+              0.09107627429549514
+            ]
+          ],
+          "placement_target": "tissue_package_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "tissue_package_grasp",
+            "tissue_package_place"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "6ddb429a1bd0deea3be038b37cd9748d07170fbeb8bdfd417c49ed424ca52e60"
+    },
+    {
+      "task": "put_tissue_package_from_drawer_a_to_table",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.2120814412608835,
+          "return_position": 0.0019013643729498446,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_left_slide_closed",
+            "dressing_table_drawer_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "tissue_package_grasp",
+          "kind": "grasp",
+          "entity_id": "tissue_package",
+          "frame": {
+            "entity_id": "tissue_package"
+          },
+          "grasp_contacts": 7,
+          "lift_m": 0.11236968049172025,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.902447603095491,
+            2.1573043773941047,
+            1.0249719958638666
+          ],
+          "after_transfer_position_m": [
+            0.8536198027827362,
+            2.47461205801154,
+            1.0194657274139836
+          ],
+          "final_position_m": [
+            0.8540296417617534,
+            2.472782946944549,
+            0.7397599020768028
+          ],
+          "goal_origin_m": [
+            0.85,
+            2.5,
+            0.74
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.03905608053389109,
+              -0.04464181418840463,
+              -0.0007306151437497244
+            ],
+            [
+              0.03165083664439372,
+              0.09876200950936864,
+              0.0910822724733431
+            ]
+          ],
+          "placement_target": "tissue_package_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "tissue_package_grasp",
+            "tissue_package_place"
+          ]
+        }
+      ],
+      "passed": true,
+      "catalog_sha256": "476735fa458c1bc4f6470fec911e3e49f4061d64f0ce745b2632dfc5c5e1225a"
+    },
+    {
+      "task": "put_perfume_from_table_to_drawer_b",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_right_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_right",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.21226050944597288,
+          "return_position": 0.001636718178019992,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_right_slide_closed",
+            "dressing_table_drawer_right_slide_open"
+          ]
+        },
+        {
+          "target_id": "perfume_grasp",
+          "kind": "grasp",
+          "entity_id": "perfume",
+          "frame": {
+            "entity_id": "perfume"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.1103798536691385,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8491043420659846,
+            2.5024175237704225,
+            1.1430967995628392
+          ],
+          "after_transfer_position_m": [
+            0.6460302428096107,
+            2.312702355699495,
+            0.7398733678667183
+          ],
+          "final_position_m": [
+            0.6460345247590871,
+            2.312794170013758,
+            0.7398733678666978
+          ],
+          "goal_origin_m": [
+            0.54,
+            2.222,
+            0.595
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.13990508795031809,
+              -0.10577135630231815,
+              0.14480735761960695
+            ],
+            [
+              -0.07218701621773072,
+              -0.07620123561178227,
+              0.2415505412388511
+            ]
+          ],
+          "placement_target": "perfume_place",
+          "contained": true,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "perfume_grasp",
+            "perfume_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0b70c075483ed32f5e035fa8a5406200132177ae45378134f2a9cd7160801aa4"
+    },
+    {
+      "task": "put_perfume_from_drawer_b_to_table",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_right_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_right",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.21209950380975956,
+          "return_position": 0.0019035984590084986,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_right_slide_closed",
+            "dressing_table_drawer_right_slide_open"
+          ]
+        },
+        {
+          "target_id": "perfume_grasp",
+          "kind": "grasp",
+          "entity_id": "perfume",
+          "frame": {
+            "entity_id": "perfume"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11036723482068722,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.5390941107143477,
+            2.159423824707771,
+            1.0220768618518288
+          ],
+          "after_transfer_position_m": [
+            0.9139475059771663,
+            2.336954705253539,
+            0.014872914888575731
+          ],
+          "final_position_m": [
+            0.9120983903073071,
+            2.330717017081994,
+            0.014352758554380991
+          ],
+          "goal_origin_m": [
+            0.85,
+            2.5,
+            0.74
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.0766347372538716,
+              0.09768246725431595,
+              -0.7420592150360914
+            ],
+            [
+              0.04001110846984057,
+              0.20010062312318944,
+              -0.7104863350796629
+            ]
+          ],
+          "placement_target": "perfume_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "perfume_grasp",
+            "perfume_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "f975d1e798315cd7eda01293cfb904b325a601e3520f34788edb4854892cde5c"
+    },
+    {
+      "task": "put_jewelry_box_from_drawer_a_to_drawer_b",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "dressing_table_drawer_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.2120344241275119,
+          "return_position": 0.001935178308369831,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_left_slide_closed",
+            "dressing_table_drawer_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "dressing_table_drawer_right_slide_closed",
+          "kind": "articulation",
+          "entity_id": "dressing_table",
+          "frame": {
+            "entity_id": "dressing_table",
+            "link_id": "drawer_right",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.21226050944597288,
+          "return_position": 0.001636718178019992,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "dressing_table_drawer_right_slide_closed",
+            "dressing_table_drawer_right_slide_open"
+          ]
+        },
+        {
+          "target_id": "jewelry_box_grasp",
+          "kind": "grasp",
+          "entity_id": "jewelry_box",
+          "frame": {
+            "entity_id": "jewelry_box"
+          },
+          "grasp_contacts": 16,
+          "lift_m": 0.1251725621125681,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.899913661613557,
+            2.1563853671581126,
+            1.0271925738671688
+          ],
+          "after_transfer_position_m": [
+            0.5399165871478745,
+            2.221862209929928,
+            1.0345964767941516
+          ],
+          "final_position_m": [
+            0.5396115917906115,
+            2.2219303881217245,
+            1.0426364758294573
+          ],
+          "goal_origin_m": [
+            0.54,
+            2.222,
+            0.595
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.04539289737894292,
+              -0.0458619245967018,
+              0.4474944781532679
+            ],
+            [
+              0.04620508615083896,
+              0.04585071245237371,
+              0.5067782714717113
+            ]
+          ],
+          "placement_target": "jewelry_box_place",
+          "contained": true,
+          "supported": false,
+          "released": false,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "jewelry_box_grasp",
+            "jewelry_box_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0575403a5dadcd91d20391a7993eb074cb0c77072000963f20a26a4ac982b19c"
+    },
+    {
+      "task": "put_shoe_box_from_table_to_wardrobe_lower_shelf2",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "shoe_box_grasp",
+          "kind": "grasp",
+          "entity_id": "shoe_box",
+          "frame": {
+            "entity_id": "shoe_box"
+          },
+          "grasp_contacts": 0,
+          "lift_m": 0.0024353197470854404,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            1.0526423816685115,
+            1.8861710298918284,
+            0.7396080213381917
+          ],
+          "after_transfer_position_m": [
+            1.0521421997501352,
+            1.8859370155844648,
+            0.7397519295709699
+          ],
+          "final_position_m": [
+            1.0512240595033595,
+            1.8854940920620933,
+            0.7396053036470219
+          ],
+          "goal_origin_m": [
+            1.7059374999999999,
+            2.5530999999999997,
+            0.46725
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.5320354549958097,
+              0.5031558042029913,
+              0.2722779033414023
+            ],
+            [
+              0.7773899088826685,
+              0.8320034507333018,
+              0.3832235486294478
+            ]
+          ],
+          "placement_target": "shoe_box_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "shoe_box_grasp",
+            "shoe_box_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "1c5e3fd6b81059abe4fffe85d3f55aa9b94696fc9f28513c4f851ab4766d9bf3"
+    },
+    {
+      "task": "put_shoe_box_from_wardrobe_lower_shelf2_to_table",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "shoe_box_grasp",
+          "kind": "grasp",
+          "entity_id": "shoe_box",
+          "frame": {
+            "entity_id": "shoe_box"
+          },
+          "grasp_contacts": 4,
+          "lift_m": -0.04207203809768012,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            1.5699738085290418,
+            2.596081544022023,
+            0.4670901899198337
+          ],
+          "after_transfer_position_m": [
+            1.5699689109573962,
+            2.596086411183804,
+            0.46709018991985257
+          ],
+          "final_position_m": [
+            1.5699600952081911,
+            2.5960951719537197,
+            0.4670901899198808
+          ],
+          "goal_origin_m": [
+            1.2000000000000002,
+            1.8149999999999997,
+            0.74
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.45667446882409646,
+              -0.9279140081666688,
+              -0.2730233531783375
+            ],
+            [
+              -0.28320824807503264,
+              -0.6343400983868104,
+              -0.16200543451271732
+            ]
+          ],
+          "placement_target": "shoe_box_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "shoe_box_grasp",
+            "shoe_box_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "e6e2bb84e313f0de8e7e05e3a36c25122e92c22fd09fe2ccc3da7c3678108c4d"
+    },
+    {
+      "task": "put_shoe_care_tin_from_wardrobe_lower_shelf2_to_table",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "shoe_care_tin_grasp",
+          "kind": "grasp",
+          "entity_id": "shoe_care_tin",
+          "frame": {
+            "entity_id": "shoe_care_tin"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11940341691055312,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            1.7058454210268075,
+            2.553162860045744,
+            1.0379244546325908
+          ],
+          "after_transfer_position_m": [
+            1.739886670794189,
+            2.7188585374090883,
+            0.5071421732003741
+          ],
+          "final_position_m": [
+            1.7398845288192601,
+            2.7188610983677286,
+            0.5071421743603463
+          ],
+          "goal_origin_m": [
+            0.85,
+            2.5,
+            0.74
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.9353617979800356,
+              -0.2643346524046266,
+              -0.27286578017690594
+            ],
+            [
+              -0.8444109743748728,
+              -0.1733830957611744,
+              -0.23284986978847066
+            ]
+          ],
+          "placement_target": "shoe_care_tin_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "shoe_care_tin_grasp",
+            "shoe_care_tin_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0ddbd877cb8d35072f3e1d8d7d2b09d430335a48f6dfca5d919ebae9fa898836"
+    },
+    {
+      "task": "put_shoe_care_tin_from_table_to_wardrobe_lower_shelf2",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "shoe_care_tin_grasp",
+          "kind": "grasp",
+          "entity_id": "shoe_care_tin",
+          "frame": {
+            "entity_id": "shoe_care_tin"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11939718103922115,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.849930367415529,
+            2.49994695587626,
+            1.158947940331329
+          ],
+          "after_transfer_position_m": [
+            1.400669894562664,
+            2.540864587529844,
+            0.7512733240701798
+          ],
+          "final_position_m": [
+            1.4005979465484288,
+            2.541190573961861,
+            0.7510643017133839
+          ],
+          "goal_origin_m": [
+            1.7059374999999999,
+            2.5530999999999997,
+            0.46725
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.24230099143780914,
+              -0.038812958248623186,
+              0.24446709606021005
+            ],
+            [
+              0.3373482659997764,
+              0.0626332558662126,
+              0.348403305411264
+            ]
+          ],
+          "placement_target": "shoe_care_tin_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "shoe_care_tin_grasp",
+            "shoe_care_tin_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "73e8b244b3cc232e77a27b9be056b0f40218290eaf26b5bb0c4a156c7d63246e"
+    },
+    {
+      "task": "put_brush_from_table_to_wardrobe_upper_shelf",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "brush_grasp",
+          "kind": "grasp",
+          "entity_id": "brush",
+          "frame": {
+            "entity_id": "brush"
+          },
+          "grasp_contacts": 2,
+          "lift_m": 0.08684820242077151,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8506892678424767,
+            2.4082838399909807,
+            0.7398800781896945
+          ],
+          "after_transfer_position_m": [
+            0.8506968758661502,
+            2.4082780580029075,
+            0.7398800781897089
+          ],
+          "final_position_m": [
+            0.8507105706799026,
+            2.4082676509133885,
+            0.7398800781896465
+          ],
+          "goal_origin_m": [
+            1.7059374999999999,
+            2.5530999999999997,
+            1.372
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.8293688458511677,
+              0.048939668611590825,
+              -0.6321773358550802
+            ],
+            [
+              0.8810582825289945,
+              0.24074738138609808,
+              -0.5828269234121564
+            ]
+          ],
+          "placement_target": "brush_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "brush_grasp",
+            "brush_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "04af8ab77ed5ea2554912f569b24e1d94ed77eaa5d412cb6664436ce9ad43345"
+    },
+    {
+      "task": "put_brush_from_wardrobe_upper_shelf_to_table",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "brush_grasp",
+          "kind": "grasp",
+          "entity_id": "brush",
+          "frame": {
+            "entity_id": "brush"
+          },
+          "grasp_contacts": 2,
+          "lift_m": -1.0452235608138238e-05,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            1.7058114854849078,
+            2.5123310113442447,
+            1.3718800781896683
+          ],
+          "after_transfer_position_m": [
+            1.7058190507990172,
+            2.5123251735852734,
+            1.3718800781896792
+          ],
+          "final_position_m": [
+            1.7058326687407288,
+            2.5123146661065543,
+            1.3718800781897131
+          ],
+          "goal_origin_m": [
+            0.85,
+            2.5,
+            0.74
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.8812884720988116,
+              -0.10810254754476167,
+              0.6318226641444724
+            ],
+            [
+              -0.8304034306110369,
+              0.08349576304745021,
+              0.6811730765884245
+            ]
+          ],
+          "placement_target": "brush_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "brush_grasp",
+            "brush_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "b333c26d435342f9cbfd74612135e8e0eaab102ea7d638524bce534041ee5fa2"
+    },
+    {
+      "task": "hang_hanger_on_rod",
+      "suite": "wardrobe_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "wardrobe_door_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "wardrobe",
+          "frame": {
+            "entity_id": "wardrobe",
+            "link_id": "door_left",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.412282307366521,
+          "return_position": 0.0028554857837403687,
+          "contact_steps": 2000,
+          "passed": true,
+          "covered_target_ids": [
+            "wardrobe_door_left_slide_closed",
+            "wardrobe_door_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "hanger_grasp",
+          "kind": "grasp",
+          "entity_id": "hanger",
+          "frame": {
+            "entity_id": "hanger"
+          },
+          "grasp_contacts": 2,
+          "lift_m": 5.04149034852297e-07,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.954008962307431,
+            2.49998064097438,
+            0.7518909439779846
+          ],
+          "after_transfer_position_m": [
+            0.954008962307431,
+            2.4999806411016308,
+            0.7518909439779846
+          ],
+          "final_position_m": [
+            0.954008962307431,
+            2.499980641329716,
+            0.7518909439779846
+          ],
+          "goal_origin_m": [
+            1.95,
+            2.54155,
+            1.25475
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.0089790766783782,
+              -0.09551051897689877,
+              -0.514849729006705
+            ],
+            [
+              1.2147723558130712,
+              0.17865490174383147,
+              -0.49070214645910415
+            ]
+          ],
+          "placement_target": "hanger_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "hanger_grasp",
+            "hanger_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "5445ac245e73416959a38a8b4b156b698d7bfec23a5ede6e61fa6fe2ed81c3c0"
+    },
+    {
+      "task": "move_red_cubes_to_red_bin",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "red_cube_small_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube_small",
+          "frame": {
+            "entity_id": "red_cube_small"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470896618183,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.5064852949427914,
+            0.7603449856633375,
+            0.8773922443825732
+          ],
+          "after_transfer_position_m": [
+            -0.5064852949953772,
+            0.7603449853213058,
+            0.8773922445797826
+          ],
+          "final_position_m": [
+            -0.5064852951038245,
+            0.7603449846159994,
+            0.8773922445797826
+          ],
+          "goal_origin_m": [
+            -0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.07561668585752795,
+              1.0812135938582117,
+              0.0958922445746414
+            ],
+            [
+              -0.037353904350120926,
+              1.119476375373787,
+              0.13089224458492377
+            ]
+          ],
+          "placement_target": "red_cube_small_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "red_cube_small_grasp",
+            "red_cube_small_place"
+          ]
+        },
+        {
+          "target_id": "red_cube_medium_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube_medium",
+          "frame": {
+            "entity_id": "red_cube_medium"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418812399,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.41092881088831956,
+            0.8480682018274776,
+            1.1823922445099069
+          ],
+          "after_transfer_position_m": [
+            -0.4109288107159227,
+            0.848068202137656,
+            1.1823922445797819
+          ],
+          "final_position_m": [
+            -0.41092881037005924,
+            0.8480682027599639,
+            1.1823922445797819
+          ],
+          "goal_origin_m": [
+            -0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.007370085142248961,
+              1.1563670982701466,
+              0.3958922445733657
+            ],
+            [
+              0.07077229411763258,
+              1.219769307249781,
+              0.440892244586198
+            ]
+          ],
+          "placement_target": "red_cube_medium_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "red_cube_medium_grasp",
+            "red_cube_medium_place"
+          ]
+        },
+        {
+          "target_id": "red_cube_large_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube_large",
+          "frame": {
+            "entity_id": "red_cube_large"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765185975,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.45982968761297965,
+            0.7987317324529797,
+            1.8978262073692116
+          ],
+          "after_transfer_position_m": [
+            -0.3788162144557873,
+            -0.3401999163979483,
+            1.89103922049607
+          ],
+          "final_position_m": [
+            -0.3789895367893214,
+            -0.3401651225600522,
+            0.791392244579783
+          ],
+          "goal_origin_m": [
+            -0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.043510276576585905,
+              -0.027665309198228627,
+              -0.00010775542691399131
+            ],
+            [
+              0.09851064984477131,
+              0.02733506407812425,
+              0.0548922445864799
+            ]
+          ],
+          "placement_target": "red_cube_large_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "red_cube_large_grasp",
+            "red_cube_large_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "e1067c6c1a634930b7e83650c5f1574392e826f4352aea50e93434b355172d88"
+    },
+    {
+      "task": "move_green_cubes_to_green_bin",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "green_cube_small_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube_small",
+          "frame": {
+            "entity_id": "green_cube_small"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470897058142,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.37125472675470456,
+            0.7965797978987033,
+            0.8773922443825732
+          ],
+          "after_transfer_position_m": [
+            0.3712547265353272,
+            0.7965797976310185,
+            0.8773922445797826
+          ],
+          "final_position_m": [
+            0.37125472608325616,
+            0.7965797970794054,
+            0.8773922445797826
+          ],
+          "goal_origin_m": [
+            0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.10316354313815917,
+              0.6321615278572358,
+              0.09589224457403966
+            ],
+            [
+              -0.05432700469532853,
+              0.680998066301575,
+              0.1308922445855255
+            ]
+          ],
+          "placement_target": "green_cube_small_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "green_cube_small_grasp",
+            "green_cube_small_place"
+          ]
+        },
+        {
+          "target_id": "green_cube_medium_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube_medium",
+          "frame": {
+            "entity_id": "green_cube_medium"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842419170823,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.4978709088647398,
+            0.8247711775864629,
+            1.1823922445099133
+          ],
+          "after_transfer_position_m": [
+            0.4978709091660922,
+            0.8247711777702421,
+            1.1823922445797819
+          ],
+          "final_position_m": [
+            0.49787090977510723,
+            0.8247711781416488,
+            1.1823922445797819
+          ],
+          "goal_origin_m": [
+            0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.01904400309754034,
+              0.6559442714657129,
+              0.39589224457401273
+            ],
+            [
+              0.0766978164526741,
+              0.7135980848175847,
+              0.440892244585551
+            ]
+          ],
+          "placement_target": "green_cube_medium_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "green_cube_medium_grasp",
+            "green_cube_medium_place"
+          ]
+        },
+        {
+          "target_id": "green_cube_large_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube_large",
+          "frame": {
+            "entity_id": "green_cube_large"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765469126,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.4308530021466091,
+            0.8064959993512092,
+            1.8978262073759649
+          ],
+          "after_transfer_position_m": [
+            0.5211892042257821,
+            0.1398270461373114,
+            1.891039310536741
+          ],
+          "final_position_m": [
+            0.5209960610087522,
+            0.13995155003378745,
+            0.7913922445797829
+          ],
+          "goal_origin_m": [
+            0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.04349601778581319,
+              -0.027548493183489314,
+              -0.00010775542629304358
+            ],
+            [
+              0.09849610423169114,
+              0.027451593251064194,
+              0.05489224458585873
+            ]
+          ],
+          "placement_target": "green_cube_large_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "green_cube_large_grasp",
+            "green_cube_large_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "6f768dd64f003a0dda7bb8ab901f56c8f7968780496f32b7d862938686403275"
+    },
+    {
+      "task": "move_yellow_cubes_to_yellow_bin",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "yellow_cube_small_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube_small",
+          "frame": {
+            "entity_id": "yellow_cube_small"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470897275535,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.9069969210795442,
+            0.13999945438486136,
+            0.8773922443825731
+          ],
+          "after_transfer_position_m": [
+            -0.9069969207635181,
+            0.13999945424505164,
+            0.8773922445797825
+          ],
+          "final_position_m": [
+            -0.9069969201123694,
+            0.13999945395698624,
+            0.8773922445797825
+          ],
+          "goal_origin_m": [
+            0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.379539884146181,
+              0.4574564899258241,
+              0.0958922445743019
+            ],
+            [
+              -1.334453956078558,
+              0.5025424179881484,
+              0.13089224458526305
+            ]
+          ],
+          "placement_target": "yellow_cube_small_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "yellow_cube_small_grasp",
+            "yellow_cube_small_place"
+          ]
+        },
+        {
+          "target_id": "yellow_cube_medium_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube_medium",
+          "frame": {
+            "entity_id": "yellow_cube_medium"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.1159284241891978,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.9669990415979818,
+            0.25500469527494757,
+            1.1823922445099102
+          ],
+          "after_transfer_position_m": [
+            -0.9669990418519123,
+            0.2550046955199118,
+            1.1823922445797819
+          ],
+          "final_position_m": [
+            -0.9669990423651851,
+            0.2550046960150545,
+            1.1823922445797819
+          ],
+          "goal_origin_m": [
+            0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.4483306495722212,
+              0.5636730888081464,
+              0.3958922445738762
+            ],
+            [
+              -1.385667435158149,
+              0.6263363032219627,
+              0.44089224458568754
+            ]
+          ],
+          "placement_target": "yellow_cube_medium_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "yellow_cube_medium_grasp",
+            "yellow_cube_medium_place"
+          ]
+        },
+        {
+          "target_id": "yellow_cube_large_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube_large",
+          "frame": {
+            "entity_id": "yellow_cube_large"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765076173,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.9320005001862813,
+            0.1950005742728527,
+            1.8978262073709178
+          ],
+          "after_transfer_position_m": [
+            0.5216097208951057,
+            -0.33995238620338397,
+            1.8910370926807112
+          ],
+          "final_position_m": [
+            0.5199037628608716,
+            -0.3399878293595692,
+            0.7913922445797829
+          ],
+          "goal_origin_m": [
+            0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.04240370495528906,
+              -0.027487887269985634,
+              -0.00010775542627461387
+            ],
+            [
+              0.0974038207664541,
+              0.02751222855084723,
+              0.0548922445858403
+            ]
+          ],
+          "placement_target": "yellow_cube_large_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "yellow_cube_large_grasp",
+            "yellow_cube_large_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "f65cb5dd955025b1757e638b6c85d7e65dae35cfec1932ecef03493e6d2fbf4f"
+    },
+    {
+      "task": "move_blue_cubes_to_blue_bin",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "blue_cube_small_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube_small",
+          "frame": {
+            "entity_id": "blue_cube_small"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.1167947089702781,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9069970616457246,
+            0.28000049270570043,
+            0.8773922443825731
+          ],
+          "after_transfer_position_m": [
+            0.9069970613300684,
+            0.28000049284631484,
+            0.8773922445797825
+          ],
+          "final_position_m": [
+            0.9069970606796804,
+            0.2800004931360287,
+            0.8773922445797825
+          ],
+          "goal_origin_m": [
+            -0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.3344540966456317,
+              0.11745752910461171,
+              0.0958922445742898
+            ],
+            [
+              1.3795400247137293,
+              0.16254345716744567,
+              0.13089224458527515
+            ]
+          ],
+          "placement_target": "blue_cube_small_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "blue_cube_small_grasp",
+            "blue_cube_small_place"
+          ]
+        },
+        {
+          "target_id": "blue_cube_medium_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube_medium",
+          "frame": {
+            "entity_id": "blue_cube_medium"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842419166427,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9669987689036258,
+            0.1649951141021854,
+            1.1823922445099102
+          ],
+          "after_transfer_position_m": [
+            0.9669987691603052,
+            0.1649951138601834,
+            1.1823922445797819
+          ],
+          "final_position_m": [
+            0.9669987696786467,
+            0.16499511337147282,
+            1.1823922445797819
+          ],
+          "goal_origin_m": [
+            -0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.385667162469964,
+              -0.00633649383700044,
+              0.39589224457382044
+            ],
+            [
+              1.4483303768873297,
+              0.05632672057994606,
+              0.4408922445857433
+            ]
+          ],
+          "placement_target": "blue_cube_medium_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "blue_cube_medium_grasp",
+            "blue_cube_medium_place"
+          ]
+        },
+        {
+          "target_id": "blue_cube_large_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube_large",
+          "frame": {
+            "entity_id": "blue_cube_large"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765378154,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9320005001911056,
+            0.22499942918644383,
+            1.8978262073740442
+          ],
+          "after_transfer_position_m": [
+            -0.3815682417639651,
+            0.1400702682481934,
+            1.89103795522442
+          ],
+          "final_position_m": [
+            -0.38001583317301585,
+            0.14010085287836416,
+            0.7913922445797827
+          ],
+          "goal_origin_m": [
+            -0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.042484149465887855,
+              -0.027399164488083744,
+              -0.00010775542562135865
+            ],
+            [
+              0.09748418418808047,
+              0.02760087024481203,
+              0.05489224458518682
+            ]
+          ],
+          "placement_target": "blue_cube_large_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "blue_cube_large_grasp",
+            "blue_cube_large_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "da028ccdfb0ebaae7904aa88a4aad161ff0c0cc9721a2dc70931c1edbf00fdec"
+    },
+    {
+      "task": "move_cubes_to_same_color_bin",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "red_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube",
+          "frame": {
+            "entity_id": "red_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470897058364,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.38220693146816404,
+            0.7988219695551133,
+            1.177392244382573
+          ],
+          "after_transfer_position_m": [
+            -0.3822069312619523,
+            0.7988219692772394,
+            1.1773922445797815
+          ],
+          "final_position_m": [
+            -0.3822069308371076,
+            0.7988219687047492,
+            1.1773922445797815
+          ],
+          "goal_origin_m": [
+            -0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.04315265453574446,
+              1.114181554076526,
+              0.39589224457432004
+            ],
+            [
+              0.09243348379004035,
+              1.1634623833329725,
+              0.430892244585243
+            ]
+          ],
+          "placement_target": "red_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "red_cube_grasp",
+            "red_cube_place"
+          ]
+        },
+        {
+          "target_id": "green_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube",
+          "frame": {
+            "entity_id": "green_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418647442,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.37583272260499245,
+            0.8522971784076229,
+            1.895198746065414
+          ],
+          "after_transfer_position_m": [
+            0.4500065637057427,
+            0.1399379363959752,
+            1.8901139735376535
+          ],
+          "final_position_m": [
+            0.45000004548673994,
+            0.13989084616006578,
+            0.7863922445797829
+          ],
+          "goal_origin_m": [
+            0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.022499962859376943,
+              -0.02260916219121485,
+              -0.00010775542540242267
+            ],
+            [
+              0.022500053832856803,
+              0.02239085451134637,
+              0.0448922445849681
+            ]
+          ],
+          "placement_target": "green_cube_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "green_cube_grasp",
+            "green_cube_place"
+          ]
+        },
+        {
+          "target_id": "yellow_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube",
+          "frame": {
+            "entity_id": "yellow_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.1136281949557697,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.926990578242795,
+            0.2350112447341867,
+            0.8873922445753807
+          ],
+          "after_transfer_position_m": [
+            -0.9269905780908466,
+            0.23501124505956775,
+            0.8873922445797826
+          ],
+          "final_position_m": [
+            -0.9269905777888349,
+            0.2350112457062854,
+            0.8873922445797826
+          ],
+          "goal_origin_m": [
+            0.45,
+            -0.34,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.4153557914914283,
+              0.5366460320014776,
+              0.09589224457443646
+            ],
+            [
+              -1.3386253640862416,
+              0.6133764594110931,
+              0.15089224458512873
+            ]
+          ],
+          "placement_target": "yellow_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "yellow_cube_grasp",
+            "yellow_cube_place"
+          ]
+        },
+        {
+          "target_id": "blue_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube",
+          "frame": {
+            "entity_id": "blue_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418920646,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9819918512410696,
+            0.24500247471032144,
+            1.1823922445085544
+          ],
+          "after_transfer_position_m": [
+            0.9819918513838626,
+            0.24500247439520773,
+            1.182392244579782
+          ],
+          "final_position_m": [
+            0.9819918516788306,
+            0.24500247374426995,
+            1.182392244579782
+          ],
+          "goal_origin_m": [
+            -0.45,
+            0.14,
+            0.764
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.4041501233216855,
+              0.07716074538439863,
+              0.3958922445720663
+            ],
+            [
+              1.4598335800359756,
+              0.13284420210414122,
+              0.4408922445874979
+            ]
+          ],
+          "placement_target": "blue_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "blue_cube_grasp",
+            "blue_cube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ee3671689b15b841e59c59bdef436db89569536525688c64c0d2fe3998a9413b"
+    },
+    {
+      "task": "swap_red_and_blue_cube",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "red_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube",
+          "frame": {
+            "entity_id": "red_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470896888278,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.4945807419921991,
+            0.7738843370929644,
+            0.8773922445813348
+          ],
+          "after_transfer_position_m": [
+            -0.4945807418987296,
+            0.7738843367107828,
+            0.8773922445797829
+          ],
+          "final_position_m": [
+            -0.49458074172894856,
+            0.7738843360165569,
+            0.8773922445797829
+          ],
+          "goal_origin_m": [
+            -0.4479294508641345,
+            0.8122725925255642,
+            1.4599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.07860074952173296,
+              -0.04860945018033885,
+              -0.6001077554271823
+            ],
+            [
+              -0.03139382674400521,
+              -0.001402527392438423,
+              -0.5651077554132511
+            ]
+          ],
+          "placement_target": "red_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "red_cube_grasp",
+            "red_cube_place"
+          ]
+        },
+        {
+          "target_id": "blue_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube",
+          "frame": {
+            "entity_id": "blue_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765443058,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.3929095011074262,
+            0.8580739526152891,
+            1.8978262073754029
+          ],
+          "after_transfer_position_m": [
+            -0.35059849218433703,
+            0.838353347605199,
+            1.8910385865390538
+          ],
+          "final_position_m": [
+            -0.3512610486271542,
+            0.8383318825447708,
+            0.8873922445797826
+          ],
+          "goal_origin_m": [
+            -0.4479294508641345,
+            0.8122725925255642,
+            0.8599999999999999
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.07233851557489383,
+              -0.027628871754066114,
+              -0.0001077554263440028
+            ],
+            [
+              0.1278997780296929,
+              0.027932390692972542,
+              0.05489224458590946
+            ]
+          ],
+          "placement_target": "blue_cube_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "blue_cube_grasp",
+            "blue_cube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "72371f0a66f0295656b8284cf0e8623ca43013b1c3671cec0687790839989453"
+    },
+    {
+      "task": "swap_green_and_yellow_cube",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "green_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube",
+          "frame": {
+            "entity_id": "green_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470896760391,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.3883336588552235,
+            0.8023542254625723,
+            0.8773922445813196
+          ],
+          "after_transfer_position_m": [
+            0.3883336586445558,
+            0.8023542251306052,
+            0.8773922445797826
+          ],
+          "final_position_m": [
+            0.3883336582617822,
+            0.8023542245274367,
+            0.8773922445797826
+          ],
+          "goal_origin_m": [
+            0.4479294508641345,
+            0.8122725925255642,
+            1.4599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.07860271540465912,
+              -0.048609563278883064,
+              -0.6001077554267364
+            ],
+            [
+              -0.031393410823496996,
+              -0.0014002586903564113,
+              -0.5651077554136976
+            ]
+          ],
+          "placement_target": "green_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "green_cube_grasp",
+            "green_cube_place"
+          ]
+        },
+        {
+          "target_id": "yellow_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube",
+          "frame": {
+            "entity_id": "yellow_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765489887,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.5184788964683379,
+            0.8244277822251304,
+            1.897826207376924
+          ],
+          "after_transfer_position_m": [
+            0.5452609963060785,
+            0.7861936723476617,
+            1.8910385865492387
+          ],
+          "final_position_m": [
+            0.5445555455264629,
+            0.7864867645947855,
+            0.8873922445797826
+          ],
+          "goal_origin_m": [
+            0.4479294508641345,
+            0.8122725925255642,
+            0.8599999999999999
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.0722287586219688,
+              -0.027677310451143848,
+              -0.00010775542589713803
+            ],
+            [
+              0.1277862488427487,
+              0.027880179780726613,
+              0.054892244585462595
+            ]
+          ],
+          "placement_target": "yellow_cube_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "yellow_cube_grasp",
+            "yellow_cube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "9fe2bc4f3c6cb33adabe20d32f772d334a837d15fb8ccee82c0d203744227f73"
+    },
+    {
+      "task": "swap_yellow_and_red_cube",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "yellow_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube",
+          "frame": {
+            "entity_id": "yellow_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470897108324,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.9169943284536021,
+            0.15500242545976914,
+            0.8773922445813279
+          ],
+          "after_transfer_position_m": [
+            -0.9169943280613749,
+            0.15500242542681567,
+            0.8773922445797825
+          ],
+          "final_position_m": [
+            -0.9169943273505786,
+            0.15500242536709696,
+            0.8773922445797825
+          ],
+          "goal_origin_m": [
+            -0.942,
+            0.21,
+            1.4599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.07860136578451692,
+              -0.04860946380620622,
+              -0.6001077554276298
+            ],
+            [
+              -0.03139378348128912,
+              -0.0014018814926364251,
+              -0.5651077554128044
+            ]
+          ],
+          "placement_target": "yellow_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "yellow_cube_grasp",
+            "yellow_cube_place"
+          ]
+        },
+        {
+          "target_id": "red_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube",
+          "frame": {
+            "entity_id": "red_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765166213,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.9720005545029049,
+            0.2749993810144689,
+            1.8978262073688
+          ],
+          "after_transfer_position_m": [
+            -0.9420010158966912,
+            0.31076465955875143,
+            1.8910385865033248
+          ],
+          "final_position_m": [
+            -0.9410515056579306,
+            0.30998044425827065,
+            0.8873922445797826
+          ],
+          "goal_origin_m": [
+            -0.942,
+            0.21,
+            0.8599999999999998
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.07220078066821646,
+              -0.02872815793723748,
+              -0.0001077554253833268
+            ],
+            [
+              0.1277601078483248,
+              0.0268311692530988,
+              0.054892244584949
+            ]
+          ],
+          "placement_target": "red_cube_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "red_cube_grasp",
+            "red_cube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0d982b0d16d626d05f5db8d8f19b8185b697589931b062beddeb8041edc67a7d"
+    },
+    {
+      "task": "swap_blue_and_green_cube",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "blue_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube",
+          "frame": {
+            "entity_id": "blue_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470897123045,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9169943205510956,
+            0.26499757865659385,
+            0.8773922445813279
+          ],
+          "after_transfer_position_m": [
+            0.9169943201581868,
+            0.264997578689184,
+            0.8773922445797825
+          ],
+          "final_position_m": [
+            0.9169943194459638,
+            0.26499757874825725,
+            0.8773922445797825
+          ],
+          "goal_origin_m": [
+            0.942,
+            0.21,
+            1.4599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.07860136990005347,
+              -0.04860947171096551,
+              -0.6001077554275693
+            ],
+            [
+              -0.03139378759646099,
+              -0.0014018893971068367,
+              -0.565107755412865
+            ]
+          ],
+          "placement_target": "blue_cube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "blue_cube_grasp",
+            "blue_cube_place"
+          ]
+        },
+        {
+          "target_id": "green_cube_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube",
+          "frame": {
+            "entity_id": "green_cube"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11457868765174206,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9720005553139359,
+            0.14500059137425272,
+            1.8978262073697358
+          ],
+          "after_transfer_position_m": [
+            0.9420010058928407,
+            0.10923531903799391,
+            1.8910385865105257
+          ],
+          "final_position_m": [
+            0.9410979441236108,
+            0.1099887768158416,
+            0.8873922445797826
+          ],
+          "goal_origin_m": [
+            0.942,
+            0.21,
+            0.8599999999999998
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.07230554044864752,
+              -0.02860773861734977,
+              -0.00010775542571139771
+            ],
+            [
+              0.12771690591966922,
+              0.026803626864571488,
+              0.05489224458527707
+            ]
+          ],
+          "placement_target": "green_cube_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "green_cube_grasp",
+            "green_cube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "4395fe0ba120f4dc87337928f7ec4091e360425b9aba2c697a34c4893e69a685"
+    },
+    {
+      "task": "move_blue_cube_to_blue_rack",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "blue_cube_small_grasp",
+          "kind": "grasp",
+          "entity_id": "blue_cube_small",
+          "frame": {
+            "entity_id": "blue_cube_small"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.116794708970543,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.4708851461097876,
+            0.14284178598069305,
+            1.19572077034783
+          ],
+          "after_transfer_position_m": [
+            0.9412174058298014,
+            0.21017423441550556,
+            1.1919154029165349
+          ],
+          "final_position_m": [
+            -0.2916966947487918,
+            0.6124369786153742,
+            0.017392244579783854
+          ],
+          "goal_origin_m": [
+            0.942,
+            0.21,
+            0.8599999999999998
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.4241878725170646,
+              -1.2554475886518173,
+              -0.8601077554269118
+            ],
+            [
+              -0.3806860847136836,
+              -1.2119458008457658,
+              -0.8251077554135197
+            ]
+          ],
+          "placement_target": "blue_cube_small_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "blue_cube_small_grasp",
+            "blue_cube_small_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ec87fd353999be459452ccbea5a3bdf6921148588b12d7451d78f3f0ae9f6373"
+    },
+    {
+      "task": "move_red_cube_to_red_rack",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "red_cube_small_grasp",
+          "kind": "grasp",
+          "entity_id": "red_cube_small",
+          "frame": {
+            "entity_id": "red_cube_small"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11679470897155564,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.43366307854019515,
+            -0.33192970083393997,
+            1.1957207703476955
+          ],
+          "after_transfer_position_m": [
+            -0.44765969743110223,
+            0.8109256197940077,
+            1.192115175413319
+          ],
+          "final_position_m": [
+            0.2164273922468451,
+            -0.04868985594155099,
+            0.7773922445797828
+          ],
+          "goal_origin_m": [
+            -0.4479294508641345,
+            0.8122725925255642,
+            0.8599999999999999
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.3985865416406244,
+              -1.0238737244091114,
+              -0.10010775542526161
+            ],
+            [
+              0.4391862037249007,
+              -0.9832740623166732,
+              -0.06510775541517243
+            ]
+          ],
+          "placement_target": "red_cube_small_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "red_cube_small_grasp",
+            "red_cube_small_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "5255e407a0b4ba8089e2728f5cf04a2860f9a18a5bc45284105b7f5e75535748"
+    },
+    {
+      "task": "move_yellow_cube_to_yellow_rack",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "yellow_cube_large_grasp",
+          "kind": "grasp",
+          "entity_id": "yellow_cube_large",
+          "frame": {
+            "entity_id": "yellow_cube_large"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.1145786876523931,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.45573625541116913,
+            -0.32015523162227505,
+            1.4767848748852146
+          ],
+          "after_transfer_position_m": [
+            -0.679485113727723,
+            0.14652914956161794,
+            0.7803419313016241
+          ],
+          "final_position_m": [
+            -0.6524039952185662,
+            0.14470043896793927,
+            0.787392244579783
+          ],
+          "goal_origin_m": [
+            -0.942,
+            0.21,
+            1.1599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.0964478395304598,
+              -0.3207442832838929,
+              -0.40010775542510857
+            ],
+            [
+              -0.03415128253366161,
+              -0.25844772627897455,
+              -0.34510775541532474
+            ]
+          ],
+          "placement_target": "yellow_cube_large_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "yellow_cube_large_grasp",
+            "yellow_cube_large_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "a1fe5dc90403a4ea2f986212c0daa2c8f93112c16f8bbdec313ba3785c3f7145"
+    },
+    {
+      "task": "move_green_cube_to_green_rack",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "green_cube_medium_grasp",
+          "kind": "grasp",
+          "entity_id": "green_cube_medium",
+          "frame": {
+            "entity_id": "green_cube_medium"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418586835,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.4547109270618466,
+            0.162760426137157,
+            1.199198746064284
+          ],
+          "after_transfer_position_m": [
+            0.4475160802539316,
+            0.8106152124409535,
+            1.194551218826113
+          ],
+          "final_position_m": [
+            -0.1801368578404851,
+            0.03315015833743754,
+            0.7823922445797828
+          ],
+          "goal_origin_m": [
+            0.4479294508641345,
+            0.8122725925255642,
+            0.8599999999999999
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.43637104014738476,
+              -0.9464867487359309,
+              -0.10010775542560889
+            ],
+            [
+              -0.37365721122354184,
+              -0.8837729198142097,
+              -0.05510775541482515
+            ]
+          ],
+          "placement_target": "green_cube_medium_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "green_cube_medium_grasp",
+            "green_cube_medium_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "36528530f7b643b744ef52827b3af6f5f15f03cbc7451f0d587f3d77316d231e"
+    },
+    {
+      "task": "swap_cubes_on_side_by_side_racks",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "cube_a_grasp",
+          "kind": "grasp",
+          "entity_id": "cube_a",
+          "frame": {
+            "entity_id": "cube_a"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418986193,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.49458333551649525,
+            0.7738865408680217,
+            0.88239224458047
+          ],
+          "after_transfer_position_m": [
+            -0.4945833355704563,
+            0.7738865404763496,
+            0.8823922445797829
+          ],
+          "final_position_m": [
+            -0.4945833356679179,
+            0.773886539768942,
+            0.8823922445797829
+          ],
+          "goal_origin_m": [
+            0.4479294508641345,
+            0.8122725925255642,
+            1.4599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.9251644369964811,
+              -0.305719882456894,
+              -0.600107755425532
+            ],
+            [
+              -0.8757605987621673,
+              -0.2563160442135489,
+              -0.5551077554149014
+            ]
+          ],
+          "placement_target": "cube_a_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "cube_a_grasp",
+            "cube_a_place"
+          ]
+        },
+        {
+          "target_id": "cube_b_grasp",
+          "kind": "grasp",
+          "entity_id": "cube_b",
+          "frame": {
+            "entity_id": "cube_b"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418935256,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.5184788375407073,
+            0.8244280820197234,
+            1.8951987460718775
+          ],
+          "after_transfer_position_m": [
+            -0.3514031051640288,
+            0.8381324678462243,
+            1.8901138106787805
+          ],
+          "final_position_m": [
+            -0.35142796664919135,
+            0.8379624714930368,
+            0.8823922445797828
+          ],
+          "goal_origin_m": [
+            -0.4479294508641345,
+            0.8122725925255642,
+            0.8599999999999999
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.07684999256506389,
+              -0.02317417607889112,
+              -0.00010775542666130454
+            ],
+            [
+              0.1228746192132591,
+              0.022850450578792904,
+              0.0448922445862272
+            ]
+          ],
+          "placement_target": "cube_b_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "cube_b_grasp",
+            "cube_b_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "5d4b6d0092989798ba4f6a1e8ae91f29ca30008743cbf931a073220263a348f4"
+    },
+    {
+      "task": "swap_cubes_on_opposing_racks",
+      "suite": "storage_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "cube_a_grasp",
+          "kind": "grasp",
+          "entity_id": "cube_a",
+          "frame": {
+            "entity_id": "cube_a"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.1159284241863141,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.9169969190973258,
+            0.15500080159226073,
+            0.8823922445804694
+          ],
+          "after_transfer_position_m": [
+            -0.9169969187327502,
+            0.15500080143913053,
+            0.8823922445797827
+          ],
+          "final_position_m": [
+            -0.9169969180745675,
+            0.15500080116267978,
+            0.8823922445797827
+          ],
+          "goal_origin_m": [
+            0.942,
+            0.21,
+            1.4599999999999997
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.025277645762367316,
+              -1.8887184711522425,
+              -0.6001077554254217
+            ],
+            [
+              0.08472075191227309,
+              -1.8292753649968918,
+              -0.5551077554150121
+            ]
+          ],
+          "placement_target": "cube_a_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "cube_a_grasp",
+            "cube_a_place"
+          ]
+        },
+        {
+          "target_id": "cube_b_grasp",
+          "kind": "grasp",
+          "entity_id": "cube_b",
+          "frame": {
+            "entity_id": "cube_b"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.11592842418634963,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9720008938277672,
+            0.14500064783745711,
+            1.8951987460652948
+          ],
+          "after_transfer_position_m": [
+            -0.9424425843316404,
+            0.310011162182196,
+            1.8901184969482763
+          ],
+          "final_position_m": [
+            -0.9434074235836825,
+            0.3098377649975605,
+            0.8823922445797826
+          ],
+          "goal_origin_m": [
+            -0.942,
+            0.21,
+            0.8599999999999998
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.07708242722270382,
+              -0.021347914194262737,
+              -0.00010775542701735305
+            ],
+            [
+              0.12259310277241714,
+              0.024162761361627753,
+              0.04489224458658302
+            ]
+          ],
+          "placement_target": "cube_b_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true,
+          "covered_target_ids": [
+            "cube_b_grasp",
+            "cube_b_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "4202e0783f4a1683a70386c4e2bd5518c431c616093046ac35563470cef1cd01"
+    },
+    {
+      "task": "open_incubator_door",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "incubator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "incubator",
+          "frame": {
+            "entity_id": "incubator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.11173335790038277,
+          "return_position": -0.007279082911929163,
+          "contact_steps": 83,
+          "passed": false,
+          "covered_target_ids": [
+            "incubator_door_hinge_closed",
+            "incubator_door_hinge_open"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "634243bb3e9e9a060d33ec52f5af9bd38327bb5095bea387d00c43c895b057b8"
+    },
+    {
+      "task": "open_shelf_left_door",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.001096161527199085,
+          "return_position": 0.0005106142037525969,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ad677747036f3cc4092d5ba60793556a27965e5272aac06d1200baf27aee2740"
+    },
+    {
+      "task": "open_shelf_right_door",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_right_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "right_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.001096295832533769,
+          "return_position": 0.0005106751530396562,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_right_slide_closed",
+            "overhead_cabinet_right_slide_open"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "75e0f2375f1e53d23a254e3046e5fa62bc6b754c70d3ccecd6c77ae59ea99e59"
+    },
+    {
+      "task": "put_beaker_from_sink_to_upper_shelf",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "beaker_grasp",
+          "kind": "grasp",
+          "entity_id": "beaker",
+          "frame": {
+            "entity_id": "beaker"
+          },
+          "grasp_contacts": 48,
+          "lift_m": 0.11815025089028675,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -1.100000689762026,
+            0.07500003150298037,
+            2.2535168035204918
+          ],
+          "after_transfer_position_m": [
+            -0.7200136414716477,
+            1.0553636056594364,
+            2.2515904159196003
+          ],
+          "final_position_m": [
+            -0.6761443019892005,
+            1.1044816867553766,
+            2.2354522664153857
+          ],
+          "goal_origin_m": [
+            -0.4,
+            1.055,
+            1.958
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.3185446010880253,
+              0.04914789396156749,
+              0.2350532535346257
+            ],
+            [
+              -0.2336560431410717,
+              0.14481297395634152,
+              0.32053554946266494
+            ]
+          ],
+          "placement_target": "beaker_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": false,
+          "passed": false,
+          "covered_target_ids": [
+            "beaker_grasp",
+            "beaker_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0ed6402f9d384609d4ae79c4446109c9ec6b4a293b3d94717653b6b1b3b69afc"
+    },
+    {
+      "task": "put_erlenmeyer_flask_from_sink_to_lower_shelf",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "erlenmeyer_flask_grasp",
+          "kind": "grasp",
+          "entity_id": "erlenmeyer_flask",
+          "frame": {
+            "entity_id": "erlenmeyer_flask"
+          },
+          "grasp_contacts": 64,
+          "lift_m": 0.0014950895698907507,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -1.099990183599819,
+            0.0750268845488612,
+            0.7078921227348743
+          ],
+          "after_transfer_position_m": [
+            -1.0999893379462953,
+            0.07502817306929284,
+            0.7078921227348747
+          ],
+          "final_position_m": [
+            -1.0999878157698424,
+            0.07503049240812468,
+            0.7078921227348544
+          ],
+          "goal_origin_m": [
+            -0.4,
+            1.055,
+            1.72
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.7433307322745061,
+              -1.0233124234889561,
+              -1.0121150724888202
+            ],
+            [
+              -0.6566352993272374,
+              -0.9366119683149775,
+              -0.8671006872689754
+            ]
+          ],
+          "placement_target": "erlenmeyer_flask_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "erlenmeyer_flask_grasp",
+            "erlenmeyer_flask_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "5daa57c7da590e6468fc60399b985dc2fc4b020ec7dacf3a232b7f49d38670b4"
+    },
+    {
+      "task": "put_culture_flask_from_sample_area_to_incubator",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "incubator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "incubator",
+          "frame": {
+            "entity_id": "incubator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.11173335790037889,
+          "return_position": -0.0072790829119288355,
+          "contact_steps": 83,
+          "passed": false,
+          "covered_target_ids": [
+            "incubator_door_hinge_closed",
+            "incubator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "culture_flask_grasp",
+          "kind": "grasp",
+          "entity_id": "culture_flask",
+          "frame": {
+            "entity_id": "culture_flask"
+          },
+          "grasp_contacts": 14,
+          "lift_m": 0.0882849350612328,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.8054871833844418,
+            0.8033958686830353,
+            1.3589103081887222
+          ],
+          "after_transfer_position_m": [
+            0.15166102971737216,
+            0.3893540545132036,
+            0.9372132173755673
+          ],
+          "final_position_m": [
+            -0.032437511828662904,
+            -0.08045115390710907,
+            0.03793209595731688
+          ],
+          "goal_origin_m": [
+            0.96,
+            0.8150000000000001,
+            1.096
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.9950007799407351,
+              -0.9503864066617921,
+              -1.1065962264374298
+            ],
+            [
+              -0.8700625562726447,
+              -0.8472403855108758,
+              -1.0097900207400619
+            ]
+          ],
+          "placement_target": "culture_flask_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "culture_flask_grasp",
+            "culture_flask_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "b72819981c5564e617a829e65aa6484cb5a01c6a4f42d34c9f924927d52ea450"
+    },
+    {
+      "task": "put_culture_flask_from_sink_to_lower_shelf",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "culture_flask_grasp",
+          "kind": "grasp",
+          "entity_id": "culture_flask",
+          "frame": {
+            "entity_id": "culture_flask"
+          },
+          "grasp_contacts": 12,
+          "lift_m": 0.0881504858871377,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -1.1001107683868854,
+            0.07499998310493257,
+            1.9840301380195993
+          ],
+          "after_transfer_position_m": [
+            -0.7221206606811855,
+            1.0654503767475492,
+            1.970136042306312
+          ],
+          "final_position_m": [
+            -0.7595679187465769,
+            0.8220149633138494,
+            2.1453471704951967
+          ],
+          "goal_origin_m": [
+            -0.4,
+            1.055,
+            1.72
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.41234767321592614,
+              -0.23455556592551396,
+              0.36907339841038467
+            ],
+            [
+              -0.30666645953701754,
+              -0.11145942428801336,
+              0.47832168961614596
+            ]
+          ],
+          "placement_target": "culture_flask_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "culture_flask_grasp",
+            "culture_flask_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "ef53c3f516842cef949e1b7734f6495df648d55536b84a6d82e05fc0a9b777a8"
+    },
+    {
+      "task": "put_reagent_bottle_from_upper_shelf_to_sample_area",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "reagent_bottle_grasp",
+          "kind": "grasp",
+          "entity_id": "reagent_bottle",
+          "frame": {
+            "entity_id": "reagent_bottle"
+          },
+          "grasp_contacts": 0,
+          "lift_m": -1.4233059175694507e-13,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.6199999445951794,
+            1.0550000108470459,
+            1.9578922445815947
+          ],
+          "after_transfer_position_m": [
+            -0.6199999445951794,
+            1.0550000108470459,
+            1.9578922445816391
+          ],
+          "final_position_m": [
+            -0.6199999445951794,
+            1.0550000108470459,
+            1.9578922445816849
+          ],
+          "goal_origin_m": [
+            -0.625,
+            0.8,
+            0.9
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.02099994526463056,
+              0.22865000997383755,
+              1.057892244581685
+            ],
+            [
+              0.03100005607427192,
+              0.281000011516497,
+              1.1878922398133134
+            ]
+          ],
+          "placement_target": "reagent_bottle_place",
+          "contained": true,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "reagent_bottle_grasp",
+            "reagent_bottle_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "588720bb52103a42948784eb6fd391f2c7fb42145f4be0089041d2a0e6e2e178"
+    },
+    {
+      "task": "put_reagent_bottle_from_sink_to_upper_shelf",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "reagent_bottle_grasp",
+          "kind": "grasp",
+          "entity_id": "reagent_bottle",
+          "frame": {
+            "entity_id": "reagent_bottle"
+          },
+          "grasp_contacts": 92,
+          "lift_m": 0.002900830521262887,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -1.1003953450648438,
+            0.0769013978953477,
+            0.7078922445816855
+          ],
+          "after_transfer_position_m": [
+            -1.1003953450648438,
+            0.0769013978953477,
+            0.7078922445816274
+          ],
+          "final_position_m": [
+            -1.1003953450648438,
+            0.0769013978953477,
+            0.7078922445816134
+          ],
+          "goal_origin_m": [
+            -0.4,
+            1.055,
+            1.958
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.7265120670772619,
+              -1.0042153241170704,
+              -1.2501077554183866
+            ],
+            [
+              -0.6739286263915011,
+              -0.9519803052996797,
+              -1.120107760186758
+            ]
+          ],
+          "placement_target": "reagent_bottle_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "reagent_bottle_grasp",
+            "reagent_bottle_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "38c9c9a8122f05e45fed3f2c92151b40f095111369f7dd15d87c4378383112c4"
+    },
+    {
+      "task": "put_slide_case_from_lower_shelf_to_sample_area",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "slide_case_grasp",
+          "kind": "grasp",
+          "entity_id": "slide_case",
+          "frame": {
+            "entity_id": "slide_case"
+          },
+          "grasp_contacts": 21,
+          "lift_m": 0.10233799272277122,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.6202540776117024,
+            1.0486857955058346,
+            1.7198922445813065
+          ],
+          "after_transfer_position_m": [
+            -0.6202540772297482,
+            1.0486857955071223,
+            1.719892244579783
+          ],
+          "final_position_m": [
+            -0.6202540765367899,
+            1.048685795503808,
+            1.719892244579783
+          ],
+          "goal_origin_m": [
+            -0.625,
+            0.8,
+            0.9
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.05595125566254833,
+              0.20689781189866996,
+              0.8198922445718727
+            ],
+            [
+              0.06542641499714508,
+              0.2869738192490501,
+              0.8558922430379726
+            ]
+          ],
+          "placement_target": "slide_case_place",
+          "contained": true,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "slide_case_grasp",
+            "slide_case_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "6f6e58a45c58cb784645a11ac27e5b7cc1b3f443d7b1e01bcff23616bca69847"
+    },
+    {
+      "task": "put_slide_case_from_sample_area_to_upper_shelf",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314407,
+          "return_position": 0.0005106142047649548,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "slide_case_grasp",
+          "kind": "grasp",
+          "entity_id": "slide_case",
+          "frame": {
+            "entity_id": "slide_case"
+          },
+          "grasp_contacts": 16,
+          "lift_m": 0.08689200006919262,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.8315513750277933,
+            0.6964420438849716,
+            0.9479927312096805
+          ],
+          "after_transfer_position_m": [
+            -0.7766470374445293,
+            0.6503303181269314,
+            0.9359921916908623
+          ],
+          "final_position_m": [
+            -0.7766470373770845,
+            0.6503303182236134,
+            0.935992191690747
+          ],
+          "goal_origin_m": [
+            -0.4,
+            1.055,
+            1.958
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.4472712206256143,
+              -0.47546838446115325,
+              -1.0580078112855564
+            ],
+            [
+              -0.3087102949862224,
+              -0.3316287352196039,
+              -1.022007803804778
+            ]
+          ],
+          "placement_target": "slide_case_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "slide_case_grasp",
+            "slide_case_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "6b39c1ccb8c35bd2a75f73a54729111cf9ca5717ec1b22c8cea565d99268cb5c"
+    },
+    {
+      "task": "put_petri_case_from_sample_area_to_incubator",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "incubator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "incubator",
+          "frame": {
+            "entity_id": "incubator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.11173335790038748,
+          "return_position": -0.007279082911929571,
+          "contact_steps": 83,
+          "passed": false,
+          "covered_target_ids": [
+            "incubator_door_hinge_closed",
+            "incubator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "petri_case_grasp",
+          "kind": "grasp",
+          "entity_id": "petri_case",
+          "frame": {
+            "entity_id": "petri_case"
+          },
+          "grasp_contacts": 0,
+          "lift_m": -4.035083378539639e-11,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.8014996357297537,
+            0.7999969381042659,
+            0.9052912556437885
+          ],
+          "after_transfer_position_m": [
+            -0.8014996357296696,
+            0.7999969380997398,
+            0.9052912556438065
+          ],
+          "final_position_m": [
+            -0.8014996357304155,
+            0.799996938099626,
+            0.9052912556439923
+          ],
+          "goal_origin_m": [
+            0.96,
+            0.8150000000000001,
+            1.096
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.8100868081182753,
+              -0.06350314084972153,
+              -0.1908819441441999
+            ],
+            [
+              -1.7129998348853115,
+              0.03351677933235053,
+              -0.1605356789775746
+            ]
+          ],
+          "placement_target": "petri_case_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "petri_case_grasp",
+            "petri_case_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "6c87c52e8ccc3b1dc970c9d3e71b7100cc411bc40193fb6ec4622cb58e4706b7"
+    },
+    {
+      "task": "put_petri_case_from_sink_to_lower_shelf",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "overhead_cabinet_left_slide_closed",
+          "kind": "articulation",
+          "entity_id": "overhead_cabinet",
+          "frame": {
+            "entity_id": "overhead_cabinet",
+            "link_id": "left_door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 4,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.0010961615276314654,
+          "return_position": 0.0005106142047649767,
+          "contact_steps": 108,
+          "passed": false,
+          "covered_target_ids": [
+            "overhead_cabinet_left_slide_closed",
+            "overhead_cabinet_left_slide_open"
+          ]
+        },
+        {
+          "target_id": "petri_case_grasp",
+          "kind": "grasp",
+          "entity_id": "petri_case",
+          "frame": {
+            "entity_id": "petri_case"
+          },
+          "grasp_contacts": 0,
+          "lift_m": -1.840194663316197e-12,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -1.1000000181061114,
+            0.07499997038191107,
+            0.7078922445797841
+          ],
+          "after_transfer_position_m": [
+            -1.100000017975251,
+            0.07499997061448903,
+            0.7078922445797841
+          ],
+          "final_position_m": [
+            -1.100000017740795,
+            0.07499997103205468,
+            0.7078922445797841
+          ],
+          "goal_origin_m": [
+            -0.4,
+            1.055,
+            1.72
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.7485092714455285,
+              -1.0285092826734594,
+              -1.0121077554247182
+            ],
+            [
+              -0.6514907640370634,
+              -0.9314907752642138,
+              -0.9821077560862659
+            ]
+          ],
+          "placement_target": "petri_case_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "petri_case_grasp",
+            "petri_case_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "b0cfafe39b7906b7882156c3652a8b486cd6b4348727abd6e5a85dcac7f439bf"
+    },
+    {
+      "task": "put_test_tube_from_incubator_to_rack",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "incubator_door_hinge_closed",
+          "kind": "articulation",
+          "entity_id": "incubator",
+          "frame": {
+            "entity_id": "incubator",
+            "link_id": "door",
+            "interaction": "handle"
+          },
+          "grasp_contacts": 8,
+          "test": "contact_joint_arc_and_return",
+          "forward_position": 0.11173335790037889,
+          "return_position": -0.0072790829119288355,
+          "contact_steps": 83,
+          "passed": false,
+          "covered_target_ids": [
+            "incubator_door_hinge_closed",
+            "incubator_door_hinge_open"
+          ]
+        },
+        {
+          "target_id": "test_tube_grasp",
+          "kind": "grasp",
+          "entity_id": "test_tube",
+          "frame": {
+            "entity_id": "test_tube"
+          },
+          "grasp_contacts": 18,
+          "lift_m": -3.381358676213253e-05,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.9599998655637014,
+            0.7350019232483863,
+            1.095892244581685
+          ],
+          "after_transfer_position_m": [
+            0.9599998655637014,
+            0.7350019232483863,
+            1.0958922445815418
+          ],
+          "final_position_m": [
+            0.9599998655637014,
+            0.7350019232483863,
+            1.0958922445816526
+          ],
+          "goal_origin_m": [
+            -0.625,
+            0.774,
+            0.909
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.5662498251969594,
+              -0.05774811711835537,
+              0.18689224458165232
+            ],
+            [
+              1.6037499059304432,
+              -0.02024803638487027,
+              0.30689224189944375
+            ]
+          ],
+          "placement_target": "test_tube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "test_tube_grasp",
+            "test_tube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "69e0b1f343a90004d4b86d578d78bc63e3f8cfe3b23a07ef64e8d6eeb6f4952d"
+    },
+    {
+      "task": "put_test_tube_from_sample_area_to_rack",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "test_tube_grasp",
+          "kind": "grasp",
+          "entity_id": "test_tube",
+          "frame": {
+            "entity_id": "test_tube"
+          },
+          "grasp_contacts": 58,
+          "lift_m": 0.0030497955317567715,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.8059141030302235,
+            0.8000558984511349,
+            0.8998922445816356
+          ],
+          "after_transfer_position_m": [
+            -0.8059141030302235,
+            0.8000558984511349,
+            0.8998922445817173
+          ],
+          "final_position_m": [
+            -0.8059141030302235,
+            0.8000558984511349,
+            0.8998922445816665
+          ],
+          "goal_origin_m": [
+            -0.625,
+            0.774,
+            0.909
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.19987433875469818,
+              0.00709566272666029,
+              -0.00910775541833364
+            ],
+            [
+              -0.161953867305748,
+              0.04501613417560968,
+              0.11089224189945801
+            ]
+          ],
+          "placement_target": "test_tube_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "test_tube_grasp",
+            "test_tube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "216052873930b39141d9752728541fb91ef67eae0ef14cd8ff0fa51f58ad0d62"
+    },
+    {
+      "task": "put_test_tube_from_rack_to_sample_area",
+      "suite": "laboratory_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "test_tube_grasp",
+          "kind": "grasp",
+          "entity_id": "test_tube",
+          "frame": {
+            "entity_id": "test_tube"
+          },
+          "grasp_contacts": 16,
+          "lift_m": 0.003026699017278478,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.6250000761394896,
+            0.7740003957145232,
+            0.9089428662100036
+          ],
+          "after_transfer_position_m": [
+            -0.6250000761394896,
+            0.7740003957145232,
+            0.9089428662101033
+          ],
+          "final_position_m": [
+            -0.6250000761394896,
+            0.7740003957145232,
+            0.9089428662101647
+          ],
+          "goal_origin_m": [
+            -0.625,
+            0.8,
+            0.9
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.01883196536290599,
+              -0.04483149350889315,
+              0.008942866210164602
+            ],
+            [
+              0.018831813083926674,
+              -0.007167715062059821,
+              0.1289428635279558
+            ]
+          ],
+          "placement_target": "test_tube_place",
+          "contained": true,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "test_tube_grasp",
+            "test_tube_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "0b068885942c72d1d650ed6a5614c52c45a0fbcfcb6d95c901e6c26a5647cdfc"
+    }
+  ]
+}

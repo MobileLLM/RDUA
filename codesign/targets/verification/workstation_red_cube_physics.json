@@ -1,0 +1,75 @@
+{
+  "method": "Floating Piper, force-limited contact lift/transfer/release and joint-arc forward/return",
+  "limitations": [
+    "No arm IK",
+    "Transfers condition on open access fixtures",
+    "Full benchmark task sequence, controls, stack and stability window not certified"
+  ],
+  "passed": false,
+  "reports": [
+    {
+      "task": "put_red_cube_from_shelf1_to_desk",
+      "suite": "workstation_assistant",
+      "layout": "layout01",
+      "style": "style01",
+      "checks": [
+        {
+          "target_id": "book_grasp",
+          "kind": "grasp",
+          "entity_id": "book",
+          "frame": {
+            "entity_id": "book"
+          },
+          "grasp_contacts": 8,
+          "lift_m": 0.10620643342509106,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8250014617332532,
+            0.18999466962478156,
+            0.8049323662686791
+          ],
+          "after_transfer_position_m": [
+            0.825001461675628,
+            0.189994669224526,
+            0.8049323662681783
+          ],
+          "final_position_m": [
+            0.8250014615634412,
+            0.18999466845098242,
+            0.8049323662681788
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.150001281325288,
+              0.16499448820736698,
+              0.029932365888339585
+            ],
+            [
+              1.2000016418015944,
+              0.21499484869459787,
+              0.07993236664801795
+            ]
+          ],
+          "placement_target": "book_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false,
+          "covered_target_ids": [
+            "book_grasp",
+            "book_place"
+          ]
+        }
+      ],
+      "passed": false,
+      "catalog_sha256": "9a2d19c111654c3930335b439b6dd604dbc9c835feab44131c68d9846e590ac4"
+    }
+  ]
+}

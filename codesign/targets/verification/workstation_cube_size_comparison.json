@@ -1,0 +1,556 @@
+{
+  "preview_settings_trials": {
+    "method": "Centered side grasp, 3 cm lift, 25 cm withdrawal, 2 s hold; isolated resized cubes with original masses",
+    "limits": {
+      "minimum_clearance_m": 0.002,
+      "max_relative_slip_m": 0.005,
+      "max_relative_rotation_deg": 10
+    },
+    "limitations": [
+      "Floating gripper only; no arm IK",
+      "No full task transfer/release"
+    ],
+    "trials": [
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.06,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": -0.0005000006293275351,
+        "fixture_collision_samples": 2420,
+        "worst_penetration_m": -0.00043704719684516666,
+        "max_relative_slip_m": 0.03012570658347163,
+        "max_relative_rotation_deg": 4.390472021239075,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.006753200711797607,
+        "final_angular_speed_rad_s": 0.003348721676041645,
+        "displacement_m": [
+          1.6339573530865792e-06,
+          -0.24923820579928088,
+          -0.00030938017836035225
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.06,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": -0.000500000629327646,
+        "fixture_collision_samples": 2420,
+        "worst_penetration_m": -0.00043704719684494256,
+        "max_relative_slip_m": 0.013608461753148315,
+        "max_relative_rotation_deg": 3.131601252563059,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.003043411667165362,
+        "final_angular_speed_rad_s": 0.008755349914979308,
+        "displacement_m": [
+          2.474664546614491e-06,
+          -0.24965942704868832,
+          0.016215530850817617
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.06,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": -0.0005000006293274241,
+        "fixture_collision_samples": 2420,
+        "worst_penetration_m": -0.0004370471968451636,
+        "max_relative_slip_m": 0.023332652431633946,
+        "max_relative_rotation_deg": 4.062705765561201,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.005225287764464101,
+        "final_angular_speed_rad_s": 0.007516661352052738,
+        "displacement_m": [
+          1.9888981287463636e-06,
+          -0.24936380958177662,
+          0.006487931997243512
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.064,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": 0.0014999993706724664,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.03020368055978357,
+        "max_relative_rotation_deg": 4.33809754153104,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.006753475586725123,
+        "final_angular_speed_rad_s": 0.0038553419389030464,
+        "displacement_m": [
+          -9.354591445909222e-08,
+          -0.24924947917687584,
+          -0.00028145854707872786
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.064,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": 0.0014999993706723553,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.013637661081787362,
+        "max_relative_rotation_deg": 3.155197079145416,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.0030434702245407514,
+        "final_angular_speed_rad_s": 0.00881460385914415,
+        "displacement_m": [
+          -4.2020218748994864e-08,
+          -0.24966245597070721,
+          0.016292455486417667
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.064,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": 0.0014999993706725776,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.02339054724717525,
+        "max_relative_rotation_deg": 4.050273112667876,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.005224996647997954,
+        "final_angular_speed_rad_s": 0.006795674684459685,
+        "displacement_m": [
+          -5.175923412092942e-08,
+          -0.24937459743368318,
+          0.006535929938811691
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.066,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": 0.0024999993706724673,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.030203458253387352,
+        "max_relative_rotation_deg": 4.306407977500598,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.006753590053634038,
+        "final_angular_speed_rad_s": 0.004002374606941827,
+        "displacement_m": [
+          -8.737670287306543e-08,
+          -0.24925506165341377,
+          -0.0002813747736254424
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.066,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": 0.002499999370672245,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.013637660353008736,
+        "max_relative_rotation_deg": 3.155048381925444,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.0030434702215036053,
+        "final_angular_speed_rad_s": 0.008814666093171317,
+        "displacement_m": [
+          -3.852589347541624e-08,
+          -0.24966245245991633,
+          0.0162924563020046
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.066,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": 0.0024999993706724673,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.023390423392119167,
+        "max_relative_rotation_deg": 4.037600596434437,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.005224803067488725,
+        "final_angular_speed_rad_s": 0.00641580979863805,
+        "displacement_m": [
+          -5.0277766616702024e-08,
+          -0.24937743399331985,
+          0.0065359778626468135
+        ],
+        "passed": false
+      }
+    ]
+  },
+  "runtime_settings_trials": {
+    "method": "Centered side grasp, 3 cm lift, 25 cm withdrawal, 2 s hold; isolated resized cubes with original masses",
+    "limits": {
+      "minimum_clearance_m": 0.002,
+      "max_relative_slip_m": 0.005,
+      "max_relative_rotation_deg": 10
+    },
+    "limitations": [
+      "Floating gripper only; no arm IK",
+      "No full task transfer/release"
+    ],
+    "trials": [
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.06,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": -0.0005000006293275351,
+        "fixture_collision_samples": 2308,
+        "worst_penetration_m": -0.0004279158133809628,
+        "max_relative_slip_m": 0.0015149157690893637,
+        "max_relative_rotation_deg": 0.4047900877903308,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00033879161200192664,
+        "final_angular_speed_rad_s": 0.0015784030311320279,
+        "displacement_m": [
+          4.303979989406237e-06,
+          -0.2499402199084267,
+          0.028250478348643915
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.06,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": -0.000500000629327646,
+        "fixture_collision_samples": 2308,
+        "worst_penetration_m": -0.00042791581338142895,
+        "max_relative_slip_m": 0.0006815202405350993,
+        "max_relative_rotation_deg": 0.17819521916618145,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00015234646033792965,
+        "final_angular_speed_rad_s": 0.000691063268223042,
+        "displacement_m": [
+          4.566760718138774e-06,
+          -0.2499208139692638,
+          0.02909410119771949
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.06,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": -0.0005000006293274241,
+        "fixture_collision_samples": 2308,
+        "worst_penetration_m": -0.00042791581338101896,
+        "max_relative_slip_m": 0.001171626324167973,
+        "max_relative_rotation_deg": 0.31096986588136266,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.000261968036620413,
+        "final_angular_speed_rad_s": 0.0012116473816552098,
+        "displacement_m": [
+          4.254641882139865e-06,
+          -0.24993487899367753,
+          0.02859828458299174
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.064,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": 0.0014999993706724664,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0015178247793458453,
+        "max_relative_rotation_deg": 0.43558724095606743,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00033897465183890764,
+        "final_angular_speed_rad_s": 0.001699178480992512,
+        "displacement_m": [
+          -4.4881853789036086e-09,
+          -0.2499960096953148,
+          0.02835492267509765
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.064,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": 0.0014999993706723553,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0006832537965536944,
+        "max_relative_rotation_deg": 0.1973594204061116,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.0001524649239573858,
+        "final_angular_speed_rad_s": 0.0007700588056111711,
+        "displacement_m": [
+          1.7426946574694568e-07,
+          -0.25000193918378116,
+          0.029202501326213826
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.064,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": 0.0014999993706725776,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0011740878875215331,
+        "max_relative_rotation_deg": 0.33786431985787513,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.0002621297163017472,
+        "final_angular_speed_rad_s": 0.0013186081877503103,
+        "displacement_m": [
+          3.254003955177609e-08,
+          -0.2499987711348855,
+          0.028703860886536203
+        ],
+        "passed": false
+      },
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.066,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": 0.0024999993706724673,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.001517824536720974,
+        "max_relative_rotation_deg": 0.4355732771426286,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00033897463458517886,
+        "final_angular_speed_rad_s": 0.001699167653741641,
+        "displacement_m": [
+          -3.5191329850192687e-09,
+          -0.2499960082410257,
+          0.028354922693137108
+        ],
+        "passed": true
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.066,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": 0.002499999370672245,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0006832537095174569,
+        "max_relative_rotation_deg": 0.197354935042376,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.0001524649156146301,
+        "final_angular_speed_rad_s": 0.000770052869716216,
+        "displacement_m": [
+          1.841987741224571e-07,
+          -0.25000193675647664,
+          0.029202501284212534
+        ],
+        "passed": true
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.066,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": 0.0024999993706724673,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.001174087704921493,
+        "max_relative_rotation_deg": 0.33785427362296466,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00026212970182738164,
+        "final_angular_speed_rad_s": 0.0013185989529239008,
+        "displacement_m": [
+          3.508702239862771e-08,
+          -0.2499987692786562,
+          0.028703860828218852
+        ],
+        "passed": true
+      },
+      {
+        "task": "put_red_cube_from_shelf1_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.068,
+        "yaw_deg": 0,
+        "mass_kg": 0.3,
+        "minimum_clearance_m": 0.0034999993706724677,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0015178364672266624,
+        "max_relative_rotation_deg": 0.43599036229171984,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00033897729984970005,
+        "final_angular_speed_rad_s": 0.00170085196239808,
+        "displacement_m": [
+          -1.7056655532421416e-08,
+          -0.24999678985140283,
+          0.028354913441984264
+        ],
+        "passed": true
+      },
+      {
+        "task": "put_orange_cube_from_shelf2_to_drawer3",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.068,
+        "yaw_deg": 0,
+        "mass_kg": 0.1,
+        "minimum_clearance_m": 0.0034999993706723567,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0006832615828432486,
+        "max_relative_rotation_deg": 0.19762716680251868,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00015246668336843625,
+        "final_angular_speed_rad_s": 0.0007711651921380544,
+        "displacement_m": [
+          5.0752012592525375e-09,
+          -0.25000308282593264,
+          0.0292024977257499
+        ],
+        "passed": true
+      },
+      {
+        "task": "put_pink_cube_from_shelf3_to_desk",
+        "layout": "layout01",
+        "style": "style01",
+        "cube_size_m": 0.068,
+        "yaw_deg": 0,
+        "mass_kg": 0.22,
+        "minimum_clearance_m": 0.003499999370672579,
+        "fixture_collision_samples": 0,
+        "worst_penetration_m": 0.0,
+        "max_relative_slip_m": 0.0011740983556060923,
+        "max_relative_rotation_deg": 0.33822517348557274,
+        "final_contact_links": [
+          "probe/link7",
+          "probe/link8"
+        ],
+        "final_linear_speed_m_s": 0.00026213207992344605,
+        "final_angular_speed_rad_s": 0.0013200998242159099,
+        "displacement_m": [
+          -1.022686091367575e-08,
+          -0.24999966945097313,
+          0.028703853590931194
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "note": "Size sweep used equivalent box proxies; selected 66 mm size was then validated using scaled asset meshes in workstation_cube_side_66mm.json."
+}

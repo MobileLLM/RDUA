@@ -1,0 +1,636 @@
+{
+  "reports": [
+    {
+      "task": "turn_off_lamp",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "lamp_on",
+          "kind": "articulation",
+          "entity_id": "lamp",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.2,
+          "return_position": 0.2,
+          "contact_steps": 0,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "e6f4fd9c9d6d68f6532ee3f61f4931de6c47f53d47303d36fa3efe7e94a9c689"
+    },
+    {
+      "task": "open_top_drawer",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "top_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.4179394764821059,
+          "return_position": 0.0011653517453356064,
+          "contact_steps": 956,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "ebfbe428a37003fda73d6d7eeca32cb0d430050998204c98d8cfc586e097009c"
+    },
+    {
+      "task": "open_middle_drawer",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "middle_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.4179394764821059,
+          "return_position": 0.001165351745335649,
+          "contact_steps": 956,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "e69f9de0c5e304e1ff5b09b8786b83d461a2fcd0f2ed429b650a9223689d0941"
+    },
+    {
+      "task": "open_bottom_drawer",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "bottom_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.41793947648210594,
+          "return_position": 0.0011653517453356214,
+          "contact_steps": 956,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "dff1ef9027a37c487a5316e8d15a69d07411aa55d8089544de342d70a82576eb"
+    },
+    {
+      "task": "throw_bottle_to_trash",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "bottle_grasp",
+          "kind": "grasp",
+          "entity_id": "bottle",
+          "grasp_contacts": 12,
+          "lift_m": 0.1071506054950454,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.20085959994332203,
+            -0.00016616910931848344,
+            1.2279303859048978
+          ],
+          "after_transfer_position_m": [
+            0.25278159344462914,
+            -0.7215458002871218,
+            1.1805144891262402
+          ],
+          "final_position_m": [
+            0.23170132735822968,
+            -0.7083269570435893,
+            0.04425358543751544
+          ],
+          "goal_origin_m": [
+            0.25,
+            -0.72,
+            0.02
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.09971735030617068,
+              -0.015379268847533933,
+              -0.002732494272085266
+            ],
+            [
+              0.06313597771948926,
+              0.03872515211223615,
+              0.05123983853583071
+            ]
+          ],
+          "placement_target": "bottle_place",
+          "contained": false,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "538fdb7b0899ee79769ca28d8f1d7daa4e9f85a530aa7212dd615948e6bcfbe9"
+    },
+    {
+      "task": "put_book_from_shelf1_to_desk",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "book_grasp",
+          "kind": "grasp",
+          "entity_id": "book",
+          "grasp_contacts": 0,
+          "lift_m": -2.4868995751603507e-13,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.7210903550696628,
+            0.1899607767899001,
+            0.7813215721864449
+          ],
+          "after_transfer_position_m": [
+            0.7210903546367046,
+            0.18996077676890094,
+            0.7813215721864417
+          ],
+          "final_position_m": [
+            0.7210903543874615,
+            0.18996077628522073,
+            0.7813215721863312
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.9907673865660853,
+              0.08237881697486737,
+              0.029932340877512842
+            ],
+            [
+              1.1523012218968454,
+              0.29733983423846255,
+              0.0831685534951826
+            ]
+          ],
+          "placement_target": "book_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "92a0b7a815dcbcac8452e8e6f23335b18de8ebf1b79dee71cdbb2f53c85fcd84"
+    },
+    {
+      "task": "put_calculator_from_desk_to_shelf2",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "calculator_grasp",
+          "kind": "grasp",
+          "entity_id": "calculator",
+          "grasp_contacts": 8,
+          "lift_m": 0.004543509285505731,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.3500000341744672,
+            1.1533767278502897e-07,
+            0.7516516007722831
+          ],
+          "after_transfer_position_m": [
+            -0.35000003399517776,
+            1.152201206418717e-07,
+            0.7516516007723018
+          ],
+          "final_position_m": [
+            -0.35000003365297383,
+            1.1520760595334202e-07,
+            0.7516516007722992
+          ],
+          "goal_origin_m": [
+            0.825,
+            0.19,
+            1.085
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.2716292343408684,
+              -0.2440763272791835,
+              -0.3350676371295648
+            ],
+            [
+              -1.079082332917813,
+              -0.13592133857897976,
+              -0.31279850732602277
+            ]
+          ],
+          "placement_target": "calculator_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "d27a1b368db55de6366ca8db1a2a5c197ff4aa139866c35943e18009708a6a8c"
+    },
+    {
+      "task": "put_speaker_from_shelf3_to_desk",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "speaker_grasp",
+          "kind": "grasp",
+          "entity_id": "speaker",
+          "grasp_contacts": 8,
+          "lift_m": 0.09915214462089939,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.824999932151523,
+            0.1899993163015927,
+            1.3910833982213555
+          ],
+          "after_transfer_position_m": [
+            0.824999932603332,
+            0.1899993163017518,
+            1.3910833982202955
+          ],
+          "final_position_m": [
+            0.8249999334450518,
+            0.1899993163017592,
+            1.3910833982202955
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              1.0923515291811965,
+              0.1479557330912492,
+              0.6399323808832913
+            ],
+            [
+              1.2576576076985013,
+              0.23222771951203605,
+              0.7425702455573013
+            ]
+          ],
+          "placement_target": "speaker_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "e32fe6405478f1ec01593f26effbce0fd9fd7274f8bc51a37a68f062c8d9f02e"
+    },
+    {
+      "task": "put_eraser_from_drawer1_to_desk",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "top_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.4180302555764411,
+          "return_position": 0.001097876546794865,
+          "contact_steps": 952,
+          "passed": true
+        },
+        {
+          "target_id": "eraser_grasp",
+          "kind": "grasp",
+          "entity_id": "eraser",
+          "grasp_contacts": 8,
+          "lift_m": 0.11469222885895847,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8199764045562674,
+            -0.469775045220833,
+            1.03852403536755
+          ],
+          "after_transfer_position_m": [
+            -0.350656478822338,
+            0.0026259042820784965,
+            1.0315464025015644
+          ],
+          "final_position_m": [
+            -0.34796856653943503,
+            -0.15697108427231424,
+            0.7499026814295044
+          ],
+          "goal_origin_m": [
+            -0.35,
+            0.0,
+            0.75
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.05404269565947001,
+              -0.1866877411788446,
+              -0.00019168530625657265
+            ],
+            [
+              0.05814377309256896,
+              -0.1272125052613404,
+              0.034997002349874684
+            ]
+          ],
+          "placement_target": "eraser_place",
+          "contained": true,
+          "supported": true,
+          "released": true,
+          "settled": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "a23d8be3f121ec0ba2137fa5e77068e2b4bdcb18db3e5a1e165fcf188c370a50"
+    },
+    {
+      "task": "put_stapler_from_desk_to_drawer2",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "middle_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.41793947648210594,
+          "return_position": 0.0011653517453356333,
+          "contact_steps": 956,
+          "passed": true
+        },
+        {
+          "target_id": "stapler_grasp",
+          "kind": "grasp",
+          "entity_id": "stapler",
+          "grasp_contacts": 2,
+          "lift_m": 0.00039570214156514627,
+          "lift_passed": false,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            -0.34061168872196607,
+            -0.019885474832391014,
+            0.7662356296934381
+          ],
+          "after_transfer_position_m": [
+            -0.34176828909060514,
+            -0.019433016960836012,
+            0.7662453865111881
+          ],
+          "final_position_m": [
+            -0.34382635472850526,
+            -0.01862750356795829,
+            0.7662318266370244
+          ],
+          "goal_origin_m": [
+            0.82,
+            -0.39,
+            0.378
+          ],
+          "final_goal_bounds_m": [
+            [
+              -1.1697418429546247,
+              0.29929769039829784,
+              0.370649110656607
+            ],
+            [
+              -1.0894768490723665,
+              0.4479744635899295,
+              0.40613282150374397
+            ]
+          ],
+          "placement_target": "stapler_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": false,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "e4aae661b631ea958da4f403869a5762beef75b9beaa9afe0473c568139864b5"
+    },
+    {
+      "task": "put_card_box_from_shelf2_to_drawer3",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "bottom_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.41793947648210594,
+          "return_position": 0.0011653517453356383,
+          "contact_steps": 956,
+          "passed": true
+        },
+        {
+          "target_id": "card_box_grasp",
+          "kind": "grasp",
+          "entity_id": "card_box",
+          "grasp_contacts": 8,
+          "lift_m": 0.11397265273845392,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8250306846566956,
+            0.18883679161158312,
+            1.084932361744301
+          ],
+          "after_transfer_position_m": [
+            0.8250307925990605,
+            0.18883673040252533,
+            1.084932361745422
+          ],
+          "final_position_m": [
+            0.8250309868562863,
+            0.18883662020000644,
+            1.084932361745433
+          ],
+          "goal_origin_m": [
+            0.82,
+            -0.39,
+            0.098
+          ],
+          "final_goal_bounds_m": [
+            [
+              -0.04746904751862535,
+              0.543836317447091,
+              0.9869316552625408
+            ],
+            [
+              0.05753146106642537,
+              0.6138366743704913,
+              1.0319330700136282
+            ]
+          ],
+          "placement_target": "card_box_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "b69d2d527435e3e2b53a61e4710ef3069b0b670619724cb2b8f4c8070a65f8db"
+    },
+    {
+      "task": "put_remote_control_from_drawer3_to_shelf1",
+      "layout": "layout01",
+      "style": "style01",
+      "method": "Floating Piper with force-limited fingers; no object teleportation during interaction",
+      "checks": [
+        {
+          "target_id": "bottom_drawer_closed",
+          "kind": "articulation",
+          "entity_id": "drawer_unit",
+          "grasp_contacts": 0,
+          "test": "contact_interpolation_and_return",
+          "forward_position": 0.4180545084620444,
+          "return_position": 0.0010792964774174172,
+          "contact_steps": 951,
+          "passed": true
+        },
+        {
+          "target_id": "remote_control_grasp",
+          "kind": "grasp",
+          "entity_id": "remote_control",
+          "grasp_contacts": 8,
+          "lift_m": 0.11397252370887162,
+          "lift_passed": true,
+          "test": "contact_lift_transfer_release",
+          "after_lift_position_m": [
+            0.8189388888986711,
+            -0.48840406915380674,
+            1.0698475358183774
+          ],
+          "after_transfer_position_m": [
+            1.1035510987850436,
+            -0.1373062571451994,
+            0.7516733416854803
+          ],
+          "final_position_m": [
+            1.1035510985721089,
+            -0.13730625686018408,
+            0.7516733416854602
+          ],
+          "goal_origin_m": [
+            0.825,
+            0.19,
+            0.78
+          ],
+          "final_goal_bounds_m": [
+            [
+              0.19503027590373545,
+              -0.42686238799978815,
+              -0.030067673127478267
+            ],
+            [
+              0.362074972015054,
+              -0.22775700235461066,
+              -0.006491521501603148
+            ]
+          ],
+          "placement_target": "remote_control_place",
+          "contained": false,
+          "supported": false,
+          "released": true,
+          "settled": true,
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "limitations": [
+        "Arm motion not tested",
+        "Benchmark success predicate and 0.3s stability window not certified"
+      ],
+      "catalog_sha256": "b529eb1e6d6a6fe619238ccb0afecd64227c84e4f850cea871eae52243052ba0"
+    }
+  ]
+}
