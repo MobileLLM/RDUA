@@ -8,7 +8,7 @@ URDF and SRDF paths resolve relative to the robot YAML and use installed
 BYORobotSim embodiment assets.
 
 The sixteen episode YAMLs in this directory select one workspace, robot and
-layout. Workstation examples run `throw_bottle_to_trash`; pantry examples run
+layout. Workstation examples run `throw_cyan_cube_to_trash`; pantry examples run
 `put_mug_from_cabinet_to_counter`. Defaults are style01, seed 0, 600 steps, a 0.05 s control
 interval and a 0.00025 s physics interval. All three workspace cameras
 (`camera_1`, `camera_2`, and `camera_3`) are enabled.
@@ -49,10 +49,10 @@ The native-arm batch runner defaults to five consecutive failed motion calls
 before stopping an episode. Pass `--max-consecutive-motion-failures` to override
 that limit. Single episodes use the shared runner and need the flag explicitly.
 
-## Mount calibration for throw_bottle_to_trash
+## Mount calibration for throw_cyan_cube_to_trash
 
 The shared workstation mounts now start with collision and reach calibration for
-`throw_bottle_to_trash`. Five of eight mounts changed. Franka layout02 previously
+`throw_cyan_cube_to_trash`. Five of eight mounts changed. Franka layout02 previously
 started with its hand about 4 cm inside the shelf; Piper layout03 started with
 lower links about 2 cm inside the desk. Both reset intersections are removed.
 Piper layout03 also declares a safe folded `initial_pose_rad` in its mount file;

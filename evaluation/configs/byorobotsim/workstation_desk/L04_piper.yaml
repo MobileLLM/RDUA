@@ -1,6 +1,6 @@
 benchmark: byorobotsim
 task_suite: workstation_assistant
-task: throw_bottle_to_trash
+task: throw_cyan_cube_to_trash
 robot: ../../robot_config/workstation_desk/L04_robot_piper.yaml
 mount: ../../robot_config/workstation_desk/L04_mount_piper.yaml
 layout: layout04

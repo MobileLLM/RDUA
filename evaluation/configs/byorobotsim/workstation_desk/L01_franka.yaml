@@ -1,6 +1,6 @@
 benchmark: byorobotsim
 task_suite: workstation_assistant
-task: throw_bottle_to_trash
+task: throw_cyan_cube_to_trash
 robot: ../../robot_config/workstation_desk/L01_robot_franka.yaml
 mount: ../../robot_config/workstation_desk/L01_mount_franka.yaml
 layout: layout01

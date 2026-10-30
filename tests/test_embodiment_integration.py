@@ -30,12 +30,12 @@ class EmbodimentIntegrationTests(unittest.TestCase):
 
     def test_imported_actions_and_feedback_close_both_fingers(self):
         """A logical grip ID may also be a physical joint name."""
-        from byorobotsim.envs.task.workstation_assistant.throw_bottle_to_trash import ThrowBottleToTrashTask
+        from byorobotsim.envs.task.workstation_assistant.throw_cyan_cube_to_trash import ThrowCyanCubeToTrashTask
         from byorobotsim.sim import RobotGymnasiumConfig, SimulationConfig
         from controller.tools.motion.joints import add_joint_tools
         from controller.tools.registry import ToolRegistry
 
-        with ThrowBottleToTrashTask(
+        with ThrowCyanCubeToTrashTask(
             robot_path=self.source, mount_path=self.source.with_name("L01_mount_piper.yaml"),
             workspace_layout="layout01", workspace_style="style01", engine="mujoco",
             sim_config=SimulationConfig(headless=True, timestep=0.00025),
@@ -43,7 +43,7 @@ class EmbodimentIntegrationTests(unittest.TestCase):
         ) as env:
             obs, info = env.reset(seed=0)
             context = environment_context(env, info, task_suite="workstation_assistant",
-                                          task="throw_bottle_to_trash", steps=100,
+                                          task="throw_cyan_cube_to_trash", steps=100,
                                           control_timestep=0.05, camera_ids=[])
             actions = context["actions"]["assistant"]
             self.assertEqual(actions["gripper_ids"], ["joint7"])

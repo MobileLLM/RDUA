@@ -29,7 +29,7 @@ class MountValidator:
     """Check a saved joint path against the composed native MuJoCo scene."""
 
     def __init__(self, layout, robot, style='style01'):
-        cls = next(c for c in TASK_REGISTRY['workstation_assistant'] if c.TASK_ID == 'throw_bottle_to_trash')
+        cls = next(c for c in TASK_REGISTRY['workstation_assistant'] if c.TASK_ID == 'throw_cyan_cube_to_trash')
         self.robot_path = HARDWARE / f'L{layout:02}_robot_{robot}.yaml'
         self.mount_path = HARDWARE / f'L{layout:02}_mount_{robot}.yaml'
         self.document = yaml.safe_load(self.robot_path.read_text())

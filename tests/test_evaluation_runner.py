@@ -219,7 +219,7 @@ class EvaluationRunnerIntegrationTests(EvaluationTestCase):
         for suite, task, configured in (
             ("robosuite", "cube_stack", False),
             ("robosuite", "cube_stack", True),
-            ("workstation_assistant", "put_stapler_from_desk_to_drawer2", False),
+            ("workstation_assistant", "put_purple_cube_from_desk_to_drawer2", False),
         ):
             with (
                 self.subTest(task=task, configured=configured),
@@ -414,7 +414,7 @@ class EvaluationRunnerIntegrationTests(EvaluationTestCase):
             self.evaluate(
                 {
                     "task_suite": "workstation_assistant",
-                    "task": "put_stapler_from_desk_to_drawer2",
+                    "task": "put_purple_cube_from_desk_to_drawer2",
                     "robot": str(hardware / "L01_robot_piper.yaml"),
                     "mount": str(hardware / "L01_mount_piper.yaml"),
                     "layout": "layout01",
