@@ -1,0 +1,4 @@
+robot_kind,runs,trials,transitions,design_changes,design_change_rate,mean_run_design_change_rate,median_unique_designs,median_trials,budget_exhausted_runs,setup_errors,zero_step_trials,missing_trial_results,final_design_unseen_runs,final_design_not_all_tasks_reset_runs,final_design_not_all_tasks_stepped_runs,macro_final_success_rate
+modular,60,2766,2706,1164,0.43015521064301554,0.443554302247224,17.5,51.5,0,431,1227,0,0,4,7,0.6035714285714285
+franka,60,1275,1215,222,0.18271604938271604,0.22221175658268866,3.0,23.0,0,68,305,0,1,22,26,0.24805555555555556
+adaptive-franka,60,1998,1938,505,0.26057791537667696,0.25275078125552414,7.0,37.0,0,141,742,0,1,16,21,0.36182539682539683

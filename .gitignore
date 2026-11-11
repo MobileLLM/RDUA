@@ -3,7 +3,9 @@ __pycache__/
 *.py[cod]
 .env
 /.cache/
+/runs/coding/
 /codesign/baseline/candidates/
 /.log/
 .temp_objects/
 .archive
+.tmp

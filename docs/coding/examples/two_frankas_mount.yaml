@@ -1,0 +1,24 @@
+schema_version: '1.0'
+robots:
+  franka_left:
+    robot: robot
+    initial_pose_rad:
+      # Keep the folded arm clear of the wall behind its desk.
+      panda_joint1: -2.5
+    mounts:
+      primary:
+        role: primary
+        robot_frame: base
+        mount: m1
+        # Radians about the mount's outward surface normal.
+        mount_yaw: 1.5707963267948966
+  franka_right:
+    robot: robot
+    initial_pose_rad:
+      panda_joint1: 0.0
+    mounts:
+      primary:
+        role: primary
+        robot_frame: base
+        mount: m2
+        mount_yaw: -1.5707963267948966

@@ -1,0 +1,20 @@
+schema_version: '6.0'
+grid_unit: 0.01
+root_module: base
+modules:
+- id: base
+  type: arm
+  size_units: [1, 1, 1]
+- id: yaw
+  type: joint
+  profile: robstride03
+  rotation_face: +z
+- id: tool
+  type: tool
+  profile: parallel_gripper
+  mount_face: -z
+connections:
+- a: base:+z
+  b: yaw:-z
+- a: yaw:+z
+  b: tool:-z

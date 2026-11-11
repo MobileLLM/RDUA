@@ -1277,6 +1277,7 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "python-fcl" },
     { name = "pyyaml" },
+    { name = "rich" },
     { name = "tqdm" },
     { name = "yourdfpy" },
 ]
@@ -1298,6 +1299,7 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.2,<2" },
     { name = "python-fcl", specifier = ">=0.7,<0.8" },
     { name = "pyyaml", specifier = ">=6.0,<7" },
+    { name = "rich", specifier = ">=14,<15" },
     { name = "tqdm", specifier = ">=4.67,<5" },
     { name = "viser", extras = ["urdf"], marker = "extra == 'visualization'", specifier = ">=1.1,<2" },
     { name = "yourdfpy", specifier = ">=0.0.56,<0.1" },
