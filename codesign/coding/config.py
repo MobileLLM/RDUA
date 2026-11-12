@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 REASONING_EFFORTS = ("minimal", "low", "medium", "high", "xhigh")
 ROBOT_KINDS = ("modular", "franka", "adaptive-franka", "ur5")
+INPUT_TYPES = ("ground_truth", "rgbd")
 CONTROL_TIMESTEP = 0.02
 EPISODE_SECONDS_BY_DIFFICULTY = {"easy": 30.0, "medium": 60.0, "hard": 90.0}
 MAX_TRIALS_BY_DIFFICULTY = {"easy": 100, "medium": 200, "hard": 500}
@@ -54,6 +55,7 @@ class RunConfig:
     video_fps: int = 25
     score_workers: int = 16
     token_prices: tuple[float, float, float] | None = None
+    input_type: str = "ground_truth"
 
     def __post_init__(self) -> None:
         for name in ("suite", "layout", "style", "model"):
@@ -64,6 +66,8 @@ class RunConfig:
             raise ValueError(f"--reasoning-effort must be one of {', '.join(REASONING_EFFORTS)}")
         if self.robot_kind not in ROBOT_KINDS:
             raise ValueError(f"--robot-kind must be one of {', '.join(ROBOT_KINDS)}")
+        if self.input_type not in INPUT_TYPES:
+            raise ValueError(f"--input-type must be one of {', '.join(INPUT_TYPES)}")
         if type(self.video_fps) is not int or self.video_fps not in VIDEO_FRAME_RATES:
             raise ValueError(f"--video-fps must be one of {', '.join(map(str, VIDEO_FRAME_RATES))}")
         if self.token_prices is not None:

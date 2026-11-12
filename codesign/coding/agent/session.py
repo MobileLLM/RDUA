@@ -151,8 +151,8 @@ def launch_session(
         "Read /work/AGENTS.md for the selected suite, layout, style, required tool and budgets. "
         "Complete this single design assignment: submit shared hardware and mount plus a controller "
         "for every selected task under /work/design/. Use the Simulator socket API to physically "
-        "validate and improve your candidate; completed trials provide reward, success/failure, "
-        "evaluator metrics and stop reason. Stay within the reset and wall-time budgets. "
+        "validate and improve your candidate. Read the skill's input-mode contract for available "
+        "observations and terminal feedback. Stay within the reset and wall-time budgets. "
         "Finish by describing the files you submitted and any remaining limitations."
     )
     command = ["/opt/venv/bin/python", "/opt/codesign/agent_entry.py", "/opt/codex", "exec",
@@ -165,6 +165,7 @@ def launch_session(
         "reasoning_effort": config.reasoning_effort, "wall_seconds": config.wall_seconds,
         "suite": config.suite, "layout": config.layout, "style": config.style,
         "robot_kind": config.robot_kind, "command": command, **auth.metadata(),
+        "input_type": config.input_type,
     }, indent=2) + "\n")
     events = _LogWriter(sandbox.private / "codex.jsonl", auth, on_progress)
     errors = _LogWriter(sandbox.private / "codex.stderr", auth)

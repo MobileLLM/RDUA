@@ -57,7 +57,7 @@ class SimulationEpisode:
             return None
         if self.result is None:
             measured = self.env is not None and bool(self.info)
-            self.result = json_measurements({
+            result = json_measurements({
                 "task": self.task, "trial": self.trial, "seed": self.seed,
                 "reward": self.reward if measured else None,
                 "success": bool(self.info.get("success", False)) if measured else None,
@@ -68,8 +68,12 @@ class SimulationEpisode:
                 "terminated": self.terminated, "truncated": self.truncated, "stop_reason": reason,
                 "completed": reason in {"success", "reset_success", "failure", "terminated", "truncated"},
             })
-            _write_json(self.directory / "result.json", self.result)
-            emit(self.service.on_progress, "trial_finished", **self.result)
+            _write_json(self.directory / "result.json", result)
+            emit(self.service.on_progress, "trial_finished", **result)
+            # Detailed evaluator fields stay in private host diagnostics.
+            if self.service.config.input_type == "rgbd":
+                result.pop("metrics", None)
+            self.result = result
         return self.result
 
     def release(self, reason: str) -> dict[str, Any] | None:
@@ -110,6 +114,8 @@ class SimulationEpisode:
             hardware = owner.hardware.write_candidate(self.directory, request["robots"], request["mount"])
             self.env = owner.suite.make_environment(task, hardware, self.directory / "mount.yaml", self.seed)
             observation, self.info = self.env.reset(seed=self.seed)
+            if owner.config.input_type == "rgbd":
+                observation = owner.suite.agent_observation(self.env, observation)
             self.actions = (self.directory / "actions.jsonl").open("wb")
             context = owner.suite.controller_context(self.env, self.seed)
             emit(owner.on_progress, "trial_ready", trial=self.trial, task=task, seed=self.seed,
@@ -158,10 +164,14 @@ class SimulationEpisode:
                 reason = ("success" if self.info.get("success") else "failure" if self.info.get("failure")
                           else "terminated" if self.terminated else "truncated")
                 self.finish(reason)
+            diagnostics = {"time_sec": self.steps * CONTROL_TIMESTEP}
+            if self.service.config.input_type == "rgbd":
+                observation = self.service.suite.agent_observation(self.env, observation)
+            else:
+                diagnostics["contacts"] = [asdict(contact) for contact in self.env.runtime.contacts()]
             reply = {
                 "observation": observation, "done": self.result is not None, "horizon_reached": horizon,
-                "diagnostics": {"time_sec": self.steps * CONTROL_TIMESTEP,
-                                "contacts": [asdict(contact) for contact in self.env.runtime.contacts()]},
+                "diagnostics": diagnostics,
             }
             if self.result is not None:
                 reply["result"] = self.result
@@ -173,7 +183,8 @@ class SimulationEpisode:
     def dispatch(self, request: Any) -> dict[str, Any]:
         """Accept only the documented operation and its exact fixed payload fields."""
         fields = {"reset": {"op", "task", "robots", "mount"}, "step": {"op", "action"},
-                  "render": {"op", "camera"}, "close": {"op"}}
+                  "render": {"op", "camera"}, "rgbd": {"op", "camera"},
+                  "observe": {"op"}, "close": {"op"}}
         if not isinstance(request, dict) or not isinstance(request.get("op"), str):
             raise _RequestError("invalid_request")
         operation = request["op"]
@@ -187,10 +198,21 @@ class SimulationEpisode:
             return {"done": True, "result": self.release("closed_early")}
         if self.env is None:
             raise _RequestError("no_active_episode")
+        if operation == "observe":
+            if self.service.config.input_type != "rgbd":
+                raise _RequestError("rgbd_mode_required")
+            return {"observation": self.service.suite.agent_observation(self.env, self.env.observe())}
         camera = request["camera"]
         if not isinstance(camera, str) or camera not in self.service.cameras:
             raise _RequestError("invalid_camera")
-        return {"rgb": self.env.runtime.capture_camera(camera).rgb}
+        frame = self.env.runtime.capture_camera(camera)
+        if operation == "rgbd":
+            if self.service.config.input_type != "rgbd":
+                raise _RequestError("rgbd_mode_required")
+            from ..protocol.rgbd import camera_observation
+
+            return {"frame": camera_observation(frame)}
+        return {"rgb": frame.rgb}
 
 
 class _UnixServer(socketserver.ThreadingUnixStreamServer):

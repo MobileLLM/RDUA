@@ -19,6 +19,10 @@ class PlannerAssets:
     def unpack(self, context: dict[str, Any]) -> dict[str, Any]:
         """Replace declared asset names with sandbox-local files for the independent planner."""
         self.close()
+        if context.get("input_type") == "rgbd":
+            if "planning" in context:
+                raise ValueError("RGB-D context must not contain scene planning data")
+            return context
         self.directory = tempfile.TemporaryDirectory(prefix="codesign-planner-")
         planning = context["planning"]
         assets = planning.pop("asset_files")

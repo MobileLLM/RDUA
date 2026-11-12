@@ -34,7 +34,12 @@ class IsolatedController(BaseController):
         self.reader: Thread | None = None
         self.log_failed = False
         self.log_truncated = False
+        work_files = None
+        if context.get("input_type") == "rgbd":
+            work_files = ["mount.yaml", f"controllers/{task}.py"]
+            work_files += [path.name for path in sorted(frozen.glob("robot*.yaml"))]
         self.sandbox = Sandbox(root, writable_work=False, work_dir=frozen,
+                               work_files=work_files,
                                environment={"PYTHONHASHSEED": str(context["episode_seed"] % (2**32))})
         try:
             self.process = self.sandbox.popen(

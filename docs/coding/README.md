@@ -68,6 +68,11 @@ lightweight callback contract. Python callers can use
 
 ## Inputs and budgets
 
+`--input-type ground_truth|rgbd` selects the agent's scene information. The default
+`ground_truth` preserves DSL inputs and scene planning metadata. `rgbd` exports
+calibrated per-task RGB-D captures and restricts trials and final controllers to
+camera observations and robot proprioception; see [RGB-D experiments](rgbd.md).
+
 Trial seeds default to `0`; final seeds default to `100 101 102`. The lists must
 be unique, nonnegative and disjoint. `--max-trials` limits accepted resets across
 all tasks, including invalid candidates. Its default depends on suite difficulty:
@@ -130,7 +135,7 @@ preserved if finalization also fails.
 | Component | Responsibility |
 | --- | --- |
 | `cli/`, `config.py`, `__main__.py` | Single-run interface, validation, Rich dashboard and progress events |
-| `task_suite.py` | `TaskSuite`: validated assignment, input export, environments, planning context and metric filtering |
+| `task_suite.py`, `inputs/` | Validated private assignment, mode-specific input export, environments, controller context and observation filtering |
 | `sandbox/` | Bubblewrap mounts, clean environment and owned process cleanup |
 | `protocol/` | Bounded finite JSON, measurement serialization, socket client and temporary planner assets |
 | `services/` | Host trial simulation, hardware policy and inference gateway |

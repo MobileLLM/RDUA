@@ -92,6 +92,16 @@ class Simulator:
             camera = None if self.context is None else self.context.get("main_camera")
         return self._request("render", camera=camera)["rgb"]
 
+    def observe(self) -> Mapping[str, Any]:
+        """Read current RGB-D and robot state without advancing physics or consuming a reset."""
+        return self._request("observe")["observation"]
+
+    def render_rgbd(self, camera: str | None = None) -> dict[str, Any]:
+        """Capture RGB, axial metric depth and optical calibration for one declared camera."""
+        if camera is None:
+            camera = None if self.context is None else self.context.get("main_camera")
+        return self._request("rgbd", camera=camera)["frame"]
+
     def close(self) -> dict[str, Any] | None:
         """Finalize an active episode and return its cached result on repeated close calls."""
         if self.closed:

@@ -85,7 +85,7 @@ class CodingProgressTests(unittest.TestCase):
         writer.drain(io.BytesIO(b'{"type":"turn.started"}\n'))
         self.assertFalse(writer.failed)
         self.assertEqual(json.loads((self.root / "events.jsonl").read_text())["type"], "turn.started")
-        owner = SimpleNamespace(on_progress=broken)
+        owner = SimpleNamespace(on_progress=broken, config=SimpleNamespace(input_type="ground_truth"))
         episode = SimulationEpisode(owner)
         episode.directory = self.root
         self.assertEqual(episode.finish("setup_error")["stop_reason"], "setup_error")

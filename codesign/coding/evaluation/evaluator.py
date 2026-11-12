@@ -216,6 +216,7 @@ class Evaluator:
             "created": _timestamp(), "status": "interrupted" if interrupted else "freezing",
             "suite": config.suite, "layout": config.layout, "style": config.style,
             "robot_kind": config.robot_kind, "eef_tool": self.suite.eef_tool, "model": config.model,
+            "input_type": config.input_type,
             "reasoning_effort": config.reasoning_effort, "trial_seeds": list(config.trial_seeds),
             "trial_count": count_trials(self.private_dir),
             "score_seeds": list(config.score_seeds), "episode_seconds": config.episode_seconds,
@@ -390,7 +391,15 @@ class Evaluator:
             options = {} if cancelled is None else {"cancelled": cancelled}
             controller = IsolatedController(context, config.sandbox_dir, frozen, task,
                                             config.controller_timeout, private / f"{task}_s{seed}.stderr", **options)
-            controller.control = partial(_timed_call, timings, "controller", controller.control)
+            worker_control = controller.control
+
+            def control(observation: Any) -> Any:
+                """Use the same sensor-only observation boundary as the trial service."""
+                if config.input_type == "rgbd":
+                    observation = suite.agent_observation(env, observation)
+                return _timed_call(timings, "controller", worker_control, observation)
+
+            controller.control = control
             timings["setup"] = time.perf_counter() - started
             result = run_episode(env, controller, seed=seed, on_step=record,
                                  max_episode_time_sec=config.episode_seconds)

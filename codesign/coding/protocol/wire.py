@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import math
 from typing import Any, BinaryIO
@@ -32,6 +33,11 @@ def encode(value: Any) -> Any:
     if isinstance(value, np.ndarray):
         if value.dtype.kind not in "biuf" or not np.isfinite(value).all():
             raise ValueError("Only finite numeric arrays are supported")
+        if value.nbytes >= 4096:
+            # Camera arrays travel every control tick; binary numeric buffers avoid
+            # millions of JSON numbers without introducing executable object formats.
+            return {"__buffer__": base64.b64encode(value.tobytes()).decode("ascii"),
+                    "dtype": value.dtype.str, "shape": list(value.shape)}
         return {"__array__": value.tolist(), "dtype": value.dtype.name}
     if isinstance(value, np.generic):
         return value.item()
@@ -40,6 +46,22 @@ def encode(value: Any) -> Any:
 
 def decode(value: dict[str, Any]) -> Any:
     """Restore only numeric arrays from an explicit array envelope."""
+    if set(value) == {"__buffer__", "dtype", "shape"}:
+        dtype, shape = np.dtype(value["dtype"]), value["shape"]
+        if (dtype.kind not in "biuf" or not isinstance(shape, list) or len(shape) > 32
+                or any(type(size) is not int or size < 0 for size in shape)):
+            raise ValueError("Invalid numeric buffer dtype or shape")
+        size = math.prod(shape) * dtype.itemsize
+        if (size > MAX_MESSAGE_BYTES or not isinstance(value["__buffer__"], str)
+                or len(value["__buffer__"]) != 4 * ((size + 2) // 3)):
+            raise ValueError("Invalid numeric buffer size")
+        data = base64.b64decode(value["__buffer__"], validate=True)
+        if len(data) != size:
+            raise ValueError("Numeric buffer size does not match its shape")
+        result = np.frombuffer(data, dtype=dtype).reshape(shape).copy()
+        if not np.isfinite(result).all():
+            raise ValueError("Nonfinite array values are unsupported")
+        return result
     if set(value) == {"__array__", "dtype"}:
         dtype = np.dtype(value["dtype"])
         if dtype.kind not in "biuf":

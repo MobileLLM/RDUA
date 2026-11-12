@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 
-from byorobotsim.controller import MotionController
+from byorobotsim.controller import BaseController, MotionController
 from byorobotsim.controller.backends.mujoco import MujocoPlanner
 from codesign_protocol import receive, send
 from planning_context import PlannerAssets
@@ -34,16 +34,20 @@ def main() -> None:
             module = module_from_spec(spec)
             sys.modules[spec.name] = module
             spec.loader.exec_module(module)
+            rgbd = request["context"].get("input_type") == "rgbd"
+            base = BaseController if rgbd else MotionController
             classes = [value for value in vars(module).values()
-                       if isinstance(value, type) and issubclass(value, MotionController)
+                       if isinstance(value, type) and issubclass(value, base)
                        and value.__module__ == spec.name and not isabstract(value)]
             if len(classes) != 1:
-                raise ValueError("Each task file must define exactly one concrete MotionController")
+                raise ValueError(f"Each task file must define exactly one concrete {base.__name__}")
             cls = classes[0]
-            if cls.control is not MotionController.control or cls.planning_backend != "mujoco":
+            if rgbd and (cls.requires_privileged_obs or cls.planning_backend is not None):
+                raise ValueError("RGB-D controllers must use sensor observations without privileged planning metadata")
+            if not rgbd and (cls.control is not MotionController.control or cls.planning_backend != "mujoco"):
                 raise ValueError("Inherit MotionController.control and use the MuJoCo planner")
             controller = cls(assets.unpack(request["context"]))
-            if not isinstance(controller.planner, MujocoPlanner):
+            if not rgbd and not isinstance(controller.planner, MujocoPlanner):
                 raise ValueError("Construct an independent MujocoPlanner from the supplied context")
             while True:
                 send(output, {"action": controller.control(request["observation"])})

@@ -50,6 +50,14 @@ select the fixed Panda workflow, or `--robot-kind adaptive-franka` for an
 [adaptive Franka base placement](adaptive_franka.md); omission selects `modular`. The host selects
 the policy before accepting candidates.
 
+With `--input-type rgbd`, the public socket uses a sensor-only contract. Context
+contains no `planning` field; observations contain robot proprioception and
+`rgbd[camera_id]` frames with RGB, float32 metric depth, validity masks,
+intrinsics and `camera_to_world`. Use `sim.observe()` for the current sensor state
+and `sim.render_rgbd(camera)` for one camera capture. These operations are
+available only in RGB-D mode. Ground-truth mode retains the planning context and
+RGB-only `render()` behavior documented below.
+
 ## Run a real isolated trial without a model
 
 The example hardware in [examples/robot_1.yaml](examples/robot_1.yaml) and

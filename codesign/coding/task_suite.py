@@ -118,6 +118,14 @@ class _MetadataController(BaseController):
         raise NotImplementedError
 
 
+class _SensorController(BaseController):
+    """Build action and robot joint metadata without invoking scene planning exports."""
+
+    def control(self, obs: Any) -> Any:
+        """Keep the metadata adapter out of task execution."""
+        raise NotImplementedError
+
+
 class TaskSuite:
     """Load a validated assignment and export its public files during construction.
 
@@ -204,19 +212,17 @@ class TaskSuite:
         self.eef_tool = suite["eef_tool"]
         self.cameras = tuple(item["id"] for item in layout_document.get("cameras", []))
         self.main_camera = layout_document.get("main_camera_id") or next(iter(self.cameras), None)
+        self.mount_ids = tuple(item["id"] for item in layout_document.get("mounts", []))
         self._suite_source, self._suite = suite_source, suite
         self._layout, self._style = layout, style
         self._task_paths, self._assets, self._arm = tasks, assets, arm
 
     def _copy_inputs(self) -> None:
-        """Copy selected benchmark documents and referenced geometry into the public tree."""
+        """Prepare mode-specific scene inputs and the common hardware interface."""
+        from .inputs import prepare_inputs
+
+        prepare_inputs(self)
         public = self.sandbox.public
-        for source in (self._suite_source, self._layout, self._style, *self._task_paths):
-            destination = public / "inputs" / source.relative_to(INPUT_ROOT)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, destination)
-        for source in sorted(self._assets):
-            _copy_tree(source, public / "inputs" / source.relative_to(INPUT_ROOT), ASSET_SUFFIXES)
         _copy_tree(PACKAGE_ROOT / "tool_profiles" / self.eef_tool,
                    public / "tool_profiles" / self.eef_tool, ASSET_SUFFIXES)
         if self.config.robot_kind != "modular":
@@ -237,17 +243,27 @@ class TaskSuite:
         shutil.copy2(_source(PACKAGE_ROOT / "sim/core/document_validation.py"), sdk / "sim/core")
         shutil.copy2(_source(PACKAGE_ROOT / "sim/core/physics_defaults.json"), public / "physics_defaults.json")
         for source_name, target_name in (("wire.py", "codesign_protocol.py"), ("simulator.py", "simulator.py"),
-                                         ("context.py", "planning_context.py")):
+                                         ("context.py", "planning_context.py"), ("rgbd.py", "rgbd.py")):
             shutil.copy2(REPOSITORY_ROOT / "codesign/coding/protocol" / source_name, public / target_name)
         shutil.copy2(REPOSITORY_ROOT / "codesign/coding/evaluation/worker.py", public / "controller_worker.py")
         skill_name = f"deploy-{self.config.robot_kind}"
         skill = public / ".agents/skills" / skill_name
         skill.mkdir(parents=True)
-        shutil.copy2(REPOSITORY_ROOT / "codesign/coding/.skills" / skill_name / "SKILL.md", skill / "SKILL.md")
+        if self.config.input_type == "rgbd":
+            source = REPOSITORY_ROOT / "docs/coding/rgbd-skill.md"
+            (skill / "SKILL.md").write_text(
+                source.read_text(encoding="utf-8").replace("name: deploy-rgbd", f"name: {skill_name}"),
+                encoding="utf-8",
+            )
+        else:
+            shutil.copy2(REPOSITORY_ROOT / "codesign/coding/.skills" / skill_name / "SKILL.md", skill / "SKILL.md")
 
     def _write_instructions(self) -> None:
         """Describe the fixed design assignment and current runtime availability in both languages."""
         config, sandbox = self.config, self.sandbox
+        if config.input_type == "rgbd":
+            self._write_rgbd_instructions()
+            return
         suite, tasks = self._suite, self._task_paths
         layout, style = self._layout, self._style
         public_root = Path("/opt/codesign")
@@ -386,6 +402,34 @@ class TaskSuite:
                 instructions + settings + inputs + runtime, encoding="utf-8",
             )
 
+    def _write_rgbd_instructions(self) -> None:
+        """Describe the sensor-only assignment without referencing private scene files."""
+        config = self.config
+        skill = f"deploy-{config.robot_kind}"
+        hardware = "contiguous robot_1.yaml through robot_n.yaml" if config.robot_kind == "modular" else "robot.yaml"
+        instructions = (
+            "# RGB-D robot design assignment\n\n"
+            f"Use ${skill} at `/opt/codesign/.agents/skills/{skill}/SKILL.md`.\n\n"
+            f"Input type: rgbd. Hardware policy: {config.robot_kind}; required eef_tool: {self.eef_tool}.\n"
+            "Read `/opt/codesign/inputs/manifest.json` for natural-language goals, task IDs, "
+            "permitted mount IDs and calibrated initial RGB-D views. Mount IDs are attachment "
+            "selectors only; infer scene geometry from pixels and metric depth.\n\n"
+            f"Deliver `/work/design/mount.yaml`, {hardware}, and standalone "
+            "`/work/design/controllers/<task_id>.py` for every listed task. "
+            "Hardware, mounts and reset poses are shared across tasks.\n\n"
+            f"Trial seeds: {', '.join(map(str, config.trial_seeds))}; reset budget: {config.max_trials}.\n"
+            f"Episode horizon: {config.episode_seconds:g} simulated seconds; "
+            f"design budget: {config.wall_seconds} wall seconds.\n"
+            f"Controller request timeout: {config.controller_timeout} seconds.\n\n"
+            "Use `Simulator.reset`, `step`, `observe` and `render_rgbd` for calibrated sensor "
+            "observations and robot proprioception. Scene DSL, MJCF, privileged task state, "
+            "contact identities and detailed evaluator metrics are unavailable. "
+            "Terminal feedback includes aggregate reward, success/failure and accounting. "
+            "Final controllers run offline on fresh scoring seeds with the same sensor contract.\n"
+        )
+        for filename in ("AGENTS.md", "AGENTS-zh.md"):
+            (self.sandbox.work / filename).write_text(instructions, encoding="utf-8")
+
     def make_environment(
         self, task: str, hardware: Any, mount: Path, seed: int, *, visual: bool = False,
     ) -> Any:
@@ -397,18 +441,29 @@ class TaskSuite:
         matches = [kind for kind in package.TASK_TYPES if kind.TASK_ID == task]
         if len(matches) != 1:
             raise ValueError("Selected task is not uniquely registered")
-        return matches[0](
+        kind = matches[0]
+        rgbd = config.input_type == "rgbd"
+        if rgbd:
+            from .inputs.rgbd import DepthCameraTask
+
+            kind = type(f"RGBD{kind.__name__}", (DepthCameraTask, kind), {})
+        return kind(
             robot_path=hardware, mount_path=mount, workspace_layout=config.layout,
             workspace_style=config.style, workspace_seed=seed, engine="mujoco",
             sim_config=SimulationConfig(headless=True, graphics=True),
             gym_config=RobotGymnasiumConfig(
                 control_timestep=CONTROL_TIMESTEP, max_episode_time_sec=config.episode_seconds,
-                allow_privileged_obs=True, enable_visual=visual,
+                allow_privileged_obs=not rgbd, enable_visual=visual or rgbd,
             ),
         )
 
     def controller_context(self, env: Any, seed: int) -> dict[str, Any]:
         """Embed referenced geometry bytes and replace host filenames with portable asset names."""
+        if self.config.input_type == "rgbd":
+            context = _SensorController.from_environment(env).context
+            context.update(input_type="rgbd", episode_seed=seed,
+                           cameras=list(self.cameras), main_camera=self.main_camera)
+            return context
         context = _MetadataController.from_environment(env).context
         context.update(episode_seed=seed, cameras=list(self.cameras), main_camera=self.main_camera)
         planning = context["planning"]
@@ -440,6 +495,17 @@ class TaskSuite:
         planning["scene_xml"] = ET.tostring(tree, encoding="unicode")
         planning["asset_files"] = assets
         return context
+
+    def agent_observation(self, env: Any, observation: Mapping[str, Any]) -> dict[str, Any]:
+        """Allow only robot proprioception and calibrated images across the RGB-D boundary."""
+        if self.config.input_type != "rgbd":
+            return observation
+        from .protocol.rgbd import camera_observation
+
+        return {
+            **{key: observation[key] for key in ("joint_position", "joint_velocity", "joint_effort")},
+            "rgbd": {camera: camera_observation(env.runtime.capture_camera(camera)) for camera in self.cameras},
+        }
 
     def metrics(self, info: Mapping[str, Any]) -> dict[str, Any]:
         """Keep evaluator metrics while excluding physical bookkeeping and fixed-arm cost."""

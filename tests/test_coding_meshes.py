@@ -76,6 +76,7 @@ class CodingMeshTests(unittest.TestCase):
 
     def test_context_round_trip_materializes_binary_mesh_for_planner(self):
         suite = TaskSuite.__new__(TaskSuite)
+        suite.config = SimpleNamespace(input_type="ground_truth")
         suite.cameras, suite.main_camera = (), None
         context = {"planning": {"scene_xml": XML}}
         with patch("codesign.coding.task_suite._MetadataController.from_environment",

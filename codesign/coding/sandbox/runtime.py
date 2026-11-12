@@ -19,6 +19,7 @@ class Sandbox:
     def __init__(
         self, root: Path, *, writable_work: bool = True,
         work_dir: Path | None = None,
+        work_files: Sequence[str] | None = None,
         environment: Mapping[str, str] | None = None,
     ) -> None:
         """Describe a sandbox without creating files or inheriting host environment values."""
@@ -29,6 +30,9 @@ class Sandbox:
         self.sockets = self.root / "sockets"
         self.agent_state = self.root / "agent-state"
         self.writable_work = writable_work
+        if work_files is not None and writable_work:
+            raise ValueError("A file-allowlisted work directory must be read-only")
+        self.work_files = None if work_files is None else tuple(work_files)
         self.environment = {
             "HOME": "/home/agent", "PATH": "/opt/venv/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "PWD": "/work",
             "PYTHONPATH": "/opt/codesign/sdk:/opt/codesign", "PYTHONDONTWRITEBYTECODE": "1",
@@ -113,10 +117,26 @@ class Sandbox:
             "--ro-bind", str(runtime), str(runtime),
             "--ro-bind", str(Path(sys.prefix).resolve()), "/opt/venv",
             "--ro-bind", str(self.public.resolve()), "/opt/codesign",
-            "--bind" if self.writable_work else "--ro-bind", str(self.work.resolve()), "/work",
-            "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
-            "--dir", "/home/agent", "--dir", "/run/codesign", "--clearenv",
         ]
+        if self.work_files is None:
+            args += ["--bind" if self.writable_work else "--ro-bind", str(self.work.resolve()), "/work"]
+        else:
+            # Final reports and videos share the result directory with submissions.
+            # Bind only submitted files, so earlier scoring metrics never reach a worker.
+            args += ["--tmpfs", "/work"]
+            for name in self.work_files:
+                relative = PurePosixPath(name)
+                if (relative.is_absolute() or ".." in relative.parts or str(relative) != name
+                        or name in {"", "."}):
+                    raise ValueError("Worker file paths must be normalized relative paths")
+                source = self.work / name
+                if (any(path.is_symlink() for path in (source, *source.parents))
+                        or not source.is_file()):
+                    raise ValueError("Worker files must be regular submission files without symlinks")
+                args += ["--ro-bind", str(source), f"/work/{name}"]
+            args += ["--remount-ro", "/work"]
+        args += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+                 "--dir", "/home/agent", "--dir", "/run/codesign", "--clearenv"]
         # uv's interpreter symlink can use a second absolute path for the same runtime.
         interpreter = Path(sys.prefix) / "bin/python"
         aliases = {runtime}
