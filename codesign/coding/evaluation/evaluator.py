@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 import imageio.v2 as imageio
 import numpy as np
+import yaml
 
 from benchmark.byorobotsim.evaluation.runner import run_episode
 
@@ -317,7 +318,16 @@ class Evaluator:
         frame_interval = round(1 / (config.video_fps * CONTROL_TIMESTEP))
         frozen = self.result_dir
         paths = sorted(frozen.glob("robot_*.yaml")) if config.robot_kind == "modular" else [frozen / "robot.yaml"]
-        hardware = paths[0] if len(paths) == 1 else {path.stem: path for path in paths}
+        if config.robot_kind != "modular":
+            hardware = paths[0]
+        else:
+            mount = yaml.safe_load((frozen / "mount.yaml").read_text(encoding="utf-8"))
+            keys = {instance["robot"] for instance in mount["robots"].values()}
+            # Preserve the legacy one-file path shorthand, but keep mapped
+            # filename stems (robot_1, ...) available to final workers.
+            hardware = paths[0] if keys == {"robot"} and len(paths) == 1 else {
+                path.stem: path for path in paths
+            }
         private = self.private_dir / "evaluation"
         private.mkdir(mode=0o700, exist_ok=True)
         video = f"demo/{task}_s{seed}.mp4"
