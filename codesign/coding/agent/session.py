@@ -151,8 +151,9 @@ def launch_session(
         "Read /work/AGENTS.md for the selected suite, layout, style, required tool and budgets. "
         "Complete this single design assignment: submit shared hardware and mount plus a controller "
         "for every selected task under /work/design/. Use the Simulator socket API to physically "
-        "validate and improve your candidate. Read the skill's input-mode contract for available "
-        "observations and terminal feedback. Stay within the reset and wall-time budgets. "
+        f"validate and improve your candidate. Input type is {config.input_type}; follow the generated "
+        "AGENTS.md and skill contract for the exact observations, submission filenames, mount hardware "
+        "keys, and terminal feedback. Stay within the reset and wall-time budgets. "
         "Finish by describing the files you submitted and any remaining limitations."
     )
     command = ["/opt/venv/bin/python", "/opt/codesign/agent_entry.py", "/opt/codex", "exec",

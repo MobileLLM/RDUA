@@ -92,9 +92,18 @@ class HardwarePolicy:
         instances = document["robots"]
         if len(instances) > 8:
             raise ValueError("Too many mounted robot instances for the selected hardware policy")
-        keys = {"robot"} if len(robots) == 1 else {Path(name).stem for name in robots}
-        if {instance["robot"] for instance in instances.values()} != keys:
+        stems = {Path(name).stem for name in robots}
+        # A single modular file historically used the path shorthand and logical
+        # key ``robot``. Keep that form valid while accepting filename-stem keys
+        # for mapped hardware and for all multi-file modular submissions.
+        keys = stems if self.kind == "modular" else {"robot"}
+        actual_keys = {instance["robot"] for instance in instances.values()}
+        if self.kind == "modular" and len(stems) == 1 and actual_keys == {"robot"}:
+            hardware = directory / next(iter(robots))
+        elif actual_keys != keys:
             raise ValueError("Mount hardware keys must match all submitted robots")
+        else:
+            hardware = {Path(name).stem: directory / name for name in robots}
         if self.kind != "modular":
             for instance in instances.values():
                 bindings = instance["mounts"]
@@ -110,6 +119,6 @@ class HardwarePolicy:
         for name, text in robots.items():
             (directory / name).write_text(text, encoding="utf-8")
         (directory / "mount.yaml").write_text(mount, encoding="utf-8")
-        if len(robots) == 1:
+        if self.kind != "modular":
             return directory / next(iter(robots))
-        return {Path(name).stem: directory / name for name in robots}
+        return hardware

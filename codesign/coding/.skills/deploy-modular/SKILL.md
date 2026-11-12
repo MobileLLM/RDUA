@@ -16,6 +16,7 @@ Deliver shared hardware(s) and reset configuration for all selected tasks:
 
 - `/work/design/mount.yaml`.
 - Contiguous `/work/design/robot_1.yaml` through `robot_n.yaml`. You are allowed to create multiple robots if needed for tasks not reachable by one robot, create their id as robot_1, ..., robot_n
+- In `mount.yaml`, use hardware key `robot` for one submitted file; with multiple files, use each submitted filename stem (`robot_1`, `robot_2`, ...).
 - `/work/design/controllers/<task_id>.py` for every selected task.
 
 Optimize the delivered hardware and controllers to maximize task performance across all selected tasks.

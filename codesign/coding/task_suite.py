@@ -291,7 +291,8 @@ class TaskSuite:
                     "All selected tasks share the same hardware and mount. Every tool module must use "
                     "the required eef_tool; multiple instances may share this profile.\n\n"
                     "Deliver `/work/design/mount.yaml`, contiguous `robot_1.yaml` through `robot_n.yaml`, "
-                    "and `controllers/<task_id>.py` for every task below.\n\n"
+                    "and `controllers/<task_id>.py` for every task below. For one modular file, use mount "
+                    "hardware key `robot`; with multiple files use filename stems `robot_1`, `robot_2`, and so on.\n\n"
                 )
                 runtime = (
                     "The launcher checks isolation, starts services, and runs one supervised design session. "
@@ -312,7 +313,8 @@ class TaskSuite:
                     "所有选定任务共享硬件和安装配置。每个工具模块必须使用指定的 eef_tool，"
                     "多个实例可以共享该 profile。\n\n"
                     "在 `/work/design/` 下交付 `mount.yaml`、连续编号的 `robot_1.yaml` 至 `robot_n.yaml`，"
-                    "以及每个任务的 `controllers/<task_id>.py`。\n\n"
+                    "以及每个任务的 `controllers/<task_id>.py`。只有一个模块化文件时，mount.yaml 使用硬件 key `robot`；"
+                    "多个文件时使用与文件名一致的 key，例如 `robot_1`、`robot_2`。\n\n"
                 )
                 runtime = (
                     "启动器先检查隔离，再启动服务和一个受监督的设计会话。会话结束后，宿主冻结规定文件，"
@@ -416,7 +418,9 @@ class TaskSuite:
             "selectors only; infer scene geometry from pixels and metric depth.\n\n"
             f"Deliver `/work/design/mount.yaml`, {hardware}, and standalone "
             "`/work/design/controllers/<task_id>.py` for every listed task. "
-            "Hardware, mounts and reset poses are shared across tasks.\n\n"
+            "Hardware, mounts and reset poses are shared across tasks. For one modular file, mount entries "
+            "use hardware key `robot`; with multiple modular files, use filename keys `robot_1`, `robot_2`, etc. "
+            "Imported Franka/UR5 hardware uses the single key `robot`.\n\n"
             f"Trial seeds: {', '.join(map(str, config.trial_seeds))}; reset budget: {config.max_trials}.\n"
             f"Episode horizon: {config.episode_seconds:g} simulated seconds; "
             f"design budget: {config.wall_seconds} wall seconds.\n"

@@ -68,6 +68,18 @@ class CodingHardwareTests(unittest.TestCase):
                 )
                 self.assertEqual(path, self.directory / name)
 
+    def test_modular_hardware_keys_support_single_file_compatibility_and_stems(self):
+        """Accept both legacy shorthand and mapped filename keys for one file."""
+        robot = (EXAMPLES / "robot_1.yaml").read_text()
+        policy = HardwarePolicy("modular", "parallel_gripper")
+        mount = yaml.safe_load((EXAMPLES / "mount.yaml").read_text())
+        path = policy.write_candidate(self.directory, {"robot_1.yaml": robot}, yaml.safe_dump(mount))
+        self.assertEqual(path, self.directory / "robot_1.yaml")
+
+        mount["robots"]["robot"]["robot"] = "robot_1"
+        path = policy.write_candidate(self.directory, {"robot_1.yaml": robot}, yaml.safe_dump(mount))
+        self.assertEqual(path, {"robot_1": self.directory / "robot_1.yaml"})
+
     def test_every_franka_instance_requires_one_primary_base_mount(self):
         """Reject invalid later instances, rather than only validating the first."""
         for change in ("frame", "role", "extra_binding"):

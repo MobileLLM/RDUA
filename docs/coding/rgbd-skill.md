@@ -52,7 +52,10 @@ or `robot.mount.schema.yaml`. Omit host-relative `$schema` fields.
 All policies use mount schema 1.0, at most eight instances, and shared hardware,
 mounts and initial poses across tasks. Each instance selects a hardware key and
 a primary binding with `role: primary` and `mount: <permitted mount ID>`.
-For one hardware file the key is `robot`; for multiple files use `robot_1`, etc.
+For one modular hardware file, the key is `robot`; with multiple modular files,
+keys are the filename stems (`robot_1`, `robot_2`, etc.).
+For imported Franka or UR5 hardware, the single file is `robot.yaml` and the key is
+`robot` even when multiple instances reuse it.
 Imported arms require exactly one primary mount per instance. They may set
 `mount_yaw` in radians about the attachment normal and `initial_pose_rad`.
 Use unit WXYZ quaternions. A simulator reset checks physical assembly validity.
