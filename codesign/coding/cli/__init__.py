@@ -9,7 +9,7 @@ import sys
 import signal
 from threading import current_thread, main_thread
 
-from ..config import INPUT_TYPES, REASONING_EFFORTS, ROBOT_KINDS, VIDEO_FRAME_RATES, RunConfig, default_output
+from ..config import CONTROLLER_APIS, INPUT_TYPES, REASONING_EFFORTS, ROBOT_KINDS, VIDEO_FRAME_RATES, RunConfig, default_output
 
 
 class _StoreOnce(argparse.Action):
@@ -54,6 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
     selection.add_argument(
         "--input-type", choices=INPUT_TYPES, action=_StoreOnce,
         help="agent scene information: ground-truth DSL/planner or calibrated RGB-D only (default: ground_truth)",
+    )
+    selection.add_argument(
+        "--controller-api", choices=CONTROLLER_APIS, action=_StoreOnce,
+        help="controller SDK: motion retains existing behavior; base exports only BaseController (default: motion)",
     )
     selection.add_argument(
         "--robot-kind", choices=ROBOT_KINDS, action=_StoreOnce,

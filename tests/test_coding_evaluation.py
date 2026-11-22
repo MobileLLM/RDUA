@@ -258,6 +258,7 @@ class CodingEvaluationTests(unittest.TestCase):
             "episode_seconds": 0.06, "wall_seconds": 3600, "max_trials": 100,
             "controller_timeout": 30, "robot_kind": "modular", "video_fps": 25,
             "score_workers": 1, "token_prices": None, "input_type": "ground_truth",
+            "controller_api": "motion",
         })
         self.assertEqual({path.name for path in self.config.output.iterdir()},
                          {"sandbox", "result", "config.json"})
@@ -284,6 +285,7 @@ class CodingEvaluationTests(unittest.TestCase):
             "episode_seconds": 0.1, "wall_seconds": 42, "max_trials": 7,
             "controller_timeout": 8, "robot_kind": "franka", "video_fps": 10,
             "score_workers": 2, "token_prices": [1.5, 0.2, 3.0], "input_type": "ground_truth",
+            "controller_api": "motion",
         })
 
     def test_measurements_are_nullable_but_control_protocol_stays_strict(self):

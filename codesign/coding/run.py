@@ -32,9 +32,12 @@ def run(config: RunConfig, *, on_progress: ProgressCallback | None = None) -> No
             suite = TaskSuite(config, sandbox)
             emit(on_progress, "phase", name="Checking sandbox isolation")
             sandbox.verify(
-                imports=("byorobotsim.controller", "byorobotsim.controller.backends.mujoco",
-                         "byorobotsim.sim.core.document_validation", "simulator"),
-                forbidden_imports=("evaluation", "byorobotsim.envs", "byorobotsim.sim.engines"),
+                imports=("byorobotsim.controller", "byorobotsim.sim.core.document_validation", "simulator")
+                + (() if config.controller_api == "base" else ("byorobotsim.controller.backends.mujoco",)),
+                forbidden_imports=("evaluation", "byorobotsim.envs", "byorobotsim.sim.engines")
+                + (("byorobotsim.controller.motion", "byorobotsim.controller.planner",
+                    "byorobotsim.controller.commands", "byorobotsim.controller.backends")
+                   if config.controller_api == "base" else ()),
                 hidden_paths=(REPOSITORY_ROOT,),
             )
             auth = prepare_auth(config, sandbox.agent_state)

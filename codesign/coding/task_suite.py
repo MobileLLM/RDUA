@@ -237,7 +237,12 @@ class TaskSuite:
         (sdk / "sim/core").mkdir(parents=True)
         for filename in ("__init__.py", "sim/__init__.py", "sim/core/__init__.py"):
             (sdk / filename).write_text('"""Public controller and document validation SDK."""\n', encoding="utf-8")
-        _copy_tree(PACKAGE_ROOT / "controller", sdk / "controller", {".py"})
+        if self.config.controller_api == "base":
+            from .base_runtime import copy_controller_sdk
+
+            copy_controller_sdk(PACKAGE_ROOT, sdk)
+        else:
+            _copy_tree(PACKAGE_ROOT / "controller", sdk / "controller", {".py"})
         shutil.copy2(_source(PACKAGE_ROOT / "mujoco_assets.py"), sdk / "mujoco_assets.py")
         _copy_tree(PACKAGE_ROOT / "schemas", sdk / "schemas", {".yaml", ".yml"})
         shutil.copy2(_source(PACKAGE_ROOT / "sim/core/document_validation.py"), sdk / "sim/core")
@@ -245,11 +250,16 @@ class TaskSuite:
         for source_name, target_name in (("wire.py", "codesign_protocol.py"), ("simulator.py", "simulator.py"),
                                          ("context.py", "planning_context.py"), ("rgbd.py", "rgbd.py")):
             shutil.copy2(REPOSITORY_ROOT / "codesign/coding/protocol" / source_name, public / target_name)
-        shutil.copy2(REPOSITORY_ROOT / "codesign/coding/evaluation/worker.py", public / "controller_worker.py")
+        worker = "base_worker.py" if self.config.controller_api == "base" else "worker.py"
+        shutil.copy2(REPOSITORY_ROOT / "codesign/coding/evaluation" / worker, public / "controller_worker.py")
         skill_name = f"deploy-{self.config.robot_kind}"
         skill = public / ".agents/skills" / skill_name
         skill.mkdir(parents=True)
-        if self.config.input_type == "rgbd":
+        if self.config.controller_api == "base":
+            from .base_runtime import write_skill
+
+            write_skill(skill / "SKILL.md", self.config, REPOSITORY_ROOT)
+        elif self.config.input_type == "rgbd":
             source = REPOSITORY_ROOT / "docs/coding/rgbd-skill.md"
             (skill / "SKILL.md").write_text(
                 source.read_text(encoding="utf-8").replace("name: deploy-rgbd", f"name: {skill_name}"),
@@ -403,6 +413,10 @@ class TaskSuite:
             (sandbox.work / filename).write_text(
                 instructions + settings + inputs + runtime, encoding="utf-8",
             )
+        if config.controller_api == "base":
+            from .base_runtime import append_instructions
+
+            append_instructions(sandbox.work)
 
     def _write_rgbd_instructions(self) -> None:
         """Describe the sensor-only assignment without referencing private scene files."""
@@ -433,6 +447,10 @@ class TaskSuite:
         )
         for filename in ("AGENTS.md", "AGENTS-zh.md"):
             (self.sandbox.work / filename).write_text(instructions, encoding="utf-8")
+        if config.controller_api == "base":
+            from .base_runtime import append_instructions
+
+            append_instructions(self.sandbox.work)
 
     def make_environment(
         self, task: str, hardware: Any, mount: Path, seed: int, *, visual: bool = False,
@@ -467,9 +485,13 @@ class TaskSuite:
             context = _SensorController.from_environment(env).context
             context.update(input_type="rgbd", episode_seed=seed,
                            cameras=list(self.cameras), main_camera=self.main_camera)
+            if self.config.controller_api == "base":
+                context["controller_api"] = "base"
             return context
         context = _MetadataController.from_environment(env).context
         context.update(episode_seed=seed, cameras=list(self.cameras), main_camera=self.main_camera)
+        if self.config.controller_api == "base":
+            context["controller_api"] = "base"
         planning = context["planning"]
         tree = ET.fromstring(planning["scene_xml"])
         binary_meshes = externalize_meshes(tree)

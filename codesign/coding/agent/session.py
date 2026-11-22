@@ -167,6 +167,7 @@ def launch_session(
         "suite": config.suite, "layout": config.layout, "style": config.style,
         "robot_kind": config.robot_kind, "command": command, **auth.metadata(),
         "input_type": config.input_type,
+        "controller_api": config.controller_api,
     }, indent=2) + "\n")
     events = _LogWriter(sandbox.private / "codex.jsonl", auth, on_progress)
     errors = _LogWriter(sandbox.private / "codex.stderr", auth)

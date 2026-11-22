@@ -218,6 +218,7 @@ class Evaluator:
             "suite": config.suite, "layout": config.layout, "style": config.style,
             "robot_kind": config.robot_kind, "eef_tool": self.suite.eef_tool, "model": config.model,
             "input_type": config.input_type,
+            "controller_api": config.controller_api,
             "reasoning_effort": config.reasoning_effort, "trial_seeds": list(config.trial_seeds),
             "trial_count": count_trials(self.private_dir),
             "score_seeds": list(config.score_seeds), "episode_seconds": config.episode_seconds,

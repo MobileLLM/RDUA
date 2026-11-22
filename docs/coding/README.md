@@ -26,6 +26,19 @@ An omitted `--output` selects a fresh repository-local directory under
 time, microseconds and `+0800`. An explicit output must also be fresh. Repeat the
 command to start another independent experiment.
 
+To run the opt-in base-controller experiment, add `--controller-api base`:
+
+```bash
+uv run python -m codesign.coding \
+  --suite suite01-easy-1 --layout layout01 --style style01 \
+  --model YOUR_MODEL --controller-api base
+```
+
+This mode exports only `BaseController` to submitted task controllers. They
+produce bounded actions directly and implement trajectory generation, planning,
+feedback, gripper sequencing and task logic themselves. The default `motion`
+interface and existing experiments are unchanged.
+
 ## Live progress
 
 The same command displays a Rich dashboard on stderr, with a phase indicator,
