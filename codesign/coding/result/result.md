@@ -4,6 +4,8 @@ Snapshot: **2026-11-11 23:30:00 Asia/Shanghai (UTC+08:00)**. Model: `gpt-6.1-sol
 
 ## Table 1. Per-workspace results
 
+LaTeX version: [table source](result.tex) and [PDF preview](result.pdf), with success rate, effort, and module cost for Modular, Franka, and Adaptive Franka. The LaTeX table assigns a cost of 68 per mounted Franka arm and adds the reported base-support module cost for Adaptive Franka, averaged across the selected layouts.
+
 Each suite row averages tasks within each layout first, then gives every available layout equal weight. Each level aggregate gives every available suite equal weight. Coverage is independent for each robot kind; only the latest eligible run per suite/layout/style/robot is used.
 
 <table>

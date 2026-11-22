@@ -1,0 +1,65 @@
+% Standalone preview; copy the table* environment into a manuscript.
+% The manuscript requires \usepackage{booktabs,multirow,graphicx}.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{booktabs,multirow,graphicx}
+\pagestyle{empty}
+\begin{document}
+% Source: result.md, snapshot 2026-11-11 23:30:00 Asia/Shanghai.
+% Suite means match result.md; SDs use its linked per-layout reports (sample SD, ddof=1).
+% Each layout first averages task scores, successful-task effort, and design costs.
+% Effort excludes layouts with no successful tasks; SD is undefined for n < 2.
+% Franka cost is 68 per mounted arm; Adaptive Franka also includes base-support cost.
+% Costs use the same linked reports: mean across all three layouts, including failures.
+% Level summaries first average available suites within each layout, then summarize layouts.
+% This reaggregates level effort means when successful-layout coverage differs by suite.
+\begin{table*}[t]
+  \centering
+  \newcommand{\layoutstat}[2]{\shortstack[r]{#1\\[-1pt]{\scriptsize$\pm$\,#2}}}
+  \caption{Coding results by task suite and difficulty level. Entries show mean $\pm$ sample standard deviation across up to three layouts. Effort uses successful tasks only; undefined statistics are shown as \textemdash. Level summaries average suites within each layout first. Bold indicates the best mean for each metric, including ties, except zero success rates.}
+  \label{tab:coding-results}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}ll*{3}{rrr}@{}}
+      \toprule
+      \multirow{2}{*}{Level} & \multirow{2}{*}{Task suite}
+        & \multicolumn{3}{c}{Modular} & \multicolumn{3}{c}{Franka} & \multicolumn{3}{c}{Adaptive Franka} \\
+      \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+        & & Success (\%) $\uparrow$ & Effort $\downarrow$ & Module cost $\downarrow$
+          & Success (\%) $\uparrow$ & Effort $\downarrow$ & Module cost $\downarrow$
+          & Success (\%) $\uparrow$ & Effort $\downarrow$ & Module cost $\downarrow$ \\
+      \midrule
+      \multirow{10}{*}{Easy} & Door E1 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{15.72}}{20.07} & \layoutstat{\textbf{46.67}}{7.57} & \layoutstat{83.33}{28.87} & \layoutstat{88.45}{23.30} & \layoutstat{90.67}{39.26} & \layoutstat{66.67}{57.74} & \layoutstat{91.72}{35.20} & \layoutstat{116.00}{41.76} \\
+       & Assembly Line E1 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{38.03}}{10.44} & \layoutstat{\textbf{63.67}}{17.21} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{68.00}{0.00} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{117.67}{42.19} \\
+       & Counter Wiping E1 & \layoutstat{\textbf{94.44}}{9.62} & \layoutstat{\textbf{33.18}}{16.36} & \layoutstat{\textbf{49.67}}{3.21} & \layoutstat{55.56}{25.46} & \layoutstat{112.40}{50.55} & \layoutstat{113.33}{39.26} & \layoutstat{\textbf{94.44}}{9.62} & \layoutstat{64.86}{2.21} & \layoutstat{69.33}{1.15} \\
+       & Wall Drilling E1 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{23.46}}{6.54} & \layoutstat{\textbf{55.33}}{4.04} & \layoutstat{55.56}{9.62} & \layoutstat{37.62}{1.70} & \layoutstat{68.00}{0.00} & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{43.78}{1.92} & \layoutstat{70.33}{1.15} \\
+       & Laboratory E1 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{1.83}}{0.38} & \layoutstat{\textbf{29.00}}{2.65} & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{60.80}{11.27} & \layoutstat{68.00}{0.00} & \layoutstat{66.67}{57.74} & \layoutstat{61.86}{7.63} & \layoutstat{91.33}{38.70} \\
+       & Machine Tending E1 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{41.53}}{12.24} & \layoutstat{\textbf{43.67}}{7.37} & \layoutstat{26.67}{11.55} & \layoutstat{74.82}{9.37} & \layoutstat{68.00}{0.00} & \layoutstat{40.00}{52.92} & \layoutstat{55.99}{11.16} & \layoutstat{69.33}{1.53} \\
+       & Server Rack E1 & \layoutstat{\textbf{66.67}}{57.74} & \layoutstat{\textbf{18.12}}{22.17} & \layoutstat{\textbf{37.00}}{3.61} & \layoutstat{41.67}{52.04} & \layoutstat{70.47}{23.19} & \layoutstat{68.00}{0.00} & \layoutstat{16.67}{28.87} & \layoutstat{76.95}{\textemdash} & \layoutstat{69.00}{1.00} \\
+       & Server Rack E2 & \layoutstat{\textbf{73.33}}{46.19} & \layoutstat{\textbf{21.93}}{2.23} & \layoutstat{\textbf{55.00}}{7.81} & \layoutstat{40.00}{0.00} & \layoutstat{59.76}{10.18} & \layoutstat{68.00}{0.00} & \layoutstat{20.00}{20.00} & \layoutstat{90.77}{23.22} & \layoutstat{90.67}{39.26} \\
+       & Two Chambers E1 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{5.10}}{8.08} & \layoutstat{\textbf{44.00}}{17.78} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{68.00}{0.00} & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{43.83}{7.14} & \layoutstat{68.00}{0.00} \\
+      \cmidrule(lr){2-11}
+       & Mean & \layoutstat{\textbf{92.72}}{11.05} & \layoutstat{\textbf{22.29}}{5.96} & \layoutstat{\textbf{47.11}}{1.68} & \layoutstat{44.75}{6.79} & \layoutstat{71.68}{12.20} & \layoutstat{75.56}{7.56} & \layoutstat{56.05}{9.38} & \layoutstat{62.85}{2.16} & \layoutstat{84.63}{7.40} \\
+      \midrule
+      \multirow{7}{*}{Medium} & Bar Counter M1 & \layoutstat{\textbf{23.81}}{29.74} & \layoutstat{\textbf{55.04}}{13.19} & \layoutstat{\textbf{57.33}}{3.21} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{113.33}{39.26} & \layoutstat{4.76}{8.25} & \layoutstat{187.78}{\textemdash} & \layoutstat{164.00}{39.85} \\
+       & Parallel Shelves M1 & \layoutstat{\textbf{66.67}}{41.63} & \layoutstat{\textbf{31.93}}{9.22} & \layoutstat{\textbf{56.33}}{4.04} & \layoutstat{33.33}{57.74} & \layoutstat{49.77}{\textemdash} & \layoutstat{90.67}{39.26} & \layoutstat{40.00}{52.92} & \layoutstat{58.62}{0.37} & \layoutstat{68.00}{0.00} \\
+       & Parallel Shelves M2 & \layoutstat{\textbf{60.00}}{40.00} & \layoutstat{\textbf{22.22}}{12.84} & \layoutstat{\textbf{47.00}}{7.55} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{90.67}{39.26} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{68.00}{0.00} \\
+       & Laboratory M2 & \layoutstat{22.22}{25.46} & \layoutstat{\textbf{29.72}}{0.70} & \layoutstat{\textbf{61.00}}{4.00} & \layoutstat{\textbf{33.33}}{28.87} & \layoutstat{80.75}{21.60} & \layoutstat{113.33}{39.26} & \layoutstat{27.78}{34.69} & \layoutstat{91.29}{51.69} & \layoutstat{91.33}{40.41} \\
+       & Machine Tending M2 & \layoutstat{\textbf{13.33}}{11.55} & \layoutstat{\textbf{59.46}}{21.62} & \layoutstat{80.33}{24.09} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{\textbf{68.00}}{0.00} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{117.33}{82.85} \\
+       & Two Chambers M2 & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{\textbf{14.48}}{4.02} & \layoutstat{\textbf{53.00}}{3.46} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{68.00}{0.00} & \layoutstat{\textbf{100.00}}{0.00} & \layoutstat{53.55}{1.90} & \layoutstat{70.33}{0.58} \\
+      \cmidrule(lr){2-11}
+       & Mean & \layoutstat{\textbf{47.67}}{15.61} & \layoutstat{\textbf{30.80}}{9.93} & \layoutstat{\textbf{59.17}}{4.19} & \layoutstat{11.11}{8.33} & \layoutstat{74.37}{21.19} & \layoutstat{90.67}{11.33} & \layoutstat{28.76}{13.67} & \layoutstat{82.19}{24.08} & \layoutstat{96.50}{6.93} \\
+      \midrule
+      \multirow{6}{*}{Hard} & Parallel Shelves H3 & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{77.33}{20.21} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{\textbf{68.00}}{0.00} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{69.00}{1.00} \\
+       & Laboratory H3 & \layoutstat{20.00}{0.00} & \layoutstat{\textbf{36.71}}{12.46} & \layoutstat{77.33}{35.35} & \layoutstat{\textbf{26.67}}{11.55} & \layoutstat{85.27}{18.36} & \layoutstat{113.33}{39.26} & \layoutstat{13.33}{11.55} & \layoutstat{69.91}{3.15} & \layoutstat{\textbf{68.00}}{0.00} \\
+       & Machine Tending H3 & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{71.67}{14.15} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{\textbf{68.00}}{0.00} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{118.00}{34.64} \\
+       & Server Rack H3 & \layoutstat{\textbf{66.67}}{57.74} & \layoutstat{\textbf{29.90}}{2.63} & \layoutstat{\textbf{62.00}}{0.00} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{68.00}{0.00} & \layoutstat{33.33}{57.74} & \layoutstat{62.45}{\textemdash} & \layoutstat{69.00}{1.73} \\
+       & Two Chambers H3 & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{131.00}{6.24} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{\textbf{68.00}}{0.00} & \layoutstat{0.00}{0.00} & \textemdash & \layoutstat{138.00}{2.00} \\
+      \cmidrule(lr){2-11}
+       & Mean & \layoutstat{\textbf{17.33}}{11.55} & \layoutstat{\textbf{33.10}}{5.71} & \layoutstat{83.87}{8.39} & \layoutstat{5.33}{2.31} & \layoutstat{85.27}{18.36} & \layoutstat{\textbf{77.07}}{7.85} & \layoutstat{9.33}{12.86} & \layoutstat{68.60}{5.00} & \layoutstat{92.40}{6.06} \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table*}
+\end{document}
