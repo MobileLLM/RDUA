@@ -21,9 +21,8 @@ uv sync --locked
 uv run --locked python -m codesign --help
 ```
 
-Place the provided embodiment assets under `benchmark/byorobotsim/embodiments/`.
-The current bundle contains `arms/franka-panda/`, `arms/armbot/`, and
-`grippers/piper_hand/`. Keep that directory layout when extracting the assets.
+The repository includes embodiment assets under `benchmark/byorobotsim/embodiments/`,
+including `arms/franka-panda/`, `arms/armbot/`, and `grippers/piper_hand/`.
 To use a different location, set `BYOROBOTSIM_EMBODIMENTS_DIR` to the directory
 containing `arms/` and `grippers/` before launching Python.
 

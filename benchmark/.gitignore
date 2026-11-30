@@ -24,5 +24,3 @@ assets/objects/*
 # Procedural stationery used by the workstation book task.
 !assets/objects/normalized/
 assets/objects/normalized/*
-
-/byorobotsim/embodiments/

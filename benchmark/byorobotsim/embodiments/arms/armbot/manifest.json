@@ -1,0 +1,111 @@
+{
+  "name": "ArmBot",
+  "version": 1,
+  "units": "m",
+  "up_axis": "z",
+  "grid_unit": 0.01,
+  "meshes": {
+    "arm_cell": {
+      "path": "meshes/arm_visual.obj",
+      "unit_scale": 1.0,
+      "mass_kg": 0.13,
+      "center_of_mass_m": [
+        -5.050485391555241e-05,
+        -0.0002273566792648147,
+        5.0487426293626646e-05
+      ],
+      "inertia_kg_m2": [
+        0.00016527208674153122,
+        -7.393610395979322e-07,
+        -7.411715131201471e-07,
+        0.00016503704378293015,
+        -7.423474102103212e-07,
+        0.00016527210233976313
+      ]
+    },
+    "joint_root": {
+      "path": "meshes/joint0_visual.obj",
+      "unit_scale": 0.001,
+      "mass_kg": 0.52,
+      "center_of_mass_m": [
+        7.872585716150412e-05,
+        4.2937453472459255e-05,
+        0.031338424478622416
+      ],
+      "inertia_kg_m2": [
+        0.00047678546444433897,
+        -5.813848298926828e-09,
+        -7.581437930804251e-07,
+        0.0004755276390086778,
+        1.0606352907365713e-07,
+        0.00045717125725050234
+      ]
+    },
+    "joint_moving": {
+      "path": "meshes/joint1_visual.obj",
+      "unit_scale": 0.001,
+      "mass_kg": 0.1,
+      "center_of_mass_m": [
+        -3.968157838847393e-05,
+        4.0124491722277395e-05,
+        -0.04140600580370087
+      ],
+      "inertia_kg_m2": [
+        0.00011909973748651182,
+        3.551717153764418e-06,
+        4.072070853807783e-07,
+        0.00011910163217863237,
+        4.1077991047008637e-07,
+        0.00011776714909855213
+      ]
+    },
+    "joint_housing_cybergear": {
+      "path": "meshes/joint_housing_cybergear.obj",
+      "unit_scale": 1.0
+    },
+    "joint_housing_cybergear_band": {
+      "path": "meshes/joint_housing_cybergear_band.obj",
+      "unit_scale": 1.0
+    },
+    "joint_housing_passive": {
+      "path": "meshes/joint_housing_passive.obj",
+      "unit_scale": 1.0
+    },
+    "joint_housing_passive_band": {
+      "path": "meshes/joint_housing_passive_band.obj",
+      "unit_scale": 1.0
+    },
+    "joint_housing_robstride03": {
+      "path": "meshes/joint_housing_robstride03.obj",
+      "unit_scale": 1.0
+    },
+    "joint_housing_robstride03_band": {
+      "path": "meshes/joint_housing_robstride03_band.obj",
+      "unit_scale": 1.0
+    },
+    "arm_cell_smooth": {
+      "path": "meshes/arm_cell_smooth.obj",
+      "unit_scale": 1.0
+    }
+  },
+  "materials": {
+    "arm": [
+      0.92,
+      0.93,
+      0.94,
+      1.0
+    ],
+    "joint": [
+      0.44,
+      0.47,
+      0.51,
+      1.0
+    ],
+    "shaft": [
+      0.22,
+      0.24,
+      0.27,
+      1.0
+    ]
+  }
+}
