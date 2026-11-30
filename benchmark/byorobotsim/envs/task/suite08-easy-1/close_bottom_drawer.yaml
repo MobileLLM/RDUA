@@ -1,0 +1,29 @@
+schema_version: '3.0'
+id: close_bottom_drawer
+workspace_type: machine_tending
+language:
+  canonical: Close the bottom drawer.
+  paraphrases:
+  - Close the bottom tray.
+metadata:
+  description: Close only the selected physical drawer within 10 mm of its lower limit.
+  tags:
+  - machine_tending
+  - drawer
+  - single_operation
+extended_observations:
+  drawer_joint_state:
+    shape:
+    - 2
+    description: Selected slider extension in metres and velocity in metres per second.
+  drawer_joint_target:
+    shape:
+    - 1
+    description: Desired slider extension in metres.
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+      joint_positions:
+        drawer01_slide: upper
+  objects: []

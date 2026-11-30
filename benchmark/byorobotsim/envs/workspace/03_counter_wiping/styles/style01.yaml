@@ -1,0 +1,60 @@
+schema_version: '2.0'
+id: style01
+workspace_type: counter_wiping
+description: Seamless satin metal counter, rounded corners, recessed dark plinth, and reused checker tiles.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/floor_tiles.png
+            repeat: [4.8, 4.0]
+        material:
+            reflectance: 0.3
+            roughness: 0.18
+            specular: 0.5
+    counter:
+        asset:
+            path: ../assets/001
+    room_structure:
+        asset:
+            path: ../assets/002
+    slanted_metal:
+        color_rgba: [0.84, 0.83, 0.81, 1.0]
+        material:
+            reflectance: 0.12
+            roughness: 0.3
+            specular: 0.45
+    slope_support:
+        color_rgba: [0.24, 0.25, 0.25, 1.0]
+        material:
+            reflectance: 0.05
+            roughness: 0.45
+            specular: 0.25
+    low_room_structure:
+        asset:
+            path: ../assets/003
+lighting:
+    ambient: [0.36, 0.36, 0.36]
+    points:
+        # Spread weak key lights over a broad area to reduce shadow contrast.
+        -   position_m: [-2.2, -2.5, 1.9]
+            color: [0.03, 0.03, 0.03]
+            shadow: true
+        -   position_m: [-1.8, -2.6, 2.4]
+            color: [0.03, 0.03, 0.03]
+            shadow: true
+        -   position_m: [-1.1, -2.8, 2.65]
+            color: [0.03, 0.03, 0.03]
+            shadow: true
+        -   position_m: [-0.35, -2.7, 2.35]
+            color: [0.03, 0.03, 0.03]
+            shadow: true
+        -   position_m: [-0.6, -2.5, 1.85]
+            color: [0.03, 0.03, 0.03]
+            shadow: true
+        -   position_m: [-1.4, -2.4, 1.7]
+            color: [0.03, 0.03, 0.03]
+            shadow: true
+        -   position_m: [1.8, -2.2, 1.65]
+            color: [0.207, 0.213, 0.22]
+            shadow: false

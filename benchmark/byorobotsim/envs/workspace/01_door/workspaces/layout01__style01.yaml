@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: door_layout01__style01
+description: Centered door with a left hinge and two robot desks.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

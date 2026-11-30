@@ -1,0 +1,94 @@
+$schema: ../../schemas/robot.embodiment.schema.yaml
+schema_version: '6.0'
+root_module: base_yaw_joint
+modules:
+- id: base_yaw_joint
+  type: joint
+  profile: cybergear
+  rotation_face: +z
+- id: base_yaw_joint_output
+  type: arm
+  size_units: [2, 1, 1]
+- id: shoulder_pitch_joint
+  type: joint
+  profile: robstride03
+  rotation_face: +y
+- id: shoulder_pitch_joint_output
+  type: arm
+  size_units: [1, 1, 1]
+- id: upper_arm
+  type: arm
+  size_units: [7, 1, 1]
+- id: elbow_pitch_joint
+  type: joint
+  profile: robstride03
+  rotation_face: -y
+- id: elbow_pitch_joint_output
+  type: arm
+  size_units: [1, 1, 1]
+- id: forearm
+  type: arm
+  size_units: [4, 1, 1]
+- id: wrist_pitch_joint
+  type: joint
+  profile: cybergear
+  rotation_face: +y
+- id: wrist_pitch_joint_output
+  type: arm
+  size_units: [2, 1, 1]
+- id: wrist_yaw_joint
+  type: joint
+  profile: cybergear
+  rotation_face: +z
+- id: wrist_yaw_joint_output
+  type: arm
+  size_units: [2, 1, 1]
+- id: wrist_roll_joint
+  type: joint
+  profile: cybergear
+  rotation_face: +x
+- id: wrist_roll_joint_output
+  type: arm
+  size_units: [1, 1, 1]
+- id: end_effector
+  type: tool
+  profile: driller
+  mount_face: -x
+  mount_twist_deg: 0
+connections:
+- a: base_yaw_joint:+z
+  b: base_yaw_joint_output:-z
+- a: base_yaw_joint_output:+x
+  b: shoulder_pitch_joint:-x
+- a: shoulder_pitch_joint:+y
+  b: shoulder_pitch_joint_output:-y
+- a: shoulder_pitch_joint_output:+x
+  b: upper_arm:-x
+- a: upper_arm:+x
+  b: elbow_pitch_joint:-x
+- a: elbow_pitch_joint:-y
+  b: elbow_pitch_joint_output:+y
+- a: elbow_pitch_joint_output:+x
+  b: forearm:-x
+- a: forearm:+x
+  b: wrist_pitch_joint:-x
+- a: wrist_pitch_joint:+y
+  b: wrist_pitch_joint_output:-y
+- a: wrist_pitch_joint_output:+x
+  b: wrist_yaw_joint:-x
+- a: wrist_yaw_joint:+z
+  b: wrist_yaw_joint_output:-z
+- a: wrist_yaw_joint_output:+x
+  b: wrist_roll_joint:-x
+- a: wrist_roll_joint:+x
+  b: wrist_roll_joint_output:-x
+- a: wrist_roll_joint_output:+x
+  b: end_effector:-x
+initial_pose_rad:
+  base_yaw_joint: 0.0
+  shoulder_pitch_joint: -0.9
+  elbow_pitch_joint: -1.0
+  wrist_pitch_joint: -0.3
+  wrist_yaw_joint: 0.0
+  wrist_roll_joint: 0.0
+grid_unit: 0.01

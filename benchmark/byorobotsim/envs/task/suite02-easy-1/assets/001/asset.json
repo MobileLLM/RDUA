@@ -1,0 +1,131 @@
+{
+    "schema_version": 1,
+    "id": "codex_gen/rounded_metal_cube/001",
+    "source_id": "procedural/rounded_metal_cube",
+    "source": "codex_gen",
+    "object_name": "rounded_metal_cube",
+    "index": 1,
+    "source_path": "examples/task/build_02_assembly_line.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "free",
+    "mass_kg": 0.5815304839742983,
+    "density_kg_m3": 2700.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/rounded_metal_cube.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "satin_aluminum"
+        }
+    ],
+    "sapien_visual_meshes": [
+        {
+            "file": "meshes/visual/rounded_metal_cube.glb",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "satin_aluminum"
+        }
+    ],
+    "collision_meshes": [
+        {
+            "file": "meshes/collision/rounded_metal_cube.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        }
+    ],
+    "dimensions_m": [
+        0.06,
+        0.06,
+        0.06
+    ],
+    "bounds_m": [
+        [
+            -0.03,
+            -0.03,
+            0.0
+        ],
+        [
+            0.03,
+            0.03,
+            0.06
+        ]
+    ],
+    "edge_radius_m": 0.002,
+    "center_of_mass_m": [
+        -7.297014790001236e-20,
+        6.656925773334462e-19,
+        0.03
+    ],
+    "diagonal_inertia_kg_m2": [
+        0.00034765404496866955,
+        0.00034765404496866955,
+        0.0003476540449686696
+    ],
+    "material": {
+        "name": "satin_aluminum",
+        "metallic": 1.0,
+        "roughness": 0.28,
+        "color_rgba": [
+            0.68,
+            0.71,
+            0.75,
+            1.0
+        ]
+    },
+    "provenance": {
+        "authoring": "Procedural rounded convex mesh; no external resources",
+        "license": "CC0-1.0"
+    },
+    "accepted_approximations": [
+        "Low-resolution convex collision rounds approximate the visual rounds"
+    ],
+    "warnings": []
+}

@@ -1,0 +1,33 @@
+schema_version: '3.0'
+id: move_box_machine_to_left
+workspace_type: assembly_line
+region_bindings:
+    source_surface: machine_platform
+    target_surface: left_conveyor_work
+language:
+    canonical: Move the box from the machine platform to the left conveyor.
+    paraphrases:
+        - Transfer the metal cube from the machine work surface onto the left belt.
+        - Put the box in the machine onto the left conveyor.
+metadata:
+    description: Start at the center of the existing machine platform. Finish within the left conveyor work surface.
+    tags: [assembly_line, transfer, metal_cube, machine, left_conveyor]
+extended_observations:
+    box_frame:
+        shape: [7]
+        description: >-
+            Live world pose of the selected box: position in metres followed by a WXYZ quaternion.
+    target_surface_frame:
+        shape: [7]
+        description: >-
+            Destination region center and orientation in the world frame, following its supporting
+            entity. Position in metres, then WXYZ quaternion.
+scenario:
+    objects:
+        - id: box
+          asset:
+              path: assets/001
+          placement:
+              region: machine_platform
+              offset_m: [0.0, 0.0, 0.0]
+              quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]

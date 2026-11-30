@@ -1,0 +1,9 @@
+{
+    "id": "suite07-hard-3",
+    "workspace_type": "laboratory",
+    "workspace": "07_laboratory",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "hard",
+    "number": 3,
+    "name": "Ordered laboratory workflows"
+}

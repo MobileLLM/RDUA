@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="industrial_conveyor_high">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep="0.002" />
+    <asset>
+        <mesh name="rubber" file="meshes/visual/industrial_conveyor_high_rubber.obj" />
+        <material name="rubber" rgba="0.055 0.064 0.073 1" specular=".12" shininess=".35" />
+        <mesh name="aluminum" file="meshes/visual/industrial_conveyor_high_aluminum.obj" />
+        <material name="aluminum" rgba="0.66 0.7 0.74 1" specular=".45" shininess=".35" />
+        <mesh name="blue" file="meshes/visual/industrial_conveyor_high_blue.obj" />
+        <material name="blue" rgba="0.055 0.25 0.57 1" specular=".12" shininess=".35" />
+        <mesh name="dark" file="meshes/visual/industrial_conveyor_high_dark.obj" />
+        <material name="dark" rgba="0.1 0.12 0.14 1" specular=".12" shininess=".35" />
+        <mesh name="steel" file="meshes/visual/industrial_conveyor_high_steel.obj" />
+        <material name="steel" rgba="0.36 0.4 0.44 1" specular=".45" shininess=".35" />
+        <mesh name="yellow" file="meshes/visual/industrial_conveyor_high_yellow.obj" />
+        <material name="yellow" rgba="1 0.66 0.025 1" specular=".12" shininess=".35" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0 0.65725" mass="68.0" diaginertia="37.2181581 12.5681581 30.2033333" />
+            <geom name="visual_rubber" type="mesh" mesh="rubber" material="rubber" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_aluminum" type="mesh" mesh="aluminum" material="aluminum" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_blue" type="mesh" mesh="blue" material="blue" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_dark" type="mesh" mesh="dark" material="dark" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_steel" type="mesh" mesh="steel" material="steel" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_yellow" type="mesh" mesh="yellow" material="yellow" group="1" contype="0" conaffinity="0" />
+            <geom name="contact_000" type="box" pos="0 0 1.2475" group="3" friction="0.8 0.005 0.0001" size="0.245 0.97 0.0275" />
+            <geom name="contact_001" type="box" pos="-0.295 0 1.225" group="3" friction="0.8 0.005 0.0001" size="0.035 1.1 0.08" />
+            <geom name="contact_002" type="box" pos="-0.27 -0.79 0.6175" group="3" friction="0.8 0.005 0.0001" size="0.038 0.035 0.5175" />
+            <geom name="contact_003" type="cylinder" pos="-0.27 -0.79 0.017" group="3" friction="0.8 0.005 0.0001" size="0.044 0.017" euler="0 0 0" />
+            <geom name="contact_004" type="box" pos="-0.27 0.79 0.6175" group="3" friction="0.8 0.005 0.0001" size="0.038 0.035 0.5175" />
+            <geom name="contact_005" type="cylinder" pos="-0.27 0.79 0.017" group="3" friction="0.8 0.005 0.0001" size="0.044 0.017" euler="0 0 0" />
+            <geom name="contact_006" type="box" pos="-0.27 0 0.29" group="3" friction="0.8 0.005 0.0001" size="0.019 0.825 0.0225" />
+            <geom name="contact_007" type="box" pos="-0.288 -0.98 1.217" group="3" friction="0.8 0.005 0.0001" size="0.037 0.08 0.055" />
+            <geom name="contact_008" type="box" pos="-0.338 -0.98 1.267" group="3" friction="0.8 0.005 0.0001" size="0.012 0.026 0.0475" />
+            <geom name="contact_009" type="box" pos="-0.288 0.98 1.217" group="3" friction="0.8 0.005 0.0001" size="0.037 0.08 0.055" />
+            <geom name="contact_010" type="box" pos="-0.338 0.98 1.267" group="3" friction="0.8 0.005 0.0001" size="0.012 0.026 0.0475" />
+            <geom name="contact_011" type="box" pos="0.295 0 1.225" group="3" friction="0.8 0.005 0.0001" size="0.035 1.1 0.08" />
+            <geom name="contact_012" type="box" pos="0.27 -0.79 0.6175" group="3" friction="0.8 0.005 0.0001" size="0.038 0.035 0.5175" />
+            <geom name="contact_013" type="cylinder" pos="0.27 -0.79 0.017" group="3" friction="0.8 0.005 0.0001" size="0.044 0.017" euler="0 0 0" />
+            <geom name="contact_014" type="box" pos="0.27 0.79 0.6175" group="3" friction="0.8 0.005 0.0001" size="0.038 0.035 0.5175" />
+            <geom name="contact_015" type="cylinder" pos="0.27 0.79 0.017" group="3" friction="0.8 0.005 0.0001" size="0.044 0.017" euler="0 0 0" />
+            <geom name="contact_016" type="box" pos="0.27 0 0.29" group="3" friction="0.8 0.005 0.0001" size="0.019 0.825 0.0225" />
+            <geom name="contact_017" type="box" pos="0.288 -0.98 1.217" group="3" friction="0.8 0.005 0.0001" size="0.037 0.08 0.055" />
+            <geom name="contact_018" type="box" pos="0.338 -0.98 1.267" group="3" friction="0.8 0.005 0.0001" size="0.012 0.026 0.0475" />
+            <geom name="contact_019" type="box" pos="0.288 0.98 1.217" group="3" friction="0.8 0.005 0.0001" size="0.037 0.08 0.055" />
+            <geom name="contact_020" type="box" pos="0.338 0.98 1.267" group="3" friction="0.8 0.005 0.0001" size="0.012 0.026 0.0475" />
+            <geom name="contact_021" type="box" pos="0 -0.7857 0.29" group="3" friction="0.8 0.005 0.0001" size="0.27 0.0275 0.0225" />
+            <geom name="contact_022" type="box" pos="0 0.7857 0.29" group="3" friction="0.8 0.005 0.0001" size="0.27 0.0275 0.0225" />
+            <geom name="contact_023" type="cylinder" pos="0 -0.91 1.04" group="3" friction="0.8 0.005 0.0001" size="0.073 0.115" euler="0 1.57079633 0" />
+            <geom name="contact_024" type="box" pos="0.19 -0.91 1.065" group="3" friction="0.8 0.005 0.0001" size="0.055 0.07 0.08" />
+        </body>
+    </worldbody>
+</mujoco>

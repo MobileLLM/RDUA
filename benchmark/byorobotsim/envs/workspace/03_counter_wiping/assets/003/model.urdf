@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="room_structure">
+    <link name="base">
+        <collision name="rear_wall">
+            <origin xyz="0 1 -0.452340508" rpy="0 0 0" />
+            <geometry>
+                <box size="4.8 0.12 2.26" />
+            </geometry>
+        </collision>
+        <collision name="ceiling">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="2.1 1.2 0.08" />
+            </geometry>
+        </collision>
+        <collision name="ceiling_backing">
+            <origin xyz="0 0 0.298829746" rpy="0 0 0" />
+            <geometry>
+                <box size="2.02 1.12 0.517659492" />
+            </geometry>
+        </collision>
+        <collision name="room_ceiling">
+            <origin xyz="0 0.06 0.617659492" rpy="0 0 0" />
+            <geometry>
+                <box size="4.8 2 0.12" />
+            </geometry>
+        </collision>
+        <collision name="wall_base">
+            <origin xyz="0 0.931 -1.54484051" rpy="0 0 0" />
+            <geometry>
+                <box size="4.8 0.018 0.075" />
+            </geometry>
+        </collision>
+        <collision name="wall_joint_01">
+            <origin xyz="-2 0.938 -0.474840508" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 2.065" />
+            </geometry>
+        </collision>
+        <collision name="wall_joint_02">
+            <origin xyz="-1.2 0.938 -0.474840508" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 2.065" />
+            </geometry>
+        </collision>
+        <collision name="wall_joint_03">
+            <origin xyz="-0.4 0.938 -0.474840508" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 2.065" />
+            </geometry>
+        </collision>
+        <collision name="wall_joint_04">
+            <origin xyz="0.4 0.938 -0.474840508" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 2.065" />
+            </geometry>
+        </collision>
+        <collision name="wall_joint_05">
+            <origin xyz="1.2 0.938 -0.474840508" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 2.065" />
+            </geometry>
+        </collision>
+        <collision name="wall_joint_06">
+            <origin xyz="2 0.938 -0.474840508" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 2.065" />
+            </geometry>
+        </collision>
+        <collision name="ceiling_fixing_01">
+            <origin xyz="-0.96 -0.51 -0.038" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.007" />
+            </geometry>
+        </collision>
+        <collision name="ceiling_fixing_02">
+            <origin xyz="-0.96 0.51 -0.038" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.007" />
+            </geometry>
+        </collision>
+        <collision name="ceiling_fixing_03">
+            <origin xyz="0.96 -0.51 -0.038" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.007" />
+            </geometry>
+        </collision>
+        <collision name="ceiling_fixing_04">
+            <origin xyz="0.96 0.51 -0.038" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.007" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0.06 -0.452340508" rpy="0 0 0" />
+            <mass value="1000.0" />
+            <inertia ixx="758.9666666666669" iyy="2345.6333333333337" izz="2253.333333333333" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_wall">
+            <geometry>
+                <mesh filename="meshes/visual/wall.obj" />
+            </geometry>
+            <material name="wall" />
+        </visual>
+        <visual name="visual_ceiling">
+            <geometry>
+                <mesh filename="meshes/visual/ceiling.obj" />
+            </geometry>
+            <material name="ceiling" />
+        </visual>
+        <visual name="visual_ceiling_backing">
+            <geometry>
+                <mesh filename="meshes/visual/ceiling_backing.obj" />
+            </geometry>
+            <material name="ceiling_backing" />
+        </visual>
+        <visual name="visual_wall_joint">
+            <geometry>
+                <mesh filename="meshes/visual/wall_joint.obj" />
+            </geometry>
+            <material name="wall_joint" />
+        </visual>
+        <visual name="visual_ceiling_fixing">
+            <geometry>
+                <mesh filename="meshes/visual/ceiling_fixing.obj" />
+            </geometry>
+            <material name="ceiling_fixing" />
+        </visual>
+    </link>
+    <material name="wall">
+        <color rgba="0.48 0.49 0.5 1" />
+    </material>
+    <material name="ceiling">
+        <color rgba="0.77 0.76 0.74 1" />
+    </material>
+    <material name="ceiling_backing">
+        <color rgba="0.61 0.61 0.6 1" />
+    </material>
+    <material name="wall_joint">
+        <color rgba="0.28 0.29 0.3 1" />
+    </material>
+    <material name="ceiling_fixing">
+        <color rgba="0.3 0.32 0.33 1" />
+    </material>
+</robot>

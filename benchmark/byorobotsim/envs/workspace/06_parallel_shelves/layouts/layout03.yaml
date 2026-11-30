@@ -1,0 +1,225 @@
+schema_version: '2.0'
+id: layout03
+workspace_type: parallel_shelves
+description: Original counter and shelf footprints with 0.24 m clear levels, at least can height plus 0.05 m.
+layout:
+    ground:
+        id: floor
+        style_key: floor
+        size_m: [8.0, 4.8, 0.1]
+        pose:
+            position_m: [0.0, -0.8, -0.05]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    walls:
+        -   id: rear_wall
+            style_key: wall
+            size_m: [8.0, 0.12, 2.7]
+            pose:
+                position_m: [0.0, 0.89, 1.35]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        -   id: left_wall
+            style_key: wall
+            size_m: [0.12, 4.8, 3.6]
+            pose:
+                position_m: [-3.94, -0.8, 1.8]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        -   id: right_wall
+            style_key: wall
+            size_m: [0.12, 4.8, 3.6]
+            pose:
+                position_m: [3.94, -0.8, 1.8]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+fixtures:
+    -   id: counter
+        type: mesh
+        style_key: counter
+        pose:
+            position_m: [0.0, 0.0, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: left_shelf
+        type: mesh
+        style_key: low_shelf
+        pose:
+            position_m: [-0.6, 0.0, 0.9]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: right_shelf
+        type: mesh
+        style_key: low_shelf
+        pose:
+            position_m: [0.6, 0.0, 0.9]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: task_light
+        type: mesh
+        style_key: task_light
+        pose:
+            position_m: [0.0, 0.765, 1.835]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: wall_base
+        style_key: wall_joint
+        size_m: [8.0, 0.018, 0.075]
+        pose:
+            position_m: [0.0, 0.821, 0.0375]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: backsplash_1
+        style_key: backsplash
+        size_m: [0.537, 0.018, 1.02]
+        pose:
+            position_m: [-0.54, 0.815, 1.38]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: backsplash_2
+        style_key: backsplash
+        size_m: [0.537, 0.018, 1.02]
+        pose:
+            position_m: [0.0, 0.815, 1.38]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: backsplash_3
+        style_key: backsplash
+        size_m: [0.537, 0.018, 1.02]
+        pose:
+            position_m: [0.54, 0.815, 1.38]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: wall_joint_1
+        style_key: wall_joint
+        size_m: [0.003, 0.002, 2.7]
+        pose:
+            position_m: [-1.6, 0.829, 1.35]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: wall_joint_2
+        style_key: wall_joint
+        size_m: [0.003, 0.002, 2.7]
+        pose:
+            position_m: [-0.8, 0.829, 1.35]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: wall_joint_3
+        style_key: wall_joint
+        size_m: [0.003, 0.002, 2.7]
+        pose:
+            position_m: [0.0, 0.829, 1.35]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: wall_joint_4
+        style_key: wall_joint
+        size_m: [0.003, 0.002, 2.7]
+        pose:
+            position_m: [0.8, 0.829, 1.35]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+    -   id: wall_joint_5
+        style_key: wall_joint
+        size_m: [0.003, 0.002, 2.7]
+        pose:
+            position_m: [1.6, 0.829, 1.35]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+mounts:
+    -   id: m1
+        target: counter
+        link_id: base
+        position_m: [0.0, -0.48, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: m2
+        target: counter
+        link_id: base
+        position_m: [0.0, 0.0, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: m3
+        target: counter
+        link_id: base
+        position_m: [0.0, 0.48, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+regions:
+    -   id: left_shelf_level01
+        frame:
+            entity: counter
+            link: base
+        position_m: [-0.6, 0.0, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.32, 1.48, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: left_shelf_level02
+        frame:
+            entity: left_shelf
+            link: base
+        position_m: [0.0, 0.0, 0.26]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.32, 1.48, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: left_shelf_level03
+        frame:
+            entity: left_shelf
+            link: base
+        position_m: [0.0, 0.0, 0.52]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.32, 1.48, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: right_shelf_level01
+        frame:
+            entity: counter
+            link: base
+        position_m: [0.6, 0.0, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.32, 1.48, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: right_shelf_level02
+        frame:
+            entity: right_shelf
+            link: base
+        position_m: [0.0, 0.0, 0.26]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.32, 1.48, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: right_shelf_level03
+        frame:
+            entity: right_shelf
+            link: base
+        position_m: [0.0, 0.0, 0.52]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.32, 1.48, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+main_camera_id: main
+cameras:
+    -   id: main
+        type: perspective
+        position_m: [0.0, -2.85, 1.71]
+        look_at_m: [0.0, 0.0, 1.23]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 0.61
+        resolution: [1600, 1200]
+        near_m: 0.01
+        far_m: 20.0
+    -   id: right
+        type: perspective
+        position_m: [2.6, 0.0, 1.29]
+        look_at_m: [0.6, 0.0, 1.29]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 0.58
+        resolution: [1600, 1000]
+        near_m: 0.01
+        far_m: 20.0
+    -   id: left
+        type: perspective
+        position_m: [-2.6, 0.0, 1.29]
+        look_at_m: [-0.6, 0.0, 1.29]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 0.58
+        resolution: [1600, 1000]
+        near_m: 0.01
+        far_m: 20.0

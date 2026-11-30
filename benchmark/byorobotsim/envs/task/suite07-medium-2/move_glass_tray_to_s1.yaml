@@ -1,0 +1,47 @@
+schema_version: '3.0'
+id: move_glass_tray_to_s1
+workspace_type: laboratory
+language:
+  canonical: Move the beaker glass from tray interior to incubator shelf 1.
+  paraphrases:
+  - Transfer the beaker glass from tray interior to incubator shelf 1.
+metadata:
+  description: Place upright and released on the target surface; rack hole numbers follow the rack local +X axis.
+    Door starts at 90 degrees.
+  tags:
+  - laboratory
+  - transfer
+extended_observations:
+  object_pose:
+    shape:
+    - 7
+    description: 'Live world root pose of the selected tube, glass, or tray: position in metres followed by a WXYZ
+      quaternion.'
+  target_surface_frame:
+    shape:
+    - 7
+    description: Destination region center and orientation in the world frame, following its supporting entity or
+      link. Position in metres, then WXYZ quaternion.
+scenario:
+  initial_states:
+    incubator:
+      joint_positions:
+        door_hinge: 1.5707963267948966
+  objects:
+  - id: beaker_glass
+    asset:
+      path: ../suite07-easy-1/assets/002
+    placement:
+      region: tray_interior
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  source_surface: tray_interior
+  target_surface: incubator_shelf_1

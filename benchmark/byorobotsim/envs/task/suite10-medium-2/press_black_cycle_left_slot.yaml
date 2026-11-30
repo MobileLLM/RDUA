@@ -1,0 +1,49 @@
+schema_version: '3.0'
+id: press_black_cycle_left_slot
+workspace_type: two_chambers
+language:
+    canonical: Press and release black button, then open the left slot door, then close the left slot door.
+    paraphrases:
+        - Press and release black button, then open the left slot door, then close the left slot door.
+metadata:
+    description: Perform each operation in order; button presses require release and cassette seating requires stable
+        support.
+    tags:
+        - two_chambers
+        - medium
+        - ordered
+extended_observations:
+    button_frames:
+        shape: [3, 7]
+        description: Cap poses (XYZ metres, WXYZ), ordered red, blue, black.
+    button_travel:
+        shape: [3]
+        description: Live plunger travel in metres, ordered red, blue, black.
+    completed_presses:
+        shape: [1]
+        description: Number of correct presses followed by release.
+    door_frames:
+        shape: [2, 7]
+        description: Moving panel poses (XYZ metres, WXYZ), left then right.
+    door_travel:
+        shape: [2]
+        description: Live door slide distances in metres, left then right.
+    sequence_stage:
+        shape: [1]
+        description: Number of completed door and cassette stages after the released button sequence.
+scenario:
+    initial_states:
+        button_red:
+            joint_positions:
+                press: lower
+        button_blue:
+            joint_positions:
+                press: lower
+        button_black:
+            joint_positions:
+                press: lower
+        sample_rack:
+            joint_positions:
+                left_slide: lower
+                right_slide: lower
+    objects: []

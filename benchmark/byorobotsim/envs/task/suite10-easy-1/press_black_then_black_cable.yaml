@@ -1,0 +1,37 @@
+schema_version: '3.0'
+id: press_black_then_black_cable
+workspace_type: two_chambers
+language:
+  canonical: Press the black button, then the button connected to the black cable.
+  paraphrases:
+    - Press and release the black cap, then press and release the cap connected to the black cable, in order.
+metadata:
+  description: Press and release the black cap, then press and release the cap connected to the black cable, in
+    order.
+  tags:
+    - button
+    - cap_color
+    - cable_color
+    - ordered
+extended_observations:
+  button_frames:
+    shape: [3, 7]
+    description: Cap poses (XYZ metres, WXYZ), ordered red, blue, black.
+  button_travel:
+    shape: [3]
+    description: Live plunger travel in metres, ordered red, blue, black.
+  completed_presses:
+    shape: [1]
+    description: Number of correct presses followed by release.
+scenario:
+  initial_states:
+    button_red:
+      joint_positions:
+        press: lower
+    button_blue:
+      joint_positions:
+        press: lower
+    button_black:
+      joint_positions:
+        press: lower
+  objects: []

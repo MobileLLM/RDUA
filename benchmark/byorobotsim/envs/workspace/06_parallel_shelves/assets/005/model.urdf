@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="parallel_oak_shelf_005">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.48" rpy="0 0 0" />
+            <mass value="14.399999999999997" />
+            <inertia ixx="4.177919999999999" iyy="1.1750399999999996" izz="3.14112" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="oak">
+            <geometry>
+                <mesh filename="meshes/visual/oak.obj" />
+            </geometry>
+            <material name="oak" />
+        </visual>
+        <visual name="edge">
+            <geometry>
+                <mesh filename="meshes/visual/edge.obj" />
+            </geometry>
+            <material name="edge" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.31" rpy="0 0 0" />
+            <geometry>
+                <box size="0.24 1.6 0.02" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 0 0.63" rpy="0 0 0" />
+            <geometry>
+                <box size="0.24 1.6 0.02" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0 0 0.95" rpy="0 0 0" />
+            <geometry>
+                <box size="0.24 1.6 0.02" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="-0.106 -0.786 0.48" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.028 0.96" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.106 0.786 0.48" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.028 0.96" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="0.106 -0.786 0.48" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.028 0.96" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="0.106 0.786 0.48" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.028 0.96" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="oak">
+        <color rgba="1 1 1 1" />
+    </material>
+    <material name="edge">
+        <color rgba="0.1 0.13 0.12 1" />
+    </material>
+</robot>

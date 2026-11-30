@@ -1,0 +1,33 @@
+schema_version: '3.0'
+id: drill_four_corners
+workspace_type: wall_drilling
+region_bindings:
+  target_hole_1: hole_r3_c1
+  target_hole_3: hole_r3_c3
+  target_hole_7: hole_r1_c1
+  target_hole_9: hole_r1_c3
+language:
+  canonical: Drill holes of the four corners.
+  paraphrases:
+  - Fully insert into all four corner holes (1, 3, 7, 9) and touch each bottom, in
+    any order.
+metadata:
+  description: Fully insert into all four corner holes (1, 3, 7, 9) and touch each
+    bottom, in any order. Uses the bundled 20 mm passive rod and 50 mm bores. Only
+    full-depth insertion with native rod-to-backing contact counts; each requested
+    hole counts once. Unrequested holes do not advance progress.
+  tags:
+  - wall_drilling
+  - driller
+  - insertion
+  - tip_contact
+extended_observations:
+  hole_frame:
+    shape:
+    - N
+    - 7
+    description: Remaining target bore mouth world poses [x, y, z, qw, qx, qy, qz],
+      float32. +Z points into each bore. Completed targets disappear; N can reach
+      zero. The withdrawal task retains hole 5 until its required withdrawal completes.
+scenario:
+  objects: []

@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="cassette_slot_rack">
+    <link name="base">
+        <inertial>
+            <origin xyz="-0.119 0 0.0675" rpy="0 0 0" />
+            <mass value="3.8" />
+            <inertia ixx="0.2532323166666666" iyy="0.025942916666666673" izz="0.2631639333333333" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_steel">
+            <geometry>
+                <mesh filename="meshes/visual/steel.obj" />
+            </geometry>
+            <material name="steel">
+                <color rgba="0.6 0.65 0.7 1" />
+            </material>
+        </visual>
+        <visual name="visual_housing">
+            <geometry>
+                <mesh filename="meshes/visual/housing.obj" />
+            </geometry>
+            <material name="housing">
+                <color rgba="0.16 0.18 0.2 1" />
+            </material>
+        </visual>
+        <visual name="visual_bezel">
+            <geometry>
+                <mesh filename="meshes/visual/bezel.obj" />
+            </geometry>
+            <material name="bezel">
+                <color rgba="0.74 0.78 0.81 1" />
+            </material>
+        </visual>
+        <visual name="visual_red">
+            <geometry>
+                <mesh filename="meshes/visual/red.obj" />
+            </geometry>
+            <material name="red">
+                <color rgba="0.78 0.018 0.025 1" />
+            </material>
+        </visual>
+        <visual name="visual_fastener">
+            <geometry>
+                <mesh filename="meshes/visual/fastener.obj" />
+            </geometry>
+            <material name="fastener">
+                <color rgba="0.33 0.37 0.4 1" />
+            </material>
+        </visual>
+        <visual name="visual_blue">
+            <geometry>
+                <mesh filename="meshes/visual/blue.obj" />
+            </geometry>
+            <material name="blue">
+                <color rgba="0.018 0.1 0.8 1" />
+            </material>
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="-0.11 0 -0.006" rpy="0 0 0" />
+            <geometry>
+                <box size="0.22 0.88 0.012" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="-0.11 0 0.141" rpy="0 0 0" />
+            <geometry>
+                <box size="0.22 0.88 0.012" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="-0.006 0 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.012 0.88 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="-0.116 -0.434 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.208 0.012 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.116 -0.239 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.208 0.012 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="-0.116 -0.051 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.208 0.012 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="-0.116 0.051 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.208 0.012 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="-0.116 0.239 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.208 0.012 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="-0.116 0.434 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.208 0.012 0.135" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="-0.194 -0.336 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.01 0.183 0.127" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="-0.194 0 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.01 0.088 0.127" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="-0.194 0.336 0.0675" rpy="0 0 0" />
+            <geometry>
+                <box size="0.01 0.183 0.127" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="-0.225 0 -0.005" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.88 0.009" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="-0.225 0 0.14" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.88 0.009" />
+            </geometry>
+        </collision>
+    </link>
+    <link name="left_door">
+        <inertial>
+            <origin xyz="-0.01325 0 0" rpy="0 0 0" />
+            <mass value="0.24" />
+            <inertia ixx="0.0010704800000000002" iyy="0.00037092500000000003" izz="0.0007444449999999999" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_left_door_window">
+            <geometry>
+                <mesh filename="meshes/visual/left_door_window.obj" />
+            </geometry>
+            <material name="left_door_window">
+                <color rgba="0.69 0.88 0.93 0.25" />
+            </material>
+        </visual>
+        <visual name="visual_left_door_red">
+            <geometry>
+                <mesh filename="meshes/visual/left_door_red.obj" />
+            </geometry>
+            <material name="left_door_red">
+                <color rgba="0.78 0.018 0.025 1" />
+            </material>
+        </visual>
+        <visual name="visual_left_door_housing">
+            <geometry>
+                <mesh filename="meshes/visual/left_door_housing.obj" />
+            </geometry>
+            <material name="left_door_housing">
+                <color rgba="0.16 0.18 0.2 1" />
+            </material>
+        </visual>
+        <collision name="contact_left_door_000">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.007 0.19 0.132" />
+            </geometry>
+        </collision>
+        <collision name="contact_left_door_001">
+            <origin xyz="-0.0135 -0.067 -0.025" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.009 0.009" />
+            </geometry>
+        </collision>
+        <collision name="contact_left_door_002">
+            <origin xyz="-0.0135 -0.067 0.025" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.009 0.009" />
+            </geometry>
+        </collision>
+        <collision name="contact_left_door_003">
+            <origin xyz="-0.0245 -0.067 0" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.0055" length="0.058" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="left_slide" type="prismatic">
+        <parent link="base" />
+        <child link="left_door" />
+        <origin xyz="-0.225 0.145 0.0675" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+        <limit lower="0" upper="0.19" effort="50" velocity="1" />
+        <dynamics damping="1.0" friction="0.3" />
+    </joint>
+    <link name="right_door">
+        <inertial>
+            <origin xyz="-0.01325 0 0" rpy="0 0 0" />
+            <mass value="0.24" />
+            <inertia ixx="0.0010704800000000002" iyy="0.00037092500000000003" izz="0.0007444449999999999" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_right_door_window">
+            <geometry>
+                <mesh filename="meshes/visual/right_door_window.obj" />
+            </geometry>
+            <material name="right_door_window">
+                <color rgba="0.69 0.88 0.93 0.25" />
+            </material>
+        </visual>
+        <visual name="visual_right_door_blue">
+            <geometry>
+                <mesh filename="meshes/visual/right_door_blue.obj" />
+            </geometry>
+            <material name="right_door_blue">
+                <color rgba="0.018 0.1 0.8 1" />
+            </material>
+        </visual>
+        <visual name="visual_right_door_housing">
+            <geometry>
+                <mesh filename="meshes/visual/right_door_housing.obj" />
+            </geometry>
+            <material name="right_door_housing">
+                <color rgba="0.16 0.18 0.2 1" />
+            </material>
+        </visual>
+        <collision name="contact_right_door_000">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.007 0.19 0.132" />
+            </geometry>
+        </collision>
+        <collision name="contact_right_door_001">
+            <origin xyz="-0.0135 0.067 -0.025" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.009 0.009" />
+            </geometry>
+        </collision>
+        <collision name="contact_right_door_002">
+            <origin xyz="-0.0135 0.067 0.025" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.009 0.009" />
+            </geometry>
+        </collision>
+        <collision name="contact_right_door_003">
+            <origin xyz="-0.0245 0.067 0" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.0055" length="0.058" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="right_slide" type="prismatic">
+        <parent link="base" />
+        <child link="right_door" />
+        <origin xyz="-0.225 -0.145 0.0675" rpy="0 0 0" />
+        <axis xyz="0 -1 0" />
+        <limit lower="0" upper="0.19" effort="50" velocity="1" />
+        <dynamics damping="1.0" friction="0.3" />
+    </joint>
+</robot>

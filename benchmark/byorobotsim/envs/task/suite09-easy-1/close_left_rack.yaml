@@ -1,0 +1,35 @@
+schema_version: '3.0'
+id: close_left_rack
+workspace_type: server_rack
+language:
+  canonical: Close the left rack door fully.
+  paraphrases:
+    - Close the left rack door fully.
+metadata:
+  description: Close the left rack door fully.
+  tags:
+    - server_rack
+    - easy
+    - left_rack
+extended_observations:
+  door_joint_state:
+    shape: [1]
+    description: Live selected-rack door hinge angle in radians.
+  door_joint_target:
+    shape: [1]
+    description: 'Desired door angle in radians: zero.'
+scenario:
+  initial_states:
+    left_rack:
+      joint_positions:
+        door_hinge: 1.0471975511965976
+        green_button_press: 0.0
+        amber_button_press: 0.0
+        power_switch: -0.28
+    right_rack:
+      joint_positions:
+        door_hinge: 0.0
+        green_button_press: 0.0
+        amber_button_press: 0.0
+        power_switch: -0.28
+  objects: []

@@ -1,0 +1,795 @@
+{
+    "schema_version": 1,
+    "id": "laboratory_tasks/002",
+    "source": "codex_gen",
+    "source_id": "procedural/beaker_glass",
+    "object_name": "beaker_glass",
+    "index": 2,
+    "source_path": "examples/task/build_07_laboratory.py",
+    "kind": "rigid",
+    "root_mobility": "free",
+    "units": "m",
+    "up_axis": "Z",
+    "mass_kg": 0.12,
+    "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.032
+    ],
+    "diagonal_inertia_kg_m2": [
+        0.000105,
+        0.000105,
+        8e-05
+    ],
+    "dimensions_m": [
+        0.072,
+        0.072,
+        0.08
+    ],
+    "bounds_m": [
+        [
+            -0.036,
+            -0.036,
+            0.0
+        ],
+        [
+            0.036,
+            0.036,
+            0.08
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/glass.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "glass"
+        },
+        {
+            "file": "meshes/visual/markings.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "markings"
+        }
+    ],
+    "collision_meshes": [
+        {
+            "file": "meshes/collision/part_000.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_001.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_002.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_003.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_004.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_005.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_006.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_007.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_008.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_009.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_010.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_011.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_012.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_013.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_014.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_015.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_016.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_017.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_018.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_019.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_020.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_021.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_022.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_023.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_024.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_025.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_026.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_027.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_028.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_029.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_030.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_031.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_032.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        }
+    ],
+    "identifying_features": [
+        "72 mm rim diameter and 80 mm height",
+        "open glass basin and flat 4 mm floor",
+        "dark volume graduations",
+        "fits tray floor and either incubator shelf"
+    ],
+    "provenance": {
+        "authoring": "Procedural metric meshes; no imported resources",
+        "license": "CC0-1.0"
+    },
+    "accepted_approximations": [
+        "Rigid glass without fracture or fluid dynamics",
+        "Convex collision segments approximate circular walls"
+    ],
+    "warnings": []
+}

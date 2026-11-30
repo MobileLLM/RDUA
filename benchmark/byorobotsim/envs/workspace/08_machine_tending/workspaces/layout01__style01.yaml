@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: machine_tending_layout01_style01
+description: Reference-inspired tray cabinet with an open inspection drawer and counter rack.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

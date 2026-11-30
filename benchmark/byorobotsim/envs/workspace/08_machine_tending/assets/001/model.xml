@@ -1,0 +1,1078 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="machine_tending_tray_cabinet">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" integrator="implicitfast" />
+    <asset>
+        <mesh name="pocket_sector_00" file="meshes/collision/pocket_sector_00.obj" />
+        <mesh name="pocket_sector_01" file="meshes/collision/pocket_sector_01.obj" />
+        <mesh name="pocket_sector_02" file="meshes/collision/pocket_sector_02.obj" />
+        <mesh name="pocket_sector_03" file="meshes/collision/pocket_sector_03.obj" />
+        <mesh name="pocket_sector_04" file="meshes/collision/pocket_sector_04.obj" />
+        <mesh name="pocket_sector_05" file="meshes/collision/pocket_sector_05.obj" />
+        <mesh name="pocket_sector_06" file="meshes/collision/pocket_sector_06.obj" />
+        <mesh name="pocket_sector_07" file="meshes/collision/pocket_sector_07.obj" />
+        <mesh name="pocket_sector_08" file="meshes/collision/pocket_sector_08.obj" />
+        <mesh name="pocket_sector_09" file="meshes/collision/pocket_sector_09.obj" />
+        <mesh name="pocket_sector_10" file="meshes/collision/pocket_sector_10.obj" />
+        <mesh name="pocket_sector_11" file="meshes/collision/pocket_sector_11.obj" />
+        <mesh name="pocket_sector_12" file="meshes/collision/pocket_sector_12.obj" />
+        <mesh name="pocket_sector_13" file="meshes/collision/pocket_sector_13.obj" />
+        <mesh name="pocket_sector_14" file="meshes/collision/pocket_sector_14.obj" />
+        <mesh name="pocket_sector_15" file="meshes/collision/pocket_sector_15.obj" />
+        <mesh name="pocket_sector_16" file="meshes/collision/pocket_sector_16.obj" />
+        <mesh name="pocket_sector_17" file="meshes/collision/pocket_sector_17.obj" />
+        <mesh name="pocket_sector_18" file="meshes/collision/pocket_sector_18.obj" />
+        <mesh name="pocket_sector_19" file="meshes/collision/pocket_sector_19.obj" />
+        <mesh name="pocket_sector_20" file="meshes/collision/pocket_sector_20.obj" />
+        <mesh name="pocket_sector_21" file="meshes/collision/pocket_sector_21.obj" />
+        <mesh name="pocket_sector_22" file="meshes/collision/pocket_sector_22.obj" />
+        <mesh name="pocket_sector_23" file="meshes/collision/pocket_sector_23.obj" />
+        <mesh name="pocket_sector_24" file="meshes/collision/pocket_sector_24.obj" />
+        <mesh name="pocket_sector_25" file="meshes/collision/pocket_sector_25.obj" />
+        <mesh name="pocket_sector_26" file="meshes/collision/pocket_sector_26.obj" />
+        <mesh name="pocket_sector_27" file="meshes/collision/pocket_sector_27.obj" />
+        <mesh name="pocket_sector_28" file="meshes/collision/pocket_sector_28.obj" />
+        <mesh name="pocket_sector_29" file="meshes/collision/pocket_sector_29.obj" />
+        <mesh name="pocket_sector_30" file="meshes/collision/pocket_sector_30.obj" />
+        <mesh name="pocket_sector_31" file="meshes/collision/pocket_sector_31.obj" />
+        <material name="shell" rgba="0.72 0.74 0.75 1" specular="0.32" shininess="0.32" />
+        <material name="pan" rgba="0.69 0.72 0.74 1" specular="0.3" shininess="0.3" />
+        <material name="front" rgba="0.78 0.79 0.8 1" specular="0.38" shininess="0.38" />
+        <material name="handle" rgba="0.8 0.83 0.85 1" specular="0.5" shininess="0.48" />
+        <material name="rack" rgba="0.65 0.68 0.7 1" specular="0.32" shininess="0.35" />
+        <material name="worktop" rgba="0.13 0.15 0.16 1" specular="0.24" shininess="0.27" />
+        <material name="plinth" rgba="0.12 0.14 0.15 1" specular="0.14" shininess="0.2" />
+        <material name="recess" rgba="0.19 0.22 0.24 1" specular="0.16" shininess="0.2" />
+        <material name="rail" rgba="0.39 0.43 0.46 1" specular="0.32" shininess="0.32" />
+        <material name="insert" rgba="0.25 0.28 0.3 1" specular="0.12" shininess="0.18" />
+        <material name="pocket_floor" rgba="0.12 0.14 0.15 1" specular="0.08" shininess="0.12" />
+        <mesh name="base_shell" file="meshes/visual/base_shell.obj" />
+        <mesh name="base_recess" file="meshes/visual/base_recess.obj" />
+        <mesh name="base_plinth" file="meshes/visual/base_plinth.obj" />
+        <mesh name="base_worktop" file="meshes/visual/base_worktop.obj" />
+        <mesh name="base_rail" file="meshes/visual/base_rail.obj" />
+        <mesh name="drawer01_pan" file="meshes/visual/drawer01_pan.obj" />
+        <mesh name="drawer01_rail" file="meshes/visual/drawer01_rail.obj" />
+        <mesh name="drawer01_front" file="meshes/visual/drawer01_front.obj" />
+        <mesh name="drawer01_handle" file="meshes/visual/drawer01_handle.obj" />
+        <mesh name="drawer01_pocket_floor" file="meshes/visual/drawer01_pocket_floor.obj" />
+        <mesh name="drawer01_insert" file="meshes/visual/drawer01_insert.obj" />
+        <mesh name="drawer02_pan" file="meshes/visual/drawer02_pan.obj" />
+        <mesh name="drawer02_rail" file="meshes/visual/drawer02_rail.obj" />
+        <mesh name="drawer02_front" file="meshes/visual/drawer02_front.obj" />
+        <mesh name="drawer02_handle" file="meshes/visual/drawer02_handle.obj" />
+        <mesh name="drawer02_pocket_floor" file="meshes/visual/drawer02_pocket_floor.obj" />
+        <mesh name="drawer02_insert" file="meshes/visual/drawer02_insert.obj" />
+        <mesh name="drawer03_pan" file="meshes/visual/drawer03_pan.obj" />
+        <mesh name="drawer03_rail" file="meshes/visual/drawer03_rail.obj" />
+        <mesh name="drawer03_front" file="meshes/visual/drawer03_front.obj" />
+        <mesh name="drawer03_handle" file="meshes/visual/drawer03_handle.obj" />
+        <mesh name="drawer03_pocket_floor" file="meshes/visual/drawer03_pocket_floor.obj" />
+        <mesh name="drawer03_insert" file="meshes/visual/drawer03_insert.obj" />
+        <mesh name="drawer04_pan" file="meshes/visual/drawer04_pan.obj" />
+        <mesh name="drawer04_rail" file="meshes/visual/drawer04_rail.obj" />
+        <mesh name="drawer04_front" file="meshes/visual/drawer04_front.obj" />
+        <mesh name="drawer04_handle" file="meshes/visual/drawer04_handle.obj" />
+        <mesh name="drawer04_pocket_floor" file="meshes/visual/drawer04_pocket_floor.obj" />
+        <mesh name="drawer04_insert" file="meshes/visual/drawer04_insert.obj" />
+        <mesh name="drawer05_pan" file="meshes/visual/drawer05_pan.obj" />
+        <mesh name="drawer05_rail" file="meshes/visual/drawer05_rail.obj" />
+        <mesh name="drawer05_front" file="meshes/visual/drawer05_front.obj" />
+        <mesh name="drawer05_handle" file="meshes/visual/drawer05_handle.obj" />
+        <mesh name="drawer05_pocket_floor" file="meshes/visual/drawer05_pocket_floor.obj" />
+        <mesh name="drawer05_insert" file="meshes/visual/drawer05_insert.obj" />
+    </asset>
+    <worldbody>
+        <body name="base" pos="0 0 0">
+            <inertial pos="0 0 0.45" mass="90.0" diaginertia="14.187 26.742 28.779" />
+            <geom name="visual_base_shell" type="mesh" mesh="base_shell" material="shell" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_recess" type="mesh" mesh="base_recess" material="recess" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_plinth" type="mesh" mesh="base_plinth" material="plinth" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_worktop" type="mesh" mesh="base_worktop" material="worktop" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_rail" type="mesh" mesh="base_rail" material="rail" contype="0" conaffinity="0" group="1" />
+            <geom name="base_contact_000" type="box" pos="0 -0.487 0.494" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.8 0.013 0.372" />
+            <geom name="base_contact_001" type="box" pos="0 0.487 0.494" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.8 0.013 0.372" />
+            <geom name="base_contact_002" type="box" pos="-0.787 0 0.494" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.013 0.474 0.372" />
+            <geom name="base_contact_003" type="box" pos="0 0 0.143" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.78 0.47 0.013" />
+            <geom name="base_contact_004" type="box" pos="0 0 0.05" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.765 0.45 0.05" />
+            <geom name="base_contact_005" type="box" pos="0.7875 -0.438 0.51" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.0125 0.0325 0.355" />
+            <geom name="base_contact_006" type="box" pos="0.7875 0.438 0.51" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.0125 0.0325 0.355" />
+            <geom name="base_contact_007" type="box" pos="0 0 0.883" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.83 0.52 0.017" />
+            <geom name="base_contact_008" type="box" pos="0.39 -0.39 0.159" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_009" type="box" pos="0.39 0.39 0.159" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_010" type="box" pos="0.39 -0.39 0.299" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_011" type="box" pos="0.39 0.39 0.299" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_012" type="box" pos="0.39 -0.39 0.439" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_013" type="box" pos="0.39 0.39 0.439" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_014" type="box" pos="0.39 -0.39 0.579" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_015" type="box" pos="0.39 0.39 0.579" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_016" type="box" pos="0.39 -0.39 0.719" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <geom name="base_contact_017" type="box" pos="0.39 0.39 0.719" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.39 0.009 0.008" />
+            <body name="drawer01" pos="0 0 0.185">
+                <joint name="drawer01_slide" type="slide" axis="1 0 0" limited="true" range="0 0.92" damping="3" frictionloss=".7" armature=".01" />
+                <inertial pos="0.209499996 0 0.042" mass="3.0" diaginertia="0.159725 0.479899244 0.630646244" />
+                <geom name="visual_drawer01_pan" type="mesh" mesh="drawer01_pan" material="pan" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer01_rail" type="mesh" mesh="drawer01_rail" material="rail" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer01_front" type="mesh" mesh="drawer01_front" material="front" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer01_handle" type="mesh" mesh="drawer01_handle" material="handle" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer01_pocket_floor" type="mesh" mesh="drawer01_pocket_floor" material="pocket_floor" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer01_insert" type="mesh" mesh="drawer01_insert" material="insert" contype="0" conaffinity="0" group="1" />
+                <geom name="drawer01_contact_000" type="box" pos="0.395 0 -0.004" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.36 0.004" />
+                <geom name="drawer01_contact_001" type="box" pos="0.395 -0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer01_contact_002" type="box" pos="0.14 -0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer01_contact_003" type="box" pos="0.395 0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer01_contact_004" type="box" pos="0.14 0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer01_contact_005" type="box" pos="0.019 0 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.004 0.36 0.025" />
+                <geom name="drawer01_contact_006" type="box" pos="0.795 0 0.045" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.009 0.394 0.064" />
+                <geom name="drawer01_contact_007" type="cylinder" pos="0.834 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.707106781 0 0.707106781 0" size="0.01 0.03" />
+                <geom name="drawer01_contact_008" type="cylinder" pos="0.866170602 -0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.706433772 -0.0308435646 0.706433772 0.0308435646" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_009" type="cylinder" pos="0.870445854 -0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.701057385 -0.0922959556 0.701057385 0.0922959556" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_010" type="cylinder" pos="0.874525252 -0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.690345527 -0.153045919 0.690345527 0.153045919" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_011" type="cylinder" pos="0.878284845 -0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.674379723 -0.21263111 0.674379723 0.21263111" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_012" type="cylinder" pos="0.881610401 -0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.653281482 -0.27059805 0.653281482 0.27059805" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_013" type="cylinder" pos="0.884400873 -0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.627211375 -0.326505576 0.627211375 0.326505576" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_014" type="cylinder" pos="0.886571475 -0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.596367811 -0.379928197 0.596367811 0.379928197" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_015" type="cylinder" pos="0.888056255 -0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.560985527 -0.430459335 0.560985527 0.430459335" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_016" type="cylinder" pos="0.888810097 -0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.521333804 -0.477714417 0.521333804 0.477714417" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_017" type="cylinder" pos="0.889 0 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.5 -0.5 0.5 0.5" size="0.01 0.145" />
+                <geom name="drawer01_contact_018" type="cylinder" pos="0.888810097 0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.477714417 -0.521333804 0.477714417 0.521333804" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_019" type="cylinder" pos="0.888056255 0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.430459335 -0.560985527 0.430459335 0.560985527" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_020" type="cylinder" pos="0.886571475 0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.379928197 -0.596367811 0.379928197 0.596367811" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_021" type="cylinder" pos="0.884400873 0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.326505576 -0.627211375 0.326505576 0.627211375" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_022" type="cylinder" pos="0.881610401 0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.27059805 -0.653281482 0.27059805 0.653281482" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_023" type="cylinder" pos="0.878284845 0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.21263111 -0.674379723 0.21263111 0.674379723" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_024" type="cylinder" pos="0.874525252 0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.153045919 -0.690345527 0.153045919 0.690345527" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_025" type="cylinder" pos="0.870445854 0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0922959556 -0.701057385 0.0922959556 0.701057385" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_026" type="cylinder" pos="0.866170602 0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0308435646 -0.706433772 0.0308435646 0.706433772" size="0.01 0.00217889357" />
+                <geom name="drawer01_contact_027" type="cylinder" pos="0.834 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="2.00307049e-16 -0.707106781 2.00307049e-16 0.707106781" size="0.01 0.03" />
+                <geom name="drawer01_contact_028" type="sphere" pos="0.864 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_029" type="sphere" pos="0.868341204 -0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_030" type="sphere" pos="0.872550504 -0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_031" type="sphere" pos="0.8765 -0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_032" type="sphere" pos="0.88006969 -0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_033" type="sphere" pos="0.883151111 -0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_034" type="sphere" pos="0.885650635 -0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_035" type="sphere" pos="0.887492316 -0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_036" type="sphere" pos="0.888620194 -0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_037" type="sphere" pos="0.889 -0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_038" type="sphere" pos="0.889 0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_039" type="sphere" pos="0.888620194 0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_040" type="sphere" pos="0.887492316 0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_041" type="sphere" pos="0.885650635 0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_042" type="sphere" pos="0.883151111 0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_043" type="sphere" pos="0.88006969 0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_044" type="sphere" pos="0.8765 0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_045" type="sphere" pos="0.872550504 0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_046" type="sphere" pos="0.868341204 0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_047" type="sphere" pos="0.864 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer01_contact_048" type="box" pos="0.807 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer01_contact_049" type="box" pos="0.807 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer01_contact_050" type="box" pos="0.395 0 0.0025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.35 0.33 0.0025" />
+                <geom name="drawer01_contact_051" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer01_contact_052" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer01_contact_053" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer01_contact_054" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer01_contact_055" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer01_contact_056" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer01_contact_057" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer01_contact_058" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer01_contact_059" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer01_contact_060" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer01_contact_061" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer01_contact_062" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer01_contact_063" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer01_contact_064" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer01_contact_065" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer01_contact_066" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer01_contact_067" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer01_contact_068" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer01_contact_069" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer01_contact_070" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer01_contact_071" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer01_contact_072" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer01_contact_073" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer01_contact_074" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer01_contact_075" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer01_contact_076" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer01_contact_077" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer01_contact_078" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer01_contact_079" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer01_contact_080" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer01_contact_081" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer01_contact_082" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer01_contact_083" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer01_contact_084" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer01_contact_085" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer01_contact_086" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer01_contact_087" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer01_contact_088" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer01_contact_089" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer01_contact_090" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer01_contact_091" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer01_contact_092" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer01_contact_093" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer01_contact_094" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer01_contact_095" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer01_contact_096" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer01_contact_097" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer01_contact_098" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer01_contact_099" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer01_contact_100" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer01_contact_101" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer01_contact_102" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer01_contact_103" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer01_contact_104" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer01_contact_105" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer01_contact_106" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer01_contact_107" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer01_contact_108" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer01_contact_109" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer01_contact_110" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer01_contact_111" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer01_contact_112" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer01_contact_113" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer01_contact_114" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer01_contact_115" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer01_contact_116" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer01_contact_117" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer01_contact_118" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer01_contact_119" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer01_contact_120" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer01_contact_121" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer01_contact_122" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer01_contact_123" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer01_contact_124" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer01_contact_125" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer01_contact_126" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer01_contact_127" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer01_contact_128" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer01_contact_129" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer01_contact_130" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer01_contact_131" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer01_contact_132" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer01_contact_133" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer01_contact_134" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer01_contact_135" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer01_contact_136" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer01_contact_137" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer01_contact_138" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer01_contact_139" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer01_contact_140" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer01_contact_141" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer01_contact_142" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer01_contact_143" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer01_contact_144" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer01_contact_145" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer01_contact_146" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer01_contact_147" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer01_contact_148" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer01_contact_149" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer01_contact_150" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer01_contact_151" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer01_contact_152" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer01_contact_153" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer01_contact_154" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer01_contact_155" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer01_contact_156" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer01_contact_157" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer01_contact_158" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer01_contact_159" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer01_contact_160" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer01_contact_161" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer01_contact_162" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer01_contact_163" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer01_contact_164" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer01_contact_165" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer01_contact_166" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer01_contact_167" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer01_contact_168" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer01_contact_169" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer01_contact_170" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer01_contact_171" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer01_contact_172" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer01_contact_173" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer01_contact_174" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer01_contact_175" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer01_contact_176" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer01_contact_177" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer01_contact_178" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer01_contact_179" type="box" pos="0.08 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer01_contact_180" type="box" pos="0.71 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer01_contact_181" type="box" pos="0.395 -0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+                <geom name="drawer01_contact_182" type="box" pos="0.395 0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+            </body>
+            <body name="drawer02" pos="0 0 0.325">
+                <joint name="drawer02_slide" type="slide" axis="1 0 0" limited="true" range="0 0.92" damping="3" frictionloss=".7" armature=".01" />
+                <inertial pos="0.209499996 0 0.042" mass="3.0" diaginertia="0.159725 0.479899244 0.630646244" />
+                <geom name="visual_drawer02_pan" type="mesh" mesh="drawer02_pan" material="pan" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer02_rail" type="mesh" mesh="drawer02_rail" material="rail" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer02_front" type="mesh" mesh="drawer02_front" material="front" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer02_handle" type="mesh" mesh="drawer02_handle" material="handle" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer02_pocket_floor" type="mesh" mesh="drawer02_pocket_floor" material="pocket_floor" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer02_insert" type="mesh" mesh="drawer02_insert" material="insert" contype="0" conaffinity="0" group="1" />
+                <geom name="drawer02_contact_000" type="box" pos="0.395 0 -0.004" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.36 0.004" />
+                <geom name="drawer02_contact_001" type="box" pos="0.395 -0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer02_contact_002" type="box" pos="0.14 -0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer02_contact_003" type="box" pos="0.395 0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer02_contact_004" type="box" pos="0.14 0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer02_contact_005" type="box" pos="0.019 0 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.004 0.36 0.025" />
+                <geom name="drawer02_contact_006" type="box" pos="0.795 0 0.045" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.009 0.394 0.064" />
+                <geom name="drawer02_contact_007" type="cylinder" pos="0.834 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.707106781 0 0.707106781 0" size="0.01 0.03" />
+                <geom name="drawer02_contact_008" type="cylinder" pos="0.866170602 -0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.706433772 -0.0308435646 0.706433772 0.0308435646" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_009" type="cylinder" pos="0.870445854 -0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.701057385 -0.0922959556 0.701057385 0.0922959556" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_010" type="cylinder" pos="0.874525252 -0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.690345527 -0.153045919 0.690345527 0.153045919" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_011" type="cylinder" pos="0.878284845 -0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.674379723 -0.21263111 0.674379723 0.21263111" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_012" type="cylinder" pos="0.881610401 -0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.653281482 -0.27059805 0.653281482 0.27059805" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_013" type="cylinder" pos="0.884400873 -0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.627211375 -0.326505576 0.627211375 0.326505576" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_014" type="cylinder" pos="0.886571475 -0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.596367811 -0.379928197 0.596367811 0.379928197" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_015" type="cylinder" pos="0.888056255 -0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.560985527 -0.430459335 0.560985527 0.430459335" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_016" type="cylinder" pos="0.888810097 -0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.521333804 -0.477714417 0.521333804 0.477714417" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_017" type="cylinder" pos="0.889 0 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.5 -0.5 0.5 0.5" size="0.01 0.145" />
+                <geom name="drawer02_contact_018" type="cylinder" pos="0.888810097 0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.477714417 -0.521333804 0.477714417 0.521333804" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_019" type="cylinder" pos="0.888056255 0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.430459335 -0.560985527 0.430459335 0.560985527" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_020" type="cylinder" pos="0.886571475 0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.379928197 -0.596367811 0.379928197 0.596367811" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_021" type="cylinder" pos="0.884400873 0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.326505576 -0.627211375 0.326505576 0.627211375" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_022" type="cylinder" pos="0.881610401 0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.27059805 -0.653281482 0.27059805 0.653281482" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_023" type="cylinder" pos="0.878284845 0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.21263111 -0.674379723 0.21263111 0.674379723" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_024" type="cylinder" pos="0.874525252 0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.153045919 -0.690345527 0.153045919 0.690345527" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_025" type="cylinder" pos="0.870445854 0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0922959556 -0.701057385 0.0922959556 0.701057385" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_026" type="cylinder" pos="0.866170602 0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0308435646 -0.706433772 0.0308435646 0.706433772" size="0.01 0.00217889357" />
+                <geom name="drawer02_contact_027" type="cylinder" pos="0.834 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="2.00307049e-16 -0.707106781 2.00307049e-16 0.707106781" size="0.01 0.03" />
+                <geom name="drawer02_contact_028" type="sphere" pos="0.864 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_029" type="sphere" pos="0.868341204 -0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_030" type="sphere" pos="0.872550504 -0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_031" type="sphere" pos="0.8765 -0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_032" type="sphere" pos="0.88006969 -0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_033" type="sphere" pos="0.883151111 -0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_034" type="sphere" pos="0.885650635 -0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_035" type="sphere" pos="0.887492316 -0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_036" type="sphere" pos="0.888620194 -0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_037" type="sphere" pos="0.889 -0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_038" type="sphere" pos="0.889 0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_039" type="sphere" pos="0.888620194 0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_040" type="sphere" pos="0.887492316 0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_041" type="sphere" pos="0.885650635 0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_042" type="sphere" pos="0.883151111 0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_043" type="sphere" pos="0.88006969 0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_044" type="sphere" pos="0.8765 0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_045" type="sphere" pos="0.872550504 0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_046" type="sphere" pos="0.868341204 0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_047" type="sphere" pos="0.864 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer02_contact_048" type="box" pos="0.807 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer02_contact_049" type="box" pos="0.807 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer02_contact_050" type="box" pos="0.395 0 0.0025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.35 0.33 0.0025" />
+                <geom name="drawer02_contact_051" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer02_contact_052" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer02_contact_053" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer02_contact_054" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer02_contact_055" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer02_contact_056" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer02_contact_057" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer02_contact_058" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer02_contact_059" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer02_contact_060" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer02_contact_061" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer02_contact_062" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer02_contact_063" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer02_contact_064" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer02_contact_065" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer02_contact_066" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer02_contact_067" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer02_contact_068" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer02_contact_069" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer02_contact_070" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer02_contact_071" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer02_contact_072" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer02_contact_073" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer02_contact_074" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer02_contact_075" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer02_contact_076" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer02_contact_077" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer02_contact_078" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer02_contact_079" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer02_contact_080" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer02_contact_081" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer02_contact_082" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer02_contact_083" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer02_contact_084" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer02_contact_085" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer02_contact_086" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer02_contact_087" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer02_contact_088" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer02_contact_089" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer02_contact_090" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer02_contact_091" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer02_contact_092" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer02_contact_093" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer02_contact_094" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer02_contact_095" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer02_contact_096" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer02_contact_097" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer02_contact_098" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer02_contact_099" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer02_contact_100" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer02_contact_101" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer02_contact_102" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer02_contact_103" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer02_contact_104" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer02_contact_105" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer02_contact_106" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer02_contact_107" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer02_contact_108" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer02_contact_109" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer02_contact_110" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer02_contact_111" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer02_contact_112" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer02_contact_113" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer02_contact_114" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer02_contact_115" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer02_contact_116" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer02_contact_117" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer02_contact_118" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer02_contact_119" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer02_contact_120" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer02_contact_121" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer02_contact_122" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer02_contact_123" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer02_contact_124" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer02_contact_125" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer02_contact_126" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer02_contact_127" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer02_contact_128" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer02_contact_129" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer02_contact_130" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer02_contact_131" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer02_contact_132" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer02_contact_133" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer02_contact_134" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer02_contact_135" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer02_contact_136" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer02_contact_137" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer02_contact_138" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer02_contact_139" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer02_contact_140" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer02_contact_141" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer02_contact_142" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer02_contact_143" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer02_contact_144" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer02_contact_145" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer02_contact_146" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer02_contact_147" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer02_contact_148" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer02_contact_149" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer02_contact_150" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer02_contact_151" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer02_contact_152" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer02_contact_153" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer02_contact_154" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer02_contact_155" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer02_contact_156" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer02_contact_157" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer02_contact_158" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer02_contact_159" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer02_contact_160" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer02_contact_161" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer02_contact_162" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer02_contact_163" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer02_contact_164" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer02_contact_165" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer02_contact_166" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer02_contact_167" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer02_contact_168" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer02_contact_169" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer02_contact_170" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer02_contact_171" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer02_contact_172" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer02_contact_173" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer02_contact_174" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer02_contact_175" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer02_contact_176" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer02_contact_177" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer02_contact_178" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer02_contact_179" type="box" pos="0.08 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer02_contact_180" type="box" pos="0.71 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer02_contact_181" type="box" pos="0.395 -0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+                <geom name="drawer02_contact_182" type="box" pos="0.395 0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+            </body>
+            <body name="drawer03" pos="0 0 0.465">
+                <joint name="drawer03_slide" type="slide" axis="1 0 0" limited="true" range="0 0.92" damping="3" frictionloss=".7" armature=".01" />
+                <inertial pos="0.209499996 0 0.042" mass="3.0" diaginertia="0.159725 0.479899244 0.630646244" />
+                <geom name="visual_drawer03_pan" type="mesh" mesh="drawer03_pan" material="pan" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer03_rail" type="mesh" mesh="drawer03_rail" material="rail" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer03_front" type="mesh" mesh="drawer03_front" material="front" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer03_handle" type="mesh" mesh="drawer03_handle" material="handle" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer03_pocket_floor" type="mesh" mesh="drawer03_pocket_floor" material="pocket_floor" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer03_insert" type="mesh" mesh="drawer03_insert" material="insert" contype="0" conaffinity="0" group="1" />
+                <geom name="drawer03_contact_000" type="box" pos="0.395 0 -0.004" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.36 0.004" />
+                <geom name="drawer03_contact_001" type="box" pos="0.395 -0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer03_contact_002" type="box" pos="0.14 -0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer03_contact_003" type="box" pos="0.395 0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer03_contact_004" type="box" pos="0.14 0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer03_contact_005" type="box" pos="0.019 0 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.004 0.36 0.025" />
+                <geom name="drawer03_contact_006" type="box" pos="0.795 0 0.045" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.009 0.394 0.064" />
+                <geom name="drawer03_contact_007" type="cylinder" pos="0.834 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.707106781 0 0.707106781 0" size="0.01 0.03" />
+                <geom name="drawer03_contact_008" type="cylinder" pos="0.866170602 -0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.706433772 -0.0308435646 0.706433772 0.0308435646" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_009" type="cylinder" pos="0.870445854 -0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.701057385 -0.0922959556 0.701057385 0.0922959556" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_010" type="cylinder" pos="0.874525252 -0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.690345527 -0.153045919 0.690345527 0.153045919" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_011" type="cylinder" pos="0.878284845 -0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.674379723 -0.21263111 0.674379723 0.21263111" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_012" type="cylinder" pos="0.881610401 -0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.653281482 -0.27059805 0.653281482 0.27059805" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_013" type="cylinder" pos="0.884400873 -0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.627211375 -0.326505576 0.627211375 0.326505576" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_014" type="cylinder" pos="0.886571475 -0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.596367811 -0.379928197 0.596367811 0.379928197" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_015" type="cylinder" pos="0.888056255 -0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.560985527 -0.430459335 0.560985527 0.430459335" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_016" type="cylinder" pos="0.888810097 -0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.521333804 -0.477714417 0.521333804 0.477714417" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_017" type="cylinder" pos="0.889 0 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.5 -0.5 0.5 0.5" size="0.01 0.145" />
+                <geom name="drawer03_contact_018" type="cylinder" pos="0.888810097 0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.477714417 -0.521333804 0.477714417 0.521333804" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_019" type="cylinder" pos="0.888056255 0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.430459335 -0.560985527 0.430459335 0.560985527" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_020" type="cylinder" pos="0.886571475 0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.379928197 -0.596367811 0.379928197 0.596367811" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_021" type="cylinder" pos="0.884400873 0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.326505576 -0.627211375 0.326505576 0.627211375" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_022" type="cylinder" pos="0.881610401 0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.27059805 -0.653281482 0.27059805 0.653281482" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_023" type="cylinder" pos="0.878284845 0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.21263111 -0.674379723 0.21263111 0.674379723" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_024" type="cylinder" pos="0.874525252 0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.153045919 -0.690345527 0.153045919 0.690345527" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_025" type="cylinder" pos="0.870445854 0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0922959556 -0.701057385 0.0922959556 0.701057385" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_026" type="cylinder" pos="0.866170602 0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0308435646 -0.706433772 0.0308435646 0.706433772" size="0.01 0.00217889357" />
+                <geom name="drawer03_contact_027" type="cylinder" pos="0.834 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="2.00307049e-16 -0.707106781 2.00307049e-16 0.707106781" size="0.01 0.03" />
+                <geom name="drawer03_contact_028" type="sphere" pos="0.864 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_029" type="sphere" pos="0.868341204 -0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_030" type="sphere" pos="0.872550504 -0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_031" type="sphere" pos="0.8765 -0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_032" type="sphere" pos="0.88006969 -0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_033" type="sphere" pos="0.883151111 -0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_034" type="sphere" pos="0.885650635 -0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_035" type="sphere" pos="0.887492316 -0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_036" type="sphere" pos="0.888620194 -0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_037" type="sphere" pos="0.889 -0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_038" type="sphere" pos="0.889 0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_039" type="sphere" pos="0.888620194 0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_040" type="sphere" pos="0.887492316 0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_041" type="sphere" pos="0.885650635 0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_042" type="sphere" pos="0.883151111 0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_043" type="sphere" pos="0.88006969 0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_044" type="sphere" pos="0.8765 0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_045" type="sphere" pos="0.872550504 0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_046" type="sphere" pos="0.868341204 0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_047" type="sphere" pos="0.864 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer03_contact_048" type="box" pos="0.807 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer03_contact_049" type="box" pos="0.807 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer03_contact_050" type="box" pos="0.395 0 0.0025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.35 0.33 0.0025" />
+                <geom name="drawer03_contact_051" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer03_contact_052" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer03_contact_053" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer03_contact_054" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer03_contact_055" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer03_contact_056" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer03_contact_057" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer03_contact_058" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer03_contact_059" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer03_contact_060" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer03_contact_061" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer03_contact_062" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer03_contact_063" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer03_contact_064" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer03_contact_065" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer03_contact_066" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer03_contact_067" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer03_contact_068" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer03_contact_069" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer03_contact_070" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer03_contact_071" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer03_contact_072" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer03_contact_073" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer03_contact_074" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer03_contact_075" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer03_contact_076" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer03_contact_077" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer03_contact_078" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer03_contact_079" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer03_contact_080" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer03_contact_081" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer03_contact_082" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer03_contact_083" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer03_contact_084" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer03_contact_085" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer03_contact_086" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer03_contact_087" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer03_contact_088" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer03_contact_089" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer03_contact_090" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer03_contact_091" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer03_contact_092" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer03_contact_093" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer03_contact_094" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer03_contact_095" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer03_contact_096" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer03_contact_097" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer03_contact_098" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer03_contact_099" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer03_contact_100" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer03_contact_101" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer03_contact_102" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer03_contact_103" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer03_contact_104" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer03_contact_105" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer03_contact_106" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer03_contact_107" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer03_contact_108" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer03_contact_109" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer03_contact_110" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer03_contact_111" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer03_contact_112" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer03_contact_113" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer03_contact_114" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer03_contact_115" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer03_contact_116" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer03_contact_117" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer03_contact_118" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer03_contact_119" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer03_contact_120" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer03_contact_121" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer03_contact_122" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer03_contact_123" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer03_contact_124" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer03_contact_125" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer03_contact_126" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer03_contact_127" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer03_contact_128" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer03_contact_129" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer03_contact_130" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer03_contact_131" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer03_contact_132" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer03_contact_133" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer03_contact_134" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer03_contact_135" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer03_contact_136" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer03_contact_137" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer03_contact_138" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer03_contact_139" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer03_contact_140" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer03_contact_141" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer03_contact_142" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer03_contact_143" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer03_contact_144" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer03_contact_145" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer03_contact_146" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer03_contact_147" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer03_contact_148" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer03_contact_149" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer03_contact_150" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer03_contact_151" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer03_contact_152" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer03_contact_153" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer03_contact_154" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer03_contact_155" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer03_contact_156" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer03_contact_157" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer03_contact_158" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer03_contact_159" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer03_contact_160" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer03_contact_161" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer03_contact_162" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer03_contact_163" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer03_contact_164" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer03_contact_165" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer03_contact_166" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer03_contact_167" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer03_contact_168" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer03_contact_169" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer03_contact_170" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer03_contact_171" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer03_contact_172" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer03_contact_173" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer03_contact_174" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer03_contact_175" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer03_contact_176" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer03_contact_177" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer03_contact_178" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer03_contact_179" type="box" pos="0.08 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer03_contact_180" type="box" pos="0.71 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer03_contact_181" type="box" pos="0.395 -0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+                <geom name="drawer03_contact_182" type="box" pos="0.395 0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+            </body>
+            <body name="drawer04" pos="0 0 0.605">
+                <joint name="drawer04_slide" type="slide" axis="1 0 0" limited="true" range="0 0.92" damping="3" frictionloss=".7" armature=".01" />
+                <inertial pos="0.209499996 0 0.042" mass="3.0" diaginertia="0.159725 0.479899244 0.630646244" />
+                <geom name="visual_drawer04_pan" type="mesh" mesh="drawer04_pan" material="pan" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer04_rail" type="mesh" mesh="drawer04_rail" material="rail" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer04_front" type="mesh" mesh="drawer04_front" material="front" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer04_handle" type="mesh" mesh="drawer04_handle" material="handle" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer04_pocket_floor" type="mesh" mesh="drawer04_pocket_floor" material="pocket_floor" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer04_insert" type="mesh" mesh="drawer04_insert" material="insert" contype="0" conaffinity="0" group="1" />
+                <geom name="drawer04_contact_000" type="box" pos="0.395 0 -0.004" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.36 0.004" />
+                <geom name="drawer04_contact_001" type="box" pos="0.395 -0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer04_contact_002" type="box" pos="0.14 -0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer04_contact_003" type="box" pos="0.395 0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer04_contact_004" type="box" pos="0.14 0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer04_contact_005" type="box" pos="0.019 0 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.004 0.36 0.025" />
+                <geom name="drawer04_contact_006" type="box" pos="0.795 0 0.045" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.009 0.394 0.064" />
+                <geom name="drawer04_contact_007" type="cylinder" pos="0.834 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.707106781 0 0.707106781 0" size="0.01 0.03" />
+                <geom name="drawer04_contact_008" type="cylinder" pos="0.866170602 -0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.706433772 -0.0308435646 0.706433772 0.0308435646" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_009" type="cylinder" pos="0.870445854 -0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.701057385 -0.0922959556 0.701057385 0.0922959556" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_010" type="cylinder" pos="0.874525252 -0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.690345527 -0.153045919 0.690345527 0.153045919" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_011" type="cylinder" pos="0.878284845 -0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.674379723 -0.21263111 0.674379723 0.21263111" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_012" type="cylinder" pos="0.881610401 -0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.653281482 -0.27059805 0.653281482 0.27059805" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_013" type="cylinder" pos="0.884400873 -0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.627211375 -0.326505576 0.627211375 0.326505576" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_014" type="cylinder" pos="0.886571475 -0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.596367811 -0.379928197 0.596367811 0.379928197" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_015" type="cylinder" pos="0.888056255 -0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.560985527 -0.430459335 0.560985527 0.430459335" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_016" type="cylinder" pos="0.888810097 -0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.521333804 -0.477714417 0.521333804 0.477714417" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_017" type="cylinder" pos="0.889 0 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.5 -0.5 0.5 0.5" size="0.01 0.145" />
+                <geom name="drawer04_contact_018" type="cylinder" pos="0.888810097 0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.477714417 -0.521333804 0.477714417 0.521333804" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_019" type="cylinder" pos="0.888056255 0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.430459335 -0.560985527 0.430459335 0.560985527" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_020" type="cylinder" pos="0.886571475 0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.379928197 -0.596367811 0.379928197 0.596367811" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_021" type="cylinder" pos="0.884400873 0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.326505576 -0.627211375 0.326505576 0.627211375" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_022" type="cylinder" pos="0.881610401 0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.27059805 -0.653281482 0.27059805 0.653281482" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_023" type="cylinder" pos="0.878284845 0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.21263111 -0.674379723 0.21263111 0.674379723" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_024" type="cylinder" pos="0.874525252 0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.153045919 -0.690345527 0.153045919 0.690345527" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_025" type="cylinder" pos="0.870445854 0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0922959556 -0.701057385 0.0922959556 0.701057385" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_026" type="cylinder" pos="0.866170602 0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0308435646 -0.706433772 0.0308435646 0.706433772" size="0.01 0.00217889357" />
+                <geom name="drawer04_contact_027" type="cylinder" pos="0.834 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="2.00307049e-16 -0.707106781 2.00307049e-16 0.707106781" size="0.01 0.03" />
+                <geom name="drawer04_contact_028" type="sphere" pos="0.864 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_029" type="sphere" pos="0.868341204 -0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_030" type="sphere" pos="0.872550504 -0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_031" type="sphere" pos="0.8765 -0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_032" type="sphere" pos="0.88006969 -0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_033" type="sphere" pos="0.883151111 -0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_034" type="sphere" pos="0.885650635 -0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_035" type="sphere" pos="0.887492316 -0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_036" type="sphere" pos="0.888620194 -0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_037" type="sphere" pos="0.889 -0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_038" type="sphere" pos="0.889 0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_039" type="sphere" pos="0.888620194 0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_040" type="sphere" pos="0.887492316 0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_041" type="sphere" pos="0.885650635 0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_042" type="sphere" pos="0.883151111 0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_043" type="sphere" pos="0.88006969 0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_044" type="sphere" pos="0.8765 0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_045" type="sphere" pos="0.872550504 0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_046" type="sphere" pos="0.868341204 0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_047" type="sphere" pos="0.864 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer04_contact_048" type="box" pos="0.807 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer04_contact_049" type="box" pos="0.807 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer04_contact_050" type="box" pos="0.395 0 0.0025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.35 0.33 0.0025" />
+                <geom name="drawer04_contact_051" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer04_contact_052" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer04_contact_053" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer04_contact_054" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer04_contact_055" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer04_contact_056" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer04_contact_057" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer04_contact_058" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer04_contact_059" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer04_contact_060" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer04_contact_061" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer04_contact_062" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer04_contact_063" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer04_contact_064" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer04_contact_065" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer04_contact_066" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer04_contact_067" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer04_contact_068" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer04_contact_069" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer04_contact_070" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer04_contact_071" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer04_contact_072" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer04_contact_073" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer04_contact_074" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer04_contact_075" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer04_contact_076" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer04_contact_077" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer04_contact_078" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer04_contact_079" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer04_contact_080" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer04_contact_081" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer04_contact_082" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer04_contact_083" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer04_contact_084" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer04_contact_085" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer04_contact_086" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer04_contact_087" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer04_contact_088" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer04_contact_089" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer04_contact_090" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer04_contact_091" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer04_contact_092" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer04_contact_093" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer04_contact_094" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer04_contact_095" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer04_contact_096" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer04_contact_097" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer04_contact_098" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer04_contact_099" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer04_contact_100" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer04_contact_101" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer04_contact_102" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer04_contact_103" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer04_contact_104" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer04_contact_105" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer04_contact_106" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer04_contact_107" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer04_contact_108" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer04_contact_109" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer04_contact_110" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer04_contact_111" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer04_contact_112" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer04_contact_113" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer04_contact_114" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer04_contact_115" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer04_contact_116" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer04_contact_117" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer04_contact_118" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer04_contact_119" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer04_contact_120" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer04_contact_121" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer04_contact_122" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer04_contact_123" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer04_contact_124" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer04_contact_125" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer04_contact_126" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer04_contact_127" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer04_contact_128" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer04_contact_129" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer04_contact_130" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer04_contact_131" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer04_contact_132" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer04_contact_133" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer04_contact_134" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer04_contact_135" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer04_contact_136" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer04_contact_137" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer04_contact_138" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer04_contact_139" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer04_contact_140" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer04_contact_141" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer04_contact_142" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer04_contact_143" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer04_contact_144" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer04_contact_145" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer04_contact_146" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer04_contact_147" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer04_contact_148" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer04_contact_149" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer04_contact_150" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer04_contact_151" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer04_contact_152" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer04_contact_153" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer04_contact_154" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer04_contact_155" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer04_contact_156" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer04_contact_157" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer04_contact_158" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer04_contact_159" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer04_contact_160" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer04_contact_161" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer04_contact_162" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer04_contact_163" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer04_contact_164" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer04_contact_165" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer04_contact_166" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer04_contact_167" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer04_contact_168" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer04_contact_169" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer04_contact_170" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer04_contact_171" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer04_contact_172" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer04_contact_173" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer04_contact_174" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer04_contact_175" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer04_contact_176" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer04_contact_177" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer04_contact_178" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer04_contact_179" type="box" pos="0.08 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer04_contact_180" type="box" pos="0.71 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer04_contact_181" type="box" pos="0.395 -0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+                <geom name="drawer04_contact_182" type="box" pos="0.395 0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+            </body>
+            <body name="drawer05" pos="0 0 0.745">
+                <joint name="drawer05_slide" type="slide" axis="1 0 0" limited="true" range="0 0.92" damping="3" frictionloss=".7" armature=".01" />
+                <inertial pos="0.209499996 0 0.042" mass="3.0" diaginertia="0.159725 0.479899244 0.630646244" />
+                <geom name="visual_drawer05_pan" type="mesh" mesh="drawer05_pan" material="pan" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer05_rail" type="mesh" mesh="drawer05_rail" material="rail" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer05_front" type="mesh" mesh="drawer05_front" material="front" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer05_handle" type="mesh" mesh="drawer05_handle" material="handle" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer05_pocket_floor" type="mesh" mesh="drawer05_pocket_floor" material="pocket_floor" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_drawer05_insert" type="mesh" mesh="drawer05_insert" material="insert" contype="0" conaffinity="0" group="1" />
+                <geom name="drawer05_contact_000" type="box" pos="0.395 0 -0.004" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.36 0.004" />
+                <geom name="drawer05_contact_001" type="box" pos="0.395 -0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer05_contact_002" type="box" pos="0.14 -0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer05_contact_003" type="box" pos="0.395 0.36 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.38 0.004 0.025" />
+                <geom name="drawer05_contact_004" type="box" pos="0.14 0.375 -0.016" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.62 0.005 0.009" />
+                <geom name="drawer05_contact_005" type="box" pos="0.019 0 0.025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.004 0.36 0.025" />
+                <geom name="drawer05_contact_006" type="box" pos="0.795 0 0.045" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.009 0.394 0.064" />
+                <geom name="drawer05_contact_007" type="cylinder" pos="0.834 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.707106781 0 0.707106781 0" size="0.01 0.03" />
+                <geom name="drawer05_contact_008" type="cylinder" pos="0.866170602 -0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.706433772 -0.0308435646 0.706433772 0.0308435646" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_009" type="cylinder" pos="0.870445854 -0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.701057385 -0.0922959556 0.701057385 0.0922959556" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_010" type="cylinder" pos="0.874525252 -0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.690345527 -0.153045919 0.690345527 0.153045919" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_011" type="cylinder" pos="0.878284845 -0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.674379723 -0.21263111 0.674379723 0.21263111" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_012" type="cylinder" pos="0.881610401 -0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.653281482 -0.27059805 0.653281482 0.27059805" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_013" type="cylinder" pos="0.884400873 -0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.627211375 -0.326505576 0.627211375 0.326505576" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_014" type="cylinder" pos="0.886571475 -0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.596367811 -0.379928197 0.596367811 0.379928197" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_015" type="cylinder" pos="0.888056255 -0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.560985527 -0.430459335 0.560985527 0.430459335" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_016" type="cylinder" pos="0.888810097 -0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.521333804 -0.477714417 0.521333804 0.477714417" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_017" type="cylinder" pos="0.889 0 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.5 -0.5 0.5 0.5" size="0.01 0.145" />
+                <geom name="drawer05_contact_018" type="cylinder" pos="0.888810097 0.147170602 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.477714417 -0.521333804 0.477714417 0.521333804" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_019" type="cylinder" pos="0.888056255 0.151445854 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.430459335 -0.560985527 0.430459335 0.560985527" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_020" type="cylinder" pos="0.886571475 0.155525252 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.379928197 -0.596367811 0.379928197 0.596367811" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_021" type="cylinder" pos="0.884400873 0.159284845 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.326505576 -0.627211375 0.326505576 0.627211375" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_022" type="cylinder" pos="0.881610401 0.162610401 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.27059805 -0.653281482 0.27059805 0.653281482" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_023" type="cylinder" pos="0.878284845 0.165400873 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.21263111 -0.674379723 0.21263111 0.674379723" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_024" type="cylinder" pos="0.874525252 0.167571475 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.153045919 -0.690345527 0.153045919 0.690345527" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_025" type="cylinder" pos="0.870445854 0.169056255 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0922959556 -0.701057385 0.0922959556 0.701057385" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_026" type="cylinder" pos="0.866170602 0.169810097 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="0.0308435646 -0.706433772 0.0308435646 0.706433772" size="0.01 0.00217889357" />
+                <geom name="drawer05_contact_027" type="cylinder" pos="0.834 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="2.00307049e-16 -0.707106781 2.00307049e-16 0.707106781" size="0.01 0.03" />
+                <geom name="drawer05_contact_028" type="sphere" pos="0.864 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_029" type="sphere" pos="0.868341204 -0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_030" type="sphere" pos="0.872550504 -0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_031" type="sphere" pos="0.8765 -0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_032" type="sphere" pos="0.88006969 -0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_033" type="sphere" pos="0.883151111 -0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_034" type="sphere" pos="0.885650635 -0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_035" type="sphere" pos="0.887492316 -0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_036" type="sphere" pos="0.888620194 -0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_037" type="sphere" pos="0.889 -0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_038" type="sphere" pos="0.889 0.145 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_039" type="sphere" pos="0.888620194 0.149341204 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_040" type="sphere" pos="0.887492316 0.153550504 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_041" type="sphere" pos="0.885650635 0.1575 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_042" type="sphere" pos="0.883151111 0.16106969 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_043" type="sphere" pos="0.88006969 0.164151111 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_044" type="sphere" pos="0.8765 0.166650635 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_045" type="sphere" pos="0.872550504 0.168492316 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_046" type="sphere" pos="0.868341204 0.169620194 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_047" type="sphere" pos="0.864 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.01" />
+                <geom name="drawer05_contact_048" type="box" pos="0.807 -0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer05_contact_049" type="box" pos="0.807 0.17 0.049" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.003 0.02 0.02" />
+                <geom name="drawer05_contact_050" type="box" pos="0.395 0 0.0025" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.35 0.33 0.0025" />
+                <geom name="drawer05_contact_051" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer05_contact_052" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer05_contact_053" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer05_contact_054" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer05_contact_055" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer05_contact_056" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer05_contact_057" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer05_contact_058" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer05_contact_059" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer05_contact_060" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer05_contact_061" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer05_contact_062" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer05_contact_063" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer05_contact_064" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer05_contact_065" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer05_contact_066" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer05_contact_067" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer05_contact_068" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer05_contact_069" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer05_contact_070" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer05_contact_071" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer05_contact_072" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer05_contact_073" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer05_contact_074" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer05_contact_075" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer05_contact_076" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer05_contact_077" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer05_contact_078" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer05_contact_079" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer05_contact_080" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer05_contact_081" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer05_contact_082" type="mesh" pos="0.255 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer05_contact_083" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer05_contact_084" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer05_contact_085" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer05_contact_086" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer05_contact_087" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer05_contact_088" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer05_contact_089" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer05_contact_090" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer05_contact_091" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer05_contact_092" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer05_contact_093" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer05_contact_094" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer05_contact_095" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer05_contact_096" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer05_contact_097" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer05_contact_098" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer05_contact_099" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer05_contact_100" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer05_contact_101" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer05_contact_102" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer05_contact_103" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer05_contact_104" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer05_contact_105" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer05_contact_106" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer05_contact_107" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer05_contact_108" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer05_contact_109" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer05_contact_110" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer05_contact_111" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer05_contact_112" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer05_contact_113" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer05_contact_114" type="mesh" pos="0.535 -0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer05_contact_115" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer05_contact_116" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer05_contact_117" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer05_contact_118" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer05_contact_119" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer05_contact_120" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer05_contact_121" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer05_contact_122" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer05_contact_123" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer05_contact_124" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer05_contact_125" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer05_contact_126" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer05_contact_127" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer05_contact_128" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer05_contact_129" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer05_contact_130" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer05_contact_131" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer05_contact_132" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer05_contact_133" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer05_contact_134" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer05_contact_135" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer05_contact_136" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer05_contact_137" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer05_contact_138" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer05_contact_139" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer05_contact_140" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer05_contact_141" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer05_contact_142" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer05_contact_143" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer05_contact_144" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer05_contact_145" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer05_contact_146" type="mesh" pos="0.255 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer05_contact_147" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_00" />
+                <geom name="drawer05_contact_148" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_01" />
+                <geom name="drawer05_contact_149" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_02" />
+                <geom name="drawer05_contact_150" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_03" />
+                <geom name="drawer05_contact_151" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_04" />
+                <geom name="drawer05_contact_152" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_05" />
+                <geom name="drawer05_contact_153" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_06" />
+                <geom name="drawer05_contact_154" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_07" />
+                <geom name="drawer05_contact_155" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_08" />
+                <geom name="drawer05_contact_156" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_09" />
+                <geom name="drawer05_contact_157" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_10" />
+                <geom name="drawer05_contact_158" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_11" />
+                <geom name="drawer05_contact_159" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_12" />
+                <geom name="drawer05_contact_160" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_13" />
+                <geom name="drawer05_contact_161" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_14" />
+                <geom name="drawer05_contact_162" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_15" />
+                <geom name="drawer05_contact_163" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_16" />
+                <geom name="drawer05_contact_164" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_17" />
+                <geom name="drawer05_contact_165" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_18" />
+                <geom name="drawer05_contact_166" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_19" />
+                <geom name="drawer05_contact_167" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_20" />
+                <geom name="drawer05_contact_168" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_21" />
+                <geom name="drawer05_contact_169" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_22" />
+                <geom name="drawer05_contact_170" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_23" />
+                <geom name="drawer05_contact_171" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_24" />
+                <geom name="drawer05_contact_172" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_25" />
+                <geom name="drawer05_contact_173" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_26" />
+                <geom name="drawer05_contact_174" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_27" />
+                <geom name="drawer05_contact_175" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_28" />
+                <geom name="drawer05_contact_176" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_29" />
+                <geom name="drawer05_contact_177" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_30" />
+                <geom name="drawer05_contact_178" type="mesh" pos="0.535 0.14 0" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" mesh="pocket_sector_31" />
+                <geom name="drawer05_contact_179" type="box" pos="0.08 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer05_contact_180" type="box" pos="0.71 0 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.035 0.33 0.01" />
+                <geom name="drawer05_contact_181" type="box" pos="0.395 -0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+                <geom name="drawer05_contact_182" type="box" pos="0.395 0.305 0.015" group="3" margin="0" friction=".7 .005 .0001" quat="1 0 0 0" size="0.28 0.025 0.01" />
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

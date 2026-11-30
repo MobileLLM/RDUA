@@ -1,0 +1,146 @@
+schema_version: '2.0'
+id: layout01
+workspace_type: bar_counter
+description: 'Wall alcove: the back of the straight bar meets the rear wall.'
+layout:
+    ground:
+        id: floor
+        style_key: floor
+        size_m: [6.0, 3.37, 0.1]
+        pose:
+            position_m: [0.0, -1.065, -0.05]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    walls:
+        -   id: left_wall
+            style_key: wall
+            size_m: [0.12, 3.37, 3.0]
+            pose:
+                position_m: [-2.94, -1.065, 1.5]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        -   id: right_wall
+            style_key: wall
+            size_m: [0.12, 3.37, 3.0]
+            pose:
+                position_m: [2.94, -1.065, 1.5]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        -   id: rear_wall
+            style_key: wall
+            size_m: [5.76, 0.12, 3.0]
+            pose:
+                position_m: [0.0, 0.56, 1.5]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+fixtures:
+    -   id: countertop
+        type: box
+        style_key: countertop
+        size_m: [3.0, 1.0, 0.04]
+        pose:
+            position_m: [0.0, 0.0, 0.97]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: left_end_panel
+        type: box
+        style_key: counter_structure
+        size_m: [0.08, 1.0, 0.95]
+        pose:
+            position_m: [-1.46, 0.0, 0.475]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: right_end_panel
+        type: box
+        style_key: counter_structure
+        size_m: [0.08, 1.0, 0.95]
+        pose:
+            position_m: [1.46, 0.0, 0.475]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: mounting_band
+        type: box
+        style_key: counter_structure
+        size_m: [2.84, 0.06, 0.15]
+        pose:
+            position_m: [0.0, -0.47, 0.875]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+mounts:
+    -   id: m1
+        target: countertop
+        position_m: [-0.15, 0.25, -0.02]
+        quaternion_wxyz: [0.0, 1.0, 0.0, 0.0]
+    -   id: m2
+        target: countertop
+        position_m: [0.0, 0.25, -0.02]
+        quaternion_wxyz: [0.0, 1.0, 0.0, 0.0]
+    -   id: m3
+        target: countertop
+        position_m: [0.15, 0.25, -0.02]
+        quaternion_wxyz: [0.0, 1.0, 0.0, 0.0]
+regions:
+    -   id: under_counter_floor
+        frame: world
+        position_m: [0.0, 0.0, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [2.84, 1.0, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: black_chair_goal
+        frame: world
+        position_m: [-0.86, -0.1, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.64, 0.64, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: black_chair_start
+        frame: world
+        position_m: [-0.86, -0.815, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.2, 0.23, 0.0]
+        allows:
+            - object_spawn
+    -   id: navy_chair_goal
+        frame: world
+        position_m: [0.0, -0.1, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.64, 0.64, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: navy_chair_start
+        frame: world
+        position_m: [0.0, -0.815, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.2, 0.23, 0.0]
+        allows:
+            - object_spawn
+    -   id: maroon_chair_goal
+        frame: world
+        position_m: [0.86, -0.1, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.64, 0.64, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: maroon_chair_start
+        frame: world
+        position_m: [0.86, -0.815, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.2, 0.23, 0.0]
+        allows:
+            - object_spawn
+    -   id: front_chair_start
+        frame: world
+        position_m: [0.0, -0.95, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [2.0, 0.46, 0.0]
+        allows:
+            - object_spawn
+main_camera_id: main
+cameras:
+    -   id: main
+        type: perspective
+        position_m: [-0.55, -3.65, 1.28]
+        look_at_m: [0.0, -0.15, 0.5]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 0.65
+        resolution: [1600, 1000]
+        near_m: 0.01
+        far_m: 20.0
+        depth: false

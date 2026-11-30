@@ -1,0 +1,6 @@
+newmtl edge
+Kd 0.1 0.13 0.12
+Ks 0.2 0.2 0.2
+Ns 220.0
+d 1.0
+illum 2

@@ -1,0 +1,78 @@
+schema_version: '2.0'
+id: style01
+workspace_type: two_chambers
+description: Neutral gray metal chambers, satin aluminum frame, clear blue-tinted front glass, and balanced internal
+    lighting.
+styles:
+    floor:
+        color_rgba: [0.68, 0.7, 0.72, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.42
+            specular: 0.35
+    panel:
+        color_rgba: [0.58, 0.6, 0.62, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.6
+            specular: 0.22
+    divider:
+        color_rgba: [0.49, 0.51, 0.53, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.5
+            specular: 0.3
+    frame:
+        color_rgba: [0.77, 0.79, 0.81, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.27
+            specular: 0.65
+    frame_channel:
+        color_rgba: [0.18, 0.2, 0.22, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.55
+            specular: 0.2
+    glass:
+        color_rgba: [0.77, 0.9, 0.96, 0.1]
+        material:
+            reflectance: 0.0
+            roughness: 0.08
+            specular: 0.8
+    cable_harness:
+        asset:
+            path: ../assets/001
+    button_black:
+        asset:
+            path: ../assets/002
+    button_red:
+        asset:
+            path: ../assets/003
+    button_blue:
+        asset:
+            path: ../assets/004
+    elbow_pipe:
+        asset:
+            path: ../assets/005
+    sample_rack:
+        asset:
+            path: ../assets/006
+    cable_harness_right_44:
+        asset:
+            path: ../assets/007
+    cable_harness_back_54:
+        asset:
+            path: ../assets/008
+lighting:
+    ambient: [0.35, 0.35, 0.35]
+    points:
+        -   position_m: [-0.51, -0.15, 0.92]
+            color: [0.08, 0.078, 0.075]
+            shadow: false
+        -   position_m: [0.51, -0.15, 0.92]
+            color: [0.08, 0.078, 0.075]
+            shadow: false
+        -   position_m: [0.0, -2.0, 2.0]
+            color: [0.18, 0.19, 0.2]
+            shadow: false

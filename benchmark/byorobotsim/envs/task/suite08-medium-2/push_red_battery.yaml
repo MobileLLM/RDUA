@@ -1,0 +1,49 @@
+schema_version: '3.0'
+id: push_red_battery
+workspace_type: machine_tending
+language:
+  canonical: Push the red battery along rack level 3 into the red circle at the far rear side.
+  paraphrases:
+  - Push the red cell along rack level 3 into the red circle at the far rear side.
+metadata:
+  description: The red circle is at rack-local [-0.13, 0.18] on level 3, radius 65 mm. Push upright without lifting
+    or leaving this level; release the battery fully inside the circle.
+  tags:
+  - machine_tending
+  - battery
+extended_observations:
+  battery_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live battery root poses in scenario order: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live destination frames in goal order: XYZ metres and WXYZ quaternion.'
+  push_state:
+    shape:
+    - 2
+    description: Whether robot contact has driven the battery, and whether the surface-only push rule was violated.
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+  objects:
+  - id: red_battery
+    asset:
+      path: ../suite08-easy-1/assets/001
+    placement:
+      region: rack_level03
+      offset_m:
+      - 0.13
+      - -0.16
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  target_surface: rack_level03

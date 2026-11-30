@@ -1,0 +1,529 @@
+{
+    "schema_version": 1,
+    "id": "door/001",
+    "source_id": "procedural/rectangular_pull_door",
+    "source": "codex_gen",
+    "object_name": "rectangular_pull_door",
+    "index": 1,
+    "source_path": "examples/workspace/build_01_door.py",
+    "kind": "articulated",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 22.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/left_jamb.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.49,
+                0,
+                1.09
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "frame"
+        },
+        {
+            "file": "meshes/visual/right_jamb.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.49,
+                0,
+                1.09
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "frame"
+        },
+        {
+            "file": "meshes/visual/head_jamb.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                2.15
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "frame"
+        },
+        {
+            "file": "meshes/visual/door_leaf.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.45,
+                0.0275,
+                1.062
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "leaf"
+        },
+        {
+            "file": "meshes/visual/inset_front.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.45,
+                0.003,
+                1.062
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "panel"
+        },
+        {
+            "file": "meshes/visual/pull_front.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/pull_pad_front_0.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.8,
+                0.002,
+                0.92
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/screw_front_0_-12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.788,
+                -0.002,
+                0.92
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/screw_front_0_12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.812,
+                -0.002,
+                0.92
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/pull_pad_front_1.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.8,
+                0.002,
+                1.18
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/screw_front_1_-12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.788,
+                -0.002,
+                1.18
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/screw_front_1_12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.812,
+                -0.002,
+                1.18
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/inset_back.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.45,
+                0.052,
+                1.062
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "panel"
+        },
+        {
+            "file": "meshes/visual/pull_back.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/pull_pad_back_0.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.8,
+                0.053,
+                0.92
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/screw_back_0_-12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.788,
+                0.057,
+                0.92
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/screw_back_0_12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.812,
+                0.057,
+                0.92
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/pull_pad_back_1.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.8,
+                0.053,
+                1.18
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/screw_back_1_-12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.788,
+                0.057,
+                1.18
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/screw_back_1_12.obj",
+            "link": "leaf",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.812,
+                0.057,
+                1.18
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "screw"
+        },
+        {
+            "file": "meshes/visual/hinge_0.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.45,
+                -0.03,
+                0.25
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/hinge_1.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.45,
+                -0.03,
+                1.06
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/hinge_2.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.45,
+                -0.03,
+                1.86
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        }
+    ],
+    "collision_meshes": [],
+    "warnings": [],
+    "dimensions_m": [
+        1.04,
+        0.18,
+        2.18
+    ],
+    "source_asset": "procedural/rectangular_pull_door",
+    "collision_approximation": "Aligned boxes preserve the door opening and pull finger clearance.",
+    "door_mechanism": {
+        "type": "free_hinge",
+        "hinge_joint": "door_hinge"
+    },
+    "pull_clearance_m": 0.055,
+    "leaf_dimensions_m": [
+        0.9,
+        0.045,
+        2.1
+    ],
+    "identifying_features": [
+        "beveled leaf",
+        "inset panel",
+        "three hinges",
+        "rectangular U pulls",
+        "frame"
+    ],
+    "accepted_approximations": [
+        "Opaque blue inset instead of glass",
+        "Fixed pull without a latch"
+    ]
+}

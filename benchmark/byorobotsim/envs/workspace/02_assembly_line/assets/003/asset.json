@@ -1,0 +1,212 @@
+{
+    "schema_version": 1,
+    "id": "assembly_line/003",
+    "source_id": "procedural/industrial_robot_desk",
+    "source": "codex_gen",
+    "object_name": "industrial_robot_desk",
+    "index": 3,
+    "source_path": "examples/workspace/build_02_assembly_line.py",
+    "source_asset": "procedural/industrial_robot_desk",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 120.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/industrial_robot_desk_dark.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "dark"
+        },
+        {
+            "file": "meshes/visual/industrial_robot_desk_panel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "panel"
+        },
+        {
+            "file": "meshes/visual/industrial_robot_desk_aluminum.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "aluminum"
+        },
+        {
+            "file": "meshes/visual/industrial_robot_desk_yellow.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "yellow"
+        },
+        {
+            "file": "meshes/visual/industrial_robot_desk_rubber.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rubber"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "size_m": [
+                0.62,
+                0.62,
+                0.055
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0275
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.66,
+                0.66,
+                0.6
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.355
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.675,
+                0.675,
+                0.01
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.66
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.7,
+                0.7,
+                0.035
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.6825
+            ]
+        }
+    ],
+    "dimensions_m": [
+        0.7,
+        0.7,
+        0.7011999999999999
+    ],
+    "bounds_m": [
+        [
+            -0.35,
+            -0.35,
+            -6.938893903907228e-18
+        ],
+        [
+            0.35,
+            0.35,
+            0.7011999999999999
+        ]
+    ],
+    "support_height_m": 0.7,
+    "identifying_features": [
+        "solid rounded gray block",
+        "plain closed faces",
+        "recessed graphite plinth",
+        "aluminum mounting surface",
+        "yellow and black diagonal hazard border"
+    ],
+    "accepted_approximations": [
+        "Fixed solid pedestal root",
+        "Aligned box collisions approximate rounded corners",
+        "Hazard tape is visual-only above the 0.70 m support plane"
+    ],
+    "provenance": {
+        "reference": "references/assembly_line.png",
+        "authoring": "procedural triangle meshes"
+    },
+    "warnings": []
+}

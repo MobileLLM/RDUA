@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "profile_id": "driller",
+  "root_link": "base",
+  "mount": {
+    "position_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "align_to_module_face": true
+  },
+  "links": {
+    "base": {
+      "mesh": "meshes/housing.obj",
+      "mass_kg": 0.32,
+      "center_of_mass_m": [
+        3.1368550952737944e-19,
+        5.377465877612219e-19,
+        0.029648219575909438
+      ],
+      "inertia_kg_m2": [
+        0.00015453500971945197,
+        -8.215572868574223e-22,
+        -8.927185542780708e-22,
+        0.00015453500971945197,
+        -2.1588300550481804e-22,
+        0.0001206400020478308
+      ],
+      "visual_meshes": [
+        {
+          "mesh": "meshes/housing.obj",
+          "rgba": [
+            0.055,
+            0.06,
+            0.065,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/mount_flange.obj",
+          "rgba": [
+            0.68,
+            0.71,
+            0.74,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/end_cap.obj",
+          "rgba": [
+            0.68,
+            0.71,
+            0.74,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/housing_trim.obj",
+          "rgba": [
+            0.15,
+            0.16,
+            0.17,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/mount_bolts.obj",
+          "rgba": [
+            0.15,
+            0.16,
+            0.17,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/vents.obj",
+          "rgba": [
+            0.018,
+            0.02,
+            0.022,
+            1.0
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.029,
+            0.029
+          ],
+          "position_m": [
+            0.0,
+            0.0,
+            0.029
+          ]
+        }
+      ]
+    },
+    "chuck": {
+      "mesh": "meshes/chuck.obj",
+      "mass_kg": 0.12,
+      "center_of_mass_m": [
+        2.158584832836488e-19,
+        1.2791613824216224e-19,
+        0.07245100007328147
+      ],
+      "inertia_kg_m2": [
+        1.803898013088315e-05,
+        -3.5976413880608126e-23,
+        7.254543144047877e-22,
+        1.803898013088315e-05,
+        1.879615086391787e-21,
+        2.095480703900061e-05
+      ],
+      "visual_meshes": [
+        {
+          "mesh": "meshes/chuck.obj",
+          "rgba": [
+            0.6,
+            0.63,
+            0.66,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/neck.obj",
+          "rgba": [
+            0.48,
+            0.51,
+            0.54,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/chuck_collar.obj",
+          "rgba": [
+            0.08,
+            0.085,
+            0.09,
+            1.0
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.0155
+          ],
+          "position_m": [
+            0.0,
+            0.0,
+            0.0735
+          ]
+        }
+      ]
+    },
+    "rod": {
+      "mesh": "meshes/rod.obj",
+      "mass_kg": 0.125,
+      "center_of_mass_m": [
+        -2.7564745316488237e-19,
+        -9.475381202542831e-20,
+        0.1144824869439094
+      ],
+      "inertia_kg_m2": [
+        3.0178834140294304e-05,
+        3.264830870309165e-39,
+        -3.083202453618559e-21,
+        3.0178834140294304e-05,
+        -5.232248816142001e-21,
+        6.243503095941639e-06
+      ],
+      "visual_meshes": [
+        {
+          "mesh": "meshes/rod.obj",
+          "rgba": [
+            0.72,
+            0.75,
+            0.78,
+            1.0
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.01,
+            0.02550000000000001
+          ],
+          "position_m": [
+            0.0,
+            0.0,
+            0.1145
+          ]
+        }
+      ]
+    },
+    "tool0": {
+      "mass_kg": 0.0001,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": [
+        1e-09,
+        0.0,
+        0.0,
+        1e-09,
+        0.0,
+        1e-09
+      ]
+    }
+  },
+  "joints": [
+    {
+      "id": "chuck_fixed",
+      "type": "fixed",
+      "parent": "base",
+      "child": "chuck",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "rod_fixed",
+      "type": "fixed",
+      "parent": "chuck",
+      "child": "rod",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "tool0_fixed",
+      "type": "fixed",
+      "parent": "rod",
+      "child": "tool0",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "frames": {
+    "tool0": "tool0",
+    "rod": "rod"
+  },
+  "collision_exclusions": [
+    [
+      "base",
+      "chuck"
+    ],
+    [
+      "chuck",
+      "rod"
+    ]
+  ],
+  "controller": {},
+  "grip": {},
+  "description": "Fixed driller with a 20 mm diameter steel end rod and 140 mm reach.",
+  "contact": {
+    "link": "rod",
+    "diameter_m": 0.02,
+    "length_m": 0.05100000000000002,
+    "normal_local": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "tool_frame": "tool0"
+  },
+  "wrist_camera": {
+    "position_m": [
+      0.00010652209110114524,
+      -0.056977391346759956,
+      0.06097065475204117
+    ],
+    "look_at_m": [
+      0.0001639653871242333,
+      0.01802258089098739,
+      0.19087446864757257
+    ],
+    "up": [
+      -0.0006631073686523825,
+      -0.866025172102699,
+      0.49999996157310633
+    ],
+    "vertical_fov_rad": 1.3089969389957472,
+    "resolution": [
+      640,
+      480
+    ],
+    "near_m": 0.005,
+    "far_m": 5.0
+  }
+}

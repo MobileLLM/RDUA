@@ -1,0 +1,597 @@
+{
+    "workspace": "10_two_chambers",
+    "source": "user dimensions and supplied two-chamber photograph",
+    "reference": "references/two_chambers.png",
+    "generator": "examples/workspace/build_10_two_chambers.py",
+    "normalized_assets": [
+        {
+            "id": "001",
+            "source": "procedural/wall_cable_harness"
+        },
+        {
+            "id": "002",
+            "source": "procedural/black_pushbutton"
+        },
+        {
+            "id": "003",
+            "source": "procedural/red_pushbutton"
+        },
+        {
+            "id": "004",
+            "source": "procedural/blue_pushbutton"
+        },
+        {
+            "id": "005",
+            "source": "procedural/compact_flanged_elbow"
+        },
+        {
+            "id": "006",
+            "source": "codex_gen/cassette_slot_rack/001"
+        },
+        {
+            "id": "007",
+            "source": "procedural/wall_cable_harness",
+            "variant": "lowered right-wall terminals"
+        },
+        {
+            "id": "008",
+            "source": "procedural/wall_cable_harness",
+            "variant": "back-wall terminals"
+        }
+    ],
+    "service_details": {
+        "cable_routes": [
+            {
+                "color": "black",
+                "height_m": 0.8,
+                "button_color": "blue",
+                "button_y_m": -0.26,
+                "button_asset": "004",
+                "radius_m": 0.006,
+                "feedthrough_center_m": [
+                    0.0,
+                    0.465,
+                    0.8
+                ],
+                "terminal_m": [
+                    0.991,
+                    -0.26,
+                    0.584
+                ]
+            },
+            {
+                "color": "blue",
+                "height_m": 0.76,
+                "button_color": "red",
+                "button_y_m": 0.0,
+                "button_asset": "003",
+                "radius_m": 0.006,
+                "feedthrough_center_m": [
+                    0.0,
+                    0.465,
+                    0.76
+                ],
+                "terminal_m": [
+                    0.991,
+                    0.0,
+                    0.584
+                ]
+            },
+            {
+                "color": "red",
+                "height_m": 0.72,
+                "button_color": "black",
+                "button_y_m": 0.26,
+                "button_asset": "002",
+                "radius_m": 0.006,
+                "feedthrough_center_m": [
+                    0.0,
+                    0.465,
+                    0.72
+                ],
+                "terminal_m": [
+                    0.991,
+                    0.26,
+                    0.584
+                ]
+            }
+        ],
+        "pipe_depths_m": [
+            -0.3,
+            0.0,
+            0.3
+        ],
+        "pipe_outside_diameter_m": 0.05,
+        "feedthrough_square_size_m": 0.024,
+        "grommet_clear_bore_m": 0.02
+    },
+    "architectural_primitives": [
+        {
+            "id": "floor",
+            "style_key": "floor",
+            "size_m": [
+                2.06,
+                1.032,
+                0.02
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                -0.01
+            ]
+        },
+        {
+            "id": "roof",
+            "style_key": "panel",
+            "size_m": [
+                2.06,
+                1.032,
+                0.02
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                1.01
+            ]
+        },
+        {
+            "id": "left_wall",
+            "style_key": "panel",
+            "size_m": [
+                0.02,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -1.02,
+                0.0,
+                0.5
+            ]
+        },
+        {
+            "id": "right_wall",
+            "style_key": "panel",
+            "size_m": [
+                0.02,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                1.02,
+                0.0,
+                0.5
+            ]
+        },
+        {
+            "id": "back_wall",
+            "style_key": "panel",
+            "size_m": [
+                2.06,
+                0.02,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.51,
+                0.5
+            ]
+        },
+        {
+            "id": "front_glass",
+            "style_key": "glass",
+            "size_m": [
+                2.06,
+                0.012,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                -0.506,
+                0.5
+            ]
+        },
+        {
+            "id": "divider_lower",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                1.0,
+                0.375
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.1875
+            ]
+        },
+        {
+            "id": "divider_upper",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.953,
+                0.375
+            ],
+            "position_m": [
+                0.0,
+                -0.0235,
+                0.8125
+            ]
+        },
+        {
+            "id": "divider_upper_rear_edge",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.023,
+                0.375
+            ],
+            "position_m": [
+                0.0,
+                0.4885,
+                0.8125
+            ]
+        },
+        {
+            "id": "divider_front",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.375,
+                0.25
+            ],
+            "position_m": [
+                0.0,
+                -0.3125,
+                0.5
+            ]
+        },
+        {
+            "id": "divider_rear",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.375,
+                0.25
+            ],
+            "position_m": [
+                0.0,
+                0.3125,
+                0.5
+            ]
+        },
+        {
+            "id": "divider_service_web_1",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.024,
+                0.08299999999999996
+            ],
+            "position_m": [
+                0.0,
+                0.465,
+                0.6665
+            ]
+        },
+        {
+            "id": "divider_service_web_2",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.024,
+                0.016000000000000014
+            ],
+            "position_m": [
+                0.0,
+                0.465,
+                0.74
+            ]
+        },
+        {
+            "id": "divider_service_web_3",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.024,
+                0.016000000000000014
+            ],
+            "position_m": [
+                0.0,
+                0.465,
+                0.78
+            ]
+        },
+        {
+            "id": "divider_service_web_4",
+            "style_key": "divider",
+            "size_m": [
+                0.02,
+                0.024,
+                0.18799999999999994
+            ],
+            "position_m": [
+                0.0,
+                0.465,
+                0.906
+            ]
+        },
+        {
+            "id": "front_lower_rail",
+            "style_key": "frame",
+            "size_m": [
+                2.1,
+                0.04,
+                0.04
+            ],
+            "position_m": [
+                0.0,
+                -0.52,
+                -0.02
+            ]
+        },
+        {
+            "id": "front_upper_rail",
+            "style_key": "frame",
+            "size_m": [
+                2.1,
+                0.04,
+                0.04
+            ],
+            "position_m": [
+                0.0,
+                -0.52,
+                1.02
+            ]
+        },
+        {
+            "id": "front_left_post",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                0.04,
+                1.0
+            ],
+            "position_m": [
+                -1.03,
+                -0.52,
+                0.5
+            ]
+        },
+        {
+            "id": "front_right_post",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                0.04,
+                1.0
+            ],
+            "position_m": [
+                1.03,
+                -0.52,
+                0.5
+            ]
+        },
+        {
+            "id": "rear_lower_rail",
+            "style_key": "frame",
+            "size_m": [
+                2.1,
+                0.04,
+                0.04
+            ],
+            "position_m": [
+                0.0,
+                0.52,
+                -0.02
+            ]
+        },
+        {
+            "id": "rear_upper_rail",
+            "style_key": "frame",
+            "size_m": [
+                2.1,
+                0.04,
+                0.04
+            ],
+            "position_m": [
+                0.0,
+                0.52,
+                1.02
+            ]
+        },
+        {
+            "id": "rear_left_post",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                0.04,
+                1.0
+            ],
+            "position_m": [
+                -1.03,
+                0.52,
+                0.5
+            ]
+        },
+        {
+            "id": "rear_right_post",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                0.04,
+                1.0
+            ],
+            "position_m": [
+                1.03,
+                0.52,
+                0.5
+            ]
+        },
+        {
+            "id": "left_lower_depth_rail",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                1.0,
+                0.04
+            ],
+            "position_m": [
+                -1.03,
+                0.0,
+                -0.02
+            ]
+        },
+        {
+            "id": "left_upper_depth_rail",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                1.0,
+                0.04
+            ],
+            "position_m": [
+                -1.03,
+                0.0,
+                1.02
+            ]
+        },
+        {
+            "id": "right_lower_depth_rail",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                1.0,
+                0.04
+            ],
+            "position_m": [
+                1.03,
+                0.0,
+                -0.02
+            ]
+        },
+        {
+            "id": "right_upper_depth_rail",
+            "style_key": "frame",
+            "size_m": [
+                0.04,
+                1.0,
+                0.04
+            ],
+            "position_m": [
+                1.03,
+                0.0,
+                1.02
+            ]
+        },
+        {
+            "id": "front_center_mullion",
+            "style_key": "frame",
+            "size_m": [
+                0.028,
+                0.04,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                -0.52,
+                0.5
+            ]
+        },
+        {
+            "id": "front_lower_channel",
+            "style_key": "frame_channel",
+            "size_m": [
+                2.02,
+                0.002,
+                0.005
+            ],
+            "position_m": [
+                0.0,
+                -0.54,
+                -0.02
+            ]
+        },
+        {
+            "id": "front_upper_channel",
+            "style_key": "frame_channel",
+            "size_m": [
+                2.02,
+                0.002,
+                0.005
+            ],
+            "position_m": [
+                0.0,
+                -0.54,
+                1.02
+            ]
+        },
+        {
+            "id": "front_left_channel",
+            "style_key": "frame_channel",
+            "size_m": [
+                0.005,
+                0.002,
+                0.98
+            ],
+            "position_m": [
+                -1.03,
+                -0.54,
+                0.5
+            ]
+        },
+        {
+            "id": "front_right_channel",
+            "style_key": "frame_channel",
+            "size_m": [
+                0.005,
+                0.002,
+                0.98
+            ],
+            "position_m": [
+                1.03,
+                -0.54,
+                0.5
+            ]
+        }
+    ],
+    "approximations": [
+        "The requested 25 cm opening is a centered 25 x 25 cm square",
+        "Straight rectangular aluminum frame without fasteners or extrusion end details",
+        "Glass uses alpha transparency with solid collisions, without optical refraction"
+    ],
+    "layout_variants": [
+        {
+            "id": "layout02",
+            "aperture_center_m": [
+                0.0,
+                0.0,
+                0.175
+            ],
+            "aperture_size_m": [
+                0.25,
+                0.25
+            ],
+            "button_wall": "right",
+            "button_height_m": 0.54,
+            "rack_shelf_height_m": 0.325,
+            "cable_asset": "001"
+        },
+        {
+            "id": "layout03",
+            "aperture_center_m": [
+                0.0,
+                0.0,
+                0.5
+            ],
+            "aperture_size_m": [
+                0.25,
+                0.25
+            ],
+            "button_wall": "back",
+            "button_height_m": 0.54,
+            "rack_shelf_height_m": 0.325,
+            "cable_asset": "008"
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+schema_version: '6.0'
+grid_unit: 0.01
+root_module: base
+modules:
+- id: base
+  type: arm
+  size_units:
+  - 1
+  - 1
+  - 1
+- id: j1
+  type: joint
+  profile: robstride03
+  rotation_face: +z
+- id: l1
+  type: arm
+  size_units:
+  - 7
+  - 1
+  - 1
+- id: j2
+  type: joint
+  profile: robstride03
+  rotation_face: -z
+- id: l2
+  type: arm
+  size_units:
+  - 7
+  - 1
+  - 1
+- id: j3
+  type: joint
+  profile: robstride03
+  rotation_face: +z
+- id: elbow
+  type: arm
+  size_units:
+  - 1
+  - 1
+  - 1
+- id: hand
+  type: tool
+  profile: parallel_gripper
+  mount_face: -x
+  mount_twist_deg: 90
+connections:
+- a: base:+z
+  b: j1:-z
+- a: j1:+z
+  b: l1:-z
+- a: l1:+x
+  b: j2:-x
+- a: j2:-z
+  b: l2:+z
+- a: l2:+x
+  b: j3:-x
+- a: j3:+z
+  b: elbow:-z
+- a: elbow:+x
+  b: hand:-x
+initial_pose_rad:
+  j1: -1.57079632679
+  j2: -1.57079632679
+  j3: 0.0

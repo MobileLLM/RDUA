@@ -1,0 +1,23 @@
+schema_version: '3.0'
+id: wipe_upper_half
+workspace_type: counter_wiping
+language:
+  canonical: Wipe only the uphill half of the black surface. Do not touch the downhill half.
+  paraphrases:
+  - Clean the upper half above the yellow midpoint line, leaving the lower half untouched.
+metadata:
+  description: >-
+    The entire rectangular face starts black. Clear every whole cell on the uphill
+    surface-local +X half. A yellow line marks X=0. Any robot contact or contacting
+    pad footprint below X=-0.01 m immediately fails; this 1 cm tolerance permits
+    slight overlap at the midpoint. Lower-half cells remain black and never count
+    toward success. Hovering does not count as contact.
+  tags: [wiping, contact, upper_half, protected_region]
+extended_observations:
+  spot_frame:
+    shape: [N, 7]
+    description: >-
+      Remaining uphill cell world poses in metres and WXYZ quaternion order.
+      Frame +Z is the outward surface normal. Cleared cells disappear.
+scenario:
+  objects: []

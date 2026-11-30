@@ -1,0 +1,9 @@
+{
+    "id": "suite08-medium-2",
+    "workspace_type": "machine_tending",
+    "workspace": "08_machine_tending",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "medium",
+    "number": 2,
+    "name": "Open drawer battery handling"
+}

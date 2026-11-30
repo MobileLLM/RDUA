@@ -1,0 +1,198 @@
+{
+    "schema_version": 1,
+    "id": "server_rack/011",
+    "source": "codex_gen",
+    "source_id": "procedural/framed_service_panel",
+    "source_asset": "procedural/framed_service_panel",
+    "object_name": "framed_service_panel",
+    "index": 11,
+    "source_path": "examples/workspace/build_09_server_rack.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 7.548588235294117,
+    "dimensions_m": [
+        0.408,
+        0.05385000000000004,
+        1.1665999999999999
+    ],
+    "bounds_m": [
+        [
+            -0.204,
+            -0.02785,
+            0.0
+        ],
+        [
+            0.204,
+            0.026000000000000034,
+            1.1665999999999999
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/base_edge.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "edge",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_recess.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "recess",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_panel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "panel",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel",
+            "mujoco_visual": "mesh"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "link": "base",
+            "size_m": [
+                0.408,
+                0.052,
+                1.1665999999999999
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.5832999999999999
+            ]
+        }
+    ],
+    "joints": [],
+    "materials": {
+        "edge": {
+            "color_rgba": [
+                0.105,
+                0.117,
+                0.13,
+                1.0
+            ],
+            "specular": 0.5,
+            "roughness": 0.4
+        },
+        "recess": {
+            "color_rgba": [
+                0.012,
+                0.016,
+                0.021,
+                1.0
+            ],
+            "specular": 0.16,
+            "roughness": 0.85
+        },
+        "steel": {
+            "color_rgba": [
+                0.49,
+                0.53,
+                0.57,
+                1.0
+            ],
+            "specular": 0.82,
+            "roughness": 0.18000000000000005
+        },
+        "panel": {
+            "color_rgba": [
+                0.43,
+                0.47,
+                0.51,
+                1.0
+            ],
+            "specular": 0.3,
+            "roughness": 0.6799999999999999
+        }
+    },
+    "identifying_features": [
+        "recessed satin-metal face",
+        "rounded dark perimeter frame",
+        "eight mesh-integrated flush cross-head fasteners",
+        "upper ventilation grille"
+    ],
+    "accepted_approximations": [
+        "Small fasteners and ventilation openings share a simplified panel contact"
+    ],
+    "provenance": {
+        "authoring": "original procedural bevelled, perforated, and swept triangle meshes"
+    },
+    "warnings": [],
+    "fasteners_embedded": true,
+    "fastener_count": 8,
+    "panel_height_m": 1.1665999999999999
+}

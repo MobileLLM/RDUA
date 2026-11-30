@@ -1,0 +1,6 @@
+newmtl steel
+Kd 0.53 0.56 0.59
+Ks 0.6 0.6 0.6
+Ns 660.0
+d 1.0
+illum 2

@@ -1,0 +1,61 @@
+schema_version: '2.0'
+id: style01
+workspace_type: machine_tending
+description: Satin silver equipment, graphite worktop, warm-gray walls, and reflective checker tiles.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/floor_tiles.png
+            repeat: [8.0, 7.0]
+        material:
+            reflectance: 0.3
+            roughness: 0.18
+            specular: 0.5
+    wall:
+        color_rgba: [0.76, 0.75, 0.72, 1.0]
+        material:
+            roughness: 0.9
+            specular: 0.03
+    skirting:
+        color_rgba: [0.22, 0.24, 0.25, 1.0]
+        material:
+            roughness: 0.55
+            specular: 0.15
+    machine:
+        asset:
+            path: ../assets/001
+    rack:
+        asset:
+            path: ../assets/002
+    machine_side_return:
+        asset:
+            path: ../assets/003
+    bench_worktop:
+        color_rgba: [0.13, 0.15, 0.16, 1.0]
+        material:
+            roughness: 0.73
+            specular: 0.24
+    bench_structure:
+        color_rgba: [0.65, 0.68, 0.7, 1.0]
+        material:
+            roughness: 0.65
+            specular: 0.32
+lighting:
+    ambient: [0.44, 0.44, 0.44]
+    points:
+    -   position_m: [-1.2, -1.5, 3.0]
+        color: [0.035, 0.035, 0.035]
+        shadow: true
+    -   position_m: [0.0, -0.7, 3.0]
+        color: [0.035, 0.035, 0.035]
+        shadow: true
+    -   position_m: [1.6, -0.5, 2.7]
+        color: [0.04, 0.042, 0.045]
+        shadow: true
+    -   position_m: [2.2, -1.8, 1.5]
+        color: [0.06, 0.063, 0.065]
+        shadow: false
+    -   position_m: [-0.8, 0.3, 2.2]
+        color: [0.035, 0.035, 0.035]
+        shadow: false

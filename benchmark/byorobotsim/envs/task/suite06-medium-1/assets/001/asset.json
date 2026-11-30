@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "id": "codex_gen/beverage_can/001",
+    "source": "codex_gen",
+    "source_id": "procedural/beverage_can",
+    "object_name": "red_beverage_can",
+    "index": 1,
+    "source_path": "examples/task/build_06_parallel_shelves.py",
+    "kind": "rigid",
+    "root_mobility": "free",
+    "units": "m",
+    "up_axis": "Z",
+    "mass_kg": 0.37,
+    "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.061
+    ],
+    "diagonal_inertia_kg_m2": [
+        0.0005596558333333334,
+        0.0005596558333333334,
+        0.000201465
+    ],
+    "dimensions_m": [
+        0.066,
+        0.066,
+        0.122
+    ],
+    "bounds_m": [
+        [
+            -0.033,
+            -0.033,
+            0.0
+        ],
+        [
+            0.033,
+            0.033,
+            0.122
+        ]
+    ],
+    "color": "red",
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/lacquer.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "lacquer"
+        },
+        {
+            "file": "meshes/visual/aluminium.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "aluminium"
+        },
+        {
+            "file": "meshes/visual/score.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "score"
+        }
+    ],
+    "collision_meshes": [
+        {
+            "file": "meshes/collision/hull.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        }
+    ],
+    "identifying_features": [
+        "tapered shoulder and heel",
+        "rolled silver top and bottom seams",
+        "recessed lid, score ring, and raised oval pull tab",
+        "plain red lacquer body"
+    ],
+    "provenance": {
+        "authoring": "Original procedural geometry inspired by the supplied can silhouette; no image textures",
+        "reference": "User-supplied silver beverage-can photograph",
+        "license": "CC0-1.0"
+    },
+    "accepted_approximations": [
+        "Sealed rigid can with cylinder-envelope inertia for a full beverage",
+        "Convex outer collision shell; small lid and rim details are visual"
+    ],
+    "warnings": []
+}

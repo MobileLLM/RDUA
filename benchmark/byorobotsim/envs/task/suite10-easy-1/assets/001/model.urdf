@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="air_sampling_cassette">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.033" rpy="0 0 0" />
+            <mass value="0.085" />
+            <inertia ixx="5.9868333333333344e-05" iyy="5.9868333333333344e-05" izz="5.802666666666667e-05" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_clear_polymer">
+            <geometry>
+                <mesh filename="meshes/visual/clear_polymer.obj" />
+            </geometry>
+            <material name="clear_polymer">
+                <color rgba="0.75 0.89 0.93 0.32" />
+            </material>
+        </visual>
+        <visual name="visual_filter">
+            <geometry>
+                <mesh filename="meshes/visual/filter.obj" />
+            </geometry>
+            <material name="filter">
+                <color rgba="0.84 0.84 0.77 1" />
+            </material>
+        </visual>
+        <visual name="visual_red">
+            <geometry>
+                <mesh filename="meshes/visual/red.obj" />
+            </geometry>
+            <material name="red">
+                <color rgba="0.78 0.018 0.025 1" />
+            </material>
+        </visual>
+        <visual name="visual_blue">
+            <geometry>
+                <mesh filename="meshes/visual/blue.obj" />
+            </geometry>
+            <material name="blue">
+                <color rgba="0.018 0.1 0.8 1" />
+            </material>
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.033" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.032" length="0.066" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

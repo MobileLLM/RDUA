@@ -1,0 +1,6 @@
+newmtl bronze
+Kd 0.48 0.34 0.18
+Ks 0.42 0.42 0.42
+Ns 400.0
+d 1.0
+illum 2

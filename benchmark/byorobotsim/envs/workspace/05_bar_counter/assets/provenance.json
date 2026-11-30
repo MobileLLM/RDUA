@@ -1,0 +1,111 @@
+{
+    "workspace": "05_bar_counter",
+    "source": "user dimensions and supplied counter photograph",
+    "generator": "examples/workspace/build_05_bar_counter.py",
+    "normalized_assets": [],
+    "architectural_primitives": [
+        {
+            "id": "countertop",
+            "size_m": [
+                3.0,
+                1.0,
+                0.04
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.97
+            ]
+        },
+        {
+            "id": "left_end_panel",
+            "size_m": [
+                0.08,
+                1.0,
+                0.95
+            ],
+            "position_m": [
+                -1.46,
+                0.0,
+                0.475
+            ]
+        },
+        {
+            "id": "right_end_panel",
+            "size_m": [
+                0.08,
+                1.0,
+                0.95
+            ],
+            "position_m": [
+                1.46,
+                0.0,
+                0.475
+            ]
+        },
+        {
+            "id": "mounting_band",
+            "size_m": [
+                2.84,
+                0.06,
+                0.15
+            ],
+            "position_m": [
+                0.0,
+                -0.47,
+                0.875
+            ]
+        },
+        {
+            "id": "left_wall",
+            "size_m": [
+                0.12,
+                5.0,
+                3.0
+            ],
+            "position_m": [
+                -2.94,
+                -0.25,
+                1.5
+            ]
+        },
+        {
+            "id": "right_wall",
+            "size_m": [
+                0.12,
+                5.0,
+                3.0
+            ],
+            "position_m": [
+                2.94,
+                -0.25,
+                1.5
+            ]
+        },
+        {
+            "id": "rear_wall",
+            "size_m": [
+                5.76,
+                0.12,
+                3.0
+            ],
+            "position_m": [
+                0.0,
+                2.19,
+                1.5
+            ]
+        }
+    ],
+    "layout_variants": {
+        "layout01": "Wall alcove: the back of the straight bar meets the rear wall.",
+        "layout02": "L-shaped peninsula: two chair bays along the main run and one under the right return.",
+        "layout03": "T-shaped bar: the navy chair bay is under a 1.00 m center stem."
+    },
+    "textures": {
+        "wood_planks.png": "original deterministic procedural wood grain, seed 9"
+    },
+    "approximations": [
+        "Rectangular architectural slabs without edge fillets or hidden fasteners",
+        "Underside countertop fasteners are assumed structural; final robot loads are unspecified"
+    ]
+}

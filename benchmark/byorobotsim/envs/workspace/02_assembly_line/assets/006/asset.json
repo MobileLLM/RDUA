@@ -1,0 +1,518 @@
+{
+    "schema_version": 1,
+    "id": "assembly_line/006",
+    "source_id": "procedural/industrial_conveyor_high",
+    "source": "codex_gen",
+    "object_name": "industrial_conveyor_high",
+    "index": 6,
+    "source_path": "examples/workspace/build_02_assembly_line.py",
+    "source_asset": "procedural/industrial_conveyor_high",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 68.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/industrial_conveyor_high_rubber.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rubber"
+        },
+        {
+            "file": "meshes/visual/industrial_conveyor_high_aluminum.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "aluminum"
+        },
+        {
+            "file": "meshes/visual/industrial_conveyor_high_blue.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "blue"
+        },
+        {
+            "file": "meshes/visual/industrial_conveyor_high_dark.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "dark"
+        },
+        {
+            "file": "meshes/visual/industrial_conveyor_high_steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel"
+        },
+        {
+            "file": "meshes/visual/industrial_conveyor_high_yellow.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "yellow"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "size_m": [
+                0.49,
+                1.94,
+                0.055
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                1.2475
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.07,
+                2.2,
+                0.16
+            ],
+            "position_m": [
+                -0.295,
+                0.0,
+                1.225
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.076,
+                0.07,
+                1.035
+            ],
+            "position_m": [
+                -0.27,
+                -0.79,
+                0.6174999999999999
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.044,
+            "length_m": 0.034,
+            "position_m": [
+                -0.27,
+                -0.79,
+                0.017
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.076,
+                0.07,
+                1.035
+            ],
+            "position_m": [
+                -0.27,
+                0.79,
+                0.6174999999999999
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.044,
+            "length_m": 0.034,
+            "position_m": [
+                -0.27,
+                0.79,
+                0.017
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.038,
+                1.65,
+                0.045
+            ],
+            "position_m": [
+                -0.27,
+                0,
+                0.29
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.074,
+                0.16,
+                0.11
+            ],
+            "position_m": [
+                -0.288,
+                -0.98,
+                1.217
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.024,
+                0.052,
+                0.095
+            ],
+            "position_m": [
+                -0.338,
+                -0.98,
+                1.267
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.074,
+                0.16,
+                0.11
+            ],
+            "position_m": [
+                -0.288,
+                0.98,
+                1.217
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.024,
+                0.052,
+                0.095
+            ],
+            "position_m": [
+                -0.338,
+                0.98,
+                1.267
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.07,
+                2.2,
+                0.16
+            ],
+            "position_m": [
+                0.295,
+                0.0,
+                1.225
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.076,
+                0.07,
+                1.035
+            ],
+            "position_m": [
+                0.27,
+                -0.79,
+                0.6174999999999999
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.044,
+            "length_m": 0.034,
+            "position_m": [
+                0.27,
+                -0.79,
+                0.017
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.076,
+                0.07,
+                1.035
+            ],
+            "position_m": [
+                0.27,
+                0.79,
+                0.6174999999999999
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.044,
+            "length_m": 0.034,
+            "position_m": [
+                0.27,
+                0.79,
+                0.017
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.038,
+                1.65,
+                0.045
+            ],
+            "position_m": [
+                0.27,
+                0,
+                0.29
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.074,
+                0.16,
+                0.11
+            ],
+            "position_m": [
+                0.288,
+                -0.98,
+                1.217
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.024,
+                0.052,
+                0.095
+            ],
+            "position_m": [
+                0.338,
+                -0.98,
+                1.267
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.074,
+                0.16,
+                0.11
+            ],
+            "position_m": [
+                0.288,
+                0.98,
+                1.217
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.024,
+                0.052,
+                0.095
+            ],
+            "position_m": [
+                0.338,
+                0.98,
+                1.267
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.54,
+                0.055,
+                0.045
+            ],
+            "position_m": [
+                0,
+                -0.7857000000000001,
+                0.29
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.54,
+                0.055,
+                0.045
+            ],
+            "position_m": [
+                0,
+                0.7857000000000001,
+                0.29
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.073,
+            "length_m": 0.23,
+            "position_m": [
+                0,
+                -0.91,
+                1.04
+            ],
+            "rpy": [
+                0.0,
+                1.5707963267948966,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.11,
+                0.14,
+                0.16
+            ],
+            "position_m": [
+                0.19,
+                -0.91,
+                1.065
+            ]
+        }
+    ],
+    "dimensions_m": [
+        0.7000000000000001,
+        2.2,
+        1.3145
+    ],
+    "bounds_m": [
+        [
+            -0.35000000000000003,
+            -1.1,
+            0.0
+        ],
+        [
+            0.35000000000000003,
+            1.1,
+            1.3145
+        ]
+    ],
+    "support_height_m": 1.275,
+    "identifying_features": [
+        "continuous curved return belt",
+        "profiled aluminum rails",
+        "blue side inserts",
+        "end rollers and bearings",
+        "braced adjustable legs",
+        "finned gear motor",
+        "yellow end guards"
+    ],
+    "accepted_approximations": [
+        "Fixed belt and rollers; no powered transport",
+        "Continuous flat belt collision surface",
+        "Box/cylinder collisions simplify the frame and motor"
+    ],
+    "provenance": {
+        "reference": "references/assembly_line.png",
+        "authoring": "procedural triangle meshes"
+    },
+    "warnings": []
+}

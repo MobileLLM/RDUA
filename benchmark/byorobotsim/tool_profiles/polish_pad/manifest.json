@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "profile_id": "polish_pad",
+  "root_link": "base",
+  "mount": {
+    "position_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "align_to_module_face": true
+  },
+  "links": {
+    "base": {
+      "mesh": "meshes/housing.obj",
+      "mass_kg": 0.32,
+      "center_of_mass_m": [
+        2.729500897769605e-19,
+        -4.549168162949342e-20,
+        0.02862705502161569
+      ],
+      "inertia_kg_m2": [
+        0.0001555895058061488,
+        -1.8196672651797373e-22,
+        2.5004023162239974e-21,
+        0.00015558950580614884,
+        -4.783935155802035e-21,
+        0.00012312452102938623
+      ],
+      "visual_meshes": [
+        {
+          "mesh": "meshes/housing.obj",
+          "rgba": [
+            0.68,
+            0.71,
+            0.74,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/housing_trim.obj",
+          "rgba": [
+            0.23,
+            0.25,
+            0.27,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/mount_bolts.obj",
+          "rgba": [
+            0.15,
+            0.16,
+            0.17,
+            1.0
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.029,
+            0.029
+          ],
+          "position_m": [
+            0.0,
+            0.0,
+            0.029
+          ]
+        }
+      ]
+    },
+    "backing": {
+      "mesh": "meshes/backing.obj",
+      "mass_kg": 0.065,
+      "center_of_mass_m": [
+        -5.921249182695965e-19,
+        4.736999346156772e-19,
+        0.0805014974687042
+      ],
+      "inertia_kg_m2": [
+        3.86919137070995e-05,
+        -6.414686614587297e-23,
+        2.033398022069457e-21,
+        3.86919137070995e-05,
+        -1.626718417655566e-21,
+        6.0708735492550377e-05
+      ],
+      "visual_meshes": [
+        {
+          "mesh": "meshes/backing.obj",
+          "rgba": [
+            0.035,
+            0.04,
+            0.045,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/interface.obj",
+          "rgba": [
+            0.82,
+            0.07,
+            0.045,
+            1.0
+          ]
+        },
+        {
+          "mesh": "meshes/separator.obj",
+          "rgba": [
+            0.88,
+            0.87,
+            0.82,
+            1.0
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.047,
+            0.02
+          ],
+          "position_m": [
+            0.0,
+            0.0,
+            0.078
+          ]
+        }
+      ]
+    },
+    "pad": {
+      "mesh": "meshes/pad.obj",
+      "mass_kg": 0.025,
+      "center_of_mass_m": [
+        -1.7454840057264313e-19,
+        1.1759050143841222e-18,
+        0.10596953506308121
+      ],
+      "inertia_kg_m2": [
+        1.5466037387436067e-05,
+        1.6964999253848076e-22,
+        1.0074609466129666e-21,
+        1.5466037387436067e-05,
+        2.7477823743207436e-21,
+        2.9885919034385424e-05
+      ],
+      "visual_meshes": [
+        {
+          "mesh": "meshes/pad.obj",
+          "rgba": [
+            1.0,
+            0.77,
+            0.025,
+            1.0
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.05,
+            0.008
+          ],
+          "position_m": [
+            0.0,
+            0.0,
+            0.106
+          ]
+        }
+      ]
+    },
+    "tool0": {
+      "mass_kg": 0.0001,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": [
+        1e-09,
+        0.0,
+        0.0,
+        1e-09,
+        0.0,
+        1e-09
+      ]
+    }
+  },
+  "joints": [
+    {
+      "id": "backing_fixed",
+      "type": "fixed",
+      "parent": "base",
+      "child": "backing",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "pad_fixed",
+      "type": "fixed",
+      "parent": "backing",
+      "child": "pad",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "tool0_fixed",
+      "type": "fixed",
+      "parent": "pad",
+      "child": "tool0",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.114
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "frames": {
+    "tool0": "tool0",
+    "pad": "pad"
+  },
+  "collision_exclusions": [
+    [
+      "base",
+      "backing"
+    ],
+    [
+      "backing",
+      "pad"
+    ]
+  ],
+  "controller": {},
+  "grip": {},
+  "description": "Fixed 100 mm polishing pad with a flat distal working face.",
+  "contact": {
+    "link": "pad",
+    "diameter_m": 0.1,
+    "normal_local": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "tool_frame": "tool0",
+    "compliant_material": "foam represented as a rigid contact proxy"
+  },
+  "wrist_camera": {
+    "position_m": [
+      0.00010652209110114524,
+      -0.056977391346759956,
+      0.04597065475204117
+    ],
+    "look_at_m": [
+      0.0001639653871242333,
+      0.01802258089098739,
+      0.17587446864757258
+    ],
+    "up": [
+      -0.0006631073686523825,
+      -0.866025172102699,
+      0.49999996157310633
+    ],
+    "vertical_fov_rad": 1.3089969389957472,
+    "resolution": [
+      640,
+      480
+    ],
+    "near_m": 0.005,
+    "far_m": 5.0
+  }
+}

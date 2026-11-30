@@ -1,0 +1,115 @@
+connections:
+- a: base:+z
+  b: j1:-z
+- a: j1:+z
+  b: j2:-z
+- a: j2:+y
+  b: arm2:-y
+- a: arm2:+z
+  b: j3:-z
+- a: j3:-y
+  b: arm3:+y
+- a: arm3:+z
+  b: j7:-z
+- a: j7:+x
+  b: spacer:-x
+- a: spacer:+x
+  b: j4:-x
+- a: j4:+z
+  b: arm4:-z
+- a: arm4:+z
+  b: j5:-z
+- a: j5:+y
+  b: arm5:-y
+- a: arm5:+y
+  b: j6:-y
+- a: j6:+z
+  b: extension:-z
+- a: extension:+z
+  b: hand:-z
+grid_unit: 0.01
+initial_pose_rad:
+  j1: -1.2750835952758317
+  j2: 0.8171290319337712
+  j3: -1.0568539170406535
+  j4: -0.15343840045723933
+  j5: -1.8333339074363026
+  j6: 0.7377172083981738
+  j7: -0.5170683023312397
+modules:
+- id: base
+  size_units:
+  - 1
+  - 1
+  - 1
+  type: arm
+- id: j1
+  profile: robstride03
+  rotation_face: +z
+  type: joint
+- id: j2
+  profile: robstride03
+  rotation_face: +y
+  type: joint
+- id: arm2
+  size_units:
+  - 1
+  - 1
+  - 3
+  type: arm
+- id: j3
+  profile: robstride03
+  rotation_face: -y
+  type: joint
+- id: arm3
+  size_units:
+  - 1
+  - 1
+  - 3
+  type: arm
+- id: j7
+  profile: cybergear
+  rotation_face: +x
+  type: joint
+- id: spacer
+  size_units:
+  - 1
+  - 1
+  - 1
+  type: arm
+- id: j4
+  profile: cybergear
+  rotation_face: +z
+  type: joint
+- id: arm4
+  size_units:
+  - 1
+  - 1
+  - 1
+  type: arm
+- id: j5
+  profile: cybergear
+  rotation_face: +y
+  type: joint
+- id: arm5
+  size_units:
+  - 1
+  - 1
+  - 1
+  type: arm
+- id: j6
+  profile: cybergear
+  rotation_face: +z
+  type: joint
+- id: extension
+  size_units:
+  - 1
+  - 1
+  - 2
+  type: arm
+- id: hand
+  mount_face: -z
+  profile: parallel_gripper
+  type: tool
+root_module: base
+schema_version: '6.0'

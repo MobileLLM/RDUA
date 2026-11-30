@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: door_layout03__style01
+description: Original-width horizontal-pull door without tables; mirrored wall mounts on both sides.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

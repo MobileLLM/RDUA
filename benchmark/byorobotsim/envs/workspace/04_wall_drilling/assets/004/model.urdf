@@ -1,0 +1,319 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="pipe_and_perforated_shelf">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 -0.109 0.51" rpy="0 0 0" />
+            <mass value="12.0" />
+            <inertia ixx="0.9236" iyy="2.0072" izz="1.1636000000000002" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="pipe">
+            <geometry>
+                <mesh filename="meshes/visual/pipe.obj" />
+            </geometry>
+            <material name="pipe" />
+        </visual>
+        <visual name="fixings">
+            <geometry>
+                <mesh filename="meshes/visual/fixings.obj" />
+            </geometry>
+            <material name="fixings" />
+        </visual>
+        <visual name="shelf">
+            <geometry>
+                <mesh filename="meshes/visual/shelf.obj" />
+            </geometry>
+            <material name="shelf" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="-0.16 -0.105 0.51" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/pipe.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="-0.16 -0.105 0.12" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/pipe_collar.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="-0.16 -0.0135 0.12" rpy="0 0 0" />
+            <geometry>
+                <box size="0.14 0.009 0.05" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="-0.16 -0.053 0.12" rpy="0 0 0" />
+            <geometry>
+                <box size="0.024 0.07 0.022" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.16 -0.105 0.86" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/pipe_collar.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="-0.16 -0.0135 0.86" rpy="0 0 0" />
+            <geometry>
+                <box size="0.14 0.009 0.05" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="-0.16 -0.053 0.86" rpy="0 0 0" />
+            <geometry>
+                <box size="0.024 0.07 0.022" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_015">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_020">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_021">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_022">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_023">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_024">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_025">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_026">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_027">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_028">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_029">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_030">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_031">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_032">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_033">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_034">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_035">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_036">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_037">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_038">
+            <origin xyz="-0.16 -0.105 0.36" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/shelf_opening_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_039">
+            <origin xyz="-0.38 -0.109 0.36" rpy="0 0 0" />
+            <geometry>
+                <box size="0.3 0.2 0.024" />
+            </geometry>
+        </collision>
+        <collision name="contact_040">
+            <origin xyz="0.22 -0.109 0.36" rpy="0 0 0" />
+            <geometry>
+                <box size="0.62 0.2 0.024" />
+            </geometry>
+        </collision>
+        <collision name="contact_041">
+            <origin xyz="-0.16 -0.192 0.36" rpy="0 0 0" />
+            <geometry>
+                <box size="0.14 0.034 0.024" />
+            </geometry>
+        </collision>
+        <collision name="contact_042">
+            <origin xyz="-0.16 -0.022 0.36" rpy="0 0 0" />
+            <geometry>
+                <box size="0.14 0.026 0.024" />
+            </geometry>
+        </collision>
+        <collision name="contact_043">
+            <origin xyz="-0.46 -0.013 0.298" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.008 0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_044">
+            <origin xyz="-0.46 -0.094 0.345" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.17 0.006" />
+            </geometry>
+        </collision>
+        <collision name="contact_045">
+            <origin xyz="0.46 -0.013 0.298" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.008 0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_046">
+            <origin xyz="0.46 -0.094 0.345" rpy="0 0 0" />
+            <geometry>
+                <box size="0.028 0.17 0.006" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="pipe">
+        <color rgba="0.25 0.32 0.35 1" />
+    </material>
+    <material name="fixings">
+        <color rgba="0.72 0.74 0.76 1" />
+    </material>
+    <material name="shelf">
+        <color rgba="0.51 0.54 0.56 1" />
+    </material>
+</robot>

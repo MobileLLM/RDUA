@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: laboratory_layout03__style01
+description: Mirrored laboratory with incubator on the right and a front-to-back rack on the left.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

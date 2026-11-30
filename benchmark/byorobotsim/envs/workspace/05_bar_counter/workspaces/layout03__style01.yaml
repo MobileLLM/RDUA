@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: bar_counter_layout03_style01
+description: 'T-shaped bar: the navy chair bay is under a 1.00 m center stem.'
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

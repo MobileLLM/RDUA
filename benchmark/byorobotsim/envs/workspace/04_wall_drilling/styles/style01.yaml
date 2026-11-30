@@ -1,0 +1,71 @@
+schema_version: '2.0'
+id: style01
+workspace_type: wall_drilling
+description: Satin silver panel and seamless enclosed platform above reflective checker tiles.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/floor_tiles.png
+            repeat: [6.0, 5.0]
+        material:
+            reflectance: 0.3
+            roughness: 0.18
+            specular: 0.5
+    wall:
+        color_rgba: [0.76, 0.75, 0.72, 1.0]
+        material:
+            roughness: 0.85
+            specular: 0.08
+    skirting:
+        color_rgba: [0.22, 0.24, 0.25, 1.0]
+        material:
+            roughness: 0.55
+            specular: 0.15
+    backstop:
+        color_rgba: [0.24, 0.26, 0.28, 1.0]
+        material:
+            roughness: 0.6
+            specular: 0.2
+    platform:
+        asset:
+            path: ../assets/001
+    drilling_panel:
+        asset:
+            path: ../assets/002
+    wall_services:
+        asset:
+            path: ../assets/004
+    irregular_panel:
+        asset:
+            path: ../assets/003
+    corner_rear_panel:
+        asset:
+            path: ../assets/005
+    corner_left_panel:
+        asset:
+            path: ../assets/006
+lighting:
+    ambient: [0.42, 0.42, 0.42]
+    points:
+        -   position_m: [-0.1, -2.0, 2.65]
+            color: [0.02, 0.02, 0.02]
+            shadow: true
+        -   position_m: [-0.1, -0.6, 2.65]
+            color: [0.02, 0.02, 0.02]
+            shadow: true
+        -   position_m: [0.5, -2.0, 2.65]
+            color: [0.02, 0.02, 0.02]
+            shadow: true
+        -   position_m: [0.5, -0.6, 2.65]
+            color: [0.02, 0.02, 0.02]
+            shadow: true
+        -   position_m: [1.1, -2.0, 2.65]
+            color: [0.02, 0.02, 0.02]
+            shadow: true
+        -   position_m: [1.1, -0.6, 2.65]
+            color: [0.02, 0.02, 0.02]
+            shadow: true
+        -   position_m: [1.8, -1.2, 2.15]
+            color: [0.05, 0.054, 0.06]
+            shadow: false

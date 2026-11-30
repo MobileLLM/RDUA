@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: assembly_line_layout02__style01
+description: Raised twin conveyors alongside the pedestal, with a 0.80 m inner gap and 0.15 m machine clearance.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

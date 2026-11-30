@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="machine_tending_counter_rack">
+    <material name="shell">
+        <color rgba="0.72 0.74 0.75 1" />
+    </material>
+    <material name="pan">
+        <color rgba="0.69 0.72 0.74 1" />
+    </material>
+    <material name="front">
+        <color rgba="0.78 0.79 0.8 1" />
+    </material>
+    <material name="handle">
+        <color rgba="0.8 0.83 0.85 1" />
+    </material>
+    <material name="rack">
+        <color rgba="0.65 0.68 0.7 1" />
+    </material>
+    <material name="worktop">
+        <color rgba="0.13 0.15 0.16 1" />
+    </material>
+    <material name="plinth">
+        <color rgba="0.12 0.14 0.15 1" />
+    </material>
+    <material name="recess">
+        <color rgba="0.19 0.22 0.24 1" />
+    </material>
+    <material name="rail">
+        <color rgba="0.39 0.43 0.46 1" />
+    </material>
+    <material name="insert">
+        <color rgba="0.25 0.28 0.3 1" />
+    </material>
+    <material name="pocket_floor">
+        <color rgba="0.12 0.14 0.15 1" />
+    </material>
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.425" rpy="0 0 0" />
+            <mass value="14.0" />
+            <inertia ixx="1.4145833333333333" iyy="1.2353833333333333" izz="0.9641333333333337" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="base_rack">
+            <geometry>
+                <mesh filename="meshes/visual/base_rack.obj" />
+            </geometry>
+            <material name="rack" />
+        </visual>
+        <visual name="base_pan">
+            <geometry>
+                <mesh filename="meshes/visual/base_pan.obj" />
+            </geometry>
+            <material name="pan" />
+        </visual>
+        <collision name="base_contact_000">
+            <origin xyz="-0.2775 -0.3375 0.425" rpy="0 0 0" />
+            <geometry>
+                <box size="0.025 0.025 0.85" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_001">
+            <origin xyz="-0.2775 0.3375 0.425" rpy="0 0 0" />
+            <geometry>
+                <box size="0.025 0.025 0.85" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_002">
+            <origin xyz="0.2775 -0.3375 0.425" rpy="0 0 0" />
+            <geometry>
+                <box size="0.025 0.025 0.85" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_003">
+            <origin xyz="0.2775 0.3375 0.425" rpy="0 0 0" />
+            <geometry>
+                <box size="0.025 0.025 0.85" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_004">
+            <origin xyz="0 0 0.05" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.63 0.01" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_005">
+            <origin xyz="0 -0.315 0.067" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_006">
+            <origin xyz="0 0.315 0.067" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_007">
+            <origin xyz="-0.265 0 0.067" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_008">
+            <origin xyz="0.265 0 0.067" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_009">
+            <origin xyz="0 -0.3375 0.033" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_010">
+            <origin xyz="0 0.3375 0.033" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_011">
+            <origin xyz="0 0 0.295" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.63 0.01" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_012">
+            <origin xyz="0 -0.315 0.312" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_013">
+            <origin xyz="0 0.315 0.312" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_014">
+            <origin xyz="-0.265 0 0.312" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_015">
+            <origin xyz="0.265 0 0.312" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_016">
+            <origin xyz="0 -0.3375 0.278" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_017">
+            <origin xyz="0 0.3375 0.278" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_018">
+            <origin xyz="0 0 0.54" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.63 0.01" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_019">
+            <origin xyz="0 -0.315 0.557" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_020">
+            <origin xyz="0 0.315 0.557" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_021">
+            <origin xyz="-0.265 0 0.557" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_022">
+            <origin xyz="0.265 0 0.557" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_023">
+            <origin xyz="0 -0.3375 0.523" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_024">
+            <origin xyz="0 0.3375 0.523" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_025">
+            <origin xyz="0 0 0.785" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.63 0.01" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_026">
+            <origin xyz="0 -0.315 0.802" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_027">
+            <origin xyz="0 0.315 0.802" rpy="0 0 0" />
+            <geometry>
+                <box size="0.53 0.008 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_028">
+            <origin xyz="-0.265 0 0.802" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_029">
+            <origin xyz="0.265 0 0.802" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.63 0.024" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_030">
+            <origin xyz="0 -0.3375 0.768" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_031">
+            <origin xyz="0 0.3375 0.768" rpy="0 0 0" />
+            <geometry>
+                <box size="0.555 0.025 0.022" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_032">
+            <origin xyz="0 0.3375 0.4225" rpy="0 0.635510411 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.8760279675900765" />
+            </geometry>
+        </collision>
+        <collision name="base_contact_033">
+            <origin xyz="0 0.3375 0.4225" rpy="0 0.635510411 3.14159265" />
+            <geometry>
+                <cylinder radius="0.009" length="0.8760279675900765" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

@@ -1,0 +1,249 @@
+---
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: workspace.style.schema.yaml
+title: Reusable visual workspace style (version 2.0)
+type: object
+required: [schema_version, id, description, workspace_type, styles]
+properties:
+  $schema:
+    type: string
+  schema_version:
+    const: '2.0'
+  id:
+    type: string
+    minLength: 1
+  description:
+    type: string
+    minLength: 1
+  workspace_type:
+    type: string
+    minLength: 1
+  styles:
+    type: object
+    minProperties: 1
+    additionalProperties:
+      $ref: '#/$defs/style'
+  lighting:
+    $ref: '#/$defs/lighting'
+  mounts:
+    type: array
+    items:
+      $ref: '#/$defs/mountFrame'
+  regions:
+    description: Style-specific regions in world, entity-root, or named-link coordinates.
+    type: array
+    items:
+      $ref: '#/$defs/region'
+additionalProperties: false
+$defs:
+  mountFrame:
+    type: object
+    required: [id, target, position_m, quaternion_wxyz]
+    properties:
+      id:
+        type: string
+        minLength: 1
+      target:
+        type: string
+        minLength: 1
+      link_id:
+        type: string
+        minLength: 1
+      position_m:
+        type: array
+        items:
+          type: number
+        minItems: 3
+        maxItems: 3
+      quaternion_wxyz:
+        type: array
+        items:
+          type: number
+        minItems: 4
+        maxItems: 4
+    additionalProperties: false
+    description: Atomic base contact frame in target body or named link coordinates; +Z points outward from the support.
+  region:
+    type: object
+    required: [id, frame, position_m, quaternion_wxyz, size_m]
+    properties:
+      id:
+        type: string
+        minLength: 1
+      frame:
+        $ref: '#/$defs/regionFrame'
+      position_m:
+        $ref: '#/$defs/vec3'
+        description: Region center in the reference frame, in metres.
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+        description: Unit quaternion orienting the region axes relative to its reference frame.
+      size_m:
+        $ref: '#/$defs/regionSize'
+      allows:
+        type: array
+        items:
+          enum: [object_spawn, object_goal]
+        uniqueItems: true
+    additionalProperties: false
+  regionFrame:
+    description: World coordinates, an entity root, or a named entity link.
+    oneOf:
+      - const: world
+      - type: object
+        required: [entity]
+        properties:
+          entity:
+            type: string
+            minLength: 1
+          link:
+            type: string
+            minLength: 1
+        additionalProperties: false
+  regionSize:
+    description: Full dimensions along region-local XYZ; zero Z defines a surface with outward normal +Z.
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        minimum: 0
+    minItems: 3
+    maxItems: 3
+  quaternion:
+    type: array
+    items:
+      type: number
+    minItems: 4
+    maxItems: 4
+  vec2:
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+    minItems: 2
+    maxItems: 2
+  vec3:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+    minItems: 3
+    maxItems: 3
+  positiveVec3:
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+    minItems: 3
+    maxItems: 3
+  rgba:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+      - type: number
+    minItems: 4
+    maxItems: 4
+  texture:
+    type: object
+    required: [path]
+    properties:
+      path:
+        type: string
+        minLength: 1
+      repeat:
+        $ref: '#/$defs/vec2'
+    additionalProperties: false
+  asset:
+    type: object
+    required: [path]
+    properties:
+      path:
+        type: string
+        minLength: 1
+    additionalProperties: false
+  material:
+    type: object
+    properties:
+      reflectance:
+        description: Planar reflection strength in MuJoCo; SAPIEN reflections depend on its renderer.
+        type: number
+        minimum: 0
+        maximum: 1
+      roughness:
+        description: Surface roughness; MuJoCo approximates this as shininess = 1 - roughness.
+        type: number
+        minimum: 0
+        maximum: 1
+      specular:
+        description: Specular highlight strength.
+        type: number
+        minimum: 0
+        maximum: 1
+    additionalProperties: false
+  style:
+    type: object
+    properties:
+      color_rgba:
+        $ref: '#/$defs/rgba'
+      texture:
+        $ref: '#/$defs/texture'
+      material:
+        $ref: '#/$defs/material'
+      asset:
+        $ref: '#/$defs/asset'
+      scale:
+        type: number
+        exclusiveMinimum: 0
+      initial_joints_rad:
+        type: object
+        additionalProperties:
+          type: number
+    additionalProperties: false
+  directionalLight:
+    type: object
+    required: [direction, color]
+    properties:
+      direction:
+        $ref: '#/$defs/vec3'
+      color:
+        $ref: '#/$defs/vec3'
+      shadow:
+        type: boolean
+    additionalProperties: false
+  pointLight:
+    type: object
+    required: [position_m, color]
+    properties:
+      position_m:
+        $ref: '#/$defs/vec3'
+      color:
+        $ref: '#/$defs/vec3'
+      shadow:
+        type: boolean
+    additionalProperties: false
+  lighting:
+    type: object
+    properties:
+      ambient:
+        $ref: '#/$defs/vec3'
+      directional:
+        type: array
+        items:
+          $ref: '#/$defs/directionalLight'
+      points:
+        type: array
+        items:
+          $ref: '#/$defs/pointLight'
+    additionalProperties: false

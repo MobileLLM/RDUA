@@ -1,0 +1,37 @@
+schema_version: '2.0'
+id: style01
+workspace_type: door
+description: Warm white wall, blue-gray door, and rounded neutral robot cabinets with plain flat fronts.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/texture.png
+            repeat: [8.4, 6.8]
+        material:
+            reflectance: 0.3
+            roughness: 0.18
+            specular: 0.5
+    wall:
+        color_rgba: [0.91, 0.9, 0.87, 1.0]
+    door:
+        asset:
+            path: ../assets/001
+    desk:
+        asset:
+            path: ../assets/002
+    door_horizontal:
+        asset:
+            path: ../assets/004
+    door_double:
+        asset:
+            path: ../assets/003
+lighting:
+    ambient: [0.25, 0.25, 0.25]
+    points:
+    -   position_m: [-2.0, -3.0, 4.5]
+        color: [0.22, 0.215, 0.2]
+        shadow: false
+    -   position_m: [3.0, -1.0, 3.3]
+        color: [0.14, 0.15, 0.16]
+        shadow: false

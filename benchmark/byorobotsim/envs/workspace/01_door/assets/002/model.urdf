@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="robot_desk">
+    <material name="cabinet">
+        <color rgba="0.8 0.79 0.75 1" />
+    </material>
+    <material name="worktop">
+        <color rgba="0.68 0.7 0.7 1" />
+    </material>
+    <material name="plinth">
+        <color rgba="0.22 0.25 0.27 1" />
+    </material>
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.375" rpy="0 0 0" />
+            <mass value="12.0" />
+            <inertia ixx="0.8761" iyy="0.8329" izz="0.584" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="desk_plinth">
+            <origin xyz="0 0 0.0325" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/desk_plinth.obj" />
+            </geometry>
+            <material name="plinth" />
+        </visual>
+        <collision name="desk_plinth_collision0">
+            <origin xyz="0 0 0.0325" rpy="0 0 0" />
+            <geometry>
+                <box size="0.44 0.48 0.065" />
+            </geometry>
+        </collision>
+        <visual name="desk_cabinet">
+            <origin xyz="0 0 0.385" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/desk_cabinet.obj" />
+            </geometry>
+            <material name="cabinet" />
+        </visual>
+        <collision name="desk_cabinet_collision0">
+            <origin xyz="0 0 0.385" rpy="0 0 0" />
+            <geometry>
+                <box size="0.48 0.52 0.64" />
+            </geometry>
+        </collision>
+        <visual name="desk_reveal">
+            <origin xyz="0 0 0.71" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/desk_reveal.obj" />
+            </geometry>
+            <material name="plinth" />
+        </visual>
+        <collision name="desk_reveal_collision0">
+            <origin xyz="0 0 0.71" rpy="0 0 0" />
+            <geometry>
+                <box size="0.492 0.532 0.01" />
+            </geometry>
+        </collision>
+        <visual name="desk_worktop">
+            <origin xyz="0 0 0.7325" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/desk_worktop.obj" />
+            </geometry>
+            <material name="worktop" />
+        </visual>
+        <collision name="desk_worktop_collision0">
+            <origin xyz="0 0 0.7325" rpy="0 0 0" />
+            <geometry>
+                <box size="0.52 0.56 0.035" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

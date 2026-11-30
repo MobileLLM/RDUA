@@ -1,0 +1,27 @@
+schema_version: '3.0'
+id: open_incubator
+workspace_type: laboratory
+language:
+    canonical: Open the incubator door to at least 60 degrees.
+    paraphrases:
+        - Open the incubator glass door to at least 60 degrees.
+metadata:
+    description: Start fully closed.
+    tags:
+        - laboratory
+        - door
+extended_observations:
+    door_joint_state:
+        shape: [1]
+        description: >-
+            Live angle of the selected door hinge in radians.
+    door_joint_target:
+        shape: [1]
+        description: >-
+            Desired open hinge angle in radians (pi / 3).
+scenario:
+    initial_states:
+        incubator:
+            joint_positions:
+                door_hinge: 0.0
+    objects: []

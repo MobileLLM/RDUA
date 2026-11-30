@@ -1,0 +1,54 @@
+schema_version: '3.0'
+id: open_bottom_drawer_load_black_close
+workspace_type: machine_tending
+language:
+  canonical: Open the bottom drawer, put the black battery into its front left slot, then close the drawer.
+  paraphrases:
+  - Open the bottom drawer, put the black cell into its front left slot, then close the drawer.
+metadata:
+  description: Complete each drawer and transfer stage in order; final batteries must be supported, upright, stable,
+    and released.
+  tags:
+  - machine_tending
+  - battery
+  - sequence
+extended_observations:
+  battery_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live battery root poses in scenario order: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live destination frames in goal order: XYZ metres and WXYZ quaternion.'
+  sequence_state:
+    shape:
+    - 3
+    description: Completed stages, total stages, and latched order violation.
+  drawer_joint_state:
+    shape:
+    - 2
+    description: Selected drawer extension and speed in metres and metres per second.
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+  objects:
+  - id: black_battery
+    asset:
+      path: ../suite08-easy-1/assets/004
+    placement:
+      region: rack_level04
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  target_surface: drawer01_slot_r01_c01

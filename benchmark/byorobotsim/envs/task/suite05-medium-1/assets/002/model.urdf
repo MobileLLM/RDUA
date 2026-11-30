@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="navy_gold_stool">
+    <link name="base">
+        <inertial>
+            <origin xyz="-2.597316868e-18 1.038926747e-17 0.5430333746" rpy="0 0 0" />
+            <mass value="4.5" />
+            <inertia ixx="0.11626605452576569" iyy="0.11626605452576569" izz="0.10080511318172737" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="gold">
+            <geometry>
+                <mesh filename="meshes/visual/gold.obj" />
+            </geometry>
+            <material name="gold">
+                <color rgba="0.83 0.57 0.18 1" />
+            </material>
+        </visual>
+        <visual name="upholstery">
+            <geometry>
+                <mesh filename="meshes/visual/upholstery.obj" />
+            </geometry>
+            <material name="upholstery">
+                <color rgba="0.025 0.055 0.18 1" />
+            </material>
+        </visual>
+        <visual name="piping">
+            <geometry>
+                <mesh filename="meshes/visual/piping.obj" />
+            </geometry>
+            <material name="piping">
+                <color rgba="0.01625 0.03575 0.117 1" />
+            </material>
+        </visual>
+        <visual name="feet">
+            <geometry>
+                <mesh filename="meshes/visual/feet.obj" />
+            </geometry>
+            <material name="feet">
+                <color rgba="0.025 0.023 0.021 1" />
+            </material>
+        </visual>
+        <collision name="leg0">
+            <origin xyz="0.1389464825 0.1389464825 0.2865" rpy="0.08977431272 -0.1080352573 0.08977431272" />
+            <geometry>
+                <cylinder radius="0.012" length="0.5504125725308243" />
+            </geometry>
+        </collision>
+        <collision name="foot0">
+            <origin xyz="0.1661700936 0.1661700936 0.009" rpy="0 -0 0" />
+            <geometry>
+                <cylinder radius="0.013" length="0.018" />
+            </geometry>
+        </collision>
+        <collision name="leg1">
+            <origin xyz="-0.1389464825 0.1389464825 0.2865" rpy="0.08977431272 0.1080352573 -0.08977431272" />
+            <geometry>
+                <cylinder radius="0.012" length="0.5504125725308243" />
+            </geometry>
+        </collision>
+        <collision name="foot1">
+            <origin xyz="-0.1661700936 0.1661700936 0.009" rpy="0 -0 0" />
+            <geometry>
+                <cylinder radius="0.013" length="0.018" />
+            </geometry>
+        </collision>
+        <collision name="leg2">
+            <origin xyz="-0.1389464825 -0.1389464825 0.2865" rpy="-0.08977431272 0.1080352573 0.08977431272" />
+            <geometry>
+                <cylinder radius="0.012" length="0.5504125725308243" />
+            </geometry>
+        </collision>
+        <collision name="foot2">
+            <origin xyz="-0.1661700936 -0.1661700936 0.009" rpy="0 -0 0" />
+            <geometry>
+                <cylinder radius="0.013" length="0.018" />
+            </geometry>
+        </collision>
+        <collision name="leg3">
+            <origin xyz="0.1389464825 -0.1389464825 0.2865" rpy="-0.08977431272 -0.1080352573 -0.08977431272" />
+            <geometry>
+                <cylinder radius="0.012" length="0.5504125725308243" />
+            </geometry>
+        </collision>
+        <collision name="foot3">
+            <origin xyz="0.1661700936 -0.1661700936 0.009" rpy="0 -0 0" />
+            <geometry>
+                <cylinder radius="0.013" length="0.018" />
+            </geometry>
+        </collision>
+        <collision name="footrest0">
+            <origin xyz="0.2050112765 0.02019184833 0.2186" rpy="-1.472621556 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643809" />
+            </geometry>
+        </collision>
+        <collision name="footrest1">
+            <origin xyz="0.1971328081 0.05979958358 0.2186" rpy="-1.276272016 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.0405790960964381" />
+            </geometry>
+        </collision>
+        <collision name="footrest2">
+            <origin xyz="0.1816786365 0.09710925437 0.2186" rpy="-1.079922475 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643806" />
+            </geometry>
+        </collision>
+        <collision name="footrest3">
+            <origin xyz="0.1592426567 0.130687071 0.2186" rpy="-0.8835729338 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643808" />
+            </geometry>
+        </collision>
+        <collision name="footrest4">
+            <origin xyz="0.130687071 0.1592426567 0.2186" rpy="-0.687223393 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.0405790960964381" />
+            </geometry>
+        </collision>
+        <collision name="footrest5">
+            <origin xyz="0.09710925437 0.1816786365 0.2186" rpy="-0.4908738521 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643808" />
+            </geometry>
+        </collision>
+        <collision name="footrest6">
+            <origin xyz="0.05979958358 0.1971328081 0.2186" rpy="-0.2945243113 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643809" />
+            </geometry>
+        </collision>
+        <collision name="footrest7">
+            <origin xyz="0.02019184833 0.2050112765 0.2186" rpy="-0.09817477042 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643809" />
+            </geometry>
+        </collision>
+        <collision name="footrest8">
+            <origin xyz="-0.02019184833 0.2050112765 0.2186" rpy="0.09817477042 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643809" />
+            </geometry>
+        </collision>
+        <collision name="footrest9">
+            <origin xyz="-0.05979958358 0.1971328081 0.2186" rpy="0.2945243113 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.0405790960964381" />
+            </geometry>
+        </collision>
+        <collision name="footrest10">
+            <origin xyz="-0.09710925437 0.1816786365 0.2186" rpy="0.4908738521 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643802" />
+            </geometry>
+        </collision>
+        <collision name="footrest11">
+            <origin xyz="-0.130687071 0.1592426567 0.2186" rpy="0.687223393 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643813" />
+            </geometry>
+        </collision>
+        <collision name="footrest12">
+            <origin xyz="-0.1592426567 0.130687071 0.2186" rpy="0.8835729338 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643814" />
+            </geometry>
+        </collision>
+        <collision name="footrest13">
+            <origin xyz="-0.1816786365 0.09710925437 0.2186" rpy="1.079922475 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643803" />
+            </geometry>
+        </collision>
+        <collision name="footrest14">
+            <origin xyz="-0.1971328081 0.05979958358 0.2186" rpy="1.276272016 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643805" />
+            </geometry>
+        </collision>
+        <collision name="footrest15">
+            <origin xyz="-0.2050112765 0.02019184833 0.2186" rpy="1.472621556 -1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643813" />
+            </geometry>
+        </collision>
+        <collision name="footrest16">
+            <origin xyz="-0.2050112765 -0.02019184833 0.2186" rpy="1.472621556 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643814" />
+            </geometry>
+        </collision>
+        <collision name="footrest17">
+            <origin xyz="-0.1971328081 -0.05979958358 0.2186" rpy="1.276272016 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643805" />
+            </geometry>
+        </collision>
+        <collision name="footrest18">
+            <origin xyz="-0.1816786365 -0.09710925437 0.2186" rpy="1.079922475 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643805" />
+            </geometry>
+        </collision>
+        <collision name="footrest19">
+            <origin xyz="-0.1592426567 -0.130687071 0.2186" rpy="0.8835729338 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.040579096096438116" />
+            </geometry>
+        </collision>
+        <collision name="footrest20">
+            <origin xyz="-0.130687071 -0.1592426567 0.2186" rpy="0.687223393 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.040579096096438144" />
+            </geometry>
+        </collision>
+        <collision name="footrest21">
+            <origin xyz="-0.09710925437 -0.1816786365 0.2186" rpy="0.4908738521 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643795" />
+            </geometry>
+        </collision>
+        <collision name="footrest22">
+            <origin xyz="-0.05979958358 -0.1971328081 0.2186" rpy="0.2945243113 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643813" />
+            </geometry>
+        </collision>
+        <collision name="footrest23">
+            <origin xyz="-0.02019184833 -0.2050112765 0.2186" rpy="0.09817477042 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643814" />
+            </geometry>
+        </collision>
+        <collision name="footrest24">
+            <origin xyz="0.02019184833 -0.2050112765 0.2186" rpy="-0.09817477042 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643813" />
+            </geometry>
+        </collision>
+        <collision name="footrest25">
+            <origin xyz="0.05979958358 -0.1971328081 0.2186" rpy="-0.2945243113 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643814" />
+            </geometry>
+        </collision>
+        <collision name="footrest26">
+            <origin xyz="0.09710925437 -0.1816786365 0.2186" rpy="-0.4908738521 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643795" />
+            </geometry>
+        </collision>
+        <collision name="footrest27">
+            <origin xyz="0.130687071 -0.1592426567 0.2186" rpy="-0.687223393 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.040579096096438116" />
+            </geometry>
+        </collision>
+        <collision name="footrest28">
+            <origin xyz="0.1592426567 -0.130687071 0.2186" rpy="-0.8835729338 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643816" />
+            </geometry>
+        </collision>
+        <collision name="footrest29">
+            <origin xyz="0.1816786365 -0.09710925437 0.2186" rpy="-1.079922475 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.040579096096437936" />
+            </geometry>
+        </collision>
+        <collision name="footrest30">
+            <origin xyz="0.1971328081 -0.05979958358 0.2186" rpy="-1.276272016 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643813" />
+            </geometry>
+        </collision>
+        <collision name="footrest31">
+            <origin xyz="0.2050112765 -0.02019184833 0.2186" rpy="-1.472621556 1.570796327 0" />
+            <geometry>
+                <cylinder radius="0.009" length="0.04057909609643814" />
+            </geometry>
+        </collision>
+        <collision name="seat">
+            <origin xyz="0 0 0.586" rpy="0 -0 0" />
+            <geometry>
+                <cylinder radius="0.203" length="0.068" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

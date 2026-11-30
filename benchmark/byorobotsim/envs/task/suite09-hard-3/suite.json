@@ -1,0 +1,9 @@
+{
+    "id": "suite09-hard-3",
+    "workspace_type": "server_rack",
+    "workspace": "09_server_rack",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "hard",
+    "number": 3,
+    "name": "Rack access and control sequences"
+}

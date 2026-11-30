@@ -1,0 +1,456 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="laboratory_empty_sample_rack">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <material name="white" rgba="0.82 0.81 0.78 1" specular=".25" shininess=".65" />
+        <material name="steel" rgba="0.49 0.51 0.52 1" specular=".65" shininess=".65" />
+        <material name="dark" rgba="0.028 0.033 0.038 1" specular=".25" shininess=".65" />
+        <material name="glass" rgba="0.32 0.4 0.43 0.16" specular=".65" shininess=".65" />
+        <material name="blue" rgba="0.08 0.67 0.96 1" specular=".25" shininess=".65" />
+        <material name="rack" rgba="0.89 0.88 0.82 1" specular=".25" shininess=".65" />
+        <material name="rubber" rgba="0.045 0.048 0.05 1" specular=".25" shininess=".65" />
+        <material name="tray_steel" rgba="0.72 0.74 0.76 1" specular=".85" shininess=".9" />
+        <mesh name="base_rack" file="meshes/visual/base_rack.obj" />
+        <mesh name="contact_003" file="meshes/collision/contact_003.obj" />
+        <mesh name="contact_004" file="meshes/collision/contact_004.obj" />
+        <mesh name="contact_005" file="meshes/collision/contact_005.obj" />
+        <mesh name="contact_006" file="meshes/collision/contact_006.obj" />
+        <mesh name="contact_007" file="meshes/collision/contact_007.obj" />
+        <mesh name="contact_008" file="meshes/collision/contact_008.obj" />
+        <mesh name="contact_009" file="meshes/collision/contact_009.obj" />
+        <mesh name="contact_010" file="meshes/collision/contact_010.obj" />
+        <mesh name="contact_011" file="meshes/collision/contact_011.obj" />
+        <mesh name="contact_012" file="meshes/collision/contact_012.obj" />
+        <mesh name="contact_013" file="meshes/collision/contact_013.obj" />
+        <mesh name="contact_014" file="meshes/collision/contact_014.obj" />
+        <mesh name="contact_015" file="meshes/collision/contact_015.obj" />
+        <mesh name="contact_016" file="meshes/collision/contact_016.obj" />
+        <mesh name="contact_017" file="meshes/collision/contact_017.obj" />
+        <mesh name="contact_018" file="meshes/collision/contact_018.obj" />
+        <mesh name="contact_019" file="meshes/collision/contact_019.obj" />
+        <mesh name="contact_020" file="meshes/collision/contact_020.obj" />
+        <mesh name="contact_021" file="meshes/collision/contact_021.obj" />
+        <mesh name="contact_022" file="meshes/collision/contact_022.obj" />
+        <mesh name="contact_023" file="meshes/collision/contact_023.obj" />
+        <mesh name="contact_024" file="meshes/collision/contact_024.obj" />
+        <mesh name="contact_025" file="meshes/collision/contact_025.obj" />
+        <mesh name="contact_026" file="meshes/collision/contact_026.obj" />
+        <mesh name="contact_027" file="meshes/collision/contact_027.obj" />
+        <mesh name="contact_028" file="meshes/collision/contact_028.obj" />
+        <mesh name="contact_029" file="meshes/collision/contact_029.obj" />
+        <mesh name="contact_030" file="meshes/collision/contact_030.obj" />
+        <mesh name="contact_031" file="meshes/collision/contact_031.obj" />
+        <mesh name="contact_032" file="meshes/collision/contact_032.obj" />
+        <mesh name="contact_033" file="meshes/collision/contact_033.obj" />
+        <mesh name="contact_034" file="meshes/collision/contact_034.obj" />
+        <mesh name="contact_035" file="meshes/collision/contact_035.obj" />
+        <mesh name="contact_036" file="meshes/collision/contact_036.obj" />
+        <mesh name="contact_037" file="meshes/collision/contact_037.obj" />
+        <mesh name="contact_038" file="meshes/collision/contact_038.obj" />
+        <mesh name="contact_039" file="meshes/collision/contact_039.obj" />
+        <mesh name="contact_040" file="meshes/collision/contact_040.obj" />
+        <mesh name="contact_041" file="meshes/collision/contact_041.obj" />
+        <mesh name="contact_042" file="meshes/collision/contact_042.obj" />
+        <mesh name="contact_043" file="meshes/collision/contact_043.obj" />
+        <mesh name="contact_044" file="meshes/collision/contact_044.obj" />
+        <mesh name="contact_045" file="meshes/collision/contact_045.obj" />
+        <mesh name="contact_046" file="meshes/collision/contact_046.obj" />
+        <mesh name="contact_047" file="meshes/collision/contact_047.obj" />
+        <mesh name="contact_048" file="meshes/collision/contact_048.obj" />
+        <mesh name="contact_049" file="meshes/collision/contact_049.obj" />
+        <mesh name="contact_050" file="meshes/collision/contact_050.obj" />
+        <mesh name="contact_051" file="meshes/collision/contact_051.obj" />
+        <mesh name="contact_052" file="meshes/collision/contact_052.obj" />
+        <mesh name="contact_053" file="meshes/collision/contact_053.obj" />
+        <mesh name="contact_054" file="meshes/collision/contact_054.obj" />
+        <mesh name="contact_055" file="meshes/collision/contact_055.obj" />
+        <mesh name="contact_056" file="meshes/collision/contact_056.obj" />
+        <mesh name="contact_057" file="meshes/collision/contact_057.obj" />
+        <mesh name="contact_058" file="meshes/collision/contact_058.obj" />
+        <mesh name="contact_059" file="meshes/collision/contact_059.obj" />
+        <mesh name="contact_060" file="meshes/collision/contact_060.obj" />
+        <mesh name="contact_061" file="meshes/collision/contact_061.obj" />
+        <mesh name="contact_062" file="meshes/collision/contact_062.obj" />
+        <mesh name="contact_063" file="meshes/collision/contact_063.obj" />
+        <mesh name="contact_064" file="meshes/collision/contact_064.obj" />
+        <mesh name="contact_065" file="meshes/collision/contact_065.obj" />
+        <mesh name="contact_066" file="meshes/collision/contact_066.obj" />
+        <mesh name="contact_067" file="meshes/collision/contact_067.obj" />
+        <mesh name="contact_068" file="meshes/collision/contact_068.obj" />
+        <mesh name="contact_069" file="meshes/collision/contact_069.obj" />
+        <mesh name="contact_070" file="meshes/collision/contact_070.obj" />
+        <mesh name="contact_071" file="meshes/collision/contact_071.obj" />
+        <mesh name="contact_072" file="meshes/collision/contact_072.obj" />
+        <mesh name="contact_073" file="meshes/collision/contact_073.obj" />
+        <mesh name="contact_074" file="meshes/collision/contact_074.obj" />
+        <mesh name="contact_075" file="meshes/collision/contact_075.obj" />
+        <mesh name="contact_076" file="meshes/collision/contact_076.obj" />
+        <mesh name="contact_077" file="meshes/collision/contact_077.obj" />
+        <mesh name="contact_078" file="meshes/collision/contact_078.obj" />
+        <mesh name="contact_079" file="meshes/collision/contact_079.obj" />
+        <mesh name="contact_080" file="meshes/collision/contact_080.obj" />
+        <mesh name="contact_081" file="meshes/collision/contact_081.obj" />
+        <mesh name="contact_082" file="meshes/collision/contact_082.obj" />
+        <mesh name="contact_083" file="meshes/collision/contact_083.obj" />
+        <mesh name="contact_084" file="meshes/collision/contact_084.obj" />
+        <mesh name="contact_085" file="meshes/collision/contact_085.obj" />
+        <mesh name="contact_086" file="meshes/collision/contact_086.obj" />
+        <mesh name="contact_087" file="meshes/collision/contact_087.obj" />
+        <mesh name="contact_088" file="meshes/collision/contact_088.obj" />
+        <mesh name="contact_089" file="meshes/collision/contact_089.obj" />
+        <mesh name="contact_090" file="meshes/collision/contact_090.obj" />
+        <mesh name="contact_091" file="meshes/collision/contact_091.obj" />
+        <mesh name="contact_092" file="meshes/collision/contact_092.obj" />
+        <mesh name="contact_093" file="meshes/collision/contact_093.obj" />
+        <mesh name="contact_094" file="meshes/collision/contact_094.obj" />
+        <mesh name="contact_095" file="meshes/collision/contact_095.obj" />
+        <mesh name="contact_096" file="meshes/collision/contact_096.obj" />
+        <mesh name="contact_097" file="meshes/collision/contact_097.obj" />
+        <mesh name="contact_098" file="meshes/collision/contact_098.obj" />
+        <mesh name="contact_099" file="meshes/collision/contact_099.obj" />
+        <mesh name="contact_100" file="meshes/collision/contact_100.obj" />
+        <mesh name="contact_101" file="meshes/collision/contact_101.obj" />
+        <mesh name="contact_102" file="meshes/collision/contact_102.obj" />
+        <mesh name="contact_103" file="meshes/collision/contact_103.obj" />
+        <mesh name="contact_104" file="meshes/collision/contact_104.obj" />
+        <mesh name="contact_105" file="meshes/collision/contact_105.obj" />
+        <mesh name="contact_106" file="meshes/collision/contact_106.obj" />
+        <mesh name="contact_107" file="meshes/collision/contact_107.obj" />
+        <mesh name="contact_108" file="meshes/collision/contact_108.obj" />
+        <mesh name="contact_109" file="meshes/collision/contact_109.obj" />
+        <mesh name="contact_110" file="meshes/collision/contact_110.obj" />
+        <mesh name="contact_111" file="meshes/collision/contact_111.obj" />
+        <mesh name="contact_112" file="meshes/collision/contact_112.obj" />
+        <mesh name="contact_113" file="meshes/collision/contact_113.obj" />
+        <mesh name="contact_114" file="meshes/collision/contact_114.obj" />
+        <mesh name="contact_115" file="meshes/collision/contact_115.obj" />
+        <mesh name="contact_116" file="meshes/collision/contact_116.obj" />
+        <mesh name="contact_117" file="meshes/collision/contact_117.obj" />
+        <mesh name="contact_118" file="meshes/collision/contact_118.obj" />
+        <mesh name="contact_119" file="meshes/collision/contact_119.obj" />
+        <mesh name="contact_120" file="meshes/collision/contact_120.obj" />
+        <mesh name="contact_121" file="meshes/collision/contact_121.obj" />
+        <mesh name="contact_122" file="meshes/collision/contact_122.obj" />
+        <mesh name="contact_123" file="meshes/collision/contact_123.obj" />
+        <mesh name="contact_124" file="meshes/collision/contact_124.obj" />
+        <mesh name="contact_125" file="meshes/collision/contact_125.obj" />
+        <mesh name="contact_126" file="meshes/collision/contact_126.obj" />
+        <mesh name="contact_127" file="meshes/collision/contact_127.obj" />
+        <mesh name="contact_128" file="meshes/collision/contact_128.obj" />
+        <mesh name="contact_129" file="meshes/collision/contact_129.obj" />
+        <mesh name="contact_130" file="meshes/collision/contact_130.obj" />
+        <mesh name="contact_131" file="meshes/collision/contact_131.obj" />
+        <mesh name="contact_132" file="meshes/collision/contact_132.obj" />
+        <mesh name="contact_133" file="meshes/collision/contact_133.obj" />
+        <mesh name="contact_134" file="meshes/collision/contact_134.obj" />
+        <mesh name="contact_135" file="meshes/collision/contact_135.obj" />
+        <mesh name="contact_136" file="meshes/collision/contact_136.obj" />
+        <mesh name="contact_137" file="meshes/collision/contact_137.obj" />
+        <mesh name="contact_138" file="meshes/collision/contact_138.obj" />
+        <mesh name="contact_139" file="meshes/collision/contact_139.obj" />
+        <mesh name="contact_140" file="meshes/collision/contact_140.obj" />
+        <mesh name="contact_141" file="meshes/collision/contact_141.obj" />
+        <mesh name="contact_142" file="meshes/collision/contact_142.obj" />
+        <mesh name="contact_143" file="meshes/collision/contact_143.obj" />
+        <mesh name="contact_144" file="meshes/collision/contact_144.obj" />
+        <mesh name="contact_145" file="meshes/collision/contact_145.obj" />
+        <mesh name="contact_146" file="meshes/collision/contact_146.obj" />
+        <mesh name="contact_147" file="meshes/collision/contact_147.obj" />
+        <mesh name="contact_148" file="meshes/collision/contact_148.obj" />
+        <mesh name="contact_149" file="meshes/collision/contact_149.obj" />
+        <mesh name="contact_150" file="meshes/collision/contact_150.obj" />
+        <mesh name="contact_151" file="meshes/collision/contact_151.obj" />
+        <mesh name="contact_152" file="meshes/collision/contact_152.obj" />
+        <mesh name="contact_153" file="meshes/collision/contact_153.obj" />
+        <mesh name="contact_154" file="meshes/collision/contact_154.obj" />
+        <mesh name="contact_155" file="meshes/collision/contact_155.obj" />
+        <mesh name="contact_156" file="meshes/collision/contact_156.obj" />
+        <mesh name="contact_157" file="meshes/collision/contact_157.obj" />
+        <mesh name="contact_158" file="meshes/collision/contact_158.obj" />
+        <mesh name="contact_159" file="meshes/collision/contact_159.obj" />
+        <mesh name="contact_160" file="meshes/collision/contact_160.obj" />
+        <mesh name="contact_161" file="meshes/collision/contact_161.obj" />
+        <mesh name="contact_162" file="meshes/collision/contact_162.obj" />
+        <mesh name="contact_163" file="meshes/collision/contact_163.obj" />
+        <mesh name="contact_164" file="meshes/collision/contact_164.obj" />
+        <mesh name="contact_165" file="meshes/collision/contact_165.obj" />
+        <mesh name="contact_166" file="meshes/collision/contact_166.obj" />
+        <mesh name="contact_167" file="meshes/collision/contact_167.obj" />
+        <mesh name="contact_168" file="meshes/collision/contact_168.obj" />
+        <mesh name="contact_169" file="meshes/collision/contact_169.obj" />
+        <mesh name="contact_170" file="meshes/collision/contact_170.obj" />
+        <mesh name="contact_171" file="meshes/collision/contact_171.obj" />
+        <mesh name="contact_172" file="meshes/collision/contact_172.obj" />
+        <mesh name="contact_173" file="meshes/collision/contact_173.obj" />
+        <mesh name="contact_174" file="meshes/collision/contact_174.obj" />
+        <mesh name="contact_175" file="meshes/collision/contact_175.obj" />
+        <mesh name="contact_176" file="meshes/collision/contact_176.obj" />
+        <mesh name="contact_177" file="meshes/collision/contact_177.obj" />
+        <mesh name="contact_178" file="meshes/collision/contact_178.obj" />
+        <mesh name="contact_179" file="meshes/collision/contact_179.obj" />
+        <mesh name="contact_180" file="meshes/collision/contact_180.obj" />
+        <mesh name="contact_181" file="meshes/collision/contact_181.obj" />
+        <mesh name="contact_182" file="meshes/collision/contact_182.obj" />
+        <mesh name="contact_183" file="meshes/collision/contact_183.obj" />
+        <mesh name="contact_184" file="meshes/collision/contact_184.obj" />
+        <mesh name="contact_185" file="meshes/collision/contact_185.obj" />
+        <mesh name="contact_186" file="meshes/collision/contact_186.obj" />
+        <mesh name="contact_187" file="meshes/collision/contact_187.obj" />
+        <mesh name="contact_188" file="meshes/collision/contact_188.obj" />
+        <mesh name="contact_189" file="meshes/collision/contact_189.obj" />
+        <mesh name="contact_190" file="meshes/collision/contact_190.obj" />
+        <mesh name="contact_191" file="meshes/collision/contact_191.obj" />
+        <mesh name="contact_192" file="meshes/collision/contact_192.obj" />
+        <mesh name="contact_193" file="meshes/collision/contact_193.obj" />
+        <mesh name="contact_194" file="meshes/collision/contact_194.obj" />
+        <mesh name="contact_195" file="meshes/collision/contact_195.obj" />
+        <mesh name="contact_196" file="meshes/collision/contact_196.obj" />
+        <mesh name="contact_197" file="meshes/collision/contact_197.obj" />
+        <mesh name="contact_198" file="meshes/collision/contact_198.obj" />
+        <mesh name="contact_199" file="meshes/collision/contact_199.obj" />
+        <mesh name="contact_200" file="meshes/collision/contact_200.obj" />
+        <mesh name="contact_201" file="meshes/collision/contact_201.obj" />
+        <mesh name="contact_202" file="meshes/collision/contact_202.obj" />
+        <mesh name="contact_203" file="meshes/collision/contact_203.obj" />
+        <mesh name="contact_204" file="meshes/collision/contact_204.obj" />
+        <mesh name="contact_205" file="meshes/collision/contact_205.obj" />
+        <mesh name="contact_206" file="meshes/collision/contact_206.obj" />
+        <mesh name="contact_207" file="meshes/collision/contact_207.obj" />
+        <mesh name="contact_208" file="meshes/collision/contact_208.obj" />
+        <mesh name="contact_209" file="meshes/collision/contact_209.obj" />
+        <mesh name="contact_210" file="meshes/collision/contact_210.obj" />
+        <mesh name="contact_211" file="meshes/collision/contact_211.obj" />
+        <mesh name="contact_212" file="meshes/collision/contact_212.obj" />
+        <mesh name="contact_213" file="meshes/collision/contact_213.obj" />
+        <mesh name="contact_214" file="meshes/collision/contact_214.obj" />
+        <mesh name="contact_215" file="meshes/collision/contact_215.obj" />
+        <mesh name="contact_216" file="meshes/collision/contact_216.obj" />
+        <mesh name="contact_217" file="meshes/collision/contact_217.obj" />
+        <mesh name="contact_218" file="meshes/collision/contact_218.obj" />
+    </asset>
+    <worldbody>
+        <body name="base" pos="0 0 0">
+            <inertial pos="0 0 0.0375" mass="0.18" diaginertia="0.00019275 0.001260375 0.001284375" />
+            <geom name="visual_base_rack" type="mesh" mesh="base_rack" material="rack" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" pos="0 0 0.004" group="3" friction=".7 .005 .0001" type="box" size="0.14 0.0425 0.004" />
+            <geom name="contact_001" pos="-0.134 0 0.0395" group="3" friction=".7 .005 .0001" type="box" size="0.006 0.0385 0.0315" />
+            <geom name="contact_002" pos="0.134 0 0.0395" group="3" friction=".7 .005 .0001" type="box" size="0.006 0.0385 0.0315" />
+            <geom name="contact_003" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_003" />
+            <geom name="contact_004" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_004" />
+            <geom name="contact_005" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_005" />
+            <geom name="contact_006" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_006" />
+            <geom name="contact_007" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_007" />
+            <geom name="contact_008" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_008" />
+            <geom name="contact_009" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_009" />
+            <geom name="contact_010" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_010" />
+            <geom name="contact_011" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_011" />
+            <geom name="contact_012" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_012" />
+            <geom name="contact_013" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_013" />
+            <geom name="contact_014" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_014" />
+            <geom name="contact_015" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_015" />
+            <geom name="contact_016" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_016" />
+            <geom name="contact_017" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_017" />
+            <geom name="contact_018" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_018" />
+            <geom name="contact_019" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_019" />
+            <geom name="contact_020" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_020" />
+            <geom name="contact_021" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_021" />
+            <geom name="contact_022" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_022" />
+            <geom name="contact_023" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_023" />
+            <geom name="contact_024" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_024" />
+            <geom name="contact_025" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_025" />
+            <geom name="contact_026" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_026" />
+            <geom name="contact_027" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_027" />
+            <geom name="contact_028" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_028" />
+            <geom name="contact_029" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_029" />
+            <geom name="contact_030" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_030" />
+            <geom name="contact_031" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_031" />
+            <geom name="contact_032" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_032" />
+            <geom name="contact_033" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_033" />
+            <geom name="contact_034" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_034" />
+            <geom name="contact_035" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_035" />
+            <geom name="contact_036" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_036" />
+            <geom name="contact_037" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_037" />
+            <geom name="contact_038" pos="-0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_038" />
+            <geom name="contact_039" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_039" />
+            <geom name="contact_040" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_040" />
+            <geom name="contact_041" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_041" />
+            <geom name="contact_042" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_042" />
+            <geom name="contact_043" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_043" />
+            <geom name="contact_044" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_044" />
+            <geom name="contact_045" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_045" />
+            <geom name="contact_046" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_046" />
+            <geom name="contact_047" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_047" />
+            <geom name="contact_048" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_048" />
+            <geom name="contact_049" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_049" />
+            <geom name="contact_050" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_050" />
+            <geom name="contact_051" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_051" />
+            <geom name="contact_052" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_052" />
+            <geom name="contact_053" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_053" />
+            <geom name="contact_054" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_054" />
+            <geom name="contact_055" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_055" />
+            <geom name="contact_056" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_056" />
+            <geom name="contact_057" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_057" />
+            <geom name="contact_058" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_058" />
+            <geom name="contact_059" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_059" />
+            <geom name="contact_060" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_060" />
+            <geom name="contact_061" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_061" />
+            <geom name="contact_062" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_062" />
+            <geom name="contact_063" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_063" />
+            <geom name="contact_064" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_064" />
+            <geom name="contact_065" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_065" />
+            <geom name="contact_066" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_066" />
+            <geom name="contact_067" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_067" />
+            <geom name="contact_068" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_068" />
+            <geom name="contact_069" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_069" />
+            <geom name="contact_070" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_070" />
+            <geom name="contact_071" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_071" />
+            <geom name="contact_072" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_072" />
+            <geom name="contact_073" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_073" />
+            <geom name="contact_074" pos="-0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_074" />
+            <geom name="contact_075" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_075" />
+            <geom name="contact_076" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_076" />
+            <geom name="contact_077" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_077" />
+            <geom name="contact_078" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_078" />
+            <geom name="contact_079" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_079" />
+            <geom name="contact_080" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_080" />
+            <geom name="contact_081" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_081" />
+            <geom name="contact_082" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_082" />
+            <geom name="contact_083" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_083" />
+            <geom name="contact_084" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_084" />
+            <geom name="contact_085" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_085" />
+            <geom name="contact_086" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_086" />
+            <geom name="contact_087" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_087" />
+            <geom name="contact_088" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_088" />
+            <geom name="contact_089" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_089" />
+            <geom name="contact_090" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_090" />
+            <geom name="contact_091" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_091" />
+            <geom name="contact_092" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_092" />
+            <geom name="contact_093" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_093" />
+            <geom name="contact_094" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_094" />
+            <geom name="contact_095" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_095" />
+            <geom name="contact_096" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_096" />
+            <geom name="contact_097" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_097" />
+            <geom name="contact_098" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_098" />
+            <geom name="contact_099" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_099" />
+            <geom name="contact_100" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_100" />
+            <geom name="contact_101" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_101" />
+            <geom name="contact_102" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_102" />
+            <geom name="contact_103" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_103" />
+            <geom name="contact_104" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_104" />
+            <geom name="contact_105" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_105" />
+            <geom name="contact_106" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_106" />
+            <geom name="contact_107" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_107" />
+            <geom name="contact_108" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_108" />
+            <geom name="contact_109" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_109" />
+            <geom name="contact_110" pos="-0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_110" />
+            <geom name="contact_111" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_111" />
+            <geom name="contact_112" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_112" />
+            <geom name="contact_113" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_113" />
+            <geom name="contact_114" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_114" />
+            <geom name="contact_115" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_115" />
+            <geom name="contact_116" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_116" />
+            <geom name="contact_117" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_117" />
+            <geom name="contact_118" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_118" />
+            <geom name="contact_119" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_119" />
+            <geom name="contact_120" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_120" />
+            <geom name="contact_121" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_121" />
+            <geom name="contact_122" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_122" />
+            <geom name="contact_123" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_123" />
+            <geom name="contact_124" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_124" />
+            <geom name="contact_125" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_125" />
+            <geom name="contact_126" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_126" />
+            <geom name="contact_127" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_127" />
+            <geom name="contact_128" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_128" />
+            <geom name="contact_129" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_129" />
+            <geom name="contact_130" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_130" />
+            <geom name="contact_131" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_131" />
+            <geom name="contact_132" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_132" />
+            <geom name="contact_133" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_133" />
+            <geom name="contact_134" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_134" />
+            <geom name="contact_135" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_135" />
+            <geom name="contact_136" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_136" />
+            <geom name="contact_137" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_137" />
+            <geom name="contact_138" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_138" />
+            <geom name="contact_139" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_139" />
+            <geom name="contact_140" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_140" />
+            <geom name="contact_141" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_141" />
+            <geom name="contact_142" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_142" />
+            <geom name="contact_143" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_143" />
+            <geom name="contact_144" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_144" />
+            <geom name="contact_145" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_145" />
+            <geom name="contact_146" pos="0.0213333333 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_146" />
+            <geom name="contact_147" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_147" />
+            <geom name="contact_148" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_148" />
+            <geom name="contact_149" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_149" />
+            <geom name="contact_150" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_150" />
+            <geom name="contact_151" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_151" />
+            <geom name="contact_152" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_152" />
+            <geom name="contact_153" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_153" />
+            <geom name="contact_154" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_154" />
+            <geom name="contact_155" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_155" />
+            <geom name="contact_156" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_156" />
+            <geom name="contact_157" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_157" />
+            <geom name="contact_158" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_158" />
+            <geom name="contact_159" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_159" />
+            <geom name="contact_160" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_160" />
+            <geom name="contact_161" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_161" />
+            <geom name="contact_162" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_162" />
+            <geom name="contact_163" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_163" />
+            <geom name="contact_164" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_164" />
+            <geom name="contact_165" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_165" />
+            <geom name="contact_166" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_166" />
+            <geom name="contact_167" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_167" />
+            <geom name="contact_168" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_168" />
+            <geom name="contact_169" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_169" />
+            <geom name="contact_170" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_170" />
+            <geom name="contact_171" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_171" />
+            <geom name="contact_172" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_172" />
+            <geom name="contact_173" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_173" />
+            <geom name="contact_174" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_174" />
+            <geom name="contact_175" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_175" />
+            <geom name="contact_176" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_176" />
+            <geom name="contact_177" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_177" />
+            <geom name="contact_178" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_178" />
+            <geom name="contact_179" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_179" />
+            <geom name="contact_180" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_180" />
+            <geom name="contact_181" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_181" />
+            <geom name="contact_182" pos="0.064 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_182" />
+            <geom name="contact_183" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_183" />
+            <geom name="contact_184" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_184" />
+            <geom name="contact_185" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_185" />
+            <geom name="contact_186" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_186" />
+            <geom name="contact_187" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_187" />
+            <geom name="contact_188" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_188" />
+            <geom name="contact_189" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_189" />
+            <geom name="contact_190" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_190" />
+            <geom name="contact_191" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_191" />
+            <geom name="contact_192" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_192" />
+            <geom name="contact_193" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_193" />
+            <geom name="contact_194" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_194" />
+            <geom name="contact_195" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_195" />
+            <geom name="contact_196" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_196" />
+            <geom name="contact_197" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_197" />
+            <geom name="contact_198" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_198" />
+            <geom name="contact_199" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_199" />
+            <geom name="contact_200" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_200" />
+            <geom name="contact_201" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_201" />
+            <geom name="contact_202" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_202" />
+            <geom name="contact_203" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_203" />
+            <geom name="contact_204" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_204" />
+            <geom name="contact_205" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_205" />
+            <geom name="contact_206" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_206" />
+            <geom name="contact_207" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_207" />
+            <geom name="contact_208" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_208" />
+            <geom name="contact_209" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_209" />
+            <geom name="contact_210" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_210" />
+            <geom name="contact_211" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_211" />
+            <geom name="contact_212" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_212" />
+            <geom name="contact_213" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_213" />
+            <geom name="contact_214" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_214" />
+            <geom name="contact_215" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_215" />
+            <geom name="contact_216" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_216" />
+            <geom name="contact_217" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_217" />
+            <geom name="contact_218" pos="0.106666667 0 0.071" group="3" friction=".7 .005 .0001" type="mesh" mesh="contact_218" />
+        </body>
+    </worldbody>
+</mujoco>

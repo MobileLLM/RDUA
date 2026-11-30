@@ -1,0 +1,53 @@
+schema_version: '3.0'
+id: sort_chairs_by_height
+workspace_type: bar_counter
+language:
+    canonical: 'Sort the chairs by height: shortest on the left, medium in the middle, and tallest on the right.'
+    paraphrases:
+        - 'Sort the stools by height: shortest on the left, medium in the middle, and tallest on the right.'
+metadata:
+    description: Seeded unsorted circle permutation; finish navy (0.62 m), maroon (0.68 m), black (0.74 m), left to right.
+        The selected layout defines the centers of the 0.32 m radius circles. Require floor support, uprightness, stillness,
+        release, full footprint containment and center error <=0.06 m for circle goals.
+    tags:
+        - bar_counter
+        - chair
+        - floor_placement
+extended_observations:
+    chair_frames:
+        shape: [3, 7]
+        description: 'Scenario-order chair root poses: XYZ metres and WXYZ quaternion.'
+    chair_heights:
+        shape: [3]
+        description: Scenario-order chair seat heights in metres.
+    circle_frames:
+        shape: [3, 7]
+        description: Floor target frames in left-to-right black, navy, maroon order.
+    goal_circle_indices:
+        shape: [3]
+        description: 'Scenario-order destination indices: left=0, middle=1, right=2; -1 means outside all circles.'
+region_bindings:
+    chair_floor: under_counter_floor
+scenario:
+    objects:
+        -   id: maroon_chair
+            asset:
+                path: assets/003
+            placement:
+                region: black_chair_goal
+                offset_m: [0.0, 0.0, 0.0]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        -   id: navy_chair
+            asset:
+                path: assets/002
+            placement:
+                region: navy_chair_goal
+                offset_m: [0.0, 0.0, 0.0]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        -   id: black_chair
+            asset:
+                path: assets/001
+            placement:
+                region: maroon_chair_goal
+                offset_m: [0.0, 0.0, 0.0]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]

@@ -1,0 +1,190 @@
+{
+    "schema_version": 1,
+    "id": "parallel_shelves/003",
+    "source": "codex_gen",
+    "source_id": "procedural/rear_linear_task_light",
+    "source_asset": "procedural/rear_linear_task_light",
+    "object_name": "rear_linear_task_light",
+    "index": 3,
+    "source_path": "examples/workspace/build_06_parallel_shelves.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 2.5,
+    "dimensions_m": [
+        0.84,
+        0.121,
+        0.069
+    ],
+    "bounds_m": [
+        [
+            -0.42,
+            -0.06,
+            -0.019999999999999997
+        ],
+        [
+            0.42,
+            0.061,
+            0.049
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/steel.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "steel"
+        },
+        {
+            "file": "meshes/visual/diffuser.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "diffuser"
+        },
+        {
+            "file": "meshes/visual/edge.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "edge"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.84,
+                0.12,
+                0.032
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.76,
+                0.085,
+                0.004
+            ],
+            "position_m": [
+                0.0,
+                -0.003,
+                -0.018
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.8,
+                0.022,
+                0.065
+            ],
+            "position_m": [
+                0.0,
+                0.05,
+                0.0165
+            ]
+        }
+    ],
+    "identifying_features": [
+        "wall-mounted charcoal linear light housing",
+        "recessed warm-neutral downward diffuser and integral rear mounting flange"
+    ],
+    "materials": {
+        "steel": {
+            "color_rgba": [
+                0.12,
+                0.15,
+                0.14,
+                1.0
+            ],
+            "specular": 0.22,
+            "roughness": 0.75
+        },
+        "diffuser": {
+            "color_rgba": [
+                1.0,
+                0.92,
+                0.77,
+                1.0
+            ],
+            "specular": 0.18,
+            "roughness": 0.8200000000000001
+        },
+        "edge": {
+            "color_rgba": [
+                0.1,
+                0.13,
+                0.12,
+                1.0
+            ],
+            "specular": 0.2,
+            "roughness": 0.78
+        }
+    },
+    "accepted_approximations": [
+        "Fixed architectural assembly; no cabinet door articulation",
+        "Millimetre edge bevels are visual-only",
+        "Mass uses an envelope inertia approximation",
+        "Oak grain is a procedural sealed-veneer approximation",
+        "Ivory composite worktop uses a uniform fine matte finish"
+    ],
+    "provenance": {
+        "reference": "references/parallel_shelves.png",
+        "authoring": "original bevelled panel and square-tube triangle meshes"
+    }
+}

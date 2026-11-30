@@ -1,0 +1,35 @@
+schema_version: '7.0'
+id: adaptive_franka
+source:
+  embodiment: franka-panda
+base_structure:
+  grid_unit: 0.01
+  root_module: pedestal
+  modules:
+    - id: pedestal
+      type: arm
+      size_units: [1, 1, 3]
+    - id: beam
+      type: arm
+      size_units: [4, 1, 1]
+    - id: seat
+      type: arm
+      size_units: [1, 1, 2]
+  connections:
+    - a: pedestal:+z
+      b: beam:-z
+    - a: beam:+x
+      b: seat:-x
+  robot_attachment:
+    structure_face: seat:+z
+    robot_frame: base
+    mount_yaw: 0.0
+end_effectors:
+  - id: end_effector
+    profile: parallel_gripper
+    replace_joint: panda_hand_joint
+    mount_pose:
+      position_m: [0.0, 0.0, 0.0]
+      quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+frame_aliases:
+  tool: end_effector/tool0

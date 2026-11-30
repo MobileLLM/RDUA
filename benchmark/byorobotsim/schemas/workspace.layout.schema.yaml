@@ -1,0 +1,371 @@
+---
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: workspace.layout.schema.yaml
+title: Reusable physical workspace layout (version 2.0)
+type: object
+required: [schema_version, id, description, workspace_type, layout]
+properties:
+  $schema:
+    type: string
+  schema_version:
+    const: '2.0'
+  id:
+    $ref: '#/$defs/id'
+  description:
+    type: string
+    minLength: 1
+  workspace_type:
+    $ref: '#/$defs/id'
+  layout:
+    type: object
+    required: [ground]
+    properties:
+      ground:
+        $ref: '#/$defs/layoutBox'
+      floor_sections:
+        type: array
+        items:
+          $ref: '#/$defs/layoutBox'
+      walls:
+        type: array
+        items:
+          $ref: '#/$defs/layoutBox'
+      roof:
+        $ref: '#/$defs/layoutBox'
+      ceiling_sections:
+        type: array
+        items:
+          $ref: '#/$defs/layoutBox'
+    additionalProperties: false
+  groups:
+    type: array
+    items:
+      $ref: '#/$defs/group'
+  fixtures:
+    type: array
+    items:
+      $ref: '#/$defs/fixture'
+  persistent_object_slots:
+    type: array
+    items:
+      $ref: '#/$defs/objectSlot'
+  mounts:
+    type: array
+    items:
+      $ref: '#/$defs/mountFrame'
+  regions:
+    type: array
+    items:
+      $ref: '#/$defs/region'
+  main_camera_id:
+    $ref: '#/$defs/id'
+  cameras:
+    type: array
+    items:
+      $ref: '#/$defs/camera'
+additionalProperties: false
+$defs:
+  mountFrame:
+    type: object
+    required:
+    - id
+    - target
+    - position_m
+    - quaternion_wxyz
+    properties:
+      id:
+        type: string
+        minLength: 1
+      target:
+        type: string
+        minLength: 1
+      link_id:
+        type: string
+        minLength: 1
+      position_m:
+        type: array
+        items:
+          type: number
+        minItems: 3
+        maxItems: 3
+      quaternion_wxyz:
+        type: array
+        items:
+          type: number
+        minItems: 4
+        maxItems: 4
+    additionalProperties: false
+    description: Atomic base contact frame in target body or named link coordinates; +Z points outward from the support.
+  id:
+    type: string
+    minLength: 1
+  vec2:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+    minItems: 2
+    maxItems: 2
+  vec3:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+    minItems: 3
+    maxItems: 3
+  positiveVec2:
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+    minItems: 2
+    maxItems: 2
+  positiveVec3:
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+    minItems: 3
+    maxItems: 3
+  quaternion:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+      - type: number
+    minItems: 4
+    maxItems: 4
+  orientation:
+    type: object
+    properties:
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+    additionalProperties: false
+    minProperties: 1
+    maxProperties: 1
+  pose:
+    type: object
+    properties:
+      position_m:
+        $ref: '#/$defs/vec3'
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+    additionalProperties: false
+  fixtureParent:
+    type: object
+    required: [entity]
+    properties:
+      entity:
+        $ref: '#/$defs/id'
+      link:
+        $ref: '#/$defs/id'
+    additionalProperties: false
+    description: Rigid parent entity and optional link; the fixture pose is relative to this frame.
+  fixturePose:
+    allOf:
+      - $ref: '#/$defs/pose'
+    required: [position_m, quaternion_wxyz]
+  layoutBox:
+    type: object
+    required: [id, style_key, size_m]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      style_key:
+        $ref: '#/$defs/id'
+      size_m:
+        $ref: '#/$defs/positiveVec3'
+      pose:
+        $ref: '#/$defs/pose'
+      infinite:
+        type: boolean
+    additionalProperties: false
+  fixture:
+    type: object
+    required: [id, style_key, type, pose]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      style_key:
+        $ref: '#/$defs/id'
+      type:
+        enum: [box, sphere, mesh]
+      size_m:
+        $ref: '#/$defs/positiveVec3'
+      radius_m:
+        type: number
+        exclusiveMinimum: 0
+      scale:
+        type: number
+        exclusiveMinimum: 0
+      initial_joints_rad:
+        type: object
+        additionalProperties:
+          type: number
+      parent:
+        $ref: '#/$defs/fixtureParent'
+      pose:
+        $ref: '#/$defs/fixturePose'
+    additionalProperties: false
+    oneOf:
+      - properties:
+          type:
+            const: box
+        required: [size_m]
+      - properties:
+          type:
+            const: sphere
+        required: [radius_m]
+      - properties:
+          type:
+            const: mesh
+  objectSlot:
+    type: object
+    required: [id, style_key, placement]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      style_key:
+        $ref: '#/$defs/id'
+      scale:
+        type: number
+        exclusiveMinimum: 0
+      initial_joints_rad:
+        type: object
+        additionalProperties:
+          type: number
+      placement:
+        $ref: '#/$defs/objectPlacement'
+    additionalProperties: false
+  objectPlacement:
+    type: object
+    required: [region]
+    properties:
+      region:
+        $ref: '#/$defs/id'
+      mode:
+        enum: [fixed, random]
+      position_uv_m:
+        $ref: '#/$defs/vec2'
+      offset_m:
+        $ref: '#/$defs/vec3'
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+      settle:
+        type: boolean
+    additionalProperties: false
+  group:
+    type: object
+    required: [id]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      origin_m:
+        $ref: '#/$defs/vec3'
+      pose:
+        $ref: '#/$defs/pose'
+      parent:
+        $ref: '#/$defs/id'
+    additionalProperties: false
+  region:
+    type: object
+    required: [id, frame, position_m, quaternion_wxyz, size_m]
+    properties:
+      id:
+        type: string
+        minLength: 1
+      frame:
+        $ref: '#/$defs/regionFrame'
+      position_m:
+        $ref: '#/$defs/vec3'
+        description: Region center in the reference frame, in metres.
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+        description: Unit quaternion orienting the region axes relative to its reference frame.
+      size_m:
+        $ref: '#/$defs/regionSize'
+      allows:
+        type: array
+        items:
+          enum: [object_spawn, object_goal]
+        uniqueItems: true
+    additionalProperties: false
+  regionFrame:
+    description: World coordinates, an entity root, or a named entity link.
+    oneOf:
+      - const: world
+      - type: object
+        required: [entity]
+        properties:
+          entity:
+            type: string
+            minLength: 1
+          link:
+            type: string
+            minLength: 1
+        additionalProperties: false
+  regionSize:
+    description: Full dimensions along region-local XYZ; zero Z defines a surface with outward normal +Z.
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        minimum: 0
+    minItems: 3
+    maxItems: 3
+  camera:
+    type: object
+    required:
+      - id
+      - type
+      - position_m
+      - look_at_m
+      - vertical_fov_rad
+      - resolution
+      - near_m
+      - far_m
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: perspective
+      position_m:
+        $ref: '#/$defs/vec3'
+      look_at_m:
+        $ref: '#/$defs/vec3'
+      up:
+        $ref: '#/$defs/vec3'
+      vertical_fov_rad:
+        type: number
+        exclusiveMinimum: 0
+        exclusiveMaximum: 3.141592653589793
+      resolution:
+        type: array
+        prefixItems:
+          - type: integer
+            minimum: 1
+          - type: integer
+            minimum: 1
+        minItems: 2
+        maxItems: 2
+      near_m:
+        type: number
+        exclusiveMinimum: 0
+      far_m:
+        type: number
+        exclusiveMinimum: 0
+      depth:
+        type: boolean
+        default: true
+    additionalProperties: false

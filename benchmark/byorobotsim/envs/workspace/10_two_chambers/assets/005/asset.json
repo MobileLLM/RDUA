@@ -1,0 +1,434 @@
+{
+    "schema_version": 1,
+    "id": "two_chambers/005",
+    "source": "codex_gen",
+    "source_id": "procedural/compact_flanged_elbow",
+    "source_asset": "procedural/compact_flanged_elbow",
+    "object_name": "compact_flanged_elbow",
+    "index": 5,
+    "source_path": "examples/workspace/_two_chambers_details.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 1.8,
+    "dimensions_m": [
+        0.158,
+        0.086,
+        0.273
+    ],
+    "bounds_m": [
+        [
+            0.0,
+            -0.043,
+            0.0
+        ],
+        [
+            0.158,
+            0.043,
+            0.273
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel"
+        },
+        {
+            "file": "meshes/visual/bezel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "bezel"
+        },
+        {
+            "file": "meshes/visual/fastener.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "fastener"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.05982831048060842,
+            "position_m": [
+                0.029913997061501777,
+                0.0,
+                0.22990271924402633
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                1.5675443236325721,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007111,
+            "position_m": [
+                0.06459346699012851,
+                0.0,
+                0.22903097376680787
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                1.4096890112261877,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007087,
+            "position_m": [
+                0.07393846822442898,
+                0.0,
+                0.2267276378325463
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                1.248581695657483,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007118,
+            "position_m": [
+                0.08279297307963628,
+                0.0,
+                0.2229550858760786
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                1.0874743800887723,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007108,
+            "position_m": [
+                0.09092765453105789,
+                0.0,
+                0.2178110250114469
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.9263670645200675,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007087,
+            "position_m": [
+                0.0981318286020535,
+                0.0,
+                0.21142868371299436
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.7652597489513617,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007118,
+            "position_m": [
+                0.10421891096836279,
+                0.0,
+                0.20397336126786134
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.6041524333826516,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.009655988246007101,
+            "position_m": [
+                0.1090312493940956,
+                0.0,
+                0.1956381466112761
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.4430451178139463,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.00965598824600711,
+            "position_m": [
+                0.11244420684183047,
+                0.0,
+                0.1866389174245574
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.28193780224523746,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.0096559882460071,
+            "position_m": [
+                0.11436938950641512,
+                0.0,
+                0.1772087490165638
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.12083048667653062,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.014339115894463515,
+            "position_m": [
+                0.11497566994514709,
+                0.0,
+                0.16524643974174402
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0033935288241881967,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.01589743589743589,
+            "position_m": [
+                0.115,
+                0.0,
+                0.15012820512820513
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.01589743589743592,
+            "position_m": [
+                0.115,
+                0.0,
+                0.13423076923076924
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.01589743589743589,
+            "position_m": [
+                0.115,
+                0.0,
+                0.11833333333333333
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.015897435897435905,
+            "position_m": [
+                0.115,
+                0.0,
+                0.10243589743589743
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.015897435897435905,
+            "position_m": [
+                0.115,
+                0.0,
+                0.08653846153846154
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.015897435897435905,
+            "position_m": [
+                0.115,
+                0.0,
+                0.07064102564102562
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.01589743589743589,
+            "position_m": [
+                0.115,
+                0.0,
+                0.05474358974358973
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.015897435897435905,
+            "position_m": [
+                0.115,
+                0.0,
+                0.03884615384615383
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.025,
+            "length_m": 0.015897435897435877,
+            "position_m": [
+                0.115,
+                0.0,
+                0.022948717948717938
+            ],
+            "rpy_rad": [
+                3.141592653589793,
+                0.0,
+                3.141592653589793
+            ],
+            "link": "base"
+        }
+    ],
+    "identifying_features": [
+        "continuous hollow 90 degree swept elbow",
+        "50 mm outside diameter",
+        "86 mm wall and floor flanges",
+        "six hex bolts per flange"
+    ],
+    "joints": [],
+    "provenance": {
+        "authoring": "original procedural meshes"
+    },
+    "warnings": [],
+    "outside_diameter_m": 0.05,
+    "bore_diameter_m": 0.036,
+    "origin": "floor contact Z=0 and left wall contact X=0; positive X projects into the chamber"
+}

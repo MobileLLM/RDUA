@@ -1,0 +1,24 @@
+schema_version: '3.0'
+id: open_top_drawer
+workspace_type: machine_tending
+language:
+    canonical: Open the top drawer.
+    paraphrases:
+        - Open the top tray.
+metadata:
+    description: All drawers start closed; open drawer 5 to at least 90% of its travel.
+    tags:
+        - machine_tending
+        - drawer
+extended_observations:
+    drawer_joint_state:
+        shape: [2]
+        description: Selected slider extension in metres and velocity in metres per second.
+    drawer_joint_target:
+        shape: [1]
+        description: Desired slider extension in metres.
+scenario:
+    initial_states:
+        machine:
+            default_joint_position: 0.0
+    objects: []

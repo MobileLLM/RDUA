@@ -1,0 +1,92 @@
+connections:
+- a: base:+z
+  b: j1:-z
+- a: j1:+z
+  b: j2:-z
+- a: j2:+y
+  b: upper:-y
+- a: upper:+z
+  b: j3:-z
+- a: j3:-y
+  b: fore:+y
+- a: j4:+x
+  b: wrist_gap:-x
+- a: j5:-y
+  b: wrist:+y
+- a: wrist_gap:+x
+  b: j5:-x
+- a: fore:+z
+  b: j6:-z
+- a: j6:+z
+  b: j4:-z
+- a: wrist:+z
+  b: pad:-z
+grid_unit: 0.01
+initial_pose_rad:
+  j1: 0.19060059388061834
+  j2: 0.2636812476135093
+  j3: -1.5718715693595122
+  j4: 1.2254651339949758
+  j5: 1.0672624477776775
+  j6: -0.3969963879272891
+modules:
+- id: base
+  size_units:
+  - 1
+  - 1
+  - 1
+  type: arm
+- id: j1
+  profile: robstride03
+  rotation_face: +z
+  type: joint
+- id: j2
+  profile: robstride03
+  rotation_face: +y
+  type: joint
+- id: j3
+  profile: robstride03
+  rotation_face: -y
+  type: joint
+- id: j4
+  profile: cybergear
+  rotation_face: +x
+  type: joint
+- id: j5
+  profile: cybergear
+  rotation_face: -y
+  type: joint
+- id: j6
+  profile: cybergear
+  rotation_face: +z
+  type: joint
+- id: upper
+  size_units:
+  - 1
+  - 1
+  - 7
+  type: arm
+- id: fore
+  size_units:
+  - 1
+  - 1
+  - 7
+  type: arm
+- id: pad
+  mount_face: -z
+  profile: polish_pad
+  type: tool
+- id: wrist
+  size_units:
+  - 1
+  - 1
+  - 2
+  type: arm
+- id: wrist_gap
+  size_units:
+  - 2
+  - 1
+  - 1
+  type: arm
+root_module: base
+schema_version: '6.0'

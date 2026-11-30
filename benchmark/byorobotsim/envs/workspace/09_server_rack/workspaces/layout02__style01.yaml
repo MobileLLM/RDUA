@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: server_rack_layout02__style01
+description: Two 1.80 m racks with bottom controls, no desk, and four mounts on the center service panel.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

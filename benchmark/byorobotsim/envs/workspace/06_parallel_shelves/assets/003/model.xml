@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="rear_linear_task_light">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" />
+    <asset>
+        <mesh name="steel" file="meshes/visual/steel.obj" />
+        <material name="steel" rgba="0.12 0.15 0.14 1" specular="0.22" shininess="0.25" />
+        <mesh name="diffuser" file="meshes/visual/diffuser.obj" />
+        <material name="diffuser" rgba="1 0.92 0.77 1" specular="0.18" shininess="0.18" emission=".45" />
+        <mesh name="edge" file="meshes/visual/edge.obj" />
+        <material name="edge" rgba="0.1 0.13 0.12 1" specular="0.2" shininess="0.22" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0.0005 0.0145" mass="2.5" diaginertia="0.00404208333 0.147991875 0.150050208" />
+            <geom name="visual_steel" type="mesh" mesh="steel" material="steel" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_diffuser" type="mesh" mesh="diffuser" material="diffuser" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_edge" type="mesh" mesh="edge" material="edge" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="box" pos="0 0 0" size="0.42 0.06 0.016" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_001" type="box" pos="0 -0.003 -0.018" size="0.38 0.0425 0.002" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_002" type="box" pos="0 0.05 0.0165" size="0.4 0.011 0.0325" group="3" friction=".8 .005 .0001" />
+        </body>
+    </worldbody>
+</mujoco>

@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="laboratory_incubator">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <material name="white" rgba="0.82 0.81 0.78 1" specular=".25" shininess=".65" />
+        <material name="steel" rgba="0.49 0.51 0.52 1" specular=".65" shininess=".65" />
+        <material name="dark" rgba="0.028 0.033 0.038 1" specular=".25" shininess=".65" />
+        <material name="glass" rgba="0.32 0.4 0.43 0.16" specular=".65" shininess=".65" />
+        <material name="blue" rgba="0.08 0.67 0.96 1" specular=".25" shininess=".65" />
+        <material name="rack" rgba="0.89 0.88 0.82 1" specular=".25" shininess=".65" />
+        <material name="rubber" rgba="0.045 0.048 0.05 1" specular=".25" shininess=".65" />
+        <material name="tray_steel" rgba="0.72 0.74 0.76 1" specular=".85" shininess=".9" />
+        <mesh name="base_white" file="meshes/visual/base_white.obj" />
+        <mesh name="base_steel" file="meshes/visual/base_steel.obj" />
+        <mesh name="base_rubber" file="meshes/visual/base_rubber.obj" />
+        <mesh name="door_white" file="meshes/visual/door_white.obj" />
+        <mesh name="door_dark" file="meshes/visual/door_dark.obj" />
+        <mesh name="door_glass" file="meshes/visual/door_glass.obj" />
+        <mesh name="base_dark" file="meshes/visual/base_dark.obj" />
+        <mesh name="base_blue" file="meshes/visual/base_blue.obj" />
+    </asset>
+    <worldbody>
+        <body name="base" pos="0 0 0">
+            <inertial pos="0 -0.01225 0.275" mass="22.1" diaginertia="0.971755877 1.05509083 0.912638377" />
+            <body name="door" pos="-0.235 -0.242 0.295">
+                <joint name="door_hinge" type="hinge" axis="0 0 -1" range="0 2.1" damping=".15" frictionloss=".04" limited="true" />
+                <inertial pos="0.1985 -0.02675 0" mass="0.9" diaginertia="0.0182151937 0.02960835 0.0122481938" />
+                <geom name="visual_door_white" type="mesh" mesh="door_white" material="white" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_door_dark" type="mesh" mesh="door_dark" material="dark" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_door_glass" type="mesh" mesh="door_glass" material="glass" contype="0" conaffinity="0" group="1" />
+                <geom name="contact_015" pos="0.1985 0 -0.2175" group="3" friction=".7 .005 .0001" type="box" size="0.1985 0.011 0.026" />
+                <geom name="contact_016" pos="0.1985 0 0.2175" group="3" friction=".7 .005 .0001" type="box" size="0.1985 0.011 0.026" />
+                <geom name="contact_017" pos="0.0235 0 0" group="3" friction=".7 .005 .0001" type="box" size="0.0235 0.011 0.1915" />
+                <geom name="contact_018" pos="0.3735 0 0" group="3" friction=".7 .005 .0001" type="box" size="0.0235 0.011 0.1915" />
+                <geom name="contact_019" pos="0.1985 0.001 0" group="3" friction=".7 .005 .0001" type="box" size="0.1475 0.002 0.1875" />
+                <geom name="contact_020" pos="0.375 -0.025 -0.077" group="3" friction=".7 .005 .0001" type="box" size="0.008 0.0155 0.0125" />
+                <geom name="contact_021" pos="0.375 -0.025 0.077" group="3" friction=".7 .005 .0001" type="box" size="0.008 0.0155 0.0125" />
+                <geom name="contact_022" pos="0.375 -0.052 0" group="3" friction=".7 .005 .0001" type="box" size="0.009 0.0125 0.095" />
+            </body>
+            <geom name="visual_base_white" type="mesh" mesh="base_white" material="white" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_steel" type="mesh" mesh="base_steel" material="steel" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_rubber" type="mesh" mesh="base_rubber" material="rubber" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_dark" type="mesh" mesh="base_dark" material="dark" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_blue" type="mesh" mesh="base_blue" material="blue" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" pos="0 0 0.5375" group="3" friction=".7 .005 .0001" type="box" size="0.26 0.225 0.0125" />
+            <geom name="contact_001" pos="0 0 0.0425" group="3" friction=".7 .005 .0001" type="box" size="0.26 0.225 0.0175" />
+            <geom name="contact_002" pos="-0.2475 0 0.2925" group="3" friction=".7 .005 .0001" type="box" size="0.0125 0.225 0.2325" />
+            <geom name="contact_003" pos="0.2175 0 0.2925" group="3" friction=".7 .005 .0001" type="box" size="0.0425 0.225 0.2325" />
+            <geom name="contact_004" pos="-0.03 0.2125 0.2925" group="3" friction=".7 .005 .0001" type="box" size="0.205 0.0125 0.2325" />
+            <geom name="contact_005" pos="-0.03 0.195 0.2875" group="3" friction=".7 .005 .0001" type="box" size="0.201 0.004 0.2225" />
+            <geom name="contact_006" pos="-0.23 -0.008 0.2875" group="3" friction=".7 .005 .0001" type="box" size="0.004 0.2025 0.2225" />
+            <geom name="contact_007" pos="0.168 -0.008 0.2875" group="3" friction=".7 .005 .0001" type="box" size="0.004 0.2025 0.2225" />
+            <geom name="contact_008" pos="-0.03 -0.008 0.064" group="3" friction=".7 .005 .0001" type="box" size="0.201 0.2025 0.004" />
+            <geom name="contact_009" pos="-0.205 -0.175 0.0125" group="3" friction=".7 .005 .0001" type="box" size="0.023 0.023 0.0125" />
+            <geom name="contact_010" pos="-0.205 0.175 0.0125" group="3" friction=".7 .005 .0001" type="box" size="0.023 0.023 0.0125" />
+            <geom name="contact_011" pos="0.205 -0.175 0.0125" group="3" friction=".7 .005 .0001" type="box" size="0.023 0.023 0.0125" />
+            <geom name="contact_012" pos="0.205 0.175 0.0125" group="3" friction=".7 .005 .0001" type="box" size="0.023 0.023 0.0125" />
+            <geom name="contact_013" pos="-0.0325 -0.0095 0.119" group="3" friction=".7 .005 .0001" type="box" size="0.1825 0.1725 0.002" />
+            <geom name="contact_014" pos="-0.0325 -0.0095 0.269" group="3" friction=".7 .005 .0001" type="box" size="0.1825 0.1725 0.002" />
+        </body>
+    </worldbody>
+</mujoco>

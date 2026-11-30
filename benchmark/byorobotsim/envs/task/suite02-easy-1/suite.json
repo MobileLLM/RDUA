@@ -1,0 +1,9 @@
+{
+    "id": "suite02-easy-1",
+    "workspace_type": "assembly_line",
+    "workspace": "02_assembly_line",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Assembly Line 1"
+}

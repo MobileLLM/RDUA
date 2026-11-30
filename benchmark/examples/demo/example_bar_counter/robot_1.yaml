@@ -1,0 +1,100 @@
+connections:
+- a: base:+y
+  b: boom:-y
+- a: boom:+y
+  b: yaw:-y
+- a: yaw:+z
+  b: upper:-z
+- a: upper:+x
+  b: elbow:-x
+- a: elbow:-z
+  b: fore:+z
+- a: fore:+x
+  b: wrist_yaw:-x
+- a: wrist_yaw:+z
+  b: wrist_pitch:-z
+- a: wrist_pitch:+y
+  b: shaft:-y
+- a: shaft:+z
+  b: pitch2:-z
+- a: pitch2:+y
+  b: wrist_roll:-y
+- a: wrist_roll:+z
+  b: standoff:-z
+- a: standoff:+z
+  b: hand:-z
+grid_unit: 0.01
+initial_pose_rad:
+  elbow: 1.4502405649606533
+  pitch2: 0.7598367094987526
+  wrist_pitch: 0.8109589992728079
+  wrist_roll: -1.570796278767238
+  wrist_yaw: -2.5567910582098867
+  yaw: 2.4362351798163715
+modules:
+- id: base
+  size_units:
+  - 1
+  - 1
+  - 1
+  type: arm
+- id: boom
+  size_units:
+  - 1
+  - 9
+  - 1
+  type: arm
+- id: yaw
+  profile: robstride03
+  rotation_face: +z
+  type: joint
+- id: upper
+  size_units:
+  - 13
+  - 1
+  - 1
+  type: arm
+- id: elbow
+  profile: cybergear
+  rotation_face: -z
+  type: joint
+- id: fore
+  size_units:
+  - 13
+  - 1
+  - 1
+  type: arm
+- id: wrist_yaw
+  profile: robstride03
+  rotation_face: +z
+  type: joint
+- id: wrist_pitch
+  profile: robstride03
+  rotation_face: +y
+  type: joint
+- id: shaft
+  size_units:
+  - 1
+  - 1
+  - 6
+  type: arm
+- id: pitch2
+  profile: robstride03
+  rotation_face: +y
+  type: joint
+- id: wrist_roll
+  profile: cybergear
+  rotation_face: +z
+  type: joint
+- id: standoff
+  size_units:
+  - 1
+  - 1
+  - 7
+  type: arm
+- id: hand
+  mount_face: -z
+  profile: parallel_gripper
+  type: tool
+root_module: base
+schema_version: '6.0'

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="framed_service_panel">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".001" integrator="implicitfast" />
+    <asset>
+        <material name="edge" rgba="0.105 0.117 0.13 1" specular="0.5" shininess="0.6" />
+        <material name="recess" rgba="0.012 0.016 0.021 1" specular="0.16" shininess="0.15" />
+        <material name="steel" rgba="0.49 0.53 0.57 1" specular="0.82" shininess="0.82" />
+        <material name="panel" rgba="0.43 0.47 0.51 1" specular="0.3" shininess="0.32" />
+        <mesh name="base_edge" file="meshes/visual/base_edge.obj" />
+        <mesh name="base_recess" file="meshes/visual/base_recess.obj" />
+        <mesh name="base_panel" file="meshes/visual/base_panel.obj" />
+        <mesh name="base_steel" file="meshes/visual/base_steel.obj" />
+    </asset>
+    <worldbody>
+        <body name="base" pos="0 0 0">
+            <inertial pos="0 -0.000925 0.5833" mass="7.548588235294117" diaginertia="0.857931891 0.960821777 0.106538147" />
+            <geom name="visual_base_edge" type="mesh" mesh="base_edge" material="edge" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_recess" type="mesh" mesh="base_recess" material="recess" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_panel" type="mesh" mesh="base_panel" material="panel" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_steel" type="mesh" mesh="base_steel" material="steel" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="box" pos="0 0 0.5833" size="0.204 0.026 0.5833" group="3" friction=".7 .005 .0001" />
+        </body>
+    </worldbody>
+</mujoco>

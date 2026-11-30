@@ -1,0 +1,76 @@
+schema_version: '6.0'
+grid_unit: 0.01
+root_module: base
+modules:
+- id: base
+  type: arm
+  size_units:
+  - 1
+  - 1
+  - 1
+- id: yaw
+  type: joint
+  profile: robstride03
+  rotation_face: +z
+- id: upper
+  type: arm
+  size_units:
+  - 1
+  - 1
+  - 5
+- id: shoulder
+  type: joint
+  profile: robstride03
+  rotation_face: +y
+- id: forearm
+  type: arm
+  size_units:
+  - 1
+  - 1
+  - 5
+- id: elbow
+  type: joint
+  profile: robstride03
+  rotation_face: +y
+- id: wrist_roll
+  type: joint
+  profile: cybergear
+  rotation_face: +z
+- id: wrist_pitch
+  type: joint
+  profile: cybergear
+  rotation_face: +y
+- id: tool_roll
+  type: joint
+  profile: cybergear
+  rotation_face: +z
+- id: gripper
+  type: gripper
+  profile: piper_hand
+  mount_face: -z
+connections:
+- a: base:+z
+  b: yaw:-z
+- a: yaw:+z
+  b: shoulder:-z
+- a: shoulder:+y
+  b: upper:-y
+- a: upper:+z
+  b: elbow:-z
+- a: elbow:+y
+  b: forearm:-y
+- a: forearm:+z
+  b: wrist_roll:-z
+- a: wrist_roll:+z
+  b: wrist_pitch:-z
+- a: wrist_pitch:+y
+  b: tool_roll:-y
+- a: tool_roll:+z
+  b: gripper:-z
+initial_pose_rad:
+  yaw: -5.0337892245669416
+  shoulder: -1.9430820626383518
+  elbow: -11.854619643665579
+  wrist_roll: -9.442791183762752
+  wrist_pitch: 4.288259260308976
+  tool_roll: 3.699275904693824

@@ -1,0 +1,45 @@
+schema_version: '3.0'
+id: press_yellow_then_green_left
+workspace_type: server_rack
+language:
+  canonical: Press the yellow button, then the green button in the left rack.
+  paraphrases:
+    - Press and release yellow before pressing and releasing green in the open left rack.
+metadata:
+  description: Press and release yellow before pressing and releasing green in the open left rack.
+  tags:
+    - server_rack
+    - easy
+    - left_rack
+    - ordered
+    - press_release
+extended_observations:
+  door_joint_state:
+    shape: [1]
+    description: Live selected-rack door hinge angle in radians.
+  door_joint_target:
+    shape: [1]
+    description: 'Desired door angle in radians: pi / 3.'
+  green_button_pose:
+    shape: [7]
+    description: 'Live world pose of this required moving control link: [x, y, z, qw, qx, qy, qz]; position in metres
+      and WXYZ quaternion, not an end-effector contact target.'
+  yellow_button_pose:
+    shape: [7]
+    description: 'Live world pose of this required moving control link: [x, y, z, qw, qx, qy, qz]; position in metres
+      and WXYZ quaternion, not an end-effector contact target.'
+scenario:
+  initial_states:
+    left_rack:
+      joint_positions:
+        door_hinge: 1.0471975511965976
+        green_button_press: 0.0
+        amber_button_press: 0.0
+        power_switch: -0.28
+    right_rack:
+      joint_positions:
+        door_hinge: 1.0471975511965976
+        green_button_press: 0.0
+        amber_button_press: 0.0
+        power_switch: -0.28
+  objects: []

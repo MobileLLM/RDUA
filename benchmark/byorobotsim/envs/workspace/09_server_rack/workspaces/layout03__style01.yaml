@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: server_rack_layout03__style01
+description: Two 1.2666 m racks with nine standard 2U servers each, shorter handles, a lower panel, and a 0.60 m desk.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

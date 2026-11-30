@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Normalized 3D Object"
+  short_description: "Build portable simulation-ready 3D assets"
+  default_prompt: "Use $generate-normalized-3d-object to create a portable normalized 3D asset."

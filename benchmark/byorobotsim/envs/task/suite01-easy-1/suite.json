@@ -1,0 +1,9 @@
+{
+    "id": "suite01-easy-1",
+    "workspace_type": "door",
+    "workspace": "01_door",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Door 1"
+}

@@ -1,0 +1,62 @@
+schema_version: '3.0'
+id: switch_red_green_battery
+workspace_type: machine_tending
+language:
+  canonical: Swap the red battery in the second drawer with the green battery on rack level 2.
+  paraphrases:
+  - Swap the red cell in the second drawer with the green cell on rack level 2.
+metadata:
+  description: Green must occupy red's exact original drawer pocket, while red must rest on green's original rack
+    level 2. Both goals must hold simultaneously.
+  tags:
+  - machine_tending
+  - battery
+extended_observations:
+  battery_frames:
+    shape:
+    - 2
+    - 7
+    description: 'Live battery root poses in scenario order: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 2
+    - 7
+    description: 'Live destination frames in goal order: XYZ metres and WXYZ quaternion.'
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+      joint_positions:
+        drawer02_slide: upper
+  objects:
+  - id: red_battery
+    asset:
+      path: ../suite08-easy-1/assets/001
+    placement:
+      region: drawer02_slot_r01_c01
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: green_battery
+    asset:
+      path: ../suite08-easy-1/assets/002
+    placement:
+      region: rack_level02
+      offset_m:
+      - 0.12
+      - -0.16
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  drawer_target: drawer02_slot_r01_c01
+  rack_target: rack_level02

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="rounded_metal_counter">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep="0.002" />
+    <asset>
+        <mesh name="worktop" file="meshes/visual/counter_worktop.obj" />
+        <material name="worktop" rgba="0.84 0.83 0.81 1" specular=".5" shininess=".35" />
+        <mesh name="gasket" file="meshes/visual/counter_gasket.obj" />
+        <material name="gasket" rgba="0.24 0.24 0.23 1" specular=".12" shininess=".35" />
+        <mesh name="cabinet" file="meshes/visual/counter_cabinet.obj" />
+        <material name="cabinet" rgba="0.75 0.74 0.72 1" specular=".5" shininess=".35" />
+        <mesh name="plinth" file="meshes/visual/counter_plinth.obj" />
+        <material name="plinth" rgba="0.18 0.19 0.19 1" specular=".12" shininess=".35" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0 0.45" mass="105.0" diaginertia="14.175 35.4375 35.4375" />
+            <geom name="visual_worktop" type="mesh" mesh="worktop" material="worktop" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_gasket" type="mesh" mesh="gasket" material="gasket" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_cabinet" type="mesh" mesh="cabinet" material="cabinet" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_plinth" type="mesh" mesh="plinth" material="plinth" group="1" contype="0" conaffinity="0" />
+            <geom name="contact_000" type="box" pos="0 0 0.8825" group="3" friction="0.8 0.005 0.0001" size="0.815 0.45 0.0175" />
+            <geom name="contact_001" type="box" pos="0 0 0.8825" group="3" friction="0.8 0.005 0.0001" size="0.9 0.365 0.0175" />
+            <geom name="contact_002" type="cylinder" pos="-0.815 -0.365 0.8825" group="3" friction="0.8 0.005 0.0001" size="0.085 0.0175" />
+            <geom name="contact_003" type="cylinder" pos="-0.815 0.365 0.8825" group="3" friction="0.8 0.005 0.0001" size="0.085 0.0175" />
+            <geom name="contact_004" type="cylinder" pos="0.815 -0.365 0.8825" group="3" friction="0.8 0.005 0.0001" size="0.085 0.0175" />
+            <geom name="contact_005" type="cylinder" pos="0.815 0.365 0.8825" group="3" friction="0.8 0.005 0.0001" size="0.085 0.0175" />
+            <geom name="contact_006" type="box" pos="0 0 0.4555" group="3" friction="0.8 0.005 0.0001" size="0.81 0.435 0.4055" />
+            <geom name="contact_007" type="box" pos="0 0 0.4555" group="3" friction="0.8 0.005 0.0001" size="0.885 0.36 0.4055" />
+            <geom name="contact_008" type="cylinder" pos="-0.81 -0.36 0.4555" group="3" friction="0.8 0.005 0.0001" size="0.075 0.4055" />
+            <geom name="contact_009" type="cylinder" pos="-0.81 0.36 0.4555" group="3" friction="0.8 0.005 0.0001" size="0.075 0.4055" />
+            <geom name="contact_010" type="cylinder" pos="0.81 -0.36 0.4555" group="3" friction="0.8 0.005 0.0001" size="0.075 0.4055" />
+            <geom name="contact_011" type="cylinder" pos="0.81 0.36 0.4555" group="3" friction="0.8 0.005 0.0001" size="0.075 0.4055" />
+            <geom name="contact_012" type="box" pos="0 0 0.025" group="3" friction="0.8 0.005 0.0001" size="0.795 0.41 0.025" />
+            <geom name="contact_013" type="box" pos="0 0 0.025" group="3" friction="0.8 0.005 0.0001" size="0.86 0.345 0.025" />
+            <geom name="contact_014" type="cylinder" pos="-0.795 -0.345 0.025" group="3" friction="0.8 0.005 0.0001" size="0.065 0.025" />
+            <geom name="contact_015" type="cylinder" pos="-0.795 0.345 0.025" group="3" friction="0.8 0.005 0.0001" size="0.065 0.025" />
+            <geom name="contact_016" type="cylinder" pos="0.795 -0.345 0.025" group="3" friction="0.8 0.005 0.0001" size="0.065 0.025" />
+            <geom name="contact_017" type="cylinder" pos="0.795 0.345 0.025" group="3" friction="0.8 0.005 0.0001" size="0.065 0.025" />
+        </body>
+    </worldbody>
+</mujoco>

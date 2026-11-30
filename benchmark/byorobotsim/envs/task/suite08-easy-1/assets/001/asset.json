@@ -1,0 +1,170 @@
+{
+    "schema_version": 1,
+    "id": "machine_tending/battery/001",
+    "source": "codex_gen",
+    "source_id": "procedural/machine_tending_battery",
+    "source_path": "examples/task/build_08_machine_tending.py",
+    "object_name": "red_battery",
+    "index": 1,
+    "kind": "rigid",
+    "root_mobility": "free",
+    "units": "m",
+    "up_axis": "Z",
+    "mass_kg": 0.22,
+    "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.047
+    ],
+    "diagonal_inertia_kg_m2": [
+        0.0002669883333333334,
+        0.0002669883333333334,
+        0.00016731
+    ],
+    "color": "red",
+    "dimensions_m": [
+        0.0781,
+        0.07842086158044563,
+        0.1
+    ],
+    "bounds_m": [
+        [
+            -0.03905,
+            -0.03937086158044563,
+            0.0
+        ],
+        [
+            0.03905,
+            0.03905,
+            0.1
+        ]
+    ],
+    "pocket_diameter_m": 0.08,
+    "pocket_radial_clearance_m": 0.0006,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/sleeve.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "sleeve"
+        },
+        {
+            "file": "meshes/visual/metal.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "metal"
+        },
+        {
+            "file": "meshes/visual/insulator.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "insulator"
+        },
+        {
+            "file": "meshes/visual/markings.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "markings"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "cylinder",
+            "link": "base",
+            "radius_m": 0.039,
+            "length_m": 0.094,
+            "position_m": [
+                0.0,
+                0.0,
+                0.047
+            ]
+        },
+        {
+            "type": "cylinder",
+            "link": "base",
+            "radius_m": 0.013,
+            "length_m": 0.006,
+            "position_m": [
+                0.0,
+                0.0,
+                0.097
+            ]
+        }
+    ],
+    "identifying_features": [
+        "cylindrical colored sleeve with rolled shoulders",
+        "metal base and top cap",
+        "raised positive terminal and dark insulating ring",
+        "pale band and raised polarity marks"
+    ],
+    "provenance": {
+        "authoring": "Original parametric radial profiles; no external assets",
+        "license": "CC0-1.0"
+    },
+    "accepted_approximations": [
+        "Sealed rigid industrial cell; envelope inertia",
+        "Two cylinder contacts omit visual shoulder and polarity relief"
+    ],
+    "warnings": []
+}

@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="compact_flanged_elbow">
+    <link name="base">
+        <inertial>
+            <origin xyz="0.079 0 0.1365" rpy="0 0 0" />
+            <mass value="1.8" />
+            <inertia ixx="0.012288750000000001" iyy="0.014923950000000002" izz="0.004854" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_steel">
+            <geometry>
+                <mesh filename="meshes/visual/steel.obj" />
+            </geometry>
+            <material name="steel">
+                <color rgba="0.6 0.65 0.7 1" />
+            </material>
+        </visual>
+        <visual name="visual_bezel">
+            <geometry>
+                <mesh filename="meshes/visual/bezel.obj" />
+            </geometry>
+            <material name="bezel">
+                <color rgba="0.74 0.78 0.81 1" />
+            </material>
+        </visual>
+        <visual name="visual_fastener">
+            <geometry>
+                <mesh filename="meshes/visual/fastener.obj" />
+            </geometry>
+            <material name="fastener">
+                <color rgba="0.33 0.37 0.4 1" />
+            </material>
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0.0299139971 0 0.229902719" rpy="3.14159265 1.56754432 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.05982831048060842" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0.064593467 0 0.229030974" rpy="3.14159265 1.40968901 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007111" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0.0739384682 0 0.226727638" rpy="3.14159265 1.2485817 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007087" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="0.0827929731 0 0.222955086" rpy="3.14159265 1.08747438 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007118" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="0.0909276545 0 0.217811025" rpy="3.14159265 0.926367065 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007108" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="0.0981318286 0 0.211428684" rpy="3.14159265 0.765259749 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007087" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="0.104218911 0 0.203973361" rpy="3.14159265 0.604152433 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007118" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="0.109031249 0 0.195638147" rpy="3.14159265 0.443045118 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.009655988246007101" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="0.112444207 0 0.186638917" rpy="3.14159265 0.281937802 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.00965598824600711" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="0.11436939 0 0.177208749" rpy="3.14159265 0.120830487 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.0096559882460071" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="0.11497567 0 0.16524644" rpy="3.14159265 0.00339352882 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.014339115894463515" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="0.115 0 0.150128205" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.01589743589743589" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="0.115 0 0.134230769" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.01589743589743592" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="0.115 0 0.118333333" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.01589743589743589" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="0.115 0 0.102435897" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.015897435897435905" />
+            </geometry>
+        </collision>
+        <collision name="contact_015">
+            <origin xyz="0.115 0 0.0865384615" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.015897435897435905" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="0.115 0 0.0706410256" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.015897435897435905" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="0.115 0 0.0547435897" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.01589743589743589" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="0.115 0 0.0388461538" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.015897435897435905" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="0.115 0 0.0229487179" rpy="3.14159265 0 3.14159265" />
+            <geometry>
+                <cylinder radius="0.025" length="0.015897435897435877" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

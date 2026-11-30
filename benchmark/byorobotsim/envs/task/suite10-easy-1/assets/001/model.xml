@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="air_sampling_cassette">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="clear_polymer" file="meshes/visual/clear_polymer.obj" />
+        <material name="clear_polymer" rgba="0.75 0.89 0.93 0.32" specular="0.85" shininess="0.78" />
+        <mesh name="filter" file="meshes/visual/filter.obj" />
+        <material name="filter" rgba="0.84 0.84 0.77 1" specular="0.2" shininess="0.22" />
+        <mesh name="red" file="meshes/visual/red.obj" />
+        <material name="red" rgba="0.78 0.018 0.025 1" specular="0.35" shininess="0.36" />
+        <mesh name="blue" file="meshes/visual/blue.obj" />
+        <material name="blue" rgba="0.018 0.1 0.8 1" specular="0.35" shininess="0.36" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <freejoint name="free" />
+            <inertial pos="0 0 0.033" mass="0.085" diaginertia="5.98683333e-05 5.98683333e-05 5.80266667e-05" />
+            <geom name="visual_clear_polymer" type="mesh" mesh="clear_polymer" material="clear_polymer" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_filter" type="mesh" mesh="filter" material="filter" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_red" type="mesh" mesh="red" material="red" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_blue" type="mesh" mesh="blue" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="contact_000" type="cylinder" pos="0 0 0.033" quat="1 0 0 0" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.032 0.033" />
+        </body>
+    </worldbody>
+</mujoco>

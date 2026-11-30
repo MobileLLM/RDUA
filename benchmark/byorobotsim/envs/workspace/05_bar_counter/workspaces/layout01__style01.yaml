@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: bar_counter_layout01_style01
+description: 'Wall alcove: the back of the straight bar meets the rear wall.'
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

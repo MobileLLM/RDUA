@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="low_enclosed_platform">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.25" rpy="0 0 0" />
+            <mass value="55.0" />
+            <inertia ixx="2.2916666666666665" iyy="8.891666666666667" izz="8.891666666666667" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="worktop">
+            <geometry>
+                <mesh filename="meshes/visual/worktop.obj" />
+            </geometry>
+            <material name="worktop" />
+        </visual>
+        <visual name="gasket">
+            <geometry>
+                <mesh filename="meshes/visual/gasket.obj" />
+            </geometry>
+            <material name="gasket" />
+        </visual>
+        <visual name="cabinet">
+            <geometry>
+                <mesh filename="meshes/visual/cabinet.obj" />
+            </geometry>
+            <material name="cabinet" />
+        </visual>
+        <visual name="plinth">
+            <geometry>
+                <mesh filename="meshes/visual/plinth.obj" />
+            </geometry>
+            <material name="plinth" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.486" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/worktop.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 0 0.2585" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/cabinet.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0 0 0.024" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/plinth.obj" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="worktop">
+        <color rgba="0.84 0.83 0.81 1" />
+    </material>
+    <material name="gasket">
+        <color rgba="0.2 0.21 0.21 1" />
+    </material>
+    <material name="cabinet">
+        <color rgba="0.75 0.74 0.72 1" />
+    </material>
+    <material name="plinth">
+        <color rgba="0.16 0.18 0.19 1" />
+    </material>
+</robot>

@@ -1,0 +1,334 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="laboratory_metal_tray">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.016" rpy="0 0 0" />
+            <mass value="0.55" />
+            <inertia ixx="0.012994494791666667" iyy="0.0010781833333333335" izz="0.013978811458333332" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="base_tray_steel">
+            <geometry>
+                <mesh filename="meshes/visual/base_tray_steel.obj" />
+            </geometry>
+            <material name="tray_steel" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.002" rpy="0 0 0" />
+            <geometry>
+                <box size="0.125 0.5065 0.004" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_001.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_002.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_003.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_004.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_005.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_006.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_007.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_008.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_009.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_010.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_011.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_012.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_013.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_014.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_015">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_015.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_016.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_017.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_018.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_019.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_020">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_020.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_021">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_021.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_022">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_022.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_023">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_023.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_024">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_024.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_025">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_025.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_026">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_026.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_027">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_027.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_028">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_028.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_029">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_029.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_030">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_030.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_031">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_031.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_032">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_032.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_033">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_033.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_034">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_034.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_035">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_035.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_036">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_036.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_037">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_037.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_038">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_038.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_039">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_039.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_040">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_040.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_041">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_041.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_042">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_042.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_043">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_043.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_044">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_044.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_045">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_045.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_046">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_046.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_047">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_047.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_048">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_048.obj" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="white">
+        <color rgba="0.82 0.81 0.78 1" />
+    </material>
+    <material name="steel">
+        <color rgba="0.49 0.51 0.52 1" />
+    </material>
+    <material name="dark">
+        <color rgba="0.028 0.033 0.038 1" />
+    </material>
+    <material name="glass">
+        <color rgba="0.32 0.4 0.43 0.16" />
+    </material>
+    <material name="blue">
+        <color rgba="0.08 0.67 0.96 1" />
+    </material>
+    <material name="rack">
+        <color rgba="0.89 0.88 0.82 1" />
+    </material>
+    <material name="rubber">
+        <color rgba="0.045 0.048 0.05 1" />
+    </material>
+    <material name="tray_steel">
+        <color rgba="0.72 0.74 0.76 1" />
+    </material>
+</robot>

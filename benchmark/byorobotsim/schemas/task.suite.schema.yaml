@@ -1,0 +1,35 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: task.suite.schema.yaml
+title: Workspace-specific task suite metadata
+type: object
+required:
+- id
+- workspace_type
+- workspace
+- difficulty
+- number
+- name
+- eef_tool
+properties:
+  id:
+    type: string
+    pattern: ^suite[0-9]{2}-(easy|medium|hard)-[1-9][0-9]*$
+  workspace_type:
+    type: string
+    pattern: ^[a-z][a-z0-9_]*$
+  workspace:
+    type: string
+    pattern: ^[0-9]{2}_[a-z][a-z0-9_]*$
+  difficulty:
+    enum: [easy, medium, hard]
+  number:
+    type: integer
+    minimum: 1
+  name:
+    type: string
+    minLength: 1
+  eef_tool:
+    description: Required end-effector tool profile shared by every task in this suite.
+    type: string
+    enum: [parallel_gripper, polish_pad, driller]
+additionalProperties: false

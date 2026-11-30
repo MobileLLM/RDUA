@@ -1,0 +1,6 @@
+newmtl rubber
+Kd 0.035 0.041 0.047
+Ks 0.18 0.18 0.18
+Ns 200.0
+d 1
+illum 2

@@ -1,0 +1,6 @@
+newmtl cap_red
+Kd 0.78 0.018 0.025
+Ks 0.35 0.35 0.35
+Ns 360.0
+d 1
+illum 2

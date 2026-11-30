@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="blue_machine_battery">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.047" rpy="0 0 0" />
+            <mass value="0.22" />
+            <inertia ixx="0.0002669883333333334" iyy="0.0002669883333333334" izz="0.00016731" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="sleeve">
+            <geometry>
+                <mesh filename="meshes/visual/sleeve.obj" />
+            </geometry>
+            <material name="sleeve">
+                <color rgba="0.025 0.14 0.8 1" />
+            </material>
+        </visual>
+        <visual name="metal">
+            <geometry>
+                <mesh filename="meshes/visual/metal.obj" />
+            </geometry>
+            <material name="metal">
+                <color rgba="0.72 0.75 0.79 1" />
+            </material>
+        </visual>
+        <visual name="insulator">
+            <geometry>
+                <mesh filename="meshes/visual/insulator.obj" />
+            </geometry>
+            <material name="insulator">
+                <color rgba="0.035 0.04 0.048 1" />
+            </material>
+        </visual>
+        <visual name="markings">
+            <geometry>
+                <mesh filename="meshes/visual/markings.obj" />
+            </geometry>
+            <material name="markings">
+                <color rgba="0.88 0.89 0.86 1" />
+            </material>
+        </visual>
+        <collision name="cell">
+            <origin xyz="0 0 0.047" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.039" length="0.094" />
+            </geometry>
+        </collision>
+        <collision name="terminal">
+            <origin xyz="0 0 0.097" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.013" length="0.006" />
+            </geometry>
+        </collision>
+    </link>
+</robot>

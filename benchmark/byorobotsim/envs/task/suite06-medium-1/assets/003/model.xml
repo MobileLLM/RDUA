@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="green_beverage_can">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="visual_lacquer" file="meshes/visual/lacquer.obj" />
+        <material name="lacquer" rgba="0.025 0.56 0.12 1" specular="0.65" shininess=".8" />
+        <mesh name="visual_aluminium" file="meshes/visual/aluminium.obj" />
+        <material name="aluminium" rgba="0.72 0.75 0.78 1" specular="0.95" shininess=".8" />
+        <mesh name="visual_score" file="meshes/visual/score.obj" />
+        <material name="score" rgba="0.35 0.39 0.43 1" specular="0.95" shininess=".8" />
+        <mesh name="collision_hull" file="meshes/collision/hull.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <freejoint name="free" />
+            <inertial pos="0 0 0.061" mass="0.37" diaginertia="0.0005596558333 0.0005596558333 0.000201465" />
+            <geom name="visual_lacquer" type="mesh" mesh="visual_lacquer" material="lacquer" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_aluminium" type="mesh" mesh="visual_aluminium" material="aluminium" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_score" type="mesh" mesh="visual_score" material="score" group="1" contype="0" conaffinity="0" />
+            <geom name="collision_hull" type="mesh" mesh="collision_hull" group="3" friction=".65 .005 .0001" solref=".004 1" />
+        </body>
+    </worldbody>
+</mujoco>

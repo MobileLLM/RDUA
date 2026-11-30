@@ -1,0 +1,6 @@
+newmtl powder_coat
+Kd 0.055 0.061 0.068
+Ks 0.35 0.35 0.35
+Ns 350.0
+d 1.0
+illum 2

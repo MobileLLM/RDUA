@@ -1,0 +1,119 @@
+{
+    "schema_version": 1,
+    "id": "door/002",
+    "source_id": "procedural/robot_desk",
+    "source": "codex_gen",
+    "object_name": "robot_desk",
+    "index": 2,
+    "source_path": "examples/workspace/build_01_door.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 12.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/desk_plinth.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                0.0325
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "plinth"
+        },
+        {
+            "file": "meshes/visual/desk_cabinet.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                0.385
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "cabinet"
+        },
+        {
+            "file": "meshes/visual/desk_reveal.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                0.71
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "plinth"
+        },
+        {
+            "file": "meshes/visual/desk_worktop.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0,
+                0,
+                0.7325
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "worktop"
+        }
+    ],
+    "collision_meshes": [],
+    "warnings": [],
+    "dimensions_m": [
+        0.52,
+        0.56,
+        0.75
+    ],
+    "source_asset": "procedural/robot_desk",
+    "collision_approximation": "Aligned boxes follow the worktop, cabinet body, reveal, and recessed plinth; small edge radii are approximated by square corners.",
+    "identifying_features": [
+        "rounded warm-white cabinet",
+        "plain flat front",
+        "satin stone-gray worktop",
+        "recessed graphite plinth",
+        "flat robot mounting surface"
+    ],
+    "accepted_approximations": [
+        "Conservative box inertia for the fixed-root pedestal"
+    ]
+}

@@ -1,0 +1,26 @@
+schema_version: '3.0'
+id: drill_center_and_below
+workspace_type: wall_drilling
+region_bindings:
+  target_hole_5: hole_r2_c2
+  target_hole_8: hole_r1_c2
+language:
+  canonical: Drill the center hole and the hole directly below it.
+  paraphrases:
+    - Fully insert the bundled rod into holes 5 and 8 and touch each backing, in either order; both holes are required.
+metadata:
+  description: Fully insert the bundled rod into holes 5 and 8 and touch each backing, in either order; both holes
+    are required.
+  tags:
+    - wall_drilling
+    - driller
+    - insertion
+    - tip_contact
+extended_observations:
+  hole_frame:
+    shape: [N, 7]
+    description: Remaining target bore mouth world poses [x, y, z, qw, qx, qy, qz], float32. +Z points into each
+      bore. Completed targets disappear; N can reach zero. The withdrawal task retains hole 5 until its required
+      withdrawal completes.
+scenario:
+  objects: []

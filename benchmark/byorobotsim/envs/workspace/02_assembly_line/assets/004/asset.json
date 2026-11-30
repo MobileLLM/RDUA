@@ -1,0 +1,457 @@
+{
+    "schema_version": 1,
+    "id": "assembly_line/004",
+    "source_id": "procedural/room_structure",
+    "source": "codex_gen",
+    "object_name": "room_structure",
+    "index": 4,
+    "source_path": "examples/workspace/build_02_assembly_line.py",
+    "source_asset": "procedural/room_structure",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 1000.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/wall.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "wall"
+        },
+        {
+            "file": "meshes/visual/wall_joint.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "wall_joint"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                2.39,
+                1.55
+            ],
+            "size_m": [
+                5.4,
+                0.12,
+                3.1
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.64,
+                -0.61,
+                1.55
+            ],
+            "size_m": [
+                0.12,
+                5.88,
+                3.1
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.64,
+                -0.61,
+                1.55
+            ],
+            "size_m": [
+                0.12,
+                5.88,
+                3.1
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                2.321,
+                0.0375
+            ],
+            "size_m": [
+                5.16,
+                0.018,
+                0.075
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.571,
+                -0.61,
+                0.0375
+            ],
+            "size_m": [
+                0.018,
+                5.88,
+                0.075
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.571,
+                -0.61,
+                0.0375
+            ],
+            "size_m": [
+                0.018,
+                5.88,
+                0.075
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.0,
+                2.328,
+                1.5875
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -1.2,
+                2.328,
+                1.5875
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -0.4,
+                2.328,
+                1.5875
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.4,
+                2.328,
+                1.5875
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                1.2,
+                2.328,
+                1.5875
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.0,
+                2.328,
+                1.5875
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                -3.15,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                -2.35,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                -1.55,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                -0.75,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                0.05,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                0.85,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.578,
+                1.65,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                -3.15,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                -2.35,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                -1.55,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                -0.75,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                0.05,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                0.85,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.578,
+                1.65,
+                1.5875
+            ],
+            "size_m": [
+                0.003,
+                0.006,
+                3.025
+            ]
+        }
+    ],
+    "dimensions_m": [
+        5.4,
+        6.0,
+        3.1
+    ],
+    "bounds_m": [
+        [
+            -2.7,
+            -3.55,
+            0.0
+        ],
+        [
+            2.7,
+            2.45,
+            3.1
+        ]
+    ],
+    "identifying_features": [
+        "rear_wall",
+        "left_wall",
+        "right_wall",
+        "rear_wall_base",
+        "left_wall_base",
+        "right_wall_base",
+        "rear_wall_joint_01",
+        "rear_wall_joint_02",
+        "rear_wall_joint_03",
+        "rear_wall_joint_04",
+        "rear_wall_joint_05",
+        "rear_wall_joint_06",
+        "left_wall_joint_01",
+        "left_wall_joint_02",
+        "left_wall_joint_03",
+        "left_wall_joint_04",
+        "left_wall_joint_05",
+        "left_wall_joint_06",
+        "left_wall_joint_07",
+        "right_wall_joint_01",
+        "right_wall_joint_02",
+        "right_wall_joint_03",
+        "right_wall_joint_04",
+        "right_wall_joint_05",
+        "right_wall_joint_06",
+        "right_wall_joint_07"
+    ],
+    "accepted_approximations": [
+        "Nominal inertial properties for a permanently fixed architectural fixture"
+    ],
+    "provenance": {
+        "authoring": "procedural meshes grouped from architectural primitives",
+        "root_origin_world_m": [
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "warnings": []
+}

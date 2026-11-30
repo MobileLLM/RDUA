@@ -1,0 +1,279 @@
+{
+    "schema_version": 1,
+    "id": "parallel_shelves/004",
+    "source": "codex_gen",
+    "source_id": "procedural/oak_composite_counter_004",
+    "source_asset": "procedural/oak_composite_counter_004",
+    "object_name": "oak_composite_counter_004",
+    "index": 4,
+    "source_path": "examples/workspace/build_06_parallel_shelves_layouts.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 120.0,
+    "dimensions_m": [
+        1.28,
+        1.6,
+        0.8999999999999999
+    ],
+    "bounds_m": [
+        [
+            -0.64,
+            -0.8,
+            0.0
+        ],
+        [
+            0.64,
+            0.8,
+            0.8999999999999999
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/plinth.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "plinth"
+        },
+        {
+            "file": "meshes/visual/cabinet.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "cabinet"
+        },
+        {
+            "file": "meshes/visual/reveal.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "reveal"
+        },
+        {
+            "file": "meshes/visual/worktop.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "worktop"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                1.18,
+                1.5,
+                0.06
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.03
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                1.23,
+                1.53,
+                0.8
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.46
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                1.26,
+                1.58,
+                0.005
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.8625
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                1.28,
+                1.6,
+                0.035
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.8825
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.4073333333333333,
+                0.02,
+                0.79
+            ],
+            "position_m": [
+                -0.41333333333333333,
+                -0.77,
+                0.46
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.4073333333333333,
+                0.02,
+                0.79
+            ],
+            "position_m": [
+                0.0,
+                -0.77,
+                0.46
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.4073333333333333,
+                0.02,
+                0.79
+            ],
+            "position_m": [
+                0.41333333333333333,
+                -0.77,
+                0.46
+            ]
+        }
+    ],
+    "identifying_features": [
+        "1.28 by 1.60 m ivory composite worktop at 0.90 m",
+        "three handleless oak-veneered fixed door fronts with vertical grain",
+        "unchanged worktop thickness, cabinet height, overhangs, and recessed plinth"
+    ],
+    "materials": {
+        "plinth": {
+            "color_rgba": [
+                0.1,
+                0.13,
+                0.12,
+                1.0
+            ],
+            "specular": 0.15,
+            "roughness": 0.8200000000000001
+        },
+        "cabinet": {
+            "color_rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "specular": 0.16,
+            "roughness": 0.8
+        },
+        "reveal": {
+            "color_rgba": [
+                0.12,
+                0.14,
+                0.16,
+                1.0
+            ],
+            "specular": 0.15,
+            "roughness": 0.8
+        },
+        "worktop": {
+            "color_rgba": [
+                0.86,
+                0.83,
+                0.75,
+                1.0
+            ],
+            "specular": 0.2,
+            "roughness": 0.78
+        }
+    },
+    "accepted_approximations": [
+        "Fixed architectural assembly; no cabinet door articulation",
+        "Millimetre edge bevels are visual-only",
+        "Mass uses an envelope inertia approximation",
+        "Oak grain is a procedural sealed-veneer approximation",
+        "Ivory composite worktop uses a uniform fine matte finish"
+    ],
+    "provenance": {
+        "reference": "references/parallel_shelves.png",
+        "authoring": "original bevelled panel and square-tube triangle meshes"
+    },
+    "support_height_m": 0.9
+}

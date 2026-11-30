@@ -1,0 +1,68 @@
+schema_version: '2.0'
+id: style01
+workspace_type: laboratory
+description: Ivory laboratory furniture, reflective black worktop, stainless equipment, and checker tiles.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/floor_tiles.png
+            repeat: [4.8, 4.0]
+        material:
+            reflectance: 0.3
+            roughness: 0.18
+            specular: 0.5
+    wall:
+        color_rgba: [0.63, 0.63, 0.62, 1.0]
+    trim:
+        color_rgba: [0.39, 0.4, 0.4, 1.0]
+    cabinet:
+        color_rgba: [0.82, 0.81, 0.78, 1.0]
+        material:
+            roughness: 0.3
+            specular: 0.4
+    plinth:
+        color_rgba: [0.28, 0.29, 0.3, 1.0]
+    countertop:
+        color_rgba: [0.022, 0.025, 0.029, 1.0]
+        material:
+            reflectance: 0.32
+            roughness: 0.06
+            specular: 0.85
+    ceiling:
+        color_rgba: [0.74, 0.75, 0.75, 1.0]
+    metal:
+        color_rgba: [0.42, 0.44, 0.46, 1.0]
+    light:
+        color_rgba: [1.0, 0.94, 0.81, 1.0]
+    incubator:
+        asset:
+            path: ../assets/001
+    sample_rack:
+        asset:
+            path: ../assets/002
+    metal_tray:
+        asset:
+            path: ../assets/003
+lighting:
+    ambient: [0.52, 0.52, 0.52]
+    directional:
+        -   direction: [0.05, 0.25, -1.0]
+            color: [0.055, 0.0525, 0.05]
+            shadow: true
+        -   direction: [0.05, 0.85, -1.0]
+            color: [0.055, 0.0525, 0.05]
+            shadow: true
+        -   direction: [0.65, 0.25, -1.0]
+            color: [0.055, 0.0525, 0.05]
+            shadow: true
+        -   direction: [0.65, 0.85, -1.0]
+            color: [0.055, 0.0525, 0.05]
+            shadow: true
+    points:
+        -   position_m: [1.8, -1.8, 1.9]
+            color: [0.2, 0.22, 0.25]
+            shadow: false
+        -   position_m: [0.0, -0.65, 1.66]
+            color: [0.15, 0.14, 0.12]
+            shadow: false

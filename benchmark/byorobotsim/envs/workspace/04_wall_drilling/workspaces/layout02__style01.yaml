@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: wall_drilling_layout02__style01
+description: Joined L-shaped panels with holes 1, 4, and 7 on the perpendicular left wall.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

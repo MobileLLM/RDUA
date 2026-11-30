@@ -1,0 +1,4 @@
+# 保持场景及资产的原始字节，避免跨平台换行转换破坏已验收资源的校验值。
+* -text whitespace=cr-at-eol
+# USD 导出器保留文件尾空行，按原始导出字节发布以保留校验值。
+*.usda whitespace=cr-at-eol,-blank-at-eof

@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="room_structure">
+    <link name="base">
+        <collision name="rear_wall">
+            <origin xyz="0 2.39 1.55" rpy="0 0 0" />
+            <geometry>
+                <box size="5.4 0.12 3.1" />
+            </geometry>
+        </collision>
+        <collision name="left_wall">
+            <origin xyz="-2.64 -0.61 1.55" rpy="0 0 0" />
+            <geometry>
+                <box size="0.12 5.88 3.1" />
+            </geometry>
+        </collision>
+        <collision name="right_wall">
+            <origin xyz="2.64 -0.61 1.55" rpy="0 0 0" />
+            <geometry>
+                <box size="0.12 5.88 3.1" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_base">
+            <origin xyz="0 2.321 0.0375" rpy="0 0 0" />
+            <geometry>
+                <box size="5.16 0.018 0.075" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_base">
+            <origin xyz="-2.571 -0.61 0.0375" rpy="0 0 0" />
+            <geometry>
+                <box size="0.018 5.88 0.075" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_base">
+            <origin xyz="2.571 -0.61 0.0375" rpy="0 0 0" />
+            <geometry>
+                <box size="0.018 5.88 0.075" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_joint_01">
+            <origin xyz="-2 2.328 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 3.025" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_joint_02">
+            <origin xyz="-1.2 2.328 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 3.025" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_joint_03">
+            <origin xyz="-0.4 2.328 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 3.025" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_joint_04">
+            <origin xyz="0.4 2.328 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 3.025" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_joint_05">
+            <origin xyz="1.2 2.328 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 3.025" />
+            </geometry>
+        </collision>
+        <collision name="rear_wall_joint_06">
+            <origin xyz="2 2.328 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.006 0.003 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_01">
+            <origin xyz="-2.578 -3.15 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_02">
+            <origin xyz="-2.578 -2.35 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_03">
+            <origin xyz="-2.578 -1.55 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_04">
+            <origin xyz="-2.578 -0.75 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_05">
+            <origin xyz="-2.578 0.05 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_06">
+            <origin xyz="-2.578 0.85 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="left_wall_joint_07">
+            <origin xyz="-2.578 1.65 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_01">
+            <origin xyz="2.578 -3.15 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_02">
+            <origin xyz="2.578 -2.35 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_03">
+            <origin xyz="2.578 -1.55 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_04">
+            <origin xyz="2.578 -0.75 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_05">
+            <origin xyz="2.578 0.05 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_06">
+            <origin xyz="2.578 0.85 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <collision name="right_wall_joint_07">
+            <origin xyz="2.578 1.65 1.5875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.003 0.006 3.025" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 -0.55 1.55" rpy="0 0 0" />
+            <mass value="1000.0" />
+            <inertia ixx="3800.833333333333" iyy="3230.8333333333335" izz="5429.999999999999" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_wall">
+            <geometry>
+                <mesh filename="meshes/visual/wall.obj" />
+            </geometry>
+            <material name="wall" />
+        </visual>
+        <visual name="visual_wall_joint">
+            <geometry>
+                <mesh filename="meshes/visual/wall_joint.obj" />
+            </geometry>
+            <material name="wall_joint" />
+        </visual>
+    </link>
+    <material name="wall">
+        <color rgba="0.48 0.49 0.5 1" />
+    </material>
+    <material name="wall_joint">
+        <color rgba="0.28 0.29 0.3 1" />
+    </material>
+</robot>

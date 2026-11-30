@@ -1,0 +1,587 @@
+{
+    "schema_version": 1,
+    "id": "machine_tending/002",
+    "source": "codex_gen",
+    "source_id": "procedural/machine_tending_counter_rack",
+    "source_asset": "procedural/machine_tending_counter_rack",
+    "object_name": "machine_tending_counter_rack",
+    "index": 2,
+    "source_path": "examples/workspace/build_08_machine_tending.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "+X",
+    "root_mobility": "fixed",
+    "mass_kg": 14.0,
+    "dimensions_m": [
+        0.5800000000000001,
+        0.7000000000000001,
+        0.85
+    ],
+    "bounds_m": [
+        [
+            -0.29000000000000004,
+            -0.35000000000000003,
+            0.0
+        ],
+        [
+            0.29000000000000004,
+            0.35000000000000003,
+            0.85
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/base_rack.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rack"
+        },
+        {
+            "file": "meshes/visual/base_pan.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "pan"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.025,
+                0.025,
+                0.85
+            ],
+            "position_m": [
+                -0.2775,
+                -0.3375,
+                0.425
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.025,
+                0.025,
+                0.85
+            ],
+            "position_m": [
+                -0.2775,
+                0.3375,
+                0.425
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.025,
+                0.025,
+                0.85
+            ],
+            "position_m": [
+                0.2775,
+                -0.3375,
+                0.425
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.025,
+                0.025,
+                0.85
+            ],
+            "position_m": [
+                0.2775,
+                0.3375,
+                0.425
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.63,
+                0.01
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.05
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                -0.315,
+                0.067
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                0.315,
+                0.067
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                -0.265,
+                0.0,
+                0.067
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                0.265,
+                0.0,
+                0.067
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                -0.3375,
+                0.033
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                0.3375,
+                0.033
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.63,
+                0.01
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.295
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                -0.315,
+                0.312
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                0.315,
+                0.312
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                -0.265,
+                0.0,
+                0.312
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                0.265,
+                0.0,
+                0.312
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                -0.3375,
+                0.27799999999999997
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                0.3375,
+                0.27799999999999997
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.63,
+                0.01
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.54
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                -0.315,
+                0.557
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                0.315,
+                0.557
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                -0.265,
+                0.0,
+                0.557
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                0.265,
+                0.0,
+                0.557
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                -0.3375,
+                0.523
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                0.3375,
+                0.523
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.63,
+                0.01
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.785
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                -0.315,
+                0.802
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.53,
+                0.008,
+                0.024
+            ],
+            "position_m": [
+                0.0,
+                0.315,
+                0.802
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                -0.265,
+                0.0,
+                0.802
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.63,
+                0.024
+            ],
+            "position_m": [
+                0.265,
+                0.0,
+                0.802
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                -0.3375,
+                0.768
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.555,
+                0.025,
+                0.022
+            ],
+            "position_m": [
+                0.0,
+                0.3375,
+                0.768
+            ]
+        },
+        {
+            "link": "base",
+            "type": "cylinder",
+            "radius_m": 0.009,
+            "length_m": 0.8760279675900765,
+            "position_m": [
+                0.0,
+                0.3375,
+                0.4225
+            ],
+            "rpy_rad": [
+                0.0,
+                0.6355104112897184,
+                0.0
+            ]
+        },
+        {
+            "link": "base",
+            "type": "cylinder",
+            "radius_m": 0.009,
+            "length_m": 0.8760279675900765,
+            "position_m": [
+                0.0,
+                0.3375,
+                0.4225
+            ],
+            "rpy_rad": [
+                0.0,
+                0.6355104112897184,
+                3.141592653589793
+            ]
+        }
+    ],
+    "joints": [],
+    "identifying_features": [
+        "four shallow metal decks with folded retaining lips",
+        "four square metal uprights",
+        "rear diagonal bracing",
+        "open sides and clear shelf interiors"
+    ],
+    "accepted_approximations": [
+        "Small bolts, bearing cages, and telescoping rail internals omitted",
+        "Link inertia approximated by the visual envelope; fixed root",
+        "Bevelled visual panels use corresponding box contacts"
+    ],
+    "provenance": {
+        "reference": "references/machine_tending.png",
+        "authoring": "original parametric folded sheet metal and swept curved handles"
+    },
+    "warnings": [],
+    "shelf_surface_heights_m": [
+        0.055,
+        0.3,
+        0.545,
+        0.79
+    ],
+    "shelf_usable_size_m": [
+        0.5,
+        0.59
+    ]
+}

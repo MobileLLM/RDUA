@@ -1,0 +1,225 @@
+{
+    "schema_version": 1,
+    "id": "parallel_shelves/008",
+    "source": "codex_gen",
+    "source_id": "procedural/parallel_oak_shelf_008",
+    "source_asset": "procedural/parallel_oak_shelf_008",
+    "object_name": "parallel_oak_shelf_008",
+    "index": 8,
+    "source_path": "examples/workspace/build_06_parallel_shelves_layouts.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 19.5,
+    "dimensions_m": [
+        0.4,
+        1.6,
+        0.78
+    ],
+    "bounds_m": [
+        [
+            -0.2,
+            -0.8,
+            0.0
+        ],
+        [
+            0.2,
+            0.8,
+            0.78
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/oak.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "oak"
+        },
+        {
+            "file": "meshes/visual/edge.obj",
+            "link": "base",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "material": "edge"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.4,
+                1.6,
+                0.02
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.25
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.4,
+                1.6,
+                0.02
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.51
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.4,
+                1.6,
+                0.02
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.77
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.028,
+                0.028,
+                0.78
+            ],
+            "position_m": [
+                -0.186,
+                -0.786,
+                0.39
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.028,
+                0.028,
+                0.78
+            ],
+            "position_m": [
+                -0.186,
+                0.786,
+                0.39
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.028,
+                0.028,
+                0.78
+            ],
+            "position_m": [
+                0.186,
+                -0.786,
+                0.39
+            ]
+        },
+        {
+            "type": "box",
+            "link": "base",
+            "size_m": [
+                0.028,
+                0.028,
+                0.78
+            ],
+            "position_m": [
+                0.186,
+                0.786,
+                0.39
+            ]
+        }
+    ],
+    "identifying_features": [
+        "0.40 m wide by 1.60 m long shelving run",
+        "three 20 mm oak-veneered decks and four 28 mm charcoal steel uprights",
+        "0.240 m clear openings above each preceding support surface"
+    ],
+    "materials": {
+        "oak": {
+            "color_rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "specular": 0.16,
+            "roughness": 0.8
+        },
+        "edge": {
+            "color_rgba": [
+                0.1,
+                0.13,
+                0.12,
+                1.0
+            ],
+            "specular": 0.2,
+            "roughness": 0.78
+        }
+    },
+    "accepted_approximations": [
+        "Fixed architectural assembly; no cabinet door articulation",
+        "Millimetre edge bevels are visual-only",
+        "Mass uses an envelope inertia approximation",
+        "Oak grain is a procedural sealed-veneer approximation",
+        "Ivory composite worktop uses a uniform fine matte finish"
+    ],
+    "provenance": {
+        "reference": "references/parallel_shelves.png",
+        "authoring": "original bevelled panel and square-tube triangle meshes"
+    },
+    "shelf_depth_m": 0.4,
+    "shelf_length_m": 1.6,
+    "shelf_thickness_m": 0.02,
+    "clear_level_height_m": 0.24,
+    "level_surface_heights_m": [
+        0.26,
+        0.52,
+        0.78
+    ]
+}

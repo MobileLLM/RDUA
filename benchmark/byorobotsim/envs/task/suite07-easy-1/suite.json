@@ -1,0 +1,9 @@
+{
+    "id": "suite07-easy-1",
+    "workspace_type": "laboratory",
+    "workspace": "07_laboratory",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Incubator door operations"
+}

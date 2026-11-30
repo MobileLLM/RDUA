@@ -1,0 +1,163 @@
+{
+    "schema_version": 1,
+    "id": "two_chambers_task/001",
+    "source": "codex_gen",
+    "source_id": "procedural/air_sampling_cassette",
+    "source_asset": "codex_gen/air_sampling_cassette/001",
+    "object_name": "air_sampling_cassette",
+    "index": 1,
+    "source_path": "examples/workspace/_two_chambers_details.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "free",
+    "mass_kg": 0.085,
+    "dimensions_m": [
+        0.064,
+        0.064,
+        0.066
+    ],
+    "bounds_m": [
+        [
+            -0.032,
+            -0.032,
+            0.0
+        ],
+        [
+            0.032,
+            0.032,
+            0.066
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/clear_polymer.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "clear_polymer"
+        },
+        {
+            "file": "meshes/visual/filter.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "filter"
+        },
+        {
+            "file": "meshes/visual/red.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "red"
+        },
+        {
+            "file": "meshes/visual/blue.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "blue"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "cylinder",
+            "radius_m": 0.032,
+            "length_m": 0.066,
+            "position_m": [
+                0.0,
+                0.0,
+                0.033
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        }
+    ],
+    "identifying_features": [
+        "stepped translucent cylindrical shell",
+        "recessed ribbed red and blue end plugs",
+        "internal filter disc",
+        "identical flat end rings for either orientation"
+    ],
+    "joints": [],
+    "provenance": {
+        "authoring": "original procedural meshes"
+    },
+    "warnings": [],
+    "blue_end_axis": [
+        0.0,
+        0.0,
+        1.0
+    ],
+    "red_end_axis": [
+        0.0,
+        0.0,
+        -1.0
+    ],
+    "accepted_approximations": [
+        "Opaque engine fallback may reduce visibility of the recessed plugs from the side",
+        "One cylindrical contact envelope approximates the shallow shell grooves"
+    ],
+    "appearance_reference": "User supplied photograph of a clear, two-ended air sampling cassette"
+}

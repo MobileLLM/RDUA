@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="black_gold_stool">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="gold" file="meshes/visual/gold.obj" />
+        <material name="gold" rgba="0.83 0.57 0.18 1" specular="1" shininess=".95" />
+        <mesh name="upholstery" file="meshes/visual/upholstery.obj" />
+        <material name="upholstery" rgba="0.025 0.025 0.03 1" specular=".12" shininess=".05" />
+        <mesh name="piping" file="meshes/visual/piping.obj" />
+        <material name="piping" rgba="0.01625 0.01625 0.0195 1" specular=".12" shininess=".05" />
+        <mesh name="feet" file="meshes/visual/feet.obj" />
+        <material name="feet" rgba="0.025 0.023 0.021 1" specular=".12" shininess=".05" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <freejoint name="free" />
+            <inertial pos="2.545378867e-18 6.787676978e-18 0.6481147891" mass="4.5" diaginertia="0.1573056637 0.1573056637 0.1023147966" />
+            <geom name="gold" type="mesh" mesh="gold" material="gold" group="1" contype="0" conaffinity="0" />
+            <geom name="upholstery" type="mesh" mesh="upholstery" material="upholstery" group="1" contype="0" conaffinity="0" />
+            <geom name="piping" type="mesh" mesh="piping" material="piping" group="1" contype="0" conaffinity="0" />
+            <geom name="feet" type="mesh" mesh="feet" material="feet" group="1" contype="0" conaffinity="0" />
+            <geom name="contact_leg0" type="cylinder" size="0.012 0.334721526" pos="0.1389464825 0.1389464825 0.3465" quat="0.9975731488 0.03910682352 -0.04229805436 0.03910682352" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_foot0" type="cylinder" size="0.013 0.009" pos="0.1661700936 0.1661700936 0.009" quat="1 0 0 0" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_leg1" type="cylinder" size="0.012 0.334721526" pos="-0.1389464825 0.1389464825 0.3465" quat="0.9975731488 0.03910682352 0.04229805436 -0.03910682352" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_foot1" type="cylinder" size="0.013 0.009" pos="-0.1661700936 0.1661700936 0.009" quat="1 0 0 0" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_leg2" type="cylinder" size="0.012 0.334721526" pos="-0.1389464825 -0.1389464825 0.3465" quat="0.9975731488 -0.03910682352 0.04229805436 0.03910682352" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_foot2" type="cylinder" size="0.013 0.009" pos="-0.1661700936 -0.1661700936 0.009" quat="1 0 0 0" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_leg3" type="cylinder" size="0.012 0.334721526" pos="0.1389464825 -0.1389464825 0.3465" quat="0.9975731488 -0.03910682352 -0.04229805436 -0.03910682352" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_foot3" type="cylinder" size="0.013 0.009" pos="0.1661700936 -0.1661700936 0.009" quat="1 0 0 0" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest0" type="cylinder" size="0.009 0.02028954805" pos="0.2050112765 0.02019184833 0.2522" quat="0.5239315653 -0.4748638909 -0.5239315653 -0.4748638909" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest1" type="cylinder" size="0.009 0.02028954805" pos="0.1971328081 0.05979958358 0.2522" quat="0.5679534922 -0.4212230178 -0.5679534922 -0.4212230178" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest2" type="cylinder" size="0.009 0.02028954805" pos="0.1816786365 0.09710925437 0.2522" quat="0.6065057165 -0.3635255366 -0.6065057165 -0.3635255366" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest3" type="cylinder" size="0.009 0.02028954805" pos="0.1592426567 0.130687071 0.2522" quat="0.6392169593 -0.3023271059 -0.6392169593 -0.3023271059" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest4" type="cylinder" size="0.009 0.02028954805" pos="0.130687071 0.1592426567 0.2522" quat="0.6657721933 -0.2382170998 -0.6657721933 -0.2382170998" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest5" type="cylinder" size="0.009 0.02028954805" pos="0.09710925437 0.1816786365 0.2522" quat="0.6859156771 -0.1718129329 -0.6859156771 -0.1718129329" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest6" type="cylinder" size="0.009 0.02028954805" pos="0.05979958358 0.1971328081 0.2522" quat="0.699453418 -0.1037541135 -0.699453418 -0.1037541135" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest7" type="cylinder" size="0.009 0.02028954805" pos="0.02019184833 0.2050112765 0.2522" quat="0.7062550401 -0.03469608525 -0.7062550401 -0.03469608525" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest8" type="cylinder" size="0.009 0.02028954805" pos="-0.02019184833 0.2050112765 0.2522" quat="0.7062550401 0.03469608525 -0.7062550401 0.03469608525" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest9" type="cylinder" size="0.009 0.02028954805" pos="-0.05979958358 0.1971328081 0.2522" quat="0.699453418 0.1037541135 -0.699453418 0.1037541135" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest10" type="cylinder" size="0.009 0.02028954805" pos="-0.09710925437 0.1816786365 0.2522" quat="0.6859156771 0.1718129329 -0.6859156771 0.1718129329" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest11" type="cylinder" size="0.009 0.02028954805" pos="-0.130687071 0.1592426567 0.2522" quat="0.6657721933 0.2382170998 -0.6657721933 0.2382170998" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest12" type="cylinder" size="0.009 0.02028954805" pos="-0.1592426567 0.130687071 0.2522" quat="0.6392169593 0.3023271059 -0.6392169593 0.3023271059" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest13" type="cylinder" size="0.009 0.02028954805" pos="-0.1816786365 0.09710925437 0.2522" quat="0.6065057165 0.3635255366 -0.6065057165 0.3635255366" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest14" type="cylinder" size="0.009 0.02028954805" pos="-0.1971328081 0.05979958358 0.2522" quat="0.5679534922 0.4212230178 -0.5679534922 0.4212230178" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest15" type="cylinder" size="0.009 0.02028954805" pos="-0.2050112765 0.02019184833 0.2522" quat="0.5239315653 0.4748638909 -0.5239315653 0.4748638909" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest16" type="cylinder" size="0.009 0.02028954805" pos="-0.2050112765 -0.02019184833 0.2522" quat="0.5239315653 0.4748638909 0.5239315653 -0.4748638909" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest17" type="cylinder" size="0.009 0.02028954805" pos="-0.1971328081 -0.05979958358 0.2522" quat="0.5679534922 0.4212230178 0.5679534922 -0.4212230178" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest18" type="cylinder" size="0.009 0.02028954805" pos="-0.1816786365 -0.09710925437 0.2522" quat="0.6065057165 0.3635255366 0.6065057165 -0.3635255366" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest19" type="cylinder" size="0.009 0.02028954805" pos="-0.1592426567 -0.130687071 0.2522" quat="0.6392169593 0.3023271059 0.6392169593 -0.3023271059" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest20" type="cylinder" size="0.009 0.02028954805" pos="-0.130687071 -0.1592426567 0.2522" quat="0.6657721933 0.2382170998 0.6657721933 -0.2382170998" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest21" type="cylinder" size="0.009 0.02028954805" pos="-0.09710925437 -0.1816786365 0.2522" quat="0.6859156771 0.1718129329 0.6859156771 -0.1718129329" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest22" type="cylinder" size="0.009 0.02028954805" pos="-0.05979958358 -0.1971328081 0.2522" quat="0.699453418 0.1037541135 0.699453418 -0.1037541135" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest23" type="cylinder" size="0.009 0.02028954805" pos="-0.02019184833 -0.2050112765 0.2522" quat="0.7062550401 0.03469608525 0.7062550401 -0.03469608525" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest24" type="cylinder" size="0.009 0.02028954805" pos="0.02019184833 -0.2050112765 0.2522" quat="0.7062550401 -0.03469608525 0.7062550401 0.03469608525" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest25" type="cylinder" size="0.009 0.02028954805" pos="0.05979958358 -0.1971328081 0.2522" quat="0.699453418 -0.1037541135 0.699453418 0.1037541135" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest26" type="cylinder" size="0.009 0.02028954805" pos="0.09710925437 -0.1816786365 0.2522" quat="0.6859156771 -0.1718129329 0.6859156771 0.1718129329" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest27" type="cylinder" size="0.009 0.02028954805" pos="0.130687071 -0.1592426567 0.2522" quat="0.6657721933 -0.2382170998 0.6657721933 0.2382170998" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest28" type="cylinder" size="0.009 0.02028954805" pos="0.1592426567 -0.130687071 0.2522" quat="0.6392169593 -0.3023271059 0.6392169593 0.3023271059" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest29" type="cylinder" size="0.009 0.02028954805" pos="0.1816786365 -0.09710925437 0.2522" quat="0.6065057165 -0.3635255366 0.6065057165 0.3635255366" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest30" type="cylinder" size="0.009 0.02028954805" pos="0.1971328081 -0.05979958358 0.2522" quat="0.5679534922 -0.4212230178 0.5679534922 0.4212230178" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_footrest31" type="cylinder" size="0.009 0.02028954805" pos="0.2050112765 -0.02019184833 0.2522" quat="0.5239315653 -0.4748638909 0.5239315653 0.4748638909" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+            <geom name="contact_seat" type="cylinder" size="0.203 0.034" pos="0 0 0.706" quat="1 0 0 0" group="3" friction=".55 .005 .0001" solref=".008 1" margin="0" />
+        </body>
+    </worldbody>
+</mujoco>

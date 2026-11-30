@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="pipe_and_perforated_shelf">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" />
+    <asset>
+        <mesh name="pipe" file="meshes/visual/pipe.obj" />
+        <material name="pipe" rgba="0.25 0.32 0.35 1" specular="0.5" shininess="0.55" />
+        <mesh name="fixings" file="meshes/visual/fixings.obj" />
+        <material name="fixings" rgba="0.72 0.74 0.76 1" specular="0.65" shininess="0.75" />
+        <mesh name="shelf" file="meshes/visual/shelf.obj" />
+        <material name="shelf" rgba="0.51 0.54 0.56 1" specular="0.38" shininess="0.45" />
+        <mesh name="collision_pipe" file="meshes/collision/pipe.obj" />
+        <mesh name="collision_pipe_collar" file="meshes/collision/pipe_collar.obj" />
+        <mesh name="collision_shelf_opening_00" file="meshes/collision/shelf_opening_00.obj" />
+        <mesh name="collision_shelf_opening_01" file="meshes/collision/shelf_opening_01.obj" />
+        <mesh name="collision_shelf_opening_02" file="meshes/collision/shelf_opening_02.obj" />
+        <mesh name="collision_shelf_opening_03" file="meshes/collision/shelf_opening_03.obj" />
+        <mesh name="collision_shelf_opening_04" file="meshes/collision/shelf_opening_04.obj" />
+        <mesh name="collision_shelf_opening_05" file="meshes/collision/shelf_opening_05.obj" />
+        <mesh name="collision_shelf_opening_06" file="meshes/collision/shelf_opening_06.obj" />
+        <mesh name="collision_shelf_opening_07" file="meshes/collision/shelf_opening_07.obj" />
+        <mesh name="collision_shelf_opening_08" file="meshes/collision/shelf_opening_08.obj" />
+        <mesh name="collision_shelf_opening_09" file="meshes/collision/shelf_opening_09.obj" />
+        <mesh name="collision_shelf_opening_10" file="meshes/collision/shelf_opening_10.obj" />
+        <mesh name="collision_shelf_opening_11" file="meshes/collision/shelf_opening_11.obj" />
+        <mesh name="collision_shelf_opening_12" file="meshes/collision/shelf_opening_12.obj" />
+        <mesh name="collision_shelf_opening_13" file="meshes/collision/shelf_opening_13.obj" />
+        <mesh name="collision_shelf_opening_14" file="meshes/collision/shelf_opening_14.obj" />
+        <mesh name="collision_shelf_opening_15" file="meshes/collision/shelf_opening_15.obj" />
+        <mesh name="collision_shelf_opening_16" file="meshes/collision/shelf_opening_16.obj" />
+        <mesh name="collision_shelf_opening_17" file="meshes/collision/shelf_opening_17.obj" />
+        <mesh name="collision_shelf_opening_18" file="meshes/collision/shelf_opening_18.obj" />
+        <mesh name="collision_shelf_opening_19" file="meshes/collision/shelf_opening_19.obj" />
+        <mesh name="collision_shelf_opening_20" file="meshes/collision/shelf_opening_20.obj" />
+        <mesh name="collision_shelf_opening_21" file="meshes/collision/shelf_opening_21.obj" />
+        <mesh name="collision_shelf_opening_22" file="meshes/collision/shelf_opening_22.obj" />
+        <mesh name="collision_shelf_opening_23" file="meshes/collision/shelf_opening_23.obj" />
+        <mesh name="collision_shelf_opening_24" file="meshes/collision/shelf_opening_24.obj" />
+        <mesh name="collision_shelf_opening_25" file="meshes/collision/shelf_opening_25.obj" />
+        <mesh name="collision_shelf_opening_26" file="meshes/collision/shelf_opening_26.obj" />
+        <mesh name="collision_shelf_opening_27" file="meshes/collision/shelf_opening_27.obj" />
+        <mesh name="collision_shelf_opening_28" file="meshes/collision/shelf_opening_28.obj" />
+        <mesh name="collision_shelf_opening_29" file="meshes/collision/shelf_opening_29.obj" />
+        <mesh name="collision_shelf_opening_30" file="meshes/collision/shelf_opening_30.obj" />
+        <mesh name="collision_shelf_opening_31" file="meshes/collision/shelf_opening_31.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 -0.109 0.51" mass="12.0" diaginertia="0.9236 2.0072 1.1636" />
+            <geom name="visual_pipe" type="mesh" mesh="pipe" material="pipe" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_fixings" type="mesh" mesh="fixings" material="fixings" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_shelf" type="mesh" mesh="shelf" material="shelf" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="mesh" pos="-0.16 -0.105 0.51" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_pipe" />
+            <geom name="contact_001" type="mesh" pos="-0.16 -0.105 0.12" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_pipe_collar" />
+            <geom name="contact_002" type="box" pos="-0.16 -0.0135 0.12" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.07 0.0045 0.025" />
+            <geom name="contact_003" type="box" pos="-0.16 -0.053 0.12" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.012 0.035 0.011" />
+            <geom name="contact_004" type="mesh" pos="-0.16 -0.105 0.86" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_pipe_collar" />
+            <geom name="contact_005" type="box" pos="-0.16 -0.0135 0.86" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.07 0.0045 0.025" />
+            <geom name="contact_006" type="box" pos="-0.16 -0.053 0.86" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.012 0.035 0.011" />
+            <geom name="contact_007" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_00" />
+            <geom name="contact_008" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_01" />
+            <geom name="contact_009" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_02" />
+            <geom name="contact_010" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_03" />
+            <geom name="contact_011" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_04" />
+            <geom name="contact_012" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_05" />
+            <geom name="contact_013" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_06" />
+            <geom name="contact_014" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_07" />
+            <geom name="contact_015" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_08" />
+            <geom name="contact_016" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_09" />
+            <geom name="contact_017" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_10" />
+            <geom name="contact_018" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_11" />
+            <geom name="contact_019" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_12" />
+            <geom name="contact_020" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_13" />
+            <geom name="contact_021" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_14" />
+            <geom name="contact_022" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_15" />
+            <geom name="contact_023" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_16" />
+            <geom name="contact_024" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_17" />
+            <geom name="contact_025" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_18" />
+            <geom name="contact_026" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_19" />
+            <geom name="contact_027" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_20" />
+            <geom name="contact_028" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_21" />
+            <geom name="contact_029" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_22" />
+            <geom name="contact_030" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_23" />
+            <geom name="contact_031" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_24" />
+            <geom name="contact_032" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_25" />
+            <geom name="contact_033" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_26" />
+            <geom name="contact_034" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_27" />
+            <geom name="contact_035" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_28" />
+            <geom name="contact_036" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_29" />
+            <geom name="contact_037" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_30" />
+            <geom name="contact_038" type="mesh" pos="-0.16 -0.105 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_shelf_opening_31" />
+            <geom name="contact_039" type="box" pos="-0.38 -0.109 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.15 0.1 0.012" />
+            <geom name="contact_040" type="box" pos="0.22 -0.109 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.31 0.1 0.012" />
+            <geom name="contact_041" type="box" pos="-0.16 -0.192 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.07 0.017 0.012" />
+            <geom name="contact_042" type="box" pos="-0.16 -0.022 0.36" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.07 0.013 0.012" />
+            <geom name="contact_043" type="box" pos="-0.46 -0.013 0.298" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.014 0.004 0.05" />
+            <geom name="contact_044" type="box" pos="-0.46 -0.094 0.345" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.014 0.085 0.003" />
+            <geom name="contact_045" type="box" pos="0.46 -0.013 0.298" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.014 0.004 0.05" />
+            <geom name="contact_046" type="box" pos="0.46 -0.094 0.345" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.014 0.085 0.003" />
+        </body>
+    </worldbody>
+</mujoco>

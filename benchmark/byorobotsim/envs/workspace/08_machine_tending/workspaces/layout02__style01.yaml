@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: machine_tending_layout02_style01
+description: Shortened tray cabinet with a rack on the right-hand counter return.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

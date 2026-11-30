@@ -1,0 +1,27 @@
+schema_version: '3.0'
+id: wipe_in_order
+workspace_type: counter_wiping
+language:
+  canonical: Wipe the red spot, then the blue spot, then the black spot.
+  paraphrases:
+  - Clean red before blue, and blue before black. Do not touch a later spot early.
+metadata:
+  description: >-
+    Three separated seeded disks, one red, one blue, and one black, each with
+    radius uniform 0.015-0.025 m. Fully cover each disk with a contacting pad in
+    red-blue-black order. Any partial robot or pad contact with a later uncleared
+    disk immediately fails, including simultaneous contact with the current disk.
+    Previously cleared locations may be touched again. Centers are at least
+    0.14 m apart and 0.06 m from the plate edges.
+  tags: [wiping, contact, ordered, multi_spot]
+extended_observations:
+  spot_frame:
+    shape: [N, 7]
+    description: >-
+      Only the current legal disk's world pose in metres and WXYZ quaternion order;
+      N is 1 until completion, then 0. Frame +Z is the outward surface normal.
+  forbidden_frame:
+    shape: [N, 7]
+    description: World poses of future disks that must not yet be touched, in required order.
+scenario:
+  objects: []

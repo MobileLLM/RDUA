@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: counter_wiping_layout01__style01
+description: Reference metal counter and a clear structural ceiling for upside-down robot mounting.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

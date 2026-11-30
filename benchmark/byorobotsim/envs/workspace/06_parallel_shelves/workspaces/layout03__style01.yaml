@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: parallel_shelves_layout03__style01
+description: Original counter and shelf footprints with 0.24 m clear levels, at least can height plus 0.05 m.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

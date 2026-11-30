@@ -1,0 +1,9 @@
+{
+    "id": "suite10-easy-1",
+    "workspace_type": "two_chambers",
+    "workspace": "10_two_chambers",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Button colors and sequences"
+}

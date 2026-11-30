@@ -1,0 +1,6 @@
+newmtl filter
+Kd 0.84 0.84 0.77
+Ks 0.2 0.2 0.2
+Ns 220.0
+d 1
+illum 2

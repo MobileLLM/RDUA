@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="black_pushbutton">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="housing" file="meshes/visual/housing.obj" />
+        <material name="housing" rgba="0.16 0.18 0.2 1" specular="0.3" shininess="0.35" />
+        <mesh name="bezel" file="meshes/visual/bezel.obj" />
+        <material name="bezel" rgba="0.74 0.78 0.81 1" specular="0.65" shininess="0.7" />
+        <mesh name="rubber" file="meshes/visual/rubber.obj" />
+        <material name="rubber" rgba="0.035 0.041 0.047 1" specular="0.18" shininess="0.2" />
+        <mesh name="fastener" file="meshes/visual/fastener.obj" />
+        <material name="fastener" rgba="0.33 0.37 0.4 1" specular="0.6" shininess="0.6" />
+        <mesh name="cap_black" file="meshes/visual/cap_black.obj" />
+        <material name="cap_black" rgba="0.018 0.022 0.028 1" specular="0.4" shininess="0.42" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0.0045 0 0.01725" mass="0.12" diaginertia="6.66625e-05 8.07925e-05 0.00012365" />
+            <geom name="visual_housing" type="mesh" mesh="housing" material="housing" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_bezel" type="mesh" mesh="bezel" material="bezel" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_rubber" type="mesh" mesh="rubber" material="rubber" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_fastener" type="mesh" mesh="fastener" material="fastener" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="contact_000" type="cylinder" pos="0 0 0.0115" quat="1 0 0 0" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.034 0.0115" />
+            <geom name="contact_001" type="box" pos="0.0335 0 0.0275" quat="1 0 0 0" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_002" type="box" pos="0.0323585152 0.00867043801 0.0275" quat="0.991444861 0 0 0.130526192" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_003" type="box" pos="0.029011851 0.01675 0.0275" quat="0.965925826 0 0 0.258819045" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_004" type="box" pos="0.0236880772 0.0236880772 0.0275" quat="0.923879533 0 0 0.382683432" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_005" type="box" pos="0.01675 0.029011851 0.0275" quat="0.866025404 0 0 0.5" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_006" type="box" pos="0.00867043801 0.0323585152 0.0275" quat="0.79335334 0 0 0.608761429" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_007" type="box" pos="2.05128339e-18 0.0335 0.0275" quat="0.707106781 0 0 0.707106781" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_008" type="box" pos="-0.00867043801 0.0323585152 0.0275" quat="0.608761429 0 0 0.79335334" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_009" type="box" pos="-0.01675 0.029011851 0.0275" quat="0.5 0 0 0.866025404" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_010" type="box" pos="-0.0236880772 0.0236880772 0.0275" quat="0.382683432 0 0 0.923879533" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_011" type="box" pos="-0.029011851 0.01675 0.0275" quat="0.258819045 0 0 0.965925826" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_012" type="box" pos="-0.0323585152 0.00867043801 0.0275" quat="0.130526192 0 0 0.991444861" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_013" type="box" pos="-0.0335 4.10256678e-18 0.0275" quat="6.123234e-17 0 0 1" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_014" type="box" pos="-0.0323585152 -0.00867043801 0.0275" quat="0.130526192 0 0 -0.991444861" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_015" type="box" pos="-0.029011851 -0.01675 0.0275" quat="0.258819045 0 0 -0.965925826" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_016" type="box" pos="-0.0236880772 -0.0236880772 0.0275" quat="0.382683432 0 0 -0.923879533" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_017" type="box" pos="-0.01675 -0.029011851 0.0275" quat="0.5 0 0 -0.866025404" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_018" type="box" pos="-0.00867043801 -0.0323585152 0.0275" quat="0.608761429 0 0 -0.79335334" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_019" type="box" pos="-6.15385017e-18 -0.0335 0.0275" quat="0.707106781 0 0 -0.707106781" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_020" type="box" pos="0.00867043801 -0.0323585152 0.0275" quat="0.79335334 0 0 -0.608761429" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_021" type="box" pos="0.01675 -0.029011851 0.0275" quat="0.866025404 0 0 -0.5" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_022" type="box" pos="0.0236880772 -0.0236880772 0.0275" quat="0.923879533 0 0 -0.382683432" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_023" type="box" pos="0.029011851 -0.01675 0.0275" quat="0.965925826 0 0 -0.258819045" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <geom name="contact_024" type="box" pos="0.0323585152 -0.00867043801 0.0275" quat="0.991444861 0 0 -0.130526192" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.0035 0.00394957493 0.0045" />
+            <body name="cap" pos="0 0 0.044">
+                <joint name="press" type="slide" axis="0.25 0 -0.968245837" range="0 0.006" limited="true" damping="0.14" frictionloss="0.0" solreflimit=".004 1" />
+                <inertial pos="0 0 -0.007" mass="0.035" diaginertia="8.45833333e-06 8.45833333e-06 1.57733333e-05" />
+                <geom name="visual_cap_black" type="mesh" mesh="cap_black" material="cap_black" group="1" contype="0" conaffinity="0" mass="0" />
+                <geom name="contact_cap_000" type="cylinder" pos="0 0 -0.007" quat="1 0 0 0" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.026 0.007" />
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: counter_wiping_layout03__style01
+description: Rounded metal counter with a fully vertical wiping plate farther right at X = 0.60 m.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

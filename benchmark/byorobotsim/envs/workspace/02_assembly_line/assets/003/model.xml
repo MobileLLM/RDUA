@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="industrial_robot_desk">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep="0.002" />
+    <asset>
+        <mesh name="dark" file="meshes/visual/industrial_robot_desk_dark.obj" />
+        <material name="dark" rgba="0.1 0.12 0.14 1" specular=".12" shininess=".35" />
+        <mesh name="panel" file="meshes/visual/industrial_robot_desk_panel.obj" />
+        <material name="panel" rgba="0.76 0.78 0.79 1" specular=".12" shininess=".35" />
+        <mesh name="aluminum" file="meshes/visual/industrial_robot_desk_aluminum.obj" />
+        <material name="aluminum" rgba="0.66 0.7 0.74 1" specular=".45" shininess=".35" />
+        <mesh name="yellow" file="meshes/visual/industrial_robot_desk_yellow.obj" />
+        <material name="yellow" rgba="1 0.66 0.025 1" specular=".12" shininess=".35" />
+        <mesh name="rubber" file="meshes/visual/industrial_robot_desk_rubber.obj" />
+        <material name="rubber" rgba="0.055 0.064 0.073 1" specular=".12" shininess=".35" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0 0.3506" mass="120.0" diaginertia="9.8168144 9.8168144 9.8" />
+            <geom name="visual_dark" type="mesh" mesh="dark" material="dark" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_panel" type="mesh" mesh="panel" material="panel" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_aluminum" type="mesh" mesh="aluminum" material="aluminum" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_yellow" type="mesh" mesh="yellow" material="yellow" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_rubber" type="mesh" mesh="rubber" material="rubber" group="1" contype="0" conaffinity="0" />
+            <geom name="contact_000" type="box" pos="0 0 0.0275" group="3" friction="0.8 0.005 0.0001" size="0.31 0.31 0.0275" />
+            <geom name="contact_001" type="box" pos="0 0 0.355" group="3" friction="0.8 0.005 0.0001" size="0.33 0.33 0.3" />
+            <geom name="contact_002" type="box" pos="0 0 0.66" group="3" friction="0.8 0.005 0.0001" size="0.3375 0.3375 0.005" />
+            <geom name="contact_003" type="box" pos="0 0 0.6825" group="3" friction="0.8 0.005 0.0001" size="0.35 0.35 0.0175" />
+        </body>
+    </worldbody>
+</mujoco>

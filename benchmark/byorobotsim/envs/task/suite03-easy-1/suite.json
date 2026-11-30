@@ -1,0 +1,9 @@
+{
+    "id": "suite03-easy-1",
+    "workspace_type": "counter_wiping",
+    "workspace": "03_counter_wiping",
+    "eef_tool": "polish_pad",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Counter Wiping 1"
+}

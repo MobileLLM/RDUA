@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Workspace Sim"
+  short_description: "Build numbered workspace simulation libraries"
+  default_prompt: "Use $generate-workspace-sim to build a workspace library from my Markdown design brief."

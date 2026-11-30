@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: assembly_line_layout01__style01
+description: Twin conveyors, an open machine platform, and a 70 cm solid pedestal with hazard tape.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

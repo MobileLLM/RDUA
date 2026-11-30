@@ -1,0 +1,26 @@
+schema_version: '3.0'
+id: wipe_all_red
+workspace_type: counter_wiping
+language:
+  canonical: Wipe all red spots without touching any blue spot.
+  paraphrases:
+  - Clean the three red marks in any order and leave both blue marks untouched.
+metadata:
+  description: >-
+    Five separated seeded disks: three red goals and two protected blue distractors.
+    All radii are uniform 0.015-0.025 m, independently of color. Fully cover each
+    red disk with a contacting pad. Any partial robot or contacting-pad overlap
+    with a blue disk immediately fails, even if the last red disk clears during
+    the same physics tick. Centers are at least 0.14 m apart and 0.06 m from edges.
+  tags: [wiping, contact, selective, red, protected_region]
+extended_observations:
+  spot_frame:
+    shape: [N, 7]
+    description: >-
+      Remaining red disk world poses in metres and WXYZ quaternion order.
+      Frame +Z is the outward surface normal. Cleared goals disappear.
+  forbidden_frame:
+    shape: [N, 7]
+    description: World poses of both protected blue disks, which remain visible throughout the episode.
+scenario:
+  objects: []

@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="oak_composite_counter_004">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.45" rpy="0 0 0" />
+            <mass value="120.0" />
+            <inertia ixx="33.7" iyy="24.483999999999998" izz="41.984" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="plinth">
+            <geometry>
+                <mesh filename="meshes/visual/plinth.obj" />
+            </geometry>
+            <material name="plinth" />
+        </visual>
+        <visual name="cabinet">
+            <geometry>
+                <mesh filename="meshes/visual/cabinet.obj" />
+            </geometry>
+            <material name="cabinet" />
+        </visual>
+        <visual name="reveal">
+            <geometry>
+                <mesh filename="meshes/visual/reveal.obj" />
+            </geometry>
+            <material name="reveal" />
+        </visual>
+        <visual name="worktop">
+            <geometry>
+                <mesh filename="meshes/visual/worktop.obj" />
+            </geometry>
+            <material name="worktop" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.03" rpy="0 0 0" />
+            <geometry>
+                <box size="1.18 1.5 0.06" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 0 0.46" rpy="0 0 0" />
+            <geometry>
+                <box size="1.23 1.53 0.8" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0 0 0.8625" rpy="0 0 0" />
+            <geometry>
+                <box size="1.26 1.58 0.005" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="0 0 0.8825" rpy="0 0 0" />
+            <geometry>
+                <box size="1.28 1.6 0.035" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.413333333 -0.77 0.46" rpy="0 0 0" />
+            <geometry>
+                <box size="0.407333333 0.02 0.79" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="0 -0.77 0.46" rpy="0 0 0" />
+            <geometry>
+                <box size="0.407333333 0.02 0.79" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="0.413333333 -0.77 0.46" rpy="0 0 0" />
+            <geometry>
+                <box size="0.407333333 0.02 0.79" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="plinth">
+        <color rgba="0.1 0.13 0.12 1" />
+    </material>
+    <material name="cabinet">
+        <color rgba="1 1 1 1" />
+    </material>
+    <material name="reveal">
+        <color rgba="0.12 0.14 0.16 1" />
+    </material>
+    <material name="worktop">
+        <color rgba="0.86 0.83 0.75 1" />
+    </material>
+</robot>

@@ -1,0 +1,70 @@
+schema_version: '3.0'
+id: swap_red_and_blue_cans
+workspace_type: parallel_shelves
+region_bindings: {}
+language:
+  canonical: Swap the red and blue cans onto their matching marks across the racks; keep green on its mark.
+  paraphrases:
+  - Swap the red and blue cans onto their matching marks across the racks; keep green on its mark.
+metadata:
+  description: Require upright, supported, released cans at the specified shelf goals. Shelf level 1 is the
+    table; levels 2 and 3 are the first and second shelf boards.
+  tags:
+  - parallel_shelves
+  - can_arrangement
+  - suite_3
+extended_observations:
+  can_frames:
+    shape:
+    - 3
+    - 7
+    description: 'Live red, blue, green can world poses: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 3
+    - 7
+    description: Three matching-color goal frames in red, blue, green order; red and blue anchors are exchanged.
+scenario:
+  objects:
+  - id: red_can
+    asset:
+      path: ../suite06-medium-1/assets/001
+    placement:
+      region: left_shelf_level01
+      offset_m:
+      - 0.0
+      - -0.3
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: blue_can
+    asset:
+      path: ../suite06-medium-1/assets/002
+    placement:
+      region: right_shelf_level03
+      offset_m:
+      - 0.0
+      - 0.3
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: green_can
+    asset:
+      path: ../suite06-medium-1/assets/003
+    placement:
+      region: right_shelf_level02
+      offset_m:
+      - 0.0
+      - -0.3
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0

@@ -1,0 +1,47 @@
+schema_version: '3.0'
+id: move_blue_battery_to_middle_rack
+workspace_type: machine_tending
+language:
+  canonical: Move the blue battery from the middle drawer to rack level 3.
+  paraphrases:
+  - Move the blue cell from the middle drawer to rack level 3.
+metadata:
+  description: Transfer the selected battery with its source drawer already open; no drawer operation is required.
+  tags:
+  - machine_tending
+  - battery
+  - transfer
+extended_observations:
+  battery_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live battery root poses in scenario order: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live destination frames in goal order: XYZ metres and WXYZ quaternion.'
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+      joint_positions:
+        drawer03_slide: upper
+  objects:
+  - id: blue_battery
+    asset:
+      path: ../suite08-easy-1/assets/003
+    placement:
+      region: drawer03_slot_r02_c02
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  target_surface: rack_level03

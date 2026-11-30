@@ -1,0 +1,273 @@
+---
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: robot.embodiment.schema.yaml
+title: Modular or imported robot embodiment document
+type: object
+required: [schema_version]
+properties:
+  schema_version:
+    enum: ['6.0', '7.0']
+if:
+  properties:
+    schema_version:
+      const: '6.0'
+then:
+  $ref: '#/$defs/modularRobot'
+else:
+  $ref: '#/$defs/importedRobot'
+$defs:
+  modularRobot:
+    type: object
+    required:
+      - schema_version
+      - grid_unit
+      - modules
+      - connections
+    properties:
+      $schema:
+        type: string
+      schema_version:
+        const: '6.0'
+      grid_unit:
+        description: Length in metres of one centimetre grid unit, used for cube size and joint profiles.
+        const: 0.01
+      root_module:
+        description: Optional kinematic base module. When omitted, the root is inferred
+          from connection direction.
+        type: string
+        minLength: 1
+      modules:
+        type: array
+        minItems: 1
+        items:
+          oneOf:
+            - $ref: '#/$defs/armModule'
+            - $ref: '#/$defs/jointModule'
+            - $ref: '#/$defs/toolModule'
+      connections:
+        type: array
+        items:
+          type: object
+          required:
+            - a
+            - b
+          properties:
+            a:
+              $ref: '#/$defs/faceRef'
+            b:
+              $ref: '#/$defs/faceRef'
+          additionalProperties: false
+      initial_pose_rad:
+        description: Default revolute-joint positions in radians. Task documents may
+          override individual joint values.
+        type: object
+        additionalProperties:
+          type: number
+    additionalProperties: false
+  faceRef:
+    description: >-
+      Fully qualified face token in the form <owner>:<face_id>. The owner must
+      be an existing module id in this robot, and face_id must be one of +x, -x,
+      +y, -y, +z, -z supported by that module. For a tool, use its configured
+      mount_face. Always include the module id; a bare face such as -z is invalid
+      for connection endpoints. For example, connect a: base:+z to b: joint1:-z.
+    type: string
+    pattern: '^[^:]+:[+-][xyz]$'
+    examples:
+      - base:+z
+      - joint1:-z
+  face:
+    description: Module-local face direction used by rotation_face and mount_face; these fields use a bare signed axis without a module id.
+    enum:
+      - +x
+      - -x
+      - +y
+      - -y
+      - +z
+      - -z
+  moduleId:
+    type: string
+    minLength: 1
+  armModule:
+    type: object
+    required:
+      - id
+      - type
+      - size_units
+    properties:
+      id:
+        $ref: '#/$defs/moduleId'
+      type:
+        const: arm
+      size:
+        description: Fixed edge length of every arm cube in centimetres (10 cm).
+        type: number
+        const: 10
+        default: 10
+      size_units:
+        description: Positive integer cube counts along X, Y, and Z. Cubes are rigidly connected; [2, 1, 1] contains two cubes.
+        type: array
+        items:
+          type: integer
+          minimum: 1
+        minItems: 3
+        maxItems: 3
+    additionalProperties: false
+  jointModule:
+    type: object
+    required:
+      - id
+      - type
+      - profile
+      - rotation_face
+    properties:
+      id:
+        $ref: '#/$defs/moduleId'
+      type:
+        const: joint
+      profile:
+        description: Shared joint profile ID resolved from physics_defaults.json. Profiles define dimensions, mass, and whether this joint is motorized; use the passive profile for an unmotorized revolute joint.
+        type: string
+        minLength: 1
+        pattern: ^[A-Za-z][A-Za-z0-9_-]*$
+      rotation_face:
+        description: The housing face that rotates; its outward normal is the motor axis.
+        $ref: '#/$defs/face'
+    additionalProperties: false
+  toolModule:
+    description: Terminal, profile-backed end effector. A tool may not have child modules.
+    type: object
+    required:
+      - id
+      - type
+      - profile
+      - mount_face
+    properties:
+      id:
+        $ref: '#/$defs/moduleId'
+      type:
+        const: tool
+      profile:
+        description: Bundled end-effector profile from tool_profiles. Use list_available_tool_profiles() to discover installed IDs.
+        type: string
+        enum: [parallel_gripper, polish_pad, driller]
+      mount_face:
+        description: The tool face that attaches to its parent module.
+        $ref: '#/$defs/face'
+      mount_twist_deg:
+        description: Optional mounting twist in degrees about the tool approach axis.
+        type: number
+        default: 0
+    additionalProperties: false
+  importedRobot:
+    type: object
+    required: [schema_version, id, source]
+    properties:
+      $schema:
+        type: string
+      schema_version:
+        const: '7.0'
+      id:
+        type: string
+        minLength: 1
+      source:
+        type: object
+        oneOf:
+          - required: [embodiment]
+          - required: [urdf_path]
+        properties:
+          embodiment:
+            description: Installed embodiment ID, including its home pose and control metadata.
+            type: string
+            pattern: '^[A-Za-z0-9_-]+$'
+          urdf_path:
+            description: Standalone URDF path relative to this robot document.
+            type: string
+            pattern: '\.urdf$'
+        additionalProperties: false
+      base_structure:
+        $ref: '#/$defs/baseStructure'
+      end_effectors:
+        type: array
+        items:
+          $ref: '#/$defs/importedTool'
+      frame_aliases:
+        type: object
+        propertyNames:
+          type: string
+          minLength: 1
+        additionalProperties:
+          type: string
+          minLength: 1
+      initial_pose_rad:
+        description: Explicit positions for surviving or added movable joints.
+        type: object
+        additionalProperties:
+          type: number
+    additionalProperties: false
+  baseStructure:
+    description: Rigid arm-module support attached beneath an imported robot's mounting frame.
+    type: object
+    required: [grid_unit, root_module, modules, connections, robot_attachment]
+    properties:
+      grid_unit:
+        const: 0.01
+      root_module:
+        $ref: '#/$defs/moduleId'
+      modules:
+        type: array
+        minItems: 1
+        items:
+          $ref: '#/$defs/armModule'
+      connections:
+        $ref: '#/$defs/modularRobot/properties/connections'
+      robot_attachment:
+        type: object
+        required: [structure_face, robot_frame]
+        properties:
+          structure_face:
+            description: Unoccupied structure face receiving the imported robot.
+            $ref: '#/$defs/faceRef'
+          robot_frame:
+            description: Named mounting frame on the imported root link, resolved before composition.
+            type: string
+            minLength: 1
+          mount_yaw:
+            description: Rotation in radians about the structure face's outward normal.
+            type: number
+            default: 0.0
+        additionalProperties: false
+    additionalProperties: false
+  importedTool:
+    type: object
+    required: [id, profile, replace_joint, mount_pose]
+    properties:
+      id:
+        type: string
+        pattern: '^[A-Za-z][A-Za-z0-9_-]*$'
+      profile:
+        type: string
+        enum: [parallel_gripper, polish_pad, driller]
+      replace_joint:
+        description: Fixed source joint whose child subtree is replaced; its parent is the flange.
+        type: string
+        minLength: 1
+      mount_pose:
+        description: Tool mounting frame relative to the retained flange, without the removed joint transform.
+        type: object
+        required: [position_m, quaternion_wxyz]
+        properties:
+          position_m:
+            type: array
+            items:
+              type: number
+            minItems: 3
+            maxItems: 3
+          quaternion_wxyz:
+            type: array
+            items:
+              type: number
+            minItems: 4
+            maxItems: 4
+        additionalProperties: false
+    additionalProperties: false

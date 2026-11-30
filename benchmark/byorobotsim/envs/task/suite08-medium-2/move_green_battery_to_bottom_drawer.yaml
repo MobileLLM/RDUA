@@ -1,0 +1,118 @@
+schema_version: '3.0'
+id: move_green_battery_to_bottom_drawer
+workspace_type: machine_tending
+language:
+  canonical: Move the green battery from the rack into the empty slot in the bottom drawer.
+  paraphrases:
+  - Move the green cell from the rack into the empty slot in the bottom drawer.
+metadata:
+  description: Red, green, and blue rack batteries receive seeded random levels and positions at reset. Three bottom-drawer
+    slots contain red, blue, and black batteries; only r02_c02 is empty.
+  tags:
+  - machine_tending
+  - battery
+extended_observations:
+  battery_frames:
+    shape:
+    - 6
+    - 7
+    description: 'Live battery root poses in scenario order: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live destination frames in goal order: XYZ metres and WXYZ quaternion.'
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+      joint_positions:
+        drawer01_slide: upper
+  objects:
+  - id: red_battery
+    asset:
+      path: ../suite08-easy-1/assets/001
+    placement:
+      region: rack_level04
+      offset_m:
+      - -0.08748104876972929
+      - -0.2157424437499885
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: green_battery
+    asset:
+      path: ../suite08-easy-1/assets/002
+    placement:
+      region: rack_level03
+      offset_m:
+      - -0.18371949849915895
+      - 0.147237012424128
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: blue_battery
+    asset:
+      path: ../suite08-easy-1/assets/003
+    placement:
+      region: rack_level03
+      offset_m:
+      - 0.04052159479152834
+      - 0.10786338366247922
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: red_drawer_battery
+    asset:
+      path: ../suite08-easy-1/assets/001
+    placement:
+      region: drawer01_slot_r01_c01
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: blue_drawer_battery
+    asset:
+      path: ../suite08-easy-1/assets/003
+    placement:
+      region: drawer01_slot_r01_c02
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: black_drawer_battery
+    asset:
+      path: ../suite08-easy-1/assets/004
+    placement:
+      region: drawer01_slot_r02_c01
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  source_surface: rack_level03
+  target_surface: drawer01_slot_r02_c02

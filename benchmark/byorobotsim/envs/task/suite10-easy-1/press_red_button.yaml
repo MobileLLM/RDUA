@@ -1,0 +1,34 @@
+schema_version: '3.0'
+id: press_red_button
+workspace_type: two_chambers
+language:
+    canonical: Press the red button.
+    paraphrases:
+        - Push and release the button with the red cap.
+metadata:
+    description: Press and release the red cap, which is connected to the blue cable.
+    tags:
+        - button
+        - cap_color
+extended_observations:
+    button_frames:
+        shape: [3, 7]
+        description: Cap poses (XYZ metres, WXYZ), ordered red, blue, black.
+    button_travel:
+        shape: [3]
+        description: Live plunger travel in metres, ordered red, blue, black.
+    completed_presses:
+        shape: [1]
+        description: Number of correct presses followed by release.
+scenario:
+    initial_states:
+        button_red:
+            joint_positions:
+                press: lower
+        button_blue:
+            joint_positions:
+                press: lower
+        button_black:
+            joint_positions:
+                press: lower
+    objects: []

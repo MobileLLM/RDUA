@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: two_chambers_layout02_style01
+description: Layout01 with only the divider aperture lowered to 5 cm above the floor.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

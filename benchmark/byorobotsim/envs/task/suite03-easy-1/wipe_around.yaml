@@ -1,0 +1,23 @@
+schema_version: '3.0'
+id: wipe_around
+workspace_type: counter_wiping
+language:
+  canonical: Wipe the black patch surrounding the central block.
+  paraphrases:
+  - Clean all black cells around the block, moving the pad through the surrounding free space.
+metadata:
+  description: >-
+    A procedural fixed 0.12 x 0.12 x 0.08 m block stands at the plate center,
+    oriented with the surface. Its box collision physically obstructs the pad.
+    A black square ring surrounds it, with at least 0.06 m of clean clearance
+    from the block and 0.05 m from the plate edges. Fully cover every black cell
+    with a contacting pad; the block footprint and clean margins are not goals.
+  tags: [wiping, contact, obstacle, coverage]
+extended_observations:
+  spot_frame:
+    shape: [N, 7]
+    description: >-
+      Remaining black ring cell world poses in metres and WXYZ quaternion order.
+      Frame +Z is the outward surface normal. Cleared cells disappear.
+scenario:
+  objects: []

@@ -1,0 +1,42 @@
+schema_version: '3.0'
+id: toggle_red_switch_both
+workspace_type: server_rack
+language:
+  canonical: Turn the red switches in both the left and right racks ON.
+  paraphrases:
+    - With both rack doors open, turn both red rocker switches ON and leave both ON; either order is allowed.
+metadata:
+  description: With both rack doors open, turn both red rocker switches ON and leave both ON; either order is allowed.
+  tags:
+    - server_rack
+    - easy
+    - both_racks
+    - switch
+extended_observations:
+  door_joint_state:
+    shape: [1]
+    description: Live left-rack door hinge angle in radians.
+  door_joint_target:
+    shape: [1]
+    description: 'Desired door angle in radians: pi / 3.'
+  red_switch_pose:
+    shape: [7]
+    description: 'Live left-rack red rocker pose: XYZ metres followed by a WXYZ quaternion.'
+  right_red_switch_pose:
+    shape: [7]
+    description: 'Live right-rack red rocker pose: XYZ metres followed by a WXYZ quaternion.'
+scenario:
+  initial_states:
+    left_rack:
+      joint_positions:
+        door_hinge: 1.0471975511965976
+        green_button_press: 0.0
+        amber_button_press: 0.0
+        power_switch: -0.28
+    right_rack:
+      joint_positions:
+        door_hinge: 1.0471975511965976
+        green_button_press: 0.0
+        amber_button_press: 0.0
+        power_switch: -0.28
+  objects: []

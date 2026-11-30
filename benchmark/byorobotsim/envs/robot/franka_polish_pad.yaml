@@ -1,0 +1,14 @@
+$schema: ../../schemas/robot.embodiment.schema.yaml
+schema_version: '7.0'
+id: franka_polish_pad
+source:
+  embodiment: franka-panda
+end_effectors:
+  - id: end_effector
+    profile: polish_pad
+    replace_joint: panda_hand_joint
+    mount_pose:
+      position_m: [0.0, 0.0, 0.0]
+      quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+frame_aliases:
+  tool: end_effector/tool0

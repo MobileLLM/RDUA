@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="parallel_oak_shelf_007">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" />
+    <asset>
+        <texture name="oak_grain" type="2d" file="textures/oak.png" />
+        <mesh name="oak" file="meshes/visual/oak.obj" />
+        <material name="oak" rgba="1 1 1 1" specular="0.16" shininess="0.2" texture="oak_grain" />
+        <mesh name="edge" file="meshes/visual/edge.obj" />
+        <material name="edge" rgba="0.1 0.13 0.12 1" specular="0.2" shininess="0.22" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0 0.48" mass="16.8" diaginertia="3.0464 1.51424 1.98016" />
+            <geom name="visual_oak" type="mesh" mesh="oak" material="oak" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_edge" type="mesh" mesh="edge" material="edge" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="box" pos="0 0 0.31" size="0.2 0.56 0.01" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_001" type="box" pos="0 0 0.63" size="0.2 0.56 0.01" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_002" type="box" pos="0 0 0.95" size="0.2 0.56 0.01" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_003" type="box" pos="-0.186 -0.546 0.48" size="0.014 0.014 0.48" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_004" type="box" pos="-0.186 0.546 0.48" size="0.014 0.014 0.48" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_005" type="box" pos="0.186 -0.546 0.48" size="0.014 0.014 0.48" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_006" type="box" pos="0.186 0.546 0.48" size="0.014 0.014 0.48" group="3" friction=".8 .005 .0001" />
+        </body>
+    </worldbody>
+</mujoco>

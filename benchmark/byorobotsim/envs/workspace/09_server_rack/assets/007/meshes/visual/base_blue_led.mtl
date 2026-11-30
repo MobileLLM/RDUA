@@ -1,0 +1,6 @@
+newmtl blue_led
+Kd 0.025 0.48 0.9
+Ks 0.6 0.6 0.6
+Ns 650.0
+d 1.0
+illum 2

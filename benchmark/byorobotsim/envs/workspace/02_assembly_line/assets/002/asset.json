@@ -1,0 +1,528 @@
+{
+    "schema_version": 1,
+    "id": "assembly_line/002",
+    "source_id": "procedural/processing_machine",
+    "source": "codex_gen",
+    "object_name": "processing_machine",
+    "index": 2,
+    "source_path": "examples/workspace/build_02_assembly_line.py",
+    "source_asset": "procedural/processing_machine",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 920.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/processing_machine_dark.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "dark"
+        },
+        {
+            "file": "meshes/visual/processing_machine_edge.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "edge"
+        },
+        {
+            "file": "meshes/visual/processing_machine_panel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "panel"
+        },
+        {
+            "file": "meshes/visual/processing_machine_window.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "window"
+        },
+        {
+            "file": "meshes/visual/processing_machine_steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel"
+        },
+        {
+            "file": "meshes/visual/processing_machine_aluminum.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "aluminum"
+        },
+        {
+            "file": "meshes/visual/processing_machine_yellow.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "yellow"
+        },
+        {
+            "file": "meshes/visual/processing_machine_red.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "red"
+        },
+        {
+            "file": "meshes/visual/processing_machine_green.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "green"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "size_m": [
+                3.3,
+                0.89,
+                0.12
+            ],
+            "position_m": [
+                0,
+                0,
+                0.16
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.055,
+            "length_m": 0.1,
+            "position_m": [
+                -1.5,
+                -0.34,
+                0.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.055,
+            "length_m": 0.1,
+            "position_m": [
+                -1.5,
+                0.34,
+                0.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.055,
+            "length_m": 0.1,
+            "position_m": [
+                0,
+                -0.34,
+                0.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.055,
+            "length_m": 0.1,
+            "position_m": [
+                0,
+                0.34,
+                0.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.055,
+            "length_m": 0.1,
+            "position_m": [
+                1.5,
+                -0.34,
+                0.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.055,
+            "length_m": 0.1,
+            "position_m": [
+                1.5,
+                0.34,
+                0.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.04,
+                0.9,
+                1.66
+            ],
+            "position_m": [
+                -1.17,
+                0.025,
+                1.05
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.04,
+                0.9,
+                1.66
+            ],
+            "position_m": [
+                1.17,
+                0.025,
+                1.05
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                3.4,
+                0.95,
+                0.07
+            ],
+            "position_m": [
+                0,
+                0,
+                1.915
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.3,
+                0.95,
+                0.25
+            ],
+            "position_m": [
+                0,
+                0,
+                1.755
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.3,
+                0.12,
+                1.39
+            ],
+            "position_m": [
+                0,
+                0.415,
+                0.925
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.3,
+                0.78,
+                0.54
+            ],
+            "position_m": [
+                0,
+                0.035,
+                0.49
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.16,
+                0.5,
+                0.06
+            ],
+            "position_m": [
+                0.0,
+                -0.225,
+                0.82
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.035,
+                0.055,
+                0.69
+            ],
+            "position_m": [
+                -0.628,
+                -0.44,
+                1.23
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.035,
+                0.055,
+                0.69
+            ],
+            "position_m": [
+                0.628,
+                -0.44,
+                1.23
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.3,
+                0.036,
+                0.07
+            ],
+            "position_m": [
+                0,
+                -0.446,
+                1.615
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.2,
+                0.18,
+                0.2
+            ],
+            "position_m": [
+                0,
+                0.2,
+                1.22
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.045,
+            "length_m": 0.14,
+            "position_m": [
+                0,
+                0.2,
+                1.05
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.018,
+            "length_m": 0.065,
+            "position_m": [
+                0,
+                0.2,
+                0.9525
+            ],
+            "rpy": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        }
+    ],
+    "dimensions_m": [
+        3.4000000000000004,
+        0.95,
+        2.2569999999999997
+    ],
+    "bounds_m": [
+        [
+            -1.7000000000000002,
+            -0.475,
+            0.0
+        ],
+        [
+            1.7000000000000002,
+            0.47500000000000003,
+            2.2569999999999997
+        ]
+    ],
+    "support_height_m": 0.85,
+    "identifying_features": [
+        "paneled twin cabinets",
+        "inspection windows",
+        "roof canopy",
+        "open central chamber",
+        "recessed slotted platform",
+        "rear tooling",
+        "yellow safety jambs",
+        "striped header",
+        "ventilation grilles",
+        "emergency stop",
+        "tower light",
+        "leveling feet"
+    ],
+    "accepted_approximations": [
+        "Fixed cabinet panels and tool head; no machining dynamics",
+        "Opaque inspection windows",
+        "T-slots are shallow visual grooves above a continuous contact surface",
+        "Box/cylinder collisions preserve the entire central opening"
+    ],
+    "provenance": {
+        "reference": "references/assembly_line.png",
+        "authoring": "procedural triangle meshes"
+    },
+    "warnings": []
+}

@@ -1,0 +1,791 @@
+{
+    "schema_version": 1,
+    "id": "two_chambers/006",
+    "source": "codex_gen",
+    "source_id": "procedural/cassette_slot_rack",
+    "source_asset": "codex_gen/cassette_slot_rack/001",
+    "object_name": "cassette_slot_rack",
+    "index": 1,
+    "source_path": "examples/workspace/_two_chambers_details.py",
+    "kind": "articulated",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 4.279999999999999,
+    "dimensions_m": [
+        0.255,
+        0.88,
+        0.159
+    ],
+    "bounds_m": [
+        [
+            -0.255,
+            -0.44,
+            -0.012
+        ],
+        [
+            0.0,
+            0.44,
+            0.147
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel"
+        },
+        {
+            "file": "meshes/visual/housing.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "housing"
+        },
+        {
+            "file": "meshes/visual/bezel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "bezel"
+        },
+        {
+            "file": "meshes/visual/red.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "red"
+        },
+        {
+            "file": "meshes/visual/fastener.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "fastener"
+        },
+        {
+            "file": "meshes/visual/blue.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "blue"
+        },
+        {
+            "file": "meshes/visual/left_door_window.obj",
+            "link": "left_door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "left_door_window"
+        },
+        {
+            "file": "meshes/visual/left_door_red.obj",
+            "link": "left_door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "left_door_red"
+        },
+        {
+            "file": "meshes/visual/left_door_housing.obj",
+            "link": "left_door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "left_door_housing"
+        },
+        {
+            "file": "meshes/visual/right_door_window.obj",
+            "link": "right_door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "right_door_window"
+        },
+        {
+            "file": "meshes/visual/right_door_blue.obj",
+            "link": "right_door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "right_door_blue"
+        },
+        {
+            "file": "meshes/visual/right_door_housing.obj",
+            "link": "right_door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "right_door_housing"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "size_m": [
+                0.22,
+                0.88,
+                0.012
+            ],
+            "position_m": [
+                -0.11,
+                0.0,
+                -0.006
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.22,
+                0.88,
+                0.012
+            ],
+            "position_m": [
+                -0.11,
+                0.0,
+                0.141
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.012,
+                0.88,
+                0.135
+            ],
+            "position_m": [
+                -0.006,
+                0.0,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.208,
+                0.012,
+                0.135
+            ],
+            "position_m": [
+                -0.116,
+                -0.434,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.208,
+                0.012,
+                0.135
+            ],
+            "position_m": [
+                -0.116,
+                -0.239,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.208,
+                0.012,
+                0.135
+            ],
+            "position_m": [
+                -0.116,
+                -0.051,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.208,
+                0.012,
+                0.135
+            ],
+            "position_m": [
+                -0.116,
+                0.051,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.208,
+                0.012,
+                0.135
+            ],
+            "position_m": [
+                -0.116,
+                0.239,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.208,
+                0.012,
+                0.135
+            ],
+            "position_m": [
+                -0.116,
+                0.434,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.01,
+                0.183,
+                0.127
+            ],
+            "position_m": [
+                -0.194,
+                -0.336,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.01,
+                0.088,
+                0.127
+            ],
+            "position_m": [
+                -0.194,
+                0.0,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.01,
+                0.183,
+                0.127
+            ],
+            "position_m": [
+                -0.194,
+                0.336,
+                0.0675
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.02,
+                0.88,
+                0.009
+            ],
+            "position_m": [
+                -0.225,
+                0.0,
+                -0.005
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.02,
+                0.88,
+                0.009
+            ],
+            "position_m": [
+                -0.225,
+                0.0,
+                0.14
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "base"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.007,
+                0.19,
+                0.132
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "left_door"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.02,
+                0.009,
+                0.009
+            ],
+            "position_m": [
+                -0.0135,
+                -0.067,
+                -0.025
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "left_door"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.02,
+                0.009,
+                0.009
+            ],
+            "position_m": [
+                -0.0135,
+                -0.067,
+                0.025
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "left_door"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.0055,
+            "length_m": 0.058,
+            "position_m": [
+                -0.0245,
+                -0.067,
+                0.0
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "left_door"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.007,
+                0.19,
+                0.132
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "right_door"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.02,
+                0.009,
+                0.009
+            ],
+            "position_m": [
+                -0.0135,
+                0.067,
+                -0.025
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "right_door"
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.02,
+                0.009,
+                0.009
+            ],
+            "position_m": [
+                -0.0135,
+                0.067,
+                0.025
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "right_door"
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.0055,
+            "length_m": 0.058,
+            "position_m": [
+                -0.0245,
+                0.067,
+                0.0
+            ],
+            "rpy_rad": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "link": "right_door"
+        }
+    ],
+    "identifying_features": [
+        "two rectangular open cavities",
+        "red and blue docking bays",
+        "independent outward sliding transparent panels",
+        "recessed parking pockets, guide tracks and offset door handles"
+    ],
+    "joints": [
+        {
+            "id": "left_slide",
+            "type": "prismatic",
+            "parent": "base",
+            "child": "left_door",
+            "position_m": [
+                -0.225,
+                0.145,
+                0.0675
+            ],
+            "axis": [
+                0.0,
+                1.0,
+                0.0
+            ],
+            "limits": [
+                0.0,
+                0.19
+            ],
+            "units": "m"
+        },
+        {
+            "id": "right_slide",
+            "type": "prismatic",
+            "parent": "base",
+            "child": "right_door",
+            "position_m": [
+                -0.225,
+                -0.145,
+                0.0675
+            ],
+            "axis": [
+                0.0,
+                -1.0,
+                0.0
+            ],
+            "limits": [
+                0.0,
+                0.19
+            ],
+            "units": "m"
+        }
+    ],
+    "provenance": {
+        "authoring": "original procedural meshes"
+    },
+    "warnings": [],
+    "slots": {
+        "left": {
+            "color": "red",
+            "joint": "left_slide",
+            "center_m": [
+                -0.116,
+                0.145,
+                0.0
+            ],
+            "size_m": [
+                0.194,
+                0.176,
+                0.135
+            ]
+        },
+        "right": {
+            "color": "blue",
+            "joint": "right_slide",
+            "center_m": [
+                -0.116,
+                -0.145,
+                0.0
+            ],
+            "size_m": [
+                0.194,
+                0.176,
+                0.135
+            ]
+        }
+    },
+    "origin": "back-wall support plane at X=0; shelf surface at Z=0; openings face local -X",
+    "appearance_reference": "User supplied sketch of a two-slot rack below the right-wall buttons",
+    "accepted_approximations": [
+        "Flat transparent panels approximate glazing without refraction",
+        "Guide motion is constrained by prismatic joints; no separate latch"
+    ]
+}

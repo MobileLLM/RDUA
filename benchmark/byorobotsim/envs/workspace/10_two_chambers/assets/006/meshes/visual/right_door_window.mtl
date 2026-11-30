@@ -1,0 +1,6 @@
+newmtl right_door_window
+Kd 0.69 0.88 0.93
+Ks 0.7 0.7 0.7
+Ns 800.0
+d 0.25
+illum 2

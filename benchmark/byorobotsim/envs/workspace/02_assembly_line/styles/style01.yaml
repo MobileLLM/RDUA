@@ -1,0 +1,47 @@
+schema_version: '2.0'
+id: style01
+workspace_type: assembly_line
+description: Satin checker tiles, gray paneled walls, aluminum and blue conveyors, and softly balanced lighting.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/floor_tiles.png
+            repeat: [5.4, 6.0]
+        material:
+            reflectance: 0.015
+            roughness: 0.55
+            specular: 0.18
+    conveyor:
+        asset:
+            path: ../assets/001
+    machine:
+        asset:
+            path: ../assets/002
+    robot_desk:
+        asset:
+            path: ../assets/003
+    room_structure:
+        asset:
+            path: ../assets/004
+    conveyor_high:
+        asset:
+            path: ../assets/006
+lighting:
+    ambient: [0.42, 0.42, 0.42]
+    points:
+        -   position_m: [-1.8, -2.4, 2.9]
+            color: [0.17, 0.167, 0.16]
+            shadow: false
+        -   position_m: [1.8, -2.4, 2.9]
+            color: [0.16, 0.167, 0.17]
+            shadow: false
+        -   position_m: [-1.8, 0.2, 2.9]
+            color: [0.14, 0.137, 0.132]
+            shadow: false
+        -   position_m: [1.8, 0.2, 2.9]
+            color: [0.132, 0.137, 0.14]
+            shadow: false
+        -   position_m: [0.0, -0.3, 2.7]
+            color: [0.06, 0.06, 0.06]
+            shadow: true

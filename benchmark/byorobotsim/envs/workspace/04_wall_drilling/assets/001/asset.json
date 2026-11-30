@@ -1,0 +1,203 @@
+{
+    "schema_version": 1,
+    "id": "wall_drilling/001",
+    "source": "codex_gen",
+    "source_id": "procedural/low_enclosed_platform",
+    "source_asset": "byorobotsim/envs/workspace/03_counter_wiping/assets/001",
+    "object_name": "low_enclosed_platform",
+    "index": 1,
+    "source_path": "examples/workspace/build_04_wall_drilling.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 55.0,
+    "dimensions_m": [
+        1.3,
+        0.5,
+        0.5
+    ],
+    "bounds_m": [
+        [
+            -0.65,
+            -0.25,
+            0.0
+        ],
+        [
+            0.65,
+            0.25,
+            0.5
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/worktop.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "worktop"
+        },
+        {
+            "file": "meshes/visual/gasket.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "gasket"
+        },
+        {
+            "file": "meshes/visual/cabinet.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "cabinet"
+        },
+        {
+            "file": "meshes/visual/plinth.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "plinth"
+        }
+    ],
+    "collision_meshes": [
+        {
+            "file": "meshes/collision/worktop.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.486
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/cabinet.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.2585
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/plinth.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.024
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        }
+    ],
+    "collision_primitives": [],
+    "identifying_features": [
+        "fully enclosed continuous rounded metal cabinet",
+        "rolled satin worktop",
+        "fine dark worktop seam",
+        "recessed graphite plinth"
+    ],
+    "accepted_approximations": [
+        "Fixed architecture with envelope inertia; no cabinet door articulation",
+        "Collision bore is a circumscribed 32-gon with a 22 mm minimum clear diameter",
+        "Submillimetre screw slots and rolled worktop edges are visual detail"
+    ],
+    "provenance": {
+        "reference": "references/wall_drilling.png",
+        "authoring": "parametric architectural triangle meshes"
+    },
+    "warnings": [],
+    "support_height_m": 0.5,
+    "source_modification": "Parametric rebuild at 1.30 x 0.50 x 0.50 m"
+}

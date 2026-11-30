@@ -1,0 +1,6 @@
+newmtl front
+Kd 0.78 0.79 0.8
+Ks 0.38 0.38 0.38
+Ns 380.0
+d 1
+illum 2

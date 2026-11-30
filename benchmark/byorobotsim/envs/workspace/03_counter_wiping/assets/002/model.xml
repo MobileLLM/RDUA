@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="room_structure">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="wall" file="meshes/visual/wall.obj" />
+        <material name="wall" rgba="0.48 0.49 0.5 1" specular=".12" shininess=".35" />
+        <mesh name="ceiling" file="meshes/visual/ceiling.obj" />
+        <material name="ceiling" rgba="0.77 0.76 0.74 1" specular=".12" shininess=".35" />
+        <mesh name="ceiling_backing" file="meshes/visual/ceiling_backing.obj" />
+        <material name="ceiling_backing" rgba="0.61 0.61 0.6 1" specular=".12" shininess=".35" />
+        <mesh name="wall_joint" file="meshes/visual/wall_joint.obj" />
+        <material name="wall_joint" rgba="0.28 0.29 0.3 1" specular=".12" shininess=".35" />
+        <mesh name="ceiling_fixing" file="meshes/visual/ceiling_fixing.obj" />
+        <material name="ceiling_fixing" rgba="0.3 0.32 0.33 1" specular=".12" shininess=".35" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <geom name="rear_wall" type="box" pos="0 1 -0.81" group="3" friction="0.8 0.005 0.0001" size="2.4 0.06 1.13" />
+            <geom name="ceiling" type="box" pos="0 0 0" group="3" friction="0.8 0.005 0.0001" size="1.05 0.6 0.04" />
+            <geom name="ceiling_backing" type="box" pos="0 0 0.12" group="3" friction="0.8 0.005 0.0001" size="1.01 0.56 0.08" />
+            <geom name="room_ceiling" type="box" pos="0 0.06 0.26" group="3" friction="0.8 0.005 0.0001" size="2.4 1 0.06" />
+            <geom name="wall_base" type="box" pos="0 0.931 -1.9025" group="3" friction="0.8 0.005 0.0001" size="2.4 0.009 0.0375" />
+            <geom name="wall_joint_01" type="box" pos="-2 0.938 -0.8325" group="3" friction="0.8 0.005 0.0001" size="0.003 0.0015 1.0325" />
+            <geom name="wall_joint_02" type="box" pos="-1.2 0.938 -0.8325" group="3" friction="0.8 0.005 0.0001" size="0.003 0.0015 1.0325" />
+            <geom name="wall_joint_03" type="box" pos="-0.4 0.938 -0.8325" group="3" friction="0.8 0.005 0.0001" size="0.003 0.0015 1.0325" />
+            <geom name="wall_joint_04" type="box" pos="0.4 0.938 -0.8325" group="3" friction="0.8 0.005 0.0001" size="0.003 0.0015 1.0325" />
+            <geom name="wall_joint_05" type="box" pos="1.2 0.938 -0.8325" group="3" friction="0.8 0.005 0.0001" size="0.003 0.0015 1.0325" />
+            <geom name="wall_joint_06" type="box" pos="2 0.938 -0.8325" group="3" friction="0.8 0.005 0.0001" size="0.003 0.0015 1.0325" />
+            <geom name="ceiling_fixing_01" type="sphere" pos="-0.96 -0.51 -0.038" group="3" friction="0.8 0.005 0.0001" size="0.007" />
+            <geom name="ceiling_fixing_02" type="sphere" pos="-0.96 0.51 -0.038" group="3" friction="0.8 0.005 0.0001" size="0.007" />
+            <geom name="ceiling_fixing_03" type="sphere" pos="0.96 -0.51 -0.038" group="3" friction="0.8 0.005 0.0001" size="0.007" />
+            <geom name="ceiling_fixing_04" type="sphere" pos="0.96 0.51 -0.038" group="3" friction="0.8 0.005 0.0001" size="0.007" />
+            <inertial pos="0 0.06 -0.81" mass="1000.0" diaginertia="758.966667 2345.63333 2253.33333" />
+            <geom name="visual_wall" type="mesh" mesh="wall" material="wall" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_ceiling" type="mesh" mesh="ceiling" material="ceiling" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_ceiling_backing" type="mesh" mesh="ceiling_backing" material="ceiling_backing" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_wall_joint" type="mesh" mesh="wall_joint" material="wall_joint" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_ceiling_fixing" type="mesh" mesh="ceiling_fixing" material="ceiling_fixing" group="1" contype="0" conaffinity="0" />
+        </body>
+    </worldbody>
+</mujoco>

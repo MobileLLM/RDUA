@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="compact_flanged_elbow">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="steel" file="meshes/visual/steel.obj" />
+        <material name="steel" rgba="0.6 0.65 0.7 1" specular="0.65" shininess="0.6" />
+        <mesh name="bezel" file="meshes/visual/bezel.obj" />
+        <material name="bezel" rgba="0.74 0.78 0.81 1" specular="0.65" shininess="0.7" />
+        <mesh name="fastener" file="meshes/visual/fastener.obj" />
+        <material name="fastener" rgba="0.33 0.37 0.4 1" specular="0.6" shininess="0.6" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0.079 0 0.1365" mass="1.8" diaginertia="0.01228875 0.01492395 0.004854" />
+            <geom name="visual_steel" type="mesh" mesh="steel" material="steel" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_bezel" type="mesh" mesh="bezel" material="bezel" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="visual_fastener" type="mesh" mesh="fastener" material="fastener" group="1" contype="0" conaffinity="0" mass="0" />
+            <geom name="contact_000" type="cylinder" pos="0.0299139971 0 0.229902719" quat="0.70595609 1.4080453e-19 0.708255603 1.4080453e-19" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.0299141552" />
+            <geom name="contact_001" type="cylinder" pos="0.064593467 0 0.229030974" quat="0.647915395 6.96805125e-18 0.761712308 6.96805125e-18" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_002" type="cylinder" pos="0.0739384682 0 0.226727638" quat="0.58452203 1.3890912e-17 0.811377839 1.3890912e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_003" type="cylinder" pos="0.0827929731 0 0.222955086" quat="0.517337814 2.07236849e-17 0.855781272 2.07236849e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_004" type="cylinder" pos="0.0909276545 0 0.217811025" quat="0.446798465 2.74220567e-17 0.894634636 2.74220567e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_005" type="cylinder" pos="0.0981318286 0 0.211428684" quat="0.373361455 3.3942586e-17 0.927685951 3.3942586e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_006" type="cylinder" pos="0.104218911 0 0.203973361" quat="0.297503054 4.02429845e-17 0.954720867 4.02429845e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_007" type="cylinder" pos="0.109031249 0 0.195638147" quat="0.219715231 4.62823919e-17 0.975564051 4.62823919e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_008" type="cylinder" pos="0.112444207 0 0.186638917" quat="0.14050247 5.20216402e-17 0.990080328 5.20216402e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_009" type="cylinder" pos="0.11436939 0 0.177208749" quat="0.0603784974 5.74235082e-17 0.998175554 5.74235082e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00482799412" />
+            <geom name="contact_010" type="cylinder" pos="0.11497567 0 0.16524644" quat="0.0016967636 6.1128355e-17 0.99999856 6.1128355e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00716955795" />
+            <geom name="contact_011" type="cylinder" pos="0.115 0 0.150128205" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_012" type="cylinder" pos="0.115 0 0.134230769" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_013" type="cylinder" pos="0.115 0 0.118333333" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_014" type="cylinder" pos="0.115 0 0.102435897" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_015" type="cylinder" pos="0.115 0 0.0865384615" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_016" type="cylinder" pos="0.115 0 0.0706410256" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_017" type="cylinder" pos="0.115 0 0.0547435897" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_018" type="cylinder" pos="0.115 0 0.0388461538" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+            <geom name="contact_019" type="cylinder" pos="0.115 0 0.0229487179" quat="3.74939946e-33 6.123234e-17 1 6.123234e-17" group="3" rgba="0 0 0 0" friction=".7 .005 .0001" size="0.025 0.00794871795" />
+        </body>
+    </worldbody>
+</mujoco>

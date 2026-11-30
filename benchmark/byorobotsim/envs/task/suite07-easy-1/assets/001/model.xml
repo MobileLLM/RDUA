@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="sample_tube">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <material name="glass" rgba="0.72 0.87 0.92 0.38" specular=".75" shininess=".85" />
+        <material name="cap" rgba="0.08 0.34 0.73 1" specular=".75" shininess=".85" />
+        <material name="markings" rgba="0.12 0.2 0.26 1" specular=".75" shininess=".85" />
+        <material name="sample" rgba="0.45 0.72 0.82 0.65" specular=".75" shininess=".85" />
+        <mesh name="visual_glass" file="meshes/visual/glass.obj" />
+        <mesh name="visual_cap" file="meshes/visual/cap.obj" />
+        <mesh name="visual_sample" file="meshes/visual/sample.obj" />
+        <mesh name="visual_markings" file="meshes/visual/markings.obj" />
+        <mesh name="collision_part_000" file="meshes/collision/part_000.obj" />
+        <mesh name="collision_part_001" file="meshes/collision/part_001.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <freejoint name="free" />
+            <inertial pos="0 0 0.02984375" mass="0.032" diaginertia="3.96518854e-05 3.96518854e-05 2.408e-06" />
+            <geom name="visual_glass" type="mesh" mesh="visual_glass" material="glass" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_cap" type="mesh" mesh="visual_cap" material="cap" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_sample" type="mesh" mesh="visual_sample" material="sample" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_markings" type="mesh" mesh="visual_markings" material="markings" group="1" contype="0" conaffinity="0" />
+            <geom name="collision_part_000" type="mesh" mesh="collision_part_000" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_001" type="mesh" mesh="collision_part_001" group="3" friction=".8 .005 .0001" solref=".004 1" />
+        </body>
+    </worldbody>
+</mujoco>

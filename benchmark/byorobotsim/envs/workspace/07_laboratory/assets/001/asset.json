@@ -1,0 +1,561 @@
+{
+    "schema_version": 1,
+    "id": "laboratory/001",
+    "source": "codex_gen",
+    "source_id": "procedural/laboratory_incubator",
+    "source_asset": "procedural/laboratory_incubator",
+    "object_name": "laboratory_incubator",
+    "index": 1,
+    "source_path": "examples/workspace/build_07_laboratory.py",
+    "kind": "articulated",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 23.0,
+    "dimensions_m": [
+        0.52,
+        0.5315,
+        0.5499999999999999
+    ],
+    "bounds_m": [
+        [
+            -0.26,
+            -0.3065,
+            0.0
+        ],
+        [
+            0.26,
+            0.225,
+            0.5499999999999999
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/base_white.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "white"
+        },
+        {
+            "file": "meshes/visual/base_steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel"
+        },
+        {
+            "file": "meshes/visual/base_rubber.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rubber"
+        },
+        {
+            "file": "meshes/visual/door_white.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "white"
+        },
+        {
+            "file": "meshes/visual/door_dark.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "dark"
+        },
+        {
+            "file": "meshes/visual/door_glass.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "glass"
+        },
+        {
+            "file": "meshes/visual/base_dark.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "dark"
+        },
+        {
+            "file": "meshes/visual/base_blue.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "blue"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.52,
+                0.45,
+                0.025
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.5375
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.52,
+                0.45,
+                0.035
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0425
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.025,
+                0.45,
+                0.465
+            ],
+            "position_m": [
+                -0.2475,
+                0.0,
+                0.2925
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.085,
+                0.45,
+                0.465
+            ],
+            "position_m": [
+                0.2175,
+                0.0,
+                0.2925
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.41,
+                0.025,
+                0.465
+            ],
+            "position_m": [
+                -0.03,
+                0.2125,
+                0.2925
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.402,
+                0.008,
+                0.445
+            ],
+            "position_m": [
+                -0.03,
+                0.195,
+                0.2875
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.405,
+                0.445
+            ],
+            "position_m": [
+                -0.23,
+                -0.008,
+                0.2875
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.008,
+                0.405,
+                0.445
+            ],
+            "position_m": [
+                0.168,
+                -0.008,
+                0.2875
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.402,
+                0.405,
+                0.008
+            ],
+            "position_m": [
+                -0.03,
+                -0.008,
+                0.064
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.046,
+                0.046,
+                0.025
+            ],
+            "position_m": [
+                -0.205,
+                -0.175,
+                0.0125
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.046,
+                0.046,
+                0.025
+            ],
+            "position_m": [
+                -0.205,
+                0.175,
+                0.0125
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.046,
+                0.046,
+                0.025
+            ],
+            "position_m": [
+                0.205,
+                -0.175,
+                0.0125
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.046,
+                0.046,
+                0.025
+            ],
+            "position_m": [
+                0.205,
+                0.175,
+                0.0125
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.365,
+                0.345,
+                0.004
+            ],
+            "position_m": [
+                -0.0325,
+                -0.0095,
+                0.119
+            ]
+        },
+        {
+            "link": "base",
+            "type": "box",
+            "size_m": [
+                0.365,
+                0.345,
+                0.004
+            ],
+            "position_m": [
+                -0.0325,
+                -0.0095,
+                0.269
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.397,
+                0.022,
+                0.052
+            ],
+            "position_m": [
+                0.1985,
+                0.0,
+                -0.2175
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.397,
+                0.022,
+                0.052
+            ],
+            "position_m": [
+                0.1985,
+                0.0,
+                0.2175
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.047,
+                0.022,
+                0.383
+            ],
+            "position_m": [
+                0.0235,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.047,
+                0.022,
+                0.383
+            ],
+            "position_m": [
+                0.3735,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.295,
+                0.004,
+                0.375
+            ],
+            "position_m": [
+                0.1985,
+                0.001,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.016,
+                0.031,
+                0.025
+            ],
+            "position_m": [
+                0.375,
+                -0.025,
+                -0.077
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.016,
+                0.031,
+                0.025
+            ],
+            "position_m": [
+                0.375,
+                -0.025,
+                0.077
+            ]
+        },
+        {
+            "link": "door",
+            "type": "box",
+            "size_m": [
+                0.018,
+                0.025,
+                0.19
+            ],
+            "position_m": [
+                0.375,
+                -0.052,
+                0.0
+            ]
+        }
+    ],
+    "identifying_features": [
+        "bevelled white chamber housing",
+        "framed transparent left-hinged door with graspable handle",
+        "two flat stainless shelves in a recessed chamber",
+        "blue 37.0 display, controls, vents, four feet"
+    ],
+    "accepted_approximations": [
+        "Shelf edge bevels use box contacts",
+        "No thermal simulation",
+        "Glass uses renderer-dependent alpha transparency",
+        "Hinge covers and minor edge bevels are visual-only"
+    ],
+    "joints": [
+        {
+            "id": "door_hinge",
+            "type": "revolute",
+            "units": "rad",
+            "axis": [
+                0.0,
+                0.0,
+                -1.0
+            ],
+            "limits": [
+                0.0,
+                2.1
+            ]
+        }
+    ],
+    "provenance": {
+        "reference": "references/laboratory.png",
+        "authoring": "procedural triangle meshes"
+    },
+    "warnings": []
+}

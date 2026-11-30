@@ -1,0 +1,9 @@
+robots:
+  robot_1:
+    mounts:
+      base_mount:
+        mount: m1
+        robot_face: base:-z
+        role: primary
+    robot: robot
+schema_version: '1.0'

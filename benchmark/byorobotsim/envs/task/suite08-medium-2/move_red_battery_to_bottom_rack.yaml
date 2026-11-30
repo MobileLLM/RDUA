@@ -1,0 +1,89 @@
+schema_version: '3.0'
+id: move_red_battery_to_bottom_rack
+workspace_type: machine_tending
+language:
+  canonical: Move the red battery from the top drawer to the bottom rack level.
+  paraphrases:
+  - Move the red cell from the top drawer to the bottom rack level.
+metadata:
+  description: All four top-drawer pockets are occupied. Transfer only red; keep the other three batteries seated.
+  tags:
+  - machine_tending
+  - battery
+extended_observations:
+  battery_frames:
+    shape:
+    - 4
+    - 7
+    description: 'Live battery root poses in scenario order: XYZ metres and WXYZ quaternion.'
+  target_frames:
+    shape:
+    - 1
+    - 7
+    description: 'Live destination frames in goal order: XYZ metres and WXYZ quaternion.'
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+      joint_positions:
+        drawer05_slide: upper
+  objects:
+  - id: red_battery
+    asset:
+      path: ../suite08-easy-1/assets/001
+    placement:
+      region: drawer05_slot_r01_c01
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: green_battery
+    asset:
+      path: ../suite08-easy-1/assets/002
+    placement:
+      region: drawer05_slot_r01_c02
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: blue_battery
+    asset:
+      path: ../suite08-easy-1/assets/003
+    placement:
+      region: drawer05_slot_r02_c01
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: black_battery
+    asset:
+      path: ../suite08-easy-1/assets/004
+    placement:
+      region: drawer05_slot_r02_c02
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  source_surface: drawer05_slot_r01_c01
+  target_surface: rack_level01

@@ -1,0 +1,185 @@
+{
+    "schema_version": 1,
+    "id": "laboratory_tasks/001",
+    "source": "codex_gen",
+    "source_id": "procedural/sample_tube",
+    "object_name": "sample_tube",
+    "index": 1,
+    "source_path": "examples/task/build_07_laboratory.py",
+    "kind": "rigid",
+    "root_mobility": "free",
+    "units": "m",
+    "up_axis": "Z",
+    "mass_kg": 0.032,
+    "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.02984375
+    ],
+    "diagonal_inertia_kg_m2": [
+        3.9651885416666665e-05,
+        3.9651885416666665e-05,
+        2.408e-06
+    ],
+    "dimensions_m": [
+        0.028,
+        0.028,
+        0.10500000000000001
+    ],
+    "bounds_m": [
+        [
+            -0.014,
+            -0.014,
+            0.0
+        ],
+        [
+            0.014,
+            0.014,
+            0.10500000000000001
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/glass.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "glass"
+        },
+        {
+            "file": "meshes/visual/cap.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "cap"
+        },
+        {
+            "file": "meshes/visual/sample.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "sample"
+        },
+        {
+            "file": "meshes/visual/markings.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "markings"
+        }
+    ],
+    "collision_meshes": [
+        {
+            "file": "meshes/collision/part_000.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/part_001.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        }
+    ],
+    "identifying_features": [
+        "24 mm body, 28 mm cap, 105 mm height; fits 30 mm rack holes",
+        "flat weighted foot for upright shelf placement",
+        "blue screw cap and volume graduations"
+    ],
+    "provenance": {
+        "authoring": "Procedural metric meshes; no imported resources",
+        "license": "CC0-1.0"
+    },
+    "accepted_approximations": [
+        "Rigid glass without fracture or fluid dynamics",
+        "Convex collision segments approximate circular walls"
+    ],
+    "warnings": []
+}

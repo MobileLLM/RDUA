@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="double_push_rectangular_pull_door">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep="0.002" />
+    <asset>
+        <material name="frame" rgba="0.65 0.7 0.74 1" specular="0.15" shininess="0.4" />
+        <material name="leaf" rgba="0.19 0.31 0.43 1" specular="0.15" shininess="0.4" />
+        <material name="panel" rgba="0.3 0.44 0.56 1" specular="0.15" shininess="0.4" />
+        <material name="metal" rgba="0.75 0.79 0.82 1" specular="0.45" shininess="0.4" />
+        <material name="screw" rgba="0.27 0.3 0.33 1" specular="0.15" shininess="0.4" />
+        <material name="wood" rgba="0.74 0.58 0.39 1" specular="0.15" shininess="0.4" />
+        <material name="leg" rgba="0.16 0.19 0.22 1" specular="0.15" shininess="0.4" />
+        <material name="foot" rgba="0.08 0.09 0.1 1" specular="0.15" shininess="0.4" />
+        <mesh name="left_jamb" file="meshes/visual/left_jamb.obj" />
+        <mesh name="right_jamb" file="meshes/visual/right_jamb.obj" />
+        <mesh name="head_jamb" file="meshes/visual/head_jamb.obj" />
+        <mesh name="door_leaf" file="meshes/visual/door_leaf.obj" />
+        <mesh name="inset_front" file="meshes/visual/inset_front.obj" />
+        <mesh name="pull_front" file="meshes/visual/pull_front.obj" />
+        <mesh name="pull_pad_front_0" file="meshes/visual/pull_pad_front_0.obj" />
+        <mesh name="screw_front_0_-12" file="meshes/visual/screw_front_0_-12.obj" />
+        <mesh name="screw_front_0_12" file="meshes/visual/screw_front_0_12.obj" />
+        <mesh name="pull_pad_front_1" file="meshes/visual/pull_pad_front_1.obj" />
+        <mesh name="screw_front_1_-12" file="meshes/visual/screw_front_1_-12.obj" />
+        <mesh name="screw_front_1_12" file="meshes/visual/screw_front_1_12.obj" />
+        <mesh name="inset_back" file="meshes/visual/inset_back.obj" />
+        <mesh name="pull_back" file="meshes/visual/pull_back.obj" />
+        <mesh name="pull_pad_back_0" file="meshes/visual/pull_pad_back_0.obj" />
+        <mesh name="screw_back_0_-12" file="meshes/visual/screw_back_0_-12.obj" />
+        <mesh name="screw_back_0_12" file="meshes/visual/screw_back_0_12.obj" />
+        <mesh name="pull_pad_back_1" file="meshes/visual/pull_pad_back_1.obj" />
+        <mesh name="screw_back_1_-12" file="meshes/visual/screw_back_1_-12.obj" />
+        <mesh name="screw_back_1_12" file="meshes/visual/screw_back_1_12.obj" />
+        <mesh name="door_leaf_right" file="meshes/visual/door_leaf_right.obj" />
+        <mesh name="inset_front_right" file="meshes/visual/inset_front_right.obj" />
+        <mesh name="pull_front_right" file="meshes/visual/pull_front_right.obj" />
+        <mesh name="pull_pad_front_0_right" file="meshes/visual/pull_pad_front_0_right.obj" />
+        <mesh name="screw_front_0_-12_right" file="meshes/visual/screw_front_0_-12_right.obj" />
+        <mesh name="screw_front_0_12_right" file="meshes/visual/screw_front_0_12_right.obj" />
+        <mesh name="pull_pad_front_1_right" file="meshes/visual/pull_pad_front_1_right.obj" />
+        <mesh name="screw_front_1_-12_right" file="meshes/visual/screw_front_1_-12_right.obj" />
+        <mesh name="screw_front_1_12_right" file="meshes/visual/screw_front_1_12_right.obj" />
+        <mesh name="inset_back_right" file="meshes/visual/inset_back_right.obj" />
+        <mesh name="pull_back_right" file="meshes/visual/pull_back_right.obj" />
+        <mesh name="pull_pad_back_0_right" file="meshes/visual/pull_pad_back_0_right.obj" />
+        <mesh name="screw_back_0_-12_right" file="meshes/visual/screw_back_0_-12_right.obj" />
+        <mesh name="screw_back_0_12_right" file="meshes/visual/screw_back_0_12_right.obj" />
+        <mesh name="pull_pad_back_1_right" file="meshes/visual/pull_pad_back_1_right.obj" />
+        <mesh name="screw_back_1_-12_right" file="meshes/visual/screw_back_1_-12_right.obj" />
+        <mesh name="screw_back_1_12_right" file="meshes/visual/screw_back_1_12_right.obj" />
+        <mesh name="hinge_0" file="meshes/visual/hinge_0.obj" />
+        <mesh name="hinge_1" file="meshes/visual/hinge_1.obj" />
+        <mesh name="hinge_2" file="meshes/visual/hinge_2.obj" />
+        <mesh name="hinge_0_right" file="meshes/visual/hinge_0_right.obj" />
+        <mesh name="hinge_1_right" file="meshes/visual/hinge_1_right.obj" />
+        <mesh name="hinge_2_right" file="meshes/visual/hinge_2_right.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <body name="leaf" pos="-0.906 0.03 0">
+                <joint name="door_hinge" type="hinge" axis="0 0 1" range="0 1.57079633" limited="true" damping="0.5" frictionloss="0.08" />
+                <inertial pos="0.45 -0.0275 1.062" mass="16.0" diaginertia="5.883 6.96 1.083" />
+                <geom name="door_leaf" type="mesh" mesh="door_leaf" pos="0.45 -0.0275 1.062" material="leaf" group="1" contype="0" conaffinity="0" />
+                <geom name="door_leaf_collision0" type="box" pos="0.45 -0.0275 1.062" size="0.45 0.0225 1.05" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="inset_front" type="mesh" mesh="inset_front" pos="0.45 -0.003 1.062" material="panel" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_front" type="mesh" mesh="pull_front" pos="0 0 0" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_front_collision0" type="box" pos="0.8 0.06 1.05" size="0.01 0.01 0.14" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_front_collision1" type="box" pos="0.8 0.0275 0.92" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_front_collision2" type="box" pos="0.8 0.0275 1.18" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_pad_front_0" type="mesh" mesh="pull_pad_front_0" pos="0.8 -0.002 0.92" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_0_-12" type="mesh" mesh="screw_front_0_-12" pos="0.788 0.002 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_0_12" type="mesh" mesh="screw_front_0_12" pos="0.812 0.002 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_pad_front_1" type="mesh" mesh="pull_pad_front_1" pos="0.8 -0.002 1.18" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_1_-12" type="mesh" mesh="screw_front_1_-12" pos="0.788 0.002 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_1_12" type="mesh" mesh="screw_front_1_12" pos="0.812 0.002 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="inset_back" type="mesh" mesh="inset_back" pos="0.45 -0.052 1.062" material="panel" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_back" type="mesh" mesh="pull_back" pos="0 0 0" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_back_collision0" type="box" pos="0.8 -0.115 1.05" size="0.01 0.01 0.14" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_back_collision1" type="box" pos="0.8 -0.0825 0.92" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_back_collision2" type="box" pos="0.8 -0.0825 1.18" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_pad_back_0" type="mesh" mesh="pull_pad_back_0" pos="0.8 -0.053 0.92" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_0_-12" type="mesh" mesh="screw_back_0_-12" pos="0.788 -0.057 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_0_12" type="mesh" mesh="screw_back_0_12" pos="0.812 -0.057 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_pad_back_1" type="mesh" mesh="pull_pad_back_1" pos="0.8 -0.053 1.18" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_1_-12" type="mesh" mesh="screw_back_1_-12" pos="0.788 -0.057 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_1_12" type="mesh" mesh="screw_back_1_12" pos="0.812 -0.057 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+            </body>
+            <body name="leaf_right" pos="0.906 0.03 0">
+                <joint name="door_hinge_right" type="hinge" axis="0 0 -1" range="0 1.57079633" limited="true" damping="0.5" frictionloss="0.08" />
+                <inertial pos="-0.45 -0.0275 1.062" mass="16.0" diaginertia="5.883 6.96 1.083" />
+                <geom name="door_leaf_right" type="mesh" mesh="door_leaf_right" pos="-0.45 -0.0275 1.062" material="leaf" group="1" contype="0" conaffinity="0" />
+                <geom name="door_leaf_right_collision0" type="box" pos="-0.45 -0.0275 1.062" size="0.45 0.0225 1.05" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="inset_front_right" type="mesh" mesh="inset_front_right" pos="-0.45 -0.003 1.062" material="panel" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_front_right" type="mesh" mesh="pull_front_right" pos="0 0 0" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_front_right_collision0" type="box" pos="-0.8 0.06 1.05" size="0.01 0.01 0.14" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_front_right_collision1" type="box" pos="-0.8 0.0275 0.92" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_front_right_collision2" type="box" pos="-0.8 0.0275 1.18" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_pad_front_0_right" type="mesh" mesh="pull_pad_front_0_right" pos="-0.8 -0.002 0.92" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_0_-12_right" type="mesh" mesh="screw_front_0_-12_right" pos="-0.788 0.002 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_0_12_right" type="mesh" mesh="screw_front_0_12_right" pos="-0.812 0.002 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_pad_front_1_right" type="mesh" mesh="pull_pad_front_1_right" pos="-0.8 -0.002 1.18" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_1_-12_right" type="mesh" mesh="screw_front_1_-12_right" pos="-0.788 0.002 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_front_1_12_right" type="mesh" mesh="screw_front_1_12_right" pos="-0.812 0.002 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="inset_back_right" type="mesh" mesh="inset_back_right" pos="-0.45 -0.052 1.062" material="panel" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_back_right" type="mesh" mesh="pull_back_right" pos="0 0 0" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_back_right_collision0" type="box" pos="-0.8 -0.115 1.05" size="0.01 0.01 0.14" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_back_right_collision1" type="box" pos="-0.8 -0.0825 0.92" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_back_right_collision2" type="box" pos="-0.8 -0.0825 1.18" size="0.01 0.0325 0.01" group="3" friction="0.7 0.005 0.0001" />
+                <geom name="pull_pad_back_0_right" type="mesh" mesh="pull_pad_back_0_right" pos="-0.8 -0.053 0.92" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_0_-12_right" type="mesh" mesh="screw_back_0_-12_right" pos="-0.788 -0.057 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_0_12_right" type="mesh" mesh="screw_back_0_12_right" pos="-0.812 -0.057 0.92" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="pull_pad_back_1_right" type="mesh" mesh="pull_pad_back_1_right" pos="-0.8 -0.053 1.18" material="metal" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_1_-12_right" type="mesh" mesh="screw_back_1_-12_right" pos="-0.788 -0.057 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+                <geom name="screw_back_1_12_right" type="mesh" mesh="screw_back_1_12_right" pos="-0.812 -0.057 1.18" material="screw" group="1" contype="0" conaffinity="0" />
+            </body>
+            <inertial pos="0 0 1.09" mass="6.0" diaginertia="3 3 0.1" />
+            <geom name="left_jamb" type="mesh" mesh="left_jamb" pos="-0.946 0 1.09" material="frame" group="1" contype="0" conaffinity="0" />
+            <geom name="left_jamb_collision0" type="box" pos="-0.946 0 1.09" size="0.03 0.09 1.09" group="3" friction="0.7 0.005 0.0001" />
+            <geom name="right_jamb" type="mesh" mesh="right_jamb" pos="0.946 0 1.09" material="frame" group="1" contype="0" conaffinity="0" />
+            <geom name="right_jamb_collision0" type="box" pos="0.946 0 1.09" size="0.03 0.09 1.09" group="3" friction="0.7 0.005 0.0001" />
+            <geom name="head_jamb" type="mesh" mesh="head_jamb" pos="0 0 2.15" material="frame" group="1" contype="0" conaffinity="0" />
+            <geom name="head_jamb_collision0" type="box" pos="0 0 2.15" size="0.916 0.09 0.03" group="3" friction="0.7 0.005 0.0001" />
+            <geom name="hinge_0" type="mesh" mesh="hinge_0" pos="-0.906 0.03 0.25" material="metal" group="1" contype="0" conaffinity="0" />
+            <geom name="hinge_1" type="mesh" mesh="hinge_1" pos="-0.906 0.03 1.06" material="metal" group="1" contype="0" conaffinity="0" />
+            <geom name="hinge_2" type="mesh" mesh="hinge_2" pos="-0.906 0.03 1.86" material="metal" group="1" contype="0" conaffinity="0" />
+            <geom name="hinge_0_right" type="mesh" mesh="hinge_0_right" pos="0.906 0.03 0.25" material="metal" group="1" contype="0" conaffinity="0" />
+            <geom name="hinge_1_right" type="mesh" mesh="hinge_1_right" pos="0.906 0.03 1.06" material="metal" group="1" contype="0" conaffinity="0" />
+            <geom name="hinge_2_right" type="mesh" mesh="hinge_2_right" pos="0.906 0.03 1.86" material="metal" group="1" contype="0" conaffinity="0" />
+        </body>
+    </worldbody>
+</mujoco>

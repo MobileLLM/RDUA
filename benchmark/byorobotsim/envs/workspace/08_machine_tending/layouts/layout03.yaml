@@ -1,0 +1,503 @@
+schema_version: '2.0'
+id: layout03
+workspace_type: machine_tending
+description: Fixed drawer station with a low rack stand angled toward the worktop.
+layout:
+    ground:
+        id: floor
+        style_key: floor
+        size_m: [8.0, 7.32, 0.1]
+        pose:
+            position_m: [0.0, -1.64, -0.05]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    walls:
+    -   id: rear_wall
+        style_key: wall
+        size_m: [8.0, 0.12, 3.6]
+        pose:
+            position_m: [0.0, 1.96, 1.8]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: left_wall
+        style_key: wall
+        size_m: [0.12, 7.32, 3.6]
+        pose:
+            position_m: [-3.94, -1.64, 1.8]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: right_wall
+        style_key: wall
+        size_m: [0.12, 7.32, 3.6]
+        pose:
+            position_m: [3.94, -1.64, 1.8]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+fixtures:
+-   id: machine
+    type: mesh
+    style_key: machine
+    pose:
+        position_m: [0.0, 0.0, 0.0]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    initial_joints_rad:
+        drawer01_slide: 0.92
+        drawer02_slide: 0.0
+        drawer03_slide: 0.0
+        drawer04_slide: 0.0
+        drawer05_slide: 0.0
+-   id: rack
+    type: mesh
+    style_key: rack
+    pose:
+        position_m: [0.0, 0.0, 0.02]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    parent:
+        entity: rack_bench
+-   id: rear_skirting
+    style_key: skirting
+    size_m: [7.76, 0.018, 0.075]
+    pose:
+        position_m: [0.0, 1.891, 0.0375]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+-   id: left_skirting
+    style_key: skirting
+    size_m: [0.018, 7.2, 0.075]
+    pose:
+        position_m: [-3.871, -1.64, 0.0375]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+-   id: right_skirting
+    style_key: skirting
+    size_m: [0.018, 7.2, 0.075]
+    pose:
+        position_m: [3.871, -1.64, 0.0375]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+-   id: rack_bench
+    style_key: bench_worktop
+    size_m: [0.72, 0.82, 0.04]
+    pose:
+        position_m: [1.25, 1.13, 0.53]
+        quaternion_wxyz: [0.9238795325112867, 0.0, 0.0, -0.3826834323650898]
+    type: box
+-   id: rack_bench_leg01
+    style_key: bench_structure
+    size_m: [0.04, 0.04, 0.51]
+    pose:
+        position_m: [-0.32, -0.37, -0.275]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_leg02
+    style_key: bench_structure
+    size_m: [0.04, 0.04, 0.51]
+    pose:
+        position_m: [-0.32, 0.37, -0.275]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_leg03
+    style_key: bench_structure
+    size_m: [0.04, 0.04, 0.51]
+    pose:
+        position_m: [0.32, -0.37, -0.275]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_leg04
+    style_key: bench_structure
+    size_m: [0.04, 0.04, 0.51]
+    pose:
+        position_m: [0.32, 0.37, -0.275]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_apron0_front
+    style_key: bench_structure
+    size_m: [0.6799999999999999, 0.025, 0.07]
+    pose:
+        position_m: [0.0, -0.37, -0.055]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_apron0_back
+    style_key: bench_structure
+    size_m: [0.6799999999999999, 0.025, 0.07]
+    pose:
+        position_m: [0.0, 0.37, -0.055]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_apron1_front
+    style_key: bench_structure
+    size_m: [0.025, 0.73, 0.07]
+    pose:
+        position_m: [-0.32, 0.0, -0.055]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+-   id: rack_bench_apron1_back
+    style_key: bench_structure
+    size_m: [0.025, 0.73, 0.07]
+    pose:
+        position_m: [0.32, 0.0, -0.055]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    type: box
+    parent:
+        entity: rack_bench
+mounts:
+-   id: m1
+    target: machine
+    link_id: base
+    position_m: [0.37, 0.0, 0.9]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+-   id: m2
+    target: machine
+    link_id: base
+    position_m: [0.55, -0.35, 0.9]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+-   id: m3
+    target: machine
+    link_id: base
+    position_m: [0.12, 0.0, 0.9]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+-   id: m4
+    target: machine
+    link_id: base
+    position_m: [0.62, 0.0, 0.9]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+regions:
+-   id: counter_work
+    frame:
+        entity: machine
+        link: base
+    position_m: [0.37, -0.32, 0.9]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.65, 0.24, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: rack_level01
+    frame:
+        entity: rack
+        link: base
+    position_m: [0.0, 0.0, 0.055]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.5, 0.59, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: rack_level02
+    frame:
+        entity: rack
+        link: base
+    position_m: [0.0, 0.0, 0.3]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.5, 0.59, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: rack_level03
+    frame:
+        entity: rack
+        link: base
+    position_m: [0.0, 0.0, 0.545]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.5, 0.59, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: rack_level04
+    frame:
+        entity: rack
+        link: base
+    position_m: [0.0, 0.0, 0.79]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.5, 0.59, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer01_interior
+    frame:
+        entity: machine
+        link: drawer01
+    position_m: [0.395, 0.0, 0.025]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.72, 0.68, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer01_slot_r01_c01
+    frame:
+        entity: machine
+        link: drawer01
+    position_m: [0.255, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer01_slot_r01_c02
+    frame:
+        entity: machine
+        link: drawer01
+    position_m: [0.535, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer01_slot_r02_c01
+    frame:
+        entity: machine
+        link: drawer01
+    position_m: [0.255, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer01_slot_r02_c02
+    frame:
+        entity: machine
+        link: drawer01
+    position_m: [0.535, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer02_interior
+    frame:
+        entity: machine
+        link: drawer02
+    position_m: [0.395, 0.0, 0.025]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.72, 0.68, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer02_slot_r01_c01
+    frame:
+        entity: machine
+        link: drawer02
+    position_m: [0.255, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer02_slot_r01_c02
+    frame:
+        entity: machine
+        link: drawer02
+    position_m: [0.535, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer02_slot_r02_c01
+    frame:
+        entity: machine
+        link: drawer02
+    position_m: [0.255, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer02_slot_r02_c02
+    frame:
+        entity: machine
+        link: drawer02
+    position_m: [0.535, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer03_interior
+    frame:
+        entity: machine
+        link: drawer03
+    position_m: [0.395, 0.0, 0.025]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.72, 0.68, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer03_slot_r01_c01
+    frame:
+        entity: machine
+        link: drawer03
+    position_m: [0.255, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer03_slot_r01_c02
+    frame:
+        entity: machine
+        link: drawer03
+    position_m: [0.535, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer03_slot_r02_c01
+    frame:
+        entity: machine
+        link: drawer03
+    position_m: [0.255, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer03_slot_r02_c02
+    frame:
+        entity: machine
+        link: drawer03
+    position_m: [0.535, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer04_interior
+    frame:
+        entity: machine
+        link: drawer04
+    position_m: [0.395, 0.0, 0.025]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.72, 0.68, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer04_slot_r01_c01
+    frame:
+        entity: machine
+        link: drawer04
+    position_m: [0.255, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer04_slot_r01_c02
+    frame:
+        entity: machine
+        link: drawer04
+    position_m: [0.535, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer04_slot_r02_c01
+    frame:
+        entity: machine
+        link: drawer04
+    position_m: [0.255, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer04_slot_r02_c02
+    frame:
+        entity: machine
+        link: drawer04
+    position_m: [0.535, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer05_interior
+    frame:
+        entity: machine
+        link: drawer05
+    position_m: [0.395, 0.0, 0.025]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.72, 0.68, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer05_slot_r01_c01
+    frame:
+        entity: machine
+        link: drawer05
+    position_m: [0.255, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer05_slot_r01_c02
+    frame:
+        entity: machine
+        link: drawer05
+    position_m: [0.535, -0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer05_slot_r02_c01
+    frame:
+        entity: machine
+        link: drawer05
+    position_m: [0.255, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+-   id: drawer05_slot_r02_c02
+    frame:
+        entity: machine
+        link: drawer05
+    position_m: [0.535, 0.14, 0.005]
+    quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    size_m: [0.08, 0.08, 0.0]
+    allows:
+    - object_spawn
+    - object_goal
+main_camera_id: main
+cameras:
+-   id: main
+    type: perspective
+    position_m: [3.25, -3.1, 2.7]
+    look_at_m: [0.68, 0.35, 0.7]
+    up: [0.0, 0.0, 1.0]
+    vertical_fov_rad: 0.67
+    resolution: [1600, 1400]
+    near_m: 0.01
+    far_m: 15.0
+-   id: rack
+    type: perspective
+    position_m: [0.15, -0.17, 1.78]
+    look_at_m: [1.25, 1.13, 0.975]
+    up: [0.0, 0.0, 1.0]
+    vertical_fov_rad: 0.64
+    resolution: [1600, 1200]
+    near_m: 0.01
+    far_m: 15.0
+-   id: overhead
+    type: perspective
+    position_m: [1.315, 0.0, 2.65]
+    look_at_m: [1.315, 0.0, 0.185]
+    up: [0.0, 1.0, 0.0]
+    vertical_fov_rad: 0.54
+    resolution: [1200, 1200]
+    near_m: 0.01
+    far_m: 15.0

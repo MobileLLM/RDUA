@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="sample_tube">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.02984375" rpy="0 0 0" />
+            <mass value="0.032" />
+            <inertia ixx="3.9651885416666665e-05" iyy="3.9651885416666665e-05" izz="2.408e-06" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_glass">
+            <geometry>
+                <mesh filename="meshes/visual/glass.obj" />
+            </geometry>
+            <material name="glass" />
+        </visual>
+        <visual name="visual_cap">
+            <geometry>
+                <mesh filename="meshes/visual/cap.obj" />
+            </geometry>
+            <material name="cap" />
+        </visual>
+        <visual name="visual_sample">
+            <geometry>
+                <mesh filename="meshes/visual/sample.obj" />
+            </geometry>
+            <material name="sample" />
+        </visual>
+        <visual name="visual_markings">
+            <geometry>
+                <mesh filename="meshes/visual/markings.obj" />
+            </geometry>
+            <material name="markings" />
+        </visual>
+        <collision name="collision_part_000">
+            <geometry>
+                <mesh filename="meshes/collision/part_000.obj" />
+            </geometry>
+        </collision>
+        <collision name="collision_part_001">
+            <geometry>
+                <mesh filename="meshes/collision/part_001.obj" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="glass">
+        <color rgba="0.72 0.87 0.92 0.38" />
+    </material>
+    <material name="cap">
+        <color rgba="0.08 0.34 0.73 1" />
+    </material>
+    <material name="markings">
+        <color rgba="0.12 0.2 0.26 1" />
+    </material>
+    <material name="sample">
+        <color rgba="0.45 0.72 0.82 0.65" />
+    </material>
+</robot>

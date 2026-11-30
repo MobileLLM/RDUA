@@ -1,0 +1,92 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: robot.mount.schema.yaml
+title: Robot instances and workspace mounting
+type: object
+required:
+- schema_version
+- robots
+properties:
+  $schema:
+    type: string
+  schema_version:
+    const: '1.0'
+  robots:
+    type: object
+    description: Mounted instances sharing one simulation; keys are Gym action robot IDs.
+    minProperties: 1
+    propertyNames:
+      $ref: '#/$defs/id'
+    additionalProperties:
+      $ref: '#/$defs/robotInstance'
+additionalProperties: false
+$defs:
+  id:
+    type: string
+    minLength: 1
+  robotInstance:
+    type: object
+    required:
+    - robot
+    - mounts
+    properties:
+      initial_pose_rad:
+        type: object
+        additionalProperties:
+          type: number
+      mounts:
+        type: object
+        minProperties: 1
+        propertyNames:
+          $ref: '#/$defs/id'
+        additionalProperties:
+          $ref: '#/$defs/robotMount'
+      robot:
+        $ref: '#/$defs/id'
+        description: Hardware input key supplied to build_scene; use robot for a single
+          YAML path.
+    additionalProperties: false
+  robotMount:
+    type: object
+    required:
+    - role
+    - mount
+    oneOf:
+    - required:
+      - robot_face
+    - required:
+      - robot_frame
+    dependentRequired:
+      mount_yaw:
+      - robot_frame
+    properties:
+      role:
+        description: Primary fixes the robot root; secondary attaches another robot link to a workspace mount frame, including an articulated door.
+        enum:
+        - primary
+        - secondary
+      robot_face:
+        description: >-
+          Fully qualified face token in the form <owner>:<face_id>, for example
+          base:-z. The owner must be an existing module id in the instance's
+          robot hardware, not a hardware key or mounted instance id. The face_id
+          must be one of +x, -x, +y, -y, +z, -z supported by that module; for a
+          tool, use its configured mount_face. Always include the module id;
+          a bare face such as -z is invalid here. Primary uses a root-module
+          face; secondary may use a face on any physical module link.
+        type: string
+        pattern: '^[^:]+:[+-][xyz]$'
+        examples:
+        - base:-z
+      robot_frame:
+        $ref: '#/$defs/id'
+      mount:
+        $ref: '#/$defs/id'
+        description: Workspace mount frame defining the contact position and default orientation.
+      mount_yaw:
+        type: number
+        default: 0.0
+        description: >-
+          Additional rotation in radians about the workspace mount's local +Z
+          (outward surface normal), preserving its contact position and normal.
+          Only imported, non-modular robots using robot_frame may set this field.
+    additionalProperties: false

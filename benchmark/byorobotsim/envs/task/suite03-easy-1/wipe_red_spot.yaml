@@ -1,0 +1,22 @@
+schema_version: '3.0'
+id: wipe_red_spot
+workspace_type: counter_wiping
+language:
+  canonical: Wipe the red spot on the slanted surface.
+  paraphrases: []
+metadata:
+  description: One red spot per episode; diameter uniform 0.02–0.03 m, with color-specific
+    random placement inside the face. Maximum spot diameter is the 0.10 m polish pad
+    diameter minus 0.02 m; the contacting pad must cover the complete spot to succeed.
+  tags:
+  - wiping
+  - contact
+  - red
+extended_observations:
+    spot_frame:
+        shape: ["N", 7]
+        description: >-
+            World poses of remaining spot: positions in metres, then WXYZ quaternions. Frame +Z
+            points out of the plate. Covered targets disappear; N can reach zero.
+scenario:
+  objects: []

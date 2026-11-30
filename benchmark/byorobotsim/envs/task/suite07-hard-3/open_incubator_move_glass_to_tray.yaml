@@ -1,0 +1,54 @@
+schema_version: '3.0'
+id: open_incubator_move_glass_to_tray
+workspace_type: laboratory
+language:
+  canonical: Open the incubator, then move the beaker from shelf 2 to the tray.
+  paraphrases:
+  - Open the incubator, then move the beaker from shelf 2 to the tray.
+metadata:
+  description: Record each ordered stage; require upright, supported, released labware at the final destination.
+  tags:
+  - laboratory
+  - sequence
+extended_observations:
+  object_pose:
+    shape:
+    - 7
+    description: 'Live world root pose of the selected tube, glass, or tray: position in metres followed by a WXYZ
+      quaternion.'
+  target_surface_frame:
+    shape:
+    - 7
+    description: Destination region center and orientation in the world frame, following its supporting entity or
+      link. Position in metres, then WXYZ quaternion.
+  sequence_state:
+    shape:
+    - 3
+    description: Completed stages, total stages, and latched order violation.
+  door_joint_state:
+    shape:
+    - 1
+    description: Live incubator door hinge angle in radians.
+scenario:
+  initial_states:
+    incubator:
+      joint_positions:
+        door_hinge: 0.0
+  objects:
+  - id: beaker_glass
+    asset:
+      path: ../suite07-easy-1/assets/002
+    placement:
+      region: incubator_shelf_2
+      offset_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+region_bindings:
+  source_surface: incubator_shelf_2
+  target_surface: tray_interior

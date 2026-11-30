@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="beaker_glass">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <material name="glass" rgba="0.72 0.87 0.92 0.38" specular=".75" shininess=".85" />
+        <material name="cap" rgba="0.08 0.34 0.73 1" specular=".75" shininess=".85" />
+        <material name="markings" rgba="0.12 0.2 0.26 1" specular=".75" shininess=".85" />
+        <material name="sample" rgba="0.45 0.72 0.82 0.65" specular=".75" shininess=".85" />
+        <mesh name="visual_glass" file="meshes/visual/glass.obj" />
+        <mesh name="visual_markings" file="meshes/visual/markings.obj" />
+        <mesh name="collision_part_000" file="meshes/collision/part_000.obj" />
+        <mesh name="collision_part_001" file="meshes/collision/part_001.obj" />
+        <mesh name="collision_part_002" file="meshes/collision/part_002.obj" />
+        <mesh name="collision_part_003" file="meshes/collision/part_003.obj" />
+        <mesh name="collision_part_004" file="meshes/collision/part_004.obj" />
+        <mesh name="collision_part_005" file="meshes/collision/part_005.obj" />
+        <mesh name="collision_part_006" file="meshes/collision/part_006.obj" />
+        <mesh name="collision_part_007" file="meshes/collision/part_007.obj" />
+        <mesh name="collision_part_008" file="meshes/collision/part_008.obj" />
+        <mesh name="collision_part_009" file="meshes/collision/part_009.obj" />
+        <mesh name="collision_part_010" file="meshes/collision/part_010.obj" />
+        <mesh name="collision_part_011" file="meshes/collision/part_011.obj" />
+        <mesh name="collision_part_012" file="meshes/collision/part_012.obj" />
+        <mesh name="collision_part_013" file="meshes/collision/part_013.obj" />
+        <mesh name="collision_part_014" file="meshes/collision/part_014.obj" />
+        <mesh name="collision_part_015" file="meshes/collision/part_015.obj" />
+        <mesh name="collision_part_016" file="meshes/collision/part_016.obj" />
+        <mesh name="collision_part_017" file="meshes/collision/part_017.obj" />
+        <mesh name="collision_part_018" file="meshes/collision/part_018.obj" />
+        <mesh name="collision_part_019" file="meshes/collision/part_019.obj" />
+        <mesh name="collision_part_020" file="meshes/collision/part_020.obj" />
+        <mesh name="collision_part_021" file="meshes/collision/part_021.obj" />
+        <mesh name="collision_part_022" file="meshes/collision/part_022.obj" />
+        <mesh name="collision_part_023" file="meshes/collision/part_023.obj" />
+        <mesh name="collision_part_024" file="meshes/collision/part_024.obj" />
+        <mesh name="collision_part_025" file="meshes/collision/part_025.obj" />
+        <mesh name="collision_part_026" file="meshes/collision/part_026.obj" />
+        <mesh name="collision_part_027" file="meshes/collision/part_027.obj" />
+        <mesh name="collision_part_028" file="meshes/collision/part_028.obj" />
+        <mesh name="collision_part_029" file="meshes/collision/part_029.obj" />
+        <mesh name="collision_part_030" file="meshes/collision/part_030.obj" />
+        <mesh name="collision_part_031" file="meshes/collision/part_031.obj" />
+        <mesh name="collision_part_032" file="meshes/collision/part_032.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <freejoint name="free" />
+            <inertial pos="0 0 0.032" mass="0.12" diaginertia="0.000105 0.000105 8e-05" />
+            <geom name="visual_glass" type="mesh" mesh="visual_glass" material="glass" group="1" contype="0" conaffinity="0" />
+            <geom name="visual_markings" type="mesh" mesh="visual_markings" material="markings" group="1" contype="0" conaffinity="0" />
+            <geom name="collision_part_000" type="mesh" mesh="collision_part_000" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_001" type="mesh" mesh="collision_part_001" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_002" type="mesh" mesh="collision_part_002" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_003" type="mesh" mesh="collision_part_003" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_004" type="mesh" mesh="collision_part_004" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_005" type="mesh" mesh="collision_part_005" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_006" type="mesh" mesh="collision_part_006" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_007" type="mesh" mesh="collision_part_007" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_008" type="mesh" mesh="collision_part_008" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_009" type="mesh" mesh="collision_part_009" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_010" type="mesh" mesh="collision_part_010" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_011" type="mesh" mesh="collision_part_011" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_012" type="mesh" mesh="collision_part_012" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_013" type="mesh" mesh="collision_part_013" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_014" type="mesh" mesh="collision_part_014" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_015" type="mesh" mesh="collision_part_015" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_016" type="mesh" mesh="collision_part_016" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_017" type="mesh" mesh="collision_part_017" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_018" type="mesh" mesh="collision_part_018" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_019" type="mesh" mesh="collision_part_019" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_020" type="mesh" mesh="collision_part_020" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_021" type="mesh" mesh="collision_part_021" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_022" type="mesh" mesh="collision_part_022" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_023" type="mesh" mesh="collision_part_023" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_024" type="mesh" mesh="collision_part_024" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_025" type="mesh" mesh="collision_part_025" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_026" type="mesh" mesh="collision_part_026" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_027" type="mesh" mesh="collision_part_027" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_028" type="mesh" mesh="collision_part_028" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_029" type="mesh" mesh="collision_part_029" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_030" type="mesh" mesh="collision_part_030" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_031" type="mesh" mesh="collision_part_031" group="3" friction=".8 .005 .0001" solref=".004 1" />
+            <geom name="collision_part_032" type="mesh" mesh="collision_part_032" group="3" friction=".8 .005 .0001" solref=".004 1" />
+        </body>
+    </worldbody>
+</mujoco>

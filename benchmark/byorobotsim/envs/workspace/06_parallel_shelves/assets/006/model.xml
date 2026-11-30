@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="oak_composite_counter_006">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" />
+    <asset>
+        <mesh name="plinth" file="meshes/visual/plinth.obj" />
+        <material name="plinth" rgba="0.1 0.13 0.12 1" specular="0.15" shininess="0.18" />
+        <texture name="oak_grain" type="2d" file="textures/oak.png" />
+        <mesh name="cabinet" file="meshes/visual/cabinet.obj" />
+        <material name="cabinet" rgba="1 1 1 1" specular="0.16" shininess="0.2" texture="oak_grain" />
+        <mesh name="reveal" file="meshes/visual/reveal.obj" />
+        <material name="reveal" rgba="0.12 0.14 0.16 1" specular="0.15" shininess="0.2" />
+        <mesh name="worktop" file="meshes/visual/worktop.obj" />
+        <material name="worktop" rgba="0.86 0.83 0.75 1" specular="0.2" shininess="0.22" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0 0.45" mass="104.99999999999999" diaginertia="18.0635 29.4875 33.376" />
+            <geom name="visual_plinth" type="mesh" mesh="plinth" material="plinth" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_cabinet" type="mesh" mesh="cabinet" material="cabinet" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_reveal" type="mesh" mesh="reveal" material="reveal" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_worktop" type="mesh" mesh="worktop" material="worktop" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="box" pos="0 0 0.03" size="0.75 0.51 0.03" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_001" type="box" pos="0 0 0.46" size="0.775 0.525 0.4" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_002" type="box" pos="0 0 0.8625" size="0.79 0.55 0.0025" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_003" type="box" pos="0 0 0.8825" size="0.8 0.56 0.0175" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_004" type="box" pos="-0.52 -0.53 0.46" size="0.257 0.01 0.395" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_005" type="box" pos="0 -0.53 0.46" size="0.257 0.01 0.395" group="3" friction=".8 .005 .0001" />
+            <geom name="contact_006" type="box" pos="0.52 -0.53 0.46" size="0.257 0.01 0.395" group="3" friction=".8 .005 .0001" />
+        </body>
+    </worldbody>
+</mujoco>

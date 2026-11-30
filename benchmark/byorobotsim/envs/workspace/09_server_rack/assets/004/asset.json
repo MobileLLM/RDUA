@@ -1,0 +1,268 @@
+{
+    "schema_version": 1,
+    "id": "server_rack/004",
+    "source": "codex_gen",
+    "source_id": "procedural/server_room_pedestal_desk",
+    "source_asset": "procedural/robot_desk (01_door/assets/002 design adapted for server_rack)",
+    "object_name": "server_room_pedestal_desk",
+    "index": 4,
+    "source_path": "examples/workspace/build_09_server_rack.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 18.0,
+    "dimensions_m": [
+        0.36,
+        0.46,
+        0.75
+    ],
+    "bounds_m": [
+        [
+            -0.18,
+            -0.23,
+            0.0
+        ],
+        [
+            0.18,
+            0.23,
+            0.75
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/base_rubber.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rubber",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_powder_coat.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "powder_coat",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_recess.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "recess",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_worktop.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "worktop",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_edge.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "edge",
+            "mujoco_visual": "mesh"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "link": "base",
+            "size_m": [
+                0.29,
+                0.37,
+                0.065
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0325
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.328,
+                0.414,
+                0.64
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.385
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.34,
+                0.434,
+                0.01
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.71
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.36,
+                0.46,
+                0.035
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.7325
+            ]
+        }
+    ],
+    "joints": [],
+    "materials": {
+        "powder_coat": {
+            "color_rgba": [
+                0.055,
+                0.061,
+                0.068,
+                1.0
+            ],
+            "specular": 0.35,
+            "roughness": 0.65
+        },
+        "edge": {
+            "color_rgba": [
+                0.105,
+                0.117,
+                0.13,
+                1.0
+            ],
+            "specular": 0.5,
+            "roughness": 0.4
+        },
+        "recess": {
+            "color_rgba": [
+                0.012,
+                0.016,
+                0.021,
+                1.0
+            ],
+            "specular": 0.16,
+            "roughness": 0.85
+        },
+        "rubber": {
+            "color_rgba": [
+                0.022,
+                0.025,
+                0.028,
+                1.0
+            ],
+            "specular": 0.1,
+            "roughness": 0.9
+        },
+        "worktop": {
+            "color_rgba": [
+                0.55,
+                0.59,
+                0.62,
+                1.0
+            ],
+            "specular": 0.24,
+            "roughness": 0.72
+        }
+    },
+    "identifying_features": [
+        "floor-bearing recessed plinth",
+        "charcoal service cabinet",
+        "smooth handle-free inset front",
+        "overhanging satin worktop and shadow reveal"
+    ],
+    "accepted_approximations": [
+        "Pedestal front is fixed; no storage-door articulation"
+    ],
+    "provenance": {
+        "authoring": "original procedural bevelled, perforated, and swept triangle meshes"
+    },
+    "warnings": [],
+    "support_z_m": 0.0,
+    "worktop_z_m": 0.75
+}

@@ -1,0 +1,6 @@
+schema_version: '1.0'
+id: two_chambers_layout01_style01
+description: Enclosed twin chambers with mismatched cables and buttons, steel pipe elbows, and a sample rack with
+    two sliding windows.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

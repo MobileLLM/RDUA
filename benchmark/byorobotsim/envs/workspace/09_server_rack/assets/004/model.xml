@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="server_room_pedestal_desk">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".001" integrator="implicitfast" />
+    <asset>
+        <material name="powder_coat" rgba="0.055 0.061 0.068 1" specular="0.35" shininess="0.35" />
+        <material name="edge" rgba="0.105 0.117 0.13 1" specular="0.5" shininess="0.6" />
+        <material name="recess" rgba="0.012 0.016 0.021 1" specular="0.16" shininess="0.15" />
+        <material name="rubber" rgba="0.022 0.025 0.028 1" specular="0.1" shininess="0.1" />
+        <material name="worktop" rgba="0.55 0.59 0.62 1" specular="0.24" shininess="0.28" />
+        <mesh name="base_rubber" file="meshes/visual/base_rubber.obj" />
+        <mesh name="base_powder_coat" file="meshes/visual/base_powder_coat.obj" />
+        <mesh name="base_recess" file="meshes/visual/base_recess.obj" />
+        <mesh name="base_worktop" file="meshes/visual/base_worktop.obj" />
+        <mesh name="base_edge" file="meshes/visual/base_edge.obj" />
+    </asset>
+    <worldbody>
+        <body name="base" pos="0 0 0">
+            <inertial pos="0 0 0.375" mass="18.0" diaginertia="1.16115 1.03815 0.5118" />
+            <geom name="visual_base_rubber" type="mesh" mesh="base_rubber" material="rubber" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_powder_coat" type="mesh" mesh="base_powder_coat" material="powder_coat" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_recess" type="mesh" mesh="base_recess" material="recess" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_worktop" type="mesh" mesh="base_worktop" material="worktop" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_edge" type="mesh" mesh="base_edge" material="edge" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="box" pos="0 0 0.0325" size="0.145 0.185 0.0325" group="3" friction=".7 .005 .0001" />
+            <geom name="contact_001" type="box" pos="0 0 0.385" size="0.164 0.207 0.32" group="3" friction=".7 .005 .0001" />
+            <geom name="contact_002" type="box" pos="0 0 0.71" size="0.17 0.217 0.005" group="3" friction=".7 .005 .0001" />
+            <geom name="contact_003" type="box" pos="0 0 0.7325" size="0.18 0.23 0.0175" group="3" friction=".7 .005 .0001" />
+        </body>
+    </worldbody>
+</mujoco>

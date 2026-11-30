@@ -1,0 +1,1309 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="corner_left_drilling_panel">
+    <link name="base">
+        <inertial>
+            <origin xyz="-0.219 0.0394 0.51" rpy="0 0 0" />
+            <mass value="20.631578947368425" />
+            <inertia ixx="1.8063659845614037" iyy="2.092042105263158" izz="0.3208923003508772" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="panel">
+            <geometry>
+                <mesh filename="meshes/visual/panel.obj" />
+            </geometry>
+            <material name="panel" />
+        </visual>
+        <visual name="recess">
+            <geometry>
+                <mesh filename="meshes/visual/recess.obj" />
+            </geometry>
+            <material name="recess" />
+        </visual>
+        <visual name="fixings">
+            <geometry>
+                <mesh filename="meshes/visual/fixings.obj" />
+            </geometry>
+            <material name="fixings" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_015">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_020">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_021">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_022">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_023">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_024">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_025">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_026">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_027">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_028">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_029">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_030">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_031">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_032">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_033">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_034">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_035">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_036">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_037">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_038">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_039">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_040">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_041">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_042">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_043">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_044">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_045">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_046">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_047">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_048">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_049">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_050">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_051">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_052">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_053">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_054">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_055">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_056">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_057">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_058">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_059">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_060">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_061">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_062">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_063">
+            <origin xyz="-0.159 0 0.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_064">
+            <origin xyz="-0.305 0 0.165" rpy="0 0 0" />
+            <geometry>
+                <box size="0.248 0.018 0.33" />
+            </geometry>
+        </collision>
+        <collision name="contact_065">
+            <origin xyz="-0.073 0 0.165" rpy="0 0 0" />
+            <geometry>
+                <box size="0.128 0.018 0.33" />
+            </geometry>
+        </collision>
+        <collision name="contact_066">
+            <origin xyz="-0.159 0 0.079" rpy="0 0 0" />
+            <geometry>
+                <box size="0.044 0.018 0.158" />
+            </geometry>
+        </collision>
+        <collision name="contact_067">
+            <origin xyz="-0.159 0 0.266" rpy="0 0 0" />
+            <geometry>
+                <box size="0.044 0.018 0.128" />
+            </geometry>
+        </collision>
+        <collision name="contact_068">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_069">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_070">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_071">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_072">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_073">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_074">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_075">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_076">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_077">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_078">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_079">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_080">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_081">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_082">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_083">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_084">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_085">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_086">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_087">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_088">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_089">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_090">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_091">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_092">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_093">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_094">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_095">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_096">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_097">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_098">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_099">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_100">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_101">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_102">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_103">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_104">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_105">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_106">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_107">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_108">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_109">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_110">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_111">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_112">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_113">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_114">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_115">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_116">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_117">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_118">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_119">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_120">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_121">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_122">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_123">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_124">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_125">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_126">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_127">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_128">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_129">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_130">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_131">
+            <origin xyz="-0.159 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_132">
+            <origin xyz="-0.305 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <box size="0.248 0.018 0.3" />
+            </geometry>
+        </collision>
+        <collision name="contact_133">
+            <origin xyz="-0.073 0 0.48" rpy="0 0 0" />
+            <geometry>
+                <box size="0.128 0.018 0.3" />
+            </geometry>
+        </collision>
+        <collision name="contact_134">
+            <origin xyz="-0.159 0 0.394" rpy="0 0 0" />
+            <geometry>
+                <box size="0.044 0.018 0.128" />
+            </geometry>
+        </collision>
+        <collision name="contact_135">
+            <origin xyz="-0.159 0 0.566" rpy="0 0 0" />
+            <geometry>
+                <box size="0.044 0.018 0.128" />
+            </geometry>
+        </collision>
+        <collision name="contact_136">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_137">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_00.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_138">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_139">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_01.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_140">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_141">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_02.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_142">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_143">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_03.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_144">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_145">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_04.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_146">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_147">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_05.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_148">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_149">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_06.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_150">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_151">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_07.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_152">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_153">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_08.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_154">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_155">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_09.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_156">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_157">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_10.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_158">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_159">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_11.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_160">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_161">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_12.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_162">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_163">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_13.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_164">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_165">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_14.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_166">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_167">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_15.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_168">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_169">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_16.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_170">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_171">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_17.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_172">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_173">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_18.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_174">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_175">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_19.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_176">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_177">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_20.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_178">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_179">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_21.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_180">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_181">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_22.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_182">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_183">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_23.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_184">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_185">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_24.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_186">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_187">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_25.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_188">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_189">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_26.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_190">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_191">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_27.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_192">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_193">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_28.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_194">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_195">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_29.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_196">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_197">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_30.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_198">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/bore_sector_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_199">
+            <origin xyz="-0.159 0 0.78" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/sleeve_sector_31.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_200">
+            <origin xyz="-0.305 0 0.825" rpy="0 0 0" />
+            <geometry>
+                <box size="0.248 0.018 0.39" />
+            </geometry>
+        </collision>
+        <collision name="contact_201">
+            <origin xyz="-0.073 0 0.825" rpy="0 0 0" />
+            <geometry>
+                <box size="0.128 0.018 0.39" />
+            </geometry>
+        </collision>
+        <collision name="contact_202">
+            <origin xyz="-0.159 0 0.694" rpy="0 0 0" />
+            <geometry>
+                <box size="0.044 0.018 0.128" />
+            </geometry>
+        </collision>
+        <collision name="contact_203">
+            <origin xyz="-0.159 0 0.911" rpy="0 0 0" />
+            <geometry>
+                <box size="0.044 0.018 0.218" />
+            </geometry>
+        </collision>
+        <collision name="contact_204">
+            <origin xyz="-0.409 0.0495 0.02" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_205">
+            <origin xyz="-0.219 0.0495 0.02" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_206">
+            <origin xyz="-0.029 0.0495 0.02" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_207">
+            <origin xyz="-0.409 0.0495 0.51" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_208">
+            <origin xyz="-0.029 0.0495 0.51" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_209">
+            <origin xyz="-0.409 0.0495 1" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_210">
+            <origin xyz="-0.219 0.0495 1" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_211">
+            <origin xyz="-0.029 0.0495 1" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/standoff.obj" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="panel">
+        <color rgba="0.77 0.78 0.79 1" />
+    </material>
+    <material name="recess">
+        <color rgba="0.12 0.14 0.16 1" />
+    </material>
+    <material name="fixings">
+        <color rgba="0.72 0.74 0.76 1" />
+    </material>
+</robot>

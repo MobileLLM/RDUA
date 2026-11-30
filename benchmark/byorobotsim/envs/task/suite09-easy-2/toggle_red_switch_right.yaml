@@ -1,0 +1,39 @@
+schema_version: '3.0'
+id: toggle_red_switch_right
+workspace_type: server_rack
+language:
+    canonical: Turn the red rocker switch in the right rack ON.
+    paraphrases:
+        - Turn the red rocker switch in the right rack ON.
+metadata:
+    description: Turn the red rocker switch in the right rack ON.
+    tags:
+        - server_rack
+        - easy
+        - right_rack
+extended_observations:
+    door_joint_state:
+        shape: [1]
+        description: Live selected-rack door hinge angle in radians.
+    door_joint_target:
+        shape: [1]
+        description: 'Desired door angle in radians: pi / 3.'
+    red_switch_pose:
+        shape: [7]
+        description: 'Live world pose of this required moving control link: [x, y, z, qw, qx, qy, qz]; position
+            in metres and WXYZ quaternion, not an end-effector contact target.'
+scenario:
+    initial_states:
+        left_rack:
+            joint_positions:
+                door_hinge: 1.0471975511965976
+                green_button_press: 0.0
+                amber_button_press: 0.0
+                power_switch: -0.28
+        right_rack:
+            joint_positions:
+                door_hinge: 1.0471975511965976
+                green_button_press: 0.0
+                amber_button_press: 0.0
+                power_switch: -0.28
+    objects: []

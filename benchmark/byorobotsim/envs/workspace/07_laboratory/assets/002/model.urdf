@@ -1,0 +1,1354 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="laboratory_empty_sample_rack">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.0375" rpy="0 0 0" />
+            <mass value="0.18" />
+            <inertia ixx="0.00019275" iyy="0.0012603750000000002" izz="0.0012843750000000001" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="base_rack">
+            <geometry>
+                <mesh filename="meshes/visual/base_rack.obj" />
+            </geometry>
+            <material name="rack" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.004" rpy="0 0 0" />
+            <geometry>
+                <box size="0.28 0.085 0.008" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="-0.134 0 0.0395" rpy="0 0 0" />
+            <geometry>
+                <box size="0.012 0.077 0.063" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0.134 0 0.0395" rpy="0 0 0" />
+            <geometry>
+                <box size="0.012 0.077 0.063" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_003.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_004.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_005.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_006.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_007.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_008.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_009.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_010.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_011.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_012.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_013.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_014.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_015">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_015.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_016.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_017.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_018.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_019.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_020">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_020.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_021">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_021.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_022">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_022.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_023">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_023.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_024">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_024.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_025">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_025.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_026">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_026.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_027">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_027.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_028">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_028.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_029">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_029.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_030">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_030.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_031">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_031.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_032">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_032.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_033">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_033.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_034">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_034.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_035">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_035.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_036">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_036.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_037">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_037.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_038">
+            <origin xyz="-0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_038.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_039">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_039.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_040">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_040.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_041">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_041.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_042">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_042.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_043">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_043.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_044">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_044.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_045">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_045.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_046">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_046.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_047">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_047.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_048">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_048.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_049">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_049.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_050">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_050.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_051">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_051.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_052">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_052.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_053">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_053.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_054">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_054.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_055">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_055.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_056">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_056.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_057">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_057.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_058">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_058.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_059">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_059.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_060">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_060.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_061">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_061.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_062">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_062.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_063">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_063.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_064">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_064.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_065">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_065.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_066">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_066.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_067">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_067.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_068">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_068.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_069">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_069.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_070">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_070.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_071">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_071.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_072">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_072.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_073">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_073.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_074">
+            <origin xyz="-0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_074.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_075">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_075.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_076">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_076.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_077">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_077.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_078">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_078.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_079">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_079.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_080">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_080.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_081">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_081.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_082">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_082.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_083">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_083.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_084">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_084.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_085">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_085.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_086">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_086.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_087">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_087.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_088">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_088.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_089">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_089.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_090">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_090.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_091">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_091.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_092">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_092.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_093">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_093.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_094">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_094.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_095">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_095.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_096">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_096.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_097">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_097.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_098">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_098.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_099">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_099.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_100">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_100.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_101">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_101.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_102">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_102.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_103">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_103.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_104">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_104.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_105">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_105.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_106">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_106.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_107">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_107.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_108">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_108.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_109">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_109.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_110">
+            <origin xyz="-0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_110.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_111">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_111.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_112">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_112.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_113">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_113.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_114">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_114.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_115">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_115.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_116">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_116.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_117">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_117.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_118">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_118.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_119">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_119.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_120">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_120.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_121">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_121.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_122">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_122.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_123">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_123.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_124">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_124.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_125">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_125.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_126">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_126.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_127">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_127.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_128">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_128.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_129">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_129.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_130">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_130.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_131">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_131.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_132">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_132.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_133">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_133.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_134">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_134.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_135">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_135.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_136">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_136.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_137">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_137.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_138">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_138.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_139">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_139.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_140">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_140.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_141">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_141.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_142">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_142.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_143">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_143.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_144">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_144.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_145">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_145.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_146">
+            <origin xyz="0.0213333333 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_146.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_147">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_147.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_148">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_148.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_149">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_149.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_150">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_150.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_151">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_151.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_152">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_152.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_153">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_153.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_154">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_154.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_155">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_155.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_156">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_156.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_157">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_157.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_158">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_158.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_159">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_159.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_160">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_160.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_161">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_161.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_162">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_162.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_163">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_163.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_164">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_164.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_165">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_165.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_166">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_166.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_167">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_167.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_168">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_168.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_169">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_169.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_170">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_170.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_171">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_171.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_172">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_172.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_173">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_173.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_174">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_174.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_175">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_175.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_176">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_176.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_177">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_177.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_178">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_178.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_179">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_179.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_180">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_180.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_181">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_181.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_182">
+            <origin xyz="0.064 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_182.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_183">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_183.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_184">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_184.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_185">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_185.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_186">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_186.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_187">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_187.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_188">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_188.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_189">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_189.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_190">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_190.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_191">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_191.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_192">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_192.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_193">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_193.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_194">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_194.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_195">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_195.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_196">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_196.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_197">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_197.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_198">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_198.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_199">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_199.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_200">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_200.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_201">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_201.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_202">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_202.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_203">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_203.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_204">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_204.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_205">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_205.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_206">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_206.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_207">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_207.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_208">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_208.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_209">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_209.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_210">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_210.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_211">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_211.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_212">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_212.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_213">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_213.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_214">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_214.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_215">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_215.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_216">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_216.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_217">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_217.obj" />
+            </geometry>
+        </collision>
+        <collision name="contact_218">
+            <origin xyz="0.106666667 0 0.071" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/collision/contact_218.obj" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="white">
+        <color rgba="0.82 0.81 0.78 1" />
+    </material>
+    <material name="steel">
+        <color rgba="0.49 0.51 0.52 1" />
+    </material>
+    <material name="dark">
+        <color rgba="0.028 0.033 0.038 1" />
+    </material>
+    <material name="glass">
+        <color rgba="0.32 0.4 0.43 0.16" />
+    </material>
+    <material name="blue">
+        <color rgba="0.08 0.67 0.96 1" />
+    </material>
+    <material name="rack">
+        <color rgba="0.89 0.88 0.82 1" />
+    </material>
+    <material name="rubber">
+        <color rgba="0.045 0.048 0.05 1" />
+    </material>
+    <material name="tray_steel">
+        <color rgba="0.72 0.74 0.76 1" />
+    </material>
+</robot>

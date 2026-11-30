@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="processing_machine">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 2.77555756e-17 1.1285" rpy="0 0 0" />
+            <mass value="920.0" />
+            <inertia ixx="459.73542333333324" iyy="1276.8104233333333" izz="955.4583333333336" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="visual_dark">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_dark.obj" />
+            </geometry>
+            <material name="dark" />
+        </visual>
+        <visual name="visual_edge">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_edge.obj" />
+            </geometry>
+            <material name="edge" />
+        </visual>
+        <visual name="visual_panel">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_panel.obj" />
+            </geometry>
+            <material name="panel" />
+        </visual>
+        <visual name="visual_window">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_window.obj" />
+            </geometry>
+            <material name="window" />
+        </visual>
+        <visual name="visual_steel">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_steel.obj" />
+            </geometry>
+            <material name="steel" />
+        </visual>
+        <visual name="visual_aluminum">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_aluminum.obj" />
+            </geometry>
+            <material name="aluminum" />
+        </visual>
+        <visual name="visual_yellow">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_yellow.obj" />
+            </geometry>
+            <material name="yellow" />
+        </visual>
+        <visual name="visual_red">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_red.obj" />
+            </geometry>
+            <material name="red" />
+        </visual>
+        <visual name="visual_green">
+            <geometry>
+                <mesh filename="meshes/visual/processing_machine_green.obj" />
+            </geometry>
+            <material name="green" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.16" rpy="0 0 0" />
+            <geometry>
+                <box size="3.3 0.89 0.12" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="-1.5 -0.34 0.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.055" length="0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="-1.5 0.34 0.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.055" length="0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="0 -0.34 0.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.055" length="0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="0 0.34 0.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.055" length="0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="1.5 -0.34 0.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.055" length="0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="1.5 0.34 0.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.055" length="0.1" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="-1.17 0.025 1.05" rpy="0 0 0" />
+            <geometry>
+                <box size="1.04 0.9 1.66" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="1.17 0.025 1.05" rpy="0 0 0" />
+            <geometry>
+                <box size="1.04 0.9 1.66" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="0 0 1.915" rpy="0 0 0" />
+            <geometry>
+                <box size="3.4 0.95 0.07" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="0 0 1.755" rpy="0 0 0" />
+            <geometry>
+                <box size="1.3 0.95 0.25" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="0 0.415 0.925" rpy="0 0 0" />
+            <geometry>
+                <box size="1.3 0.12 1.39" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="0 0.035 0.49" rpy="0 0 0" />
+            <geometry>
+                <box size="1.3 0.78 0.54" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="0 -0.225 0.82" rpy="0 0 0" />
+            <geometry>
+                <box size="1.16 0.5 0.06" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="-0.628 -0.44 1.23" rpy="0 0 0" />
+            <geometry>
+                <box size="0.035 0.055 0.69" />
+            </geometry>
+        </collision>
+        <collision name="contact_015">
+            <origin xyz="0.628 -0.44 1.23" rpy="0 0 0" />
+            <geometry>
+                <box size="0.035 0.055 0.69" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="0 -0.446 1.615" rpy="0 0 0" />
+            <geometry>
+                <box size="1.3 0.036 0.07" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="0 0.2 1.22" rpy="0 0 0" />
+            <geometry>
+                <box size="0.2 0.18 0.2" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="0 0.2 1.05" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.045" length="0.14" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="0 0.2 0.9525" rpy="0 0 0" />
+            <geometry>
+                <cylinder radius="0.018" length="0.065" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="dark">
+        <color rgba="0.1 0.12 0.14 1" />
+    </material>
+    <material name="edge">
+        <color rgba="0.57 0.6 0.63 1" />
+    </material>
+    <material name="panel">
+        <color rgba="0.76 0.78 0.79 1" />
+    </material>
+    <material name="window">
+        <color rgba="0.065 0.1 0.13 1" />
+    </material>
+    <material name="steel">
+        <color rgba="0.36 0.4 0.44 1" />
+    </material>
+    <material name="aluminum">
+        <color rgba="0.66 0.7 0.74 1" />
+    </material>
+    <material name="yellow">
+        <color rgba="1 0.66 0.025 1" />
+    </material>
+    <material name="red">
+        <color rgba="0.83 0.055 0.035 1" />
+    </material>
+    <material name="green">
+        <color rgba="0.24 0.8 0.12 1" />
+    </material>
+</robot>

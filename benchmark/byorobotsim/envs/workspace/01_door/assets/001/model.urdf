@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rectangular_pull_door">
+    <material name="frame">
+        <color rgba="0.65 0.7 0.74 1" />
+    </material>
+    <material name="leaf">
+        <color rgba="0.19 0.31 0.43 1" />
+    </material>
+    <material name="panel">
+        <color rgba="0.3 0.44 0.56 1" />
+    </material>
+    <material name="metal">
+        <color rgba="0.75 0.79 0.82 1" />
+    </material>
+    <material name="screw">
+        <color rgba="0.27 0.3 0.33 1" />
+    </material>
+    <material name="wood">
+        <color rgba="0.74 0.58 0.39 1" />
+    </material>
+    <material name="leg">
+        <color rgba="0.16 0.19 0.22 1" />
+    </material>
+    <material name="foot">
+        <color rgba="0.08 0.09 0.1 1" />
+    </material>
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 1.09" rpy="0 0 0" />
+            <mass value="6.0" />
+            <inertia ixx="3.0" iyy="3.0" izz="0.1" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="left_jamb">
+            <origin xyz="-0.49 0 1.09" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/left_jamb.obj" />
+            </geometry>
+            <material name="frame" />
+        </visual>
+        <collision name="left_jamb_collision0">
+            <origin xyz="-0.49 0 1.09" rpy="0 0 0" />
+            <geometry>
+                <box size="0.06 0.18 2.18" />
+            </geometry>
+        </collision>
+        <visual name="right_jamb">
+            <origin xyz="0.49 0 1.09" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/right_jamb.obj" />
+            </geometry>
+            <material name="frame" />
+        </visual>
+        <collision name="right_jamb_collision0">
+            <origin xyz="0.49 0 1.09" rpy="0 0 0" />
+            <geometry>
+                <box size="0.06 0.18 2.18" />
+            </geometry>
+        </collision>
+        <visual name="head_jamb">
+            <origin xyz="0 0 2.15" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/head_jamb.obj" />
+            </geometry>
+            <material name="frame" />
+        </visual>
+        <collision name="head_jamb_collision0">
+            <origin xyz="0 0 2.15" rpy="0 0 0" />
+            <geometry>
+                <box size="0.92 0.18 0.06" />
+            </geometry>
+        </collision>
+        <visual name="hinge_0">
+            <origin xyz="-0.45 -0.03 0.25" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/hinge_0.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <visual name="hinge_1">
+            <origin xyz="-0.45 -0.03 1.06" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/hinge_1.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <visual name="hinge_2">
+            <origin xyz="-0.45 -0.03 1.86" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/hinge_2.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+    </link>
+    <link name="leaf">
+        <inertial>
+            <origin xyz="0.45 0.0275 1.062" rpy="0 0 0" />
+            <mass value="16.0" />
+            <inertia ixx="5.883" iyy="6.96" izz="1.083" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="door_leaf">
+            <origin xyz="0.45 0.0275 1.062" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/door_leaf.obj" />
+            </geometry>
+            <material name="leaf" />
+        </visual>
+        <collision name="door_leaf_collision0">
+            <origin xyz="0.45 0.0275 1.062" rpy="0 0 0" />
+            <geometry>
+                <box size="0.9 0.045 2.1" />
+            </geometry>
+        </collision>
+        <visual name="inset_front">
+            <origin xyz="0.45 0.003 1.062" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/inset_front.obj" />
+            </geometry>
+            <material name="panel" />
+        </visual>
+        <visual name="pull_front">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/pull_front.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <collision name="pull_front_collision0">
+            <origin xyz="0.8 -0.06 1.05" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.02 0.28" />
+            </geometry>
+        </collision>
+        <collision name="pull_front_collision1">
+            <origin xyz="0.8 -0.0275 0.92" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.065 0.02" />
+            </geometry>
+        </collision>
+        <collision name="pull_front_collision2">
+            <origin xyz="0.8 -0.0275 1.18" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.065 0.02" />
+            </geometry>
+        </collision>
+        <visual name="pull_pad_front_0">
+            <origin xyz="0.8 0.002 0.92" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/pull_pad_front_0.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <visual name="screw_front_0_-12">
+            <origin xyz="0.788 -0.002 0.92" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_front_0_-12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="screw_front_0_12">
+            <origin xyz="0.812 -0.002 0.92" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_front_0_12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="pull_pad_front_1">
+            <origin xyz="0.8 0.002 1.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/pull_pad_front_1.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <visual name="screw_front_1_-12">
+            <origin xyz="0.788 -0.002 1.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_front_1_-12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="screw_front_1_12">
+            <origin xyz="0.812 -0.002 1.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_front_1_12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="inset_back">
+            <origin xyz="0.45 0.052 1.062" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/inset_back.obj" />
+            </geometry>
+            <material name="panel" />
+        </visual>
+        <visual name="pull_back">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/pull_back.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <collision name="pull_back_collision0">
+            <origin xyz="0.8 0.115 1.05" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.02 0.28" />
+            </geometry>
+        </collision>
+        <collision name="pull_back_collision1">
+            <origin xyz="0.8 0.0825 0.92" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.065 0.02" />
+            </geometry>
+        </collision>
+        <collision name="pull_back_collision2">
+            <origin xyz="0.8 0.0825 1.18" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.065 0.02" />
+            </geometry>
+        </collision>
+        <visual name="pull_pad_back_0">
+            <origin xyz="0.8 0.053 0.92" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/pull_pad_back_0.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <visual name="screw_back_0_-12">
+            <origin xyz="0.788 0.057 0.92" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_back_0_-12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="screw_back_0_12">
+            <origin xyz="0.812 0.057 0.92" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_back_0_12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="pull_pad_back_1">
+            <origin xyz="0.8 0.053 1.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/pull_pad_back_1.obj" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+        <visual name="screw_back_1_-12">
+            <origin xyz="0.788 0.057 1.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_back_1_-12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+        <visual name="screw_back_1_12">
+            <origin xyz="0.812 0.057 1.18" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="meshes/visual/screw_back_1_12.obj" />
+            </geometry>
+            <material name="screw" />
+        </visual>
+    </link>
+    <joint name="door_hinge" type="revolute">
+        <parent link="base" />
+        <child link="leaf" />
+        <origin xyz="-0.45 -0.03 0" rpy="0 0 0" />
+        <axis xyz="0 0 -1" />
+        <limit lower="0" upper="1.57079632679" effort="80" velocity="2" />
+        <dynamics damping="0.5" friction="0.08" />
+    </joint>
+</robot>

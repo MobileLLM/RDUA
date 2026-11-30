@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "profile_id": "parallel_gripper",
+  "root_link": "world",
+  "mount": {
+    "position_m": [
+      0.0,
+      0.0,
+      -2.384185793236071e-09
+    ],
+    "quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "align_to_module_face": true
+  },
+  "links": {
+    "world": {
+      "mass_kg": 0.0001,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": [
+        1e-09,
+        0.0,
+        0.0,
+        1e-09,
+        0.0,
+        1e-09
+      ]
+    },
+    "gripper_base": {
+      "mass_kg": 0.45,
+      "center_of_mass_m": [
+        -0.000183807162235591,
+        8.05033155577911e-05,
+        0.0321436689908876
+      ],
+      "inertia_kg_m2": [
+        0.00092934,
+        3.4e-07,
+        -7.38e-06,
+        0.00071447,
+        5e-08,
+        0.00039442
+      ],
+      "mesh": "meshes/gripper_base_shift.STL",
+      "rgba": [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    },
+    "link7": {
+      "mass_kg": 0.025,
+      "center_of_mass_m": [
+        0.00065123185041968,
+        -0.0491929869131989,
+        0.00972258769184025
+      ],
+      "inertia_kg_m2": [
+        7.371e-05,
+        -1.13e-06,
+        2.1e-07,
+        7.81e-06,
+        -1.372e-05,
+        7.47e-05
+      ],
+      "mesh": "meshes/link7.STL",
+      "rgba": [
+        0.2,
+        0.2,
+        0.2,
+        1.0
+      ]
+    },
+    "link8": {
+      "mass_kg": 0.025,
+      "center_of_mass_m": [
+        0.000651231850419722,
+        -0.0491929869131991,
+        0.00972258769184024
+      ],
+      "inertia_kg_m2": [
+        7.371e-05,
+        -1.13e-06,
+        2.1e-07,
+        7.81e-06,
+        -1.372e-05,
+        7.47e-05
+      ],
+      "mesh": "meshes/link8.STL",
+      "rgba": [
+        0.2,
+        0.2,
+        0.2,
+        1.0
+      ]
+    },
+    "tool0": {
+      "mass_kg": 0.0001,
+      "center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia_kg_m2": [
+        1e-09,
+        0.0,
+        0.0,
+        1e-09,
+        0.0,
+        1e-09
+      ]
+    }
+  },
+  "joints": [
+    {
+      "id": "world_joint",
+      "type": "fixed",
+      "parent": "world",
+      "child": "gripper_base",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.065
+        ],
+        "quaternion_wxyz": [
+          0.7071054825112363,
+          0.0,
+          0.0,
+          0.7071080798594735
+        ]
+      }
+    },
+    {
+      "id": "joint7",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "link7",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0708
+        ],
+        "quaternion_wxyz": [
+          0.7071054825112363,
+          0.7071080798594735,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_m": [
+        0.0,
+        0.035
+      ]
+    },
+    {
+      "id": "joint8",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "link8",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0708
+        ],
+        "quaternion_wxyz": [
+          -2.5973434669646147e-06,
+          -2.597353007557415e-06,
+          -0.7071080798547033,
+          -0.707105482506466
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_m": [
+        0.0,
+        0.035
+      ]
+    },
+    {
+      "id": "tool0_fixed",
+      "type": "fixed",
+      "parent": "world",
+      "child": "tool0",
+      "origin": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.1358
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "frames": {
+    "tool0": "tool0",
+    "gripper_base": "gripper_base"
+  },
+  "collision_exclusions": [
+    [
+      "world",
+      "gripper_base"
+    ],
+    [
+      "world",
+      "link7"
+    ],
+    [
+      "world",
+      "link8"
+    ],
+    [
+      "world",
+      "tool0"
+    ],
+    [
+      "gripper_base",
+      "link7"
+    ],
+    [
+      "gripper_base",
+      "link8"
+    ],
+    [
+      "gripper_base",
+      "tool0"
+    ],
+    [
+      "link7",
+      "link8"
+    ],
+    [
+      "link7",
+      "tool0"
+    ],
+    [
+      "link8",
+      "tool0"
+    ]
+  ],
+  "controller": {
+    "kp_n_per_m": 100.0,
+    "kd_n_s_per_m": 5.0,
+    "max_force_n": 10.0,
+    "damping": 0.1
+  },
+  "grip": {
+    "open": {
+      "joint7": 0.035,
+      "joint8": 0.035
+    },
+    "closed": {
+      "joint7": 0.0,
+      "joint8": 0.0
+    }
+  },
+  "source": {
+    "profile": "piper_hand",
+    "dataset": "alfonsusrr/robot_embodiments"
+  },
+  "description": "Piper two-finger parallel gripper with 70 mm commanded jaw travel.",
+  "wrist_camera": {
+    "position_m": [
+      0.00010652209110114524,
+      -0.07147739134675996,
+      0.055970654752041174
+    ],
+    "look_at_m": [
+      0.0001639653871242333,
+      0.0035225808909873924,
+      0.18587446864757257
+    ],
+    "up": [
+      -0.0006631073686523825,
+      -0.866025172102699,
+      0.49999996157310633
+    ],
+    "vertical_fov_rad": 1.3089969389957472,
+    "resolution": [
+      640,
+      480
+    ],
+    "near_m": 0.005,
+    "far_m": 5.0,
+    "mount_adapter": {
+      "position_m": [
+        0.0,
+        -0.039,
+        0.031
+      ],
+      "size_m": [
+        0.044,
+        0.026,
+        0.029
+      ],
+      "mass_kg": 0.012,
+      "rgba": [
+        0.28,
+        0.31,
+        0.35,
+        1.0
+      ]
+    }
+  }
+}

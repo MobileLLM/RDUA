@@ -1,0 +1,9 @@
+{
+    "id": "suite06-hard-3",
+    "workspace_type": "parallel_shelves",
+    "workspace": "06_parallel_shelves",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "hard",
+    "number": 3,
+    "name": "Full Shelf Coordination"
+}

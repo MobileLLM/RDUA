@@ -1,0 +1,70 @@
+schema_version: '3.0'
+id: move_blue_can_to_left_level_2_shelf
+workspace_type: parallel_shelves
+region_bindings:
+  source_surface: right_shelf_level02
+  target_surface: left_shelf_level02
+language:
+  canonical: Move the blue can from right shelf level 2 to left shelf level 2.
+  paraphrases:
+  - Move the blue can from right shelf level 2 to left shelf level 2.
+metadata:
+  description: Require upright, supported, released cans at the specified shelf goals. Shelf level 1 is the
+    table; levels 2 and 3 are the first and second shelf boards.
+  tags:
+  - parallel_shelves
+  - can_transfer
+  - suite_2
+extended_observations:
+  object_frame:
+    shape:
+    - 7
+    description: 'Live selected-can world pose: XYZ metres and WXYZ quaternion.'
+  target_surface_frame:
+    shape:
+    - 7
+    description: 'Live destination shelf world pose: XYZ metres and WXYZ quaternion.'
+scenario:
+  objects:
+  - id: red_can
+    asset:
+      path: ../suite06-medium-1/assets/001
+    placement:
+      region: left_shelf_level02
+      offset_m:
+      - 0.0
+      - -0.3
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: blue_can
+    asset:
+      path: ../suite06-medium-1/assets/002
+    placement:
+      region: right_shelf_level02
+      offset_m:
+      - 0.0
+      - 0.3
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  - id: green_can
+    asset:
+      path: ../suite06-medium-1/assets/003
+    placement:
+      region: right_shelf_level02
+      offset_m:
+      - 0.0
+      - -0.3
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0

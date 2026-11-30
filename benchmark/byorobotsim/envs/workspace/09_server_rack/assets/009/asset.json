@@ -1,0 +1,1264 @@
+{
+    "schema_version": 1,
+    "id": "server_rack/009",
+    "source": "codex_gen",
+    "source_id": "procedural/server_rack_126.66cm_controls_1.082_handle_right",
+    "source_asset": "procedural/server_rack_126.66cm_controls_1.082_handle_right",
+    "object_name": "server_rack_126.66cm_controls_1.082_handle_right",
+    "index": 9,
+    "source_path": "examples/workspace/build_09_server_rack.py",
+    "kind": "articulated",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 165.18325925925924,
+    "dimensions_m": [
+        0.66754,
+        0.905,
+        1.2666
+    ],
+    "bounds_m": [
+        [
+            -0.33377,
+            -0.505,
+            0.0
+        ],
+        [
+            0.33377,
+            0.4,
+            1.2666
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/base_powder_coat.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "powder_coat",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_recess.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "recess",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_edge.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "edge",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_steel.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_rubber.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rubber",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_server.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "server",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_sled.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "sled",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_led.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "led",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_blue_led.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "blue_led",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/base_white.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "white",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/green_button_green.obj",
+            "link": "green_button",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "green",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/green_button_white.obj",
+            "link": "green_button",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "white",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/green_button_recess.obj",
+            "link": "green_button",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "recess",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/amber_button_amber.obj",
+            "link": "amber_button",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "amber",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/amber_button_white.obj",
+            "link": "amber_button",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "white",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/amber_button_recess.obj",
+            "link": "amber_button",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "recess",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/rocker_red.obj",
+            "link": "rocker",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "red",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/rocker_white.obj",
+            "link": "rocker",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "white",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/door_powder_coat.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "powder_coat",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/door_rubber.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "rubber",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/door_glass.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "glass",
+            "mujoco_visual": "planar_box"
+        },
+        {
+            "file": "meshes/visual/door_steel.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "steel",
+            "mujoco_visual": "mesh"
+        },
+        {
+            "file": "meshes/visual/door_recess.obj",
+            "link": "door",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "recess",
+            "mujoco_visual": "mesh"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "link": "base",
+            "size_m": [
+                0.65,
+                0.8,
+                0.045
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                1.2441
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.65,
+                0.8,
+                0.055
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0825
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.022,
+                0.8,
+                1.1165999999999998
+            ],
+            "position_m": [
+                -0.314,
+                0.0,
+                0.6583
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.022,
+                0.8,
+                1.1165999999999998
+            ],
+            "position_m": [
+                0.314,
+                0.0,
+                0.6583
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.606,
+                0.025,
+                1.1165999999999998
+            ],
+            "position_m": [
+                0.0,
+                0.3875,
+                0.6583
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.044,
+                0.044,
+                0.055
+            ],
+            "position_m": [
+                -0.278,
+                -0.345,
+                0.0275
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.044,
+                0.044,
+                0.055
+            ],
+            "position_m": [
+                -0.278,
+                0.345,
+                0.0275
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.044,
+                0.044,
+                0.055
+            ],
+            "position_m": [
+                0.278,
+                -0.345,
+                0.0275
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.044,
+                0.044,
+                0.055
+            ],
+            "position_m": [
+                0.278,
+                0.345,
+                0.0275
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.035,
+                0.034,
+                1.1116
+            ],
+            "position_m": [
+                -0.301,
+                -0.398,
+                0.6607999999999999
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.035,
+                0.034,
+                1.1116
+            ],
+            "position_m": [
+                0.301,
+                -0.398,
+                0.6607999999999999
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.023,
+                0.045,
+                0.8266
+            ],
+            "position_m": [
+                -0.254,
+                -0.321,
+                0.5453
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.023,
+                0.045,
+                0.8266
+            ],
+            "position_m": [
+                0.254,
+                -0.321,
+                0.5453
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.17945
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.26835
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.35725
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.44615000000000005
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.53505
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.62395
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.7128500000000001
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.8017500000000001
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.476,
+                0.67,
+                0.0845
+            ],
+            "position_m": [
+                0.0,
+                0.004,
+                0.89065
+            ]
+        },
+        {
+            "link": "base",
+            "size_m": [
+                0.574,
+                0.045,
+                0.23
+            ],
+            "position_m": [
+                0.0,
+                -0.2595,
+                1.0515999999999999
+            ]
+        },
+        {
+            "link": "green_button",
+            "size_m": [
+                0.028,
+                0.014,
+                0.028
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "link": "amber_button",
+            "size_m": [
+                0.028,
+                0.014,
+                0.028
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "link": "rocker",
+            "size_m": [
+                0.04,
+                0.021,
+                0.066
+            ],
+            "position_m": [
+                0.0,
+                -0.0055,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.588,
+                0.025,
+                0.05
+            ],
+            "position_m": [
+                0.294,
+                0.0,
+                -0.5183
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.588,
+                0.025,
+                0.05
+            ],
+            "position_m": [
+                0.294,
+                0.0,
+                0.5183
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.039,
+                0.025,
+                0.9865999999999999
+            ],
+            "position_m": [
+                0.0195,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.039,
+                0.025,
+                0.9865999999999999
+            ],
+            "position_m": [
+                0.5685,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.504,
+                0.005,
+                0.9785999999999999
+            ],
+            "position_m": [
+                0.294,
+                0.003,
+                0.0
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.018,
+                0.037,
+                0.025
+            ],
+            "position_m": [
+                0.563,
+                -0.03,
+                -0.082
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.018,
+                0.037,
+                0.025
+            ],
+            "position_m": [
+                0.563,
+                -0.03,
+                0.082
+            ]
+        },
+        {
+            "link": "door",
+            "size_m": [
+                0.021,
+                0.026,
+                0.19
+            ],
+            "position_m": [
+                0.563,
+                -0.057,
+                0.0
+            ]
+        }
+    ],
+    "joints": [
+        {
+            "id": "door_hinge",
+            "child": "door",
+            "type": "revolute",
+            "position_m": [
+                -0.294,
+                -0.435,
+                0.6633
+            ],
+            "axis": [
+                0.0,
+                0.0,
+                -1.0
+            ],
+            "limits": [
+                0.0,
+                1.92
+            ],
+            "mass_kg": 5.365925925925926,
+            "damping": 1.1,
+            "friction": 0.3,
+            "units": "rad"
+        },
+        {
+            "id": "green_button_press",
+            "child": "green_button",
+            "type": "prismatic",
+            "position_m": [
+                -0.14,
+                -0.316,
+                1.0816
+            ],
+            "axis": [
+                0.0,
+                1.0,
+                0.0
+            ],
+            "limits": [
+                0.0,
+                0.006
+            ],
+            "mass_kg": 0.025,
+            "damping": 3.0,
+            "friction": 0.0,
+            "stiffness": 1200.0,
+            "units": "m"
+        },
+        {
+            "id": "amber_button_press",
+            "child": "amber_button",
+            "type": "prismatic",
+            "position_m": [
+                0.0,
+                -0.316,
+                1.0816
+            ],
+            "axis": [
+                0.0,
+                1.0,
+                0.0
+            ],
+            "limits": [
+                0.0,
+                0.006
+            ],
+            "mass_kg": 0.025,
+            "damping": 3.0,
+            "friction": 0.0,
+            "stiffness": 1200.0,
+            "units": "m"
+        },
+        {
+            "id": "power_switch",
+            "child": "rocker",
+            "type": "revolute",
+            "position_m": [
+                0.14,
+                -0.314,
+                1.0816
+            ],
+            "axis": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "limits": [
+                -0.28,
+                0.28
+            ],
+            "mass_kg": 0.035,
+            "damping": 0.018,
+            "friction": 0.018,
+            "units": "rad"
+        }
+    ],
+    "materials": {
+        "powder_coat": {
+            "color_rgba": [
+                0.055,
+                0.061,
+                0.068,
+                1.0
+            ],
+            "specular": 0.35,
+            "roughness": 0.65
+        },
+        "edge": {
+            "color_rgba": [
+                0.105,
+                0.117,
+                0.13,
+                1.0
+            ],
+            "specular": 0.5,
+            "roughness": 0.4
+        },
+        "recess": {
+            "color_rgba": [
+                0.012,
+                0.016,
+                0.021,
+                1.0
+            ],
+            "specular": 0.16,
+            "roughness": 0.85
+        },
+        "steel": {
+            "color_rgba": [
+                0.49,
+                0.53,
+                0.57,
+                1.0
+            ],
+            "specular": 0.82,
+            "roughness": 0.18000000000000005
+        },
+        "server": {
+            "color_rgba": [
+                0.12,
+                0.145,
+                0.17,
+                1.0
+            ],
+            "specular": 0.55,
+            "roughness": 0.42000000000000004
+        },
+        "sled": {
+            "color_rgba": [
+                0.045,
+                0.057,
+                0.07,
+                1.0
+            ],
+            "specular": 0.42,
+            "roughness": 0.5800000000000001
+        },
+        "rubber": {
+            "color_rgba": [
+                0.022,
+                0.025,
+                0.028,
+                1.0
+            ],
+            "specular": 0.1,
+            "roughness": 0.9
+        },
+        "green": {
+            "color_rgba": [
+                0.035,
+                0.65,
+                0.2,
+                1.0
+            ],
+            "specular": 0.7,
+            "roughness": 0.21999999999999997
+        },
+        "amber": {
+            "color_rgba": [
+                1.0,
+                0.48,
+                0.035,
+                1.0
+            ],
+            "specular": 0.65,
+            "roughness": 0.25
+        },
+        "red": {
+            "color_rgba": [
+                0.76,
+                0.015,
+                0.04,
+                1.0
+            ],
+            "specular": 0.72,
+            "roughness": 0.21999999999999997
+        },
+        "white": {
+            "color_rgba": [
+                0.8,
+                0.85,
+                0.89,
+                1.0
+            ],
+            "specular": 0.35,
+            "roughness": 0.6
+        },
+        "led": {
+            "color_rgba": [
+                0.25,
+                0.95,
+                0.07,
+                1.0
+            ],
+            "specular": 0.6,
+            "roughness": 0.35
+        },
+        "blue_led": {
+            "color_rgba": [
+                0.025,
+                0.48,
+                0.9,
+                1.0
+            ],
+            "specular": 0.6,
+            "roughness": 0.35
+        },
+        "glass": {
+            "color_rgba": [
+                0.22,
+                0.3,
+                0.36,
+                0.23
+            ],
+            "specular": 1.0,
+            "roughness": 0.030000000000000027
+        }
+    },
+    "identifying_features": [
+        "9 standard 19-inch 2U server modules",
+        "ventilated drive sleds, mounting ears, and status LEDs",
+        "framed reflective smoked-glass door with inward graspable handle",
+        "recessed green/amber push buttons and red I/O rocker behind glass",
+        "leveling feet and recessed removable side panels"
+    ],
+    "accepted_approximations": [
+        "Server units are fixed and have no electronics or thermal simulation",
+        "Small grille, handle, and fastener details use simplified contacts",
+        "Glass uses planar-box MJCF visual and matching mesh URDF visual",
+        "URDF has no standard passive spring: configure button drives from joints metadata for spring return",
+        "Rocker uses joint friction to hold position, without an electrical or snap-action model"
+    ],
+    "provenance": {
+        "references": [
+            "references/server_rack.png",
+            "references/rocker_switch.png"
+        ],
+        "authoring": "original procedural bevelled, perforated, and swept triangle meshes"
+    },
+    "warnings": [],
+    "handle_side": "right",
+    "server_units": 9,
+    "rack_unit_height_m": 0.04445,
+    "rack_height_m": 1.2666,
+    "server_slots": 9,
+    "populated_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+    ],
+    "control_height_m": 1.0816,
+    "handle_length_m": 0.19
+}

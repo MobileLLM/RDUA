@@ -1,0 +1,30 @@
+schema_version: '3.0'
+id: drill_hole_5_and_withdraw
+workspace_type: wall_drilling
+region_bindings:
+  target_hole_5: hole_r2_c2
+language:
+  canonical: Drill hole 5 and withdraw.
+  paraphrases:
+  - Fully insert into hole 5, touch its bottom, then withdraw the entire rod at least
+    5 mm in front of the panel.
+metadata:
+  description: Fully insert into hole 5, touch its bottom, then withdraw the entire
+    rod at least 5 mm in front of the panel. Uses the bundled 20 mm passive rod and
+    50 mm bores. Only full-depth insertion with native rod-to-backing contact counts;
+    each requested hole counts once. Unrequested holes do not advance progress.
+  tags:
+  - wall_drilling
+  - driller
+  - insertion
+  - tip_contact
+extended_observations:
+  hole_frame:
+    shape:
+    - N
+    - 7
+    description: Remaining target bore mouth world poses [x, y, z, qw, qx, qy, qz],
+      float32. +Z points into each bore. Completed targets disappear; N can reach
+      zero. The withdrawal task retains hole 5 until its required withdrawal completes.
+scenario:
+  objects: []

@@ -1,0 +1,35 @@
+schema_version: '3.0'
+id: press_middle_button
+workspace_type: two_chambers
+language:
+  canonical: Press the button in the middle.
+  paraphrases:
+    - Press and release the cap physically between the other two buttons in the selected layout.
+metadata:
+  description: Press and release the cap physically between the other two buttons in the selected layout.
+  tags:
+    - button
+    - spatial_cue
+    - middle
+extended_observations:
+  button_frames:
+    shape: [3, 7]
+    description: Cap poses (XYZ metres, WXYZ), ordered red, blue, black.
+  button_travel:
+    shape: [3]
+    description: Live plunger travel in metres, ordered red, blue, black.
+  completed_presses:
+    shape: [1]
+    description: Number of correct presses followed by release.
+scenario:
+  initial_states:
+    button_red:
+      joint_positions:
+        press: lower
+    button_blue:
+      joint_positions:
+        press: lower
+    button_black:
+      joint_positions:
+        press: lower
+  objects: []

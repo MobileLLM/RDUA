@@ -1,0 +1,56 @@
+schema_version: '2.0'
+id: style01
+workspace_type: bar_counter
+description: Warm white satin counter, matte ivory walls, wood-plank floor, and gentle distributed lighting.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/wood_planks.png
+            repeat: [3.0, 2.5]
+        material:
+            reflectance: 0.03
+            roughness: 0.65
+            specular: 0.15
+    countertop:
+        color_rgba: [0.94, 0.93, 0.9, 1.0]
+        material:
+            reflectance: 0.04
+            roughness: 0.32
+            specular: 0.25
+    counter_structure:
+        color_rgba: [0.86, 0.85, 0.82, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.48
+            specular: 0.18
+    wall:
+        color_rgba: [0.84, 0.82, 0.78, 1.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.9
+            specular: 0.05
+lighting:
+    ambient: [0.36, 0.36, 0.36]
+    points:
+        -   position_m: [-1.6, -1.8, 2.45]
+            color: [0.025, 0.024, 0.023]
+            shadow: true
+        -   position_m: [-0.8, -2.0, 2.5]
+            color: [0.025, 0.024, 0.023]
+            shadow: true
+        -   position_m: [0.1, -1.8, 2.45]
+            color: [0.025, 0.024, 0.023]
+            shadow: true
+        -   position_m: [-1.5, -0.8, 2.5]
+            color: [0.025, 0.024, 0.023]
+            shadow: true
+        -   position_m: [-0.6, -0.6, 2.45]
+            color: [0.025, 0.024, 0.023]
+            shadow: true
+        -   position_m: [0.4, -0.8, 2.5]
+            color: [0.025, 0.024, 0.023]
+            shadow: true
+        -   position_m: [1.8, -1.5, 2.4]
+            color: [0.18, 0.19, 0.2]
+            shadow: false

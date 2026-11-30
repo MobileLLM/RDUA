@@ -1,0 +1,496 @@
+---
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: workspace.schema.yaml
+title: Workspace document
+type: object
+oneOf:
+  - $ref: '#/$defs/composedWorkspace'
+  - $ref: '#/$defs/resolvedWorkspace'
+$defs:
+  fixtureParent:
+    type: object
+    required: [entity]
+    properties:
+      entity:
+        $ref: '#/$defs/id'
+      link:
+        $ref: '#/$defs/id'
+    additionalProperties: false
+    description: Rigid parent entity and optional link; the fixture pose is relative to this frame.
+  fixturePose:
+    allOf:
+      - $ref: '#/$defs/pose'
+    required: [position_m, quaternion_wxyz]
+  mountFrame:
+    type: object
+    required:
+    - id
+    - target
+    - position_m
+    - quaternion_wxyz
+    properties:
+      id:
+        type: string
+        minLength: 1
+      target:
+        type: string
+        minLength: 1
+      link_id:
+        type: string
+        minLength: 1
+      position_m:
+        type: array
+        items:
+          type: number
+        minItems: 3
+        maxItems: 3
+      quaternion_wxyz:
+        type: array
+        items:
+          type: number
+        minItems: 4
+        maxItems: 4
+    additionalProperties: false
+    description: Atomic base contact frame in target body or named link coordinates;
+      +Z points outward from the support.
+  region:
+    type: object
+    required: [id, frame, position_m, quaternion_wxyz, size_m]
+    properties:
+      id:
+        type: string
+        minLength: 1
+      frame:
+        $ref: '#/$defs/regionFrame'
+      position_m:
+        $ref: '#/$defs/vec3'
+        description: Region center in the reference frame, in metres.
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+        description: Unit quaternion orienting the region axes relative to its reference frame.
+      size_m:
+        $ref: '#/$defs/regionSize'
+      allows:
+        type: array
+        items:
+          enum: [object_spawn, object_goal]
+        uniqueItems: true
+    additionalProperties: false
+  regionFrame:
+    description: World coordinates, an entity root, or a named entity link.
+    oneOf:
+      - const: world
+      - type: object
+        required: [entity]
+        properties:
+          entity:
+            type: string
+            minLength: 1
+          link:
+            type: string
+            minLength: 1
+        additionalProperties: false
+  regionSize:
+    description: Full dimensions along region-local XYZ; zero Z defines a surface with outward normal +Z.
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        minimum: 0
+    minItems: 3
+    maxItems: 3
+  id:
+    type: string
+    minLength: 1
+  vec2:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+    minItems: 2
+    maxItems: 2
+  vec3:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+    minItems: 3
+    maxItems: 3
+  positiveVec2:
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+    minItems: 2
+    maxItems: 2
+  positiveVec3:
+    type: array
+    prefixItems:
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+      - type: number
+        exclusiveMinimum: 0
+    minItems: 3
+    maxItems: 3
+  quaternion:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+      - type: number
+    minItems: 4
+    maxItems: 4
+  pose:
+    type: object
+    properties:
+      position_m:
+        $ref: '#/$defs/vec3'
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+    additionalProperties: false
+  material:
+    type: object
+    properties:
+      reflectance:
+        description: Planar reflection strength in MuJoCo; SAPIEN reflections depend on its renderer.
+        type: number
+        minimum: 0
+        maximum: 1
+      roughness:
+        description: Surface roughness; MuJoCo approximates this as shininess = 1 - roughness.
+        type: number
+        minimum: 0
+        maximum: 1
+      specular:
+        description: Specular highlight strength.
+        type: number
+        minimum: 0
+        maximum: 1
+    additionalProperties: false
+  appearance:
+    type: object
+    properties:
+      color_rgba:
+        type: array
+        prefixItems:
+          - type: number
+          - type: number
+          - type: number
+          - type: number
+        minItems: 4
+        maxItems: 4
+      texture:
+        type: object
+        required: [ path ]
+        properties:
+          path:
+            type: string
+            minLength: 1
+          repeat:
+            $ref: '#/$defs/positiveVec2'
+        additionalProperties: false
+      material:
+        $ref: '#/$defs/material'
+    additionalProperties: false
+  box:
+    type: object
+    required: [ id, size_m ]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: box
+      size_m:
+        $ref: '#/$defs/positiveVec3'
+      pose:
+        $ref: '#/$defs/pose'
+      appearance:
+        $ref: '#/$defs/appearance'
+      static:
+        type: boolean
+    additionalProperties: false
+  infiniteGround:
+    type: object
+    required: [ id, infinite ]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      infinite:
+        const: true
+      elevation_m:
+        type: number
+      appearance:
+        $ref: '#/$defs/appearance'
+    additionalProperties: false
+  sphere:
+    type: object
+    required: [ id, type, radius_m ]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: sphere
+      radius_m:
+        type: number
+        exclusiveMinimum: 0
+      pose:
+        $ref: '#/$defs/pose'
+      appearance:
+        $ref: '#/$defs/appearance'
+      static:
+        type: boolean
+    additionalProperties: false
+  asset:
+    type: object
+    required: [ path ]
+    properties:
+      path:
+        type: string
+        minLength: 1
+    additionalProperties: false
+  meshFixture:
+    type: object
+    required: [ id, type, asset, pose ]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: mesh
+      parent:
+        $ref: '#/$defs/fixtureParent'
+      asset:
+        $ref: '#/$defs/asset'
+      pose:
+        $ref: '#/$defs/fixturePose'
+      scale:
+        type: number
+        exclusiveMinimum: 0
+      initial_joints_rad:
+        type: object
+        additionalProperties:
+          type: number
+    additionalProperties: false
+  fixture:
+    oneOf:
+      - $ref: '#/$defs/fixtureBox'
+      - $ref: '#/$defs/fixtureSphere'
+      - $ref: '#/$defs/meshFixture'
+  object:
+    type: object
+    required: [ id, asset ]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      asset:
+        $ref: '#/$defs/asset'
+      pose:
+        $ref: '#/$defs/pose'
+      scale:
+        type: number
+        exclusiveMinimum: 0
+      initial_joints_rad:
+        type: object
+        additionalProperties:
+          type: number
+    additionalProperties: false
+  camera:
+    type: object
+    required:
+      [
+        id,
+        type,
+        position_m,
+        look_at_m,
+        vertical_fov_rad,
+        resolution,
+        near_m,
+        far_m
+      ]
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: perspective
+      position_m:
+        $ref: '#/$defs/vec3'
+      look_at_m:
+        $ref: '#/$defs/vec3'
+      up:
+        $ref: '#/$defs/vec3'
+      vertical_fov_rad:
+        type: number
+        exclusiveMinimum: 0
+        exclusiveMaximum: 3.141592653589793
+      resolution:
+        type: array
+        prefixItems:
+          - type: integer
+            minimum: 1
+          - type: integer
+            minimum: 1
+        minItems: 2
+        maxItems: 2
+      near_m:
+        type: number
+        exclusiveMinimum: 0
+      far_m:
+        type: number
+        exclusiveMinimum: 0
+      depth:
+        type: boolean
+        default: true
+    additionalProperties: false
+  directionalLight:
+    type: object
+    required: [ direction, color ]
+    properties:
+      direction:
+        $ref: '#/$defs/vec3'
+      color:
+        $ref: '#/$defs/vec3'
+      shadow:
+        type: boolean
+    additionalProperties: false
+  pointLight:
+    type: object
+    required: [ position_m, color ]
+    properties:
+      position_m:
+        $ref: '#/$defs/vec3'
+      color:
+        $ref: '#/$defs/vec3'
+      shadow:
+        type: boolean
+    additionalProperties: false
+  lighting:
+    type: object
+    properties:
+      ambient:
+        $ref: '#/$defs/vec3'
+      directional:
+        type: array
+        items:
+          $ref: '#/$defs/directionalLight'
+      points:
+        type: array
+        items:
+          $ref: '#/$defs/pointLight'
+    additionalProperties: false
+  composedWorkspace:
+    type: object
+    required: [ schema_version, id, layout, style ]
+    properties:
+      $schema:
+        type: string
+      schema_version:
+        const: '1.0'
+      id:
+        $ref: '#/$defs/id'
+      description:
+        type: string
+        minLength: 1
+      layout:
+        type: string
+        minLength: 1
+      style:
+        type: string
+        minLength: 1
+    additionalProperties: false
+  resolvedWorkspace:
+    type: object
+    required: [ schema_version, layout ]
+    properties:
+      $schema:
+        type: string
+      schema_version:
+        enum: ['1.0', '2.0']
+      id:
+        $ref: '#/$defs/id'
+      dataset_root:
+        type: string
+      layout:
+        type: object
+        required: [ ground ]
+        properties:
+          ground:
+            oneOf:
+              - $ref: '#/$defs/box'
+              - $ref: '#/$defs/infiniteGround'
+          walls:
+            type: array
+            items:
+              $ref: '#/$defs/box'
+          roof:
+            $ref: '#/$defs/box'
+        additionalProperties: false
+      fixtures:
+        type: array
+        items:
+          $ref: '#/$defs/fixture'
+      objects:
+        type: array
+        items:
+          $ref: '#/$defs/object'
+      lighting:
+        $ref: '#/$defs/lighting'
+      main_camera_id:
+        $ref: '#/$defs/id'
+      cameras:
+        type: array
+        items:
+          $ref: '#/$defs/camera'
+      mounts:
+        type: array
+        items:
+          $ref: '#/$defs/mountFrame'
+      regions:
+        type: array
+        items:
+          $ref: '#/$defs/region'
+    additionalProperties: false
+
+  fixtureBox:
+    type: object
+    required: [ id, type, size_m, pose ]
+    properties:
+      parent:
+        $ref: '#/$defs/fixtureParent'
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: box
+      size_m:
+        $ref: '#/$defs/positiveVec3'
+      pose:
+        $ref: '#/$defs/fixturePose'
+      appearance:
+        $ref: '#/$defs/appearance'
+    additionalProperties: false
+
+  fixtureSphere:
+    type: object
+    required: [ id, type, radius_m, pose ]
+    properties:
+      parent:
+        $ref: '#/$defs/fixtureParent'
+      id:
+        $ref: '#/$defs/id'
+      type:
+        const: sphere
+      radius_m:
+        type: number
+        exclusiveMinimum: 0
+      pose:
+        $ref: '#/$defs/fixturePose'
+      appearance:
+        $ref: '#/$defs/appearance'
+    additionalProperties: false

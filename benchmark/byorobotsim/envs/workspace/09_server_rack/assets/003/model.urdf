@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="framed_service_panel">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 -0.000925 0.85" rpy="0 0 0" />
+            <mass value="11.0" />
+            <inertia ixx="2.651824837291666" iyy="2.8017586666666663" izz="0.155250170625" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="base_edge">
+            <geometry>
+                <mesh filename="meshes/visual/base_edge.obj" />
+            </geometry>
+            <material name="edge" />
+        </visual>
+        <visual name="base_recess">
+            <geometry>
+                <mesh filename="meshes/visual/base_recess.obj" />
+            </geometry>
+            <material name="recess" />
+        </visual>
+        <visual name="base_panel">
+            <geometry>
+                <mesh filename="meshes/visual/base_panel.obj" />
+            </geometry>
+            <material name="panel" />
+        </visual>
+        <visual name="base_steel">
+            <geometry>
+                <mesh filename="meshes/visual/base_steel.obj" />
+            </geometry>
+            <material name="steel" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.85" rpy="0 0 0" />
+            <geometry>
+                <box size="0.408 0.052 1.7" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="edge">
+        <color rgba="0.105 0.117 0.13 1" />
+    </material>
+    <material name="recess">
+        <color rgba="0.012 0.016 0.021 1" />
+    </material>
+    <material name="steel">
+        <color rgba="0.49 0.53 0.57 1" />
+    </material>
+    <material name="panel">
+        <color rgba="0.43 0.47 0.51 1" />
+    </material>
+</robot>

@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: counter_wiping_layout02__style01
+description: Rounded metal counter with the ceiling gap above the highest slanted edge halved.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

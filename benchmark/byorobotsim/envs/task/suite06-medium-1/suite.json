@@ -1,0 +1,9 @@
+{
+    "id": "suite06-medium-1",
+    "workspace_type": "parallel_shelves",
+    "workspace": "06_parallel_shelves",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "medium",
+    "number": 1,
+    "name": "Left Shelf Manipulation"
+}

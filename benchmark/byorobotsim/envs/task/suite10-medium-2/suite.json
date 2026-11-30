@@ -1,0 +1,9 @@
+{
+    "id": "suite10-medium-2",
+    "workspace_type": "two_chambers",
+    "workspace": "10_two_chambers",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "medium",
+    "number": 2,
+    "name": "Button and slot door sequences"
+}

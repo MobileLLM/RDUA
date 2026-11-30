@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="low_enclosed_platform">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" />
+    <asset>
+        <mesh name="worktop" file="meshes/visual/worktop.obj" />
+        <material name="worktop" rgba="0.84 0.83 0.81 1" specular="0.48" shininess="0.55" />
+        <mesh name="gasket" file="meshes/visual/gasket.obj" />
+        <material name="gasket" rgba="0.2 0.21 0.21 1" specular="0.12" shininess="0.25" />
+        <mesh name="cabinet" file="meshes/visual/cabinet.obj" />
+        <material name="cabinet" rgba="0.75 0.74 0.72 1" specular="0.4" shininess="0.4" />
+        <mesh name="plinth" file="meshes/visual/plinth.obj" />
+        <material name="plinth" rgba="0.16 0.18 0.19 1" specular="0.18" shininess="0.3" />
+        <mesh name="collision_worktop" file="meshes/collision/worktop.obj" />
+        <mesh name="collision_cabinet" file="meshes/collision/cabinet.obj" />
+        <mesh name="collision_plinth" file="meshes/collision/plinth.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0 0.25" mass="55.0" diaginertia="2.29166667 8.89166667 8.89166667" />
+            <geom name="visual_worktop" type="mesh" mesh="worktop" material="worktop" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_gasket" type="mesh" mesh="gasket" material="gasket" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_cabinet" type="mesh" mesh="cabinet" material="cabinet" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_plinth" type="mesh" mesh="plinth" material="plinth" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="mesh" pos="0 0 0.486" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_worktop" />
+            <geom name="contact_001" type="mesh" pos="0 0 0.2585" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_cabinet" />
+            <geom name="contact_002" type="mesh" pos="0 0 0.024" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_plinth" />
+        </body>
+    </worldbody>
+</mujoco>

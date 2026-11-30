@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="laboratory_incubator">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 -0.01225 0.275" rpy="0 0 0" />
+            <mass value="22.1" />
+            <inertia ixx="0.9717558770833333" iyy="1.0550908333333333" izz="0.9126383770833335" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="base_white">
+            <geometry>
+                <mesh filename="meshes/visual/base_white.obj" />
+            </geometry>
+            <material name="white" />
+        </visual>
+        <visual name="base_steel">
+            <geometry>
+                <mesh filename="meshes/visual/base_steel.obj" />
+            </geometry>
+            <material name="steel" />
+        </visual>
+        <visual name="base_rubber">
+            <geometry>
+                <mesh filename="meshes/visual/base_rubber.obj" />
+            </geometry>
+            <material name="rubber" />
+        </visual>
+        <visual name="base_dark">
+            <geometry>
+                <mesh filename="meshes/visual/base_dark.obj" />
+            </geometry>
+            <material name="dark" />
+        </visual>
+        <visual name="base_blue">
+            <geometry>
+                <mesh filename="meshes/visual/base_blue.obj" />
+            </geometry>
+            <material name="blue" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.5375" rpy="0 0 0" />
+            <geometry>
+                <box size="0.52 0.45 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 0 0.0425" rpy="0 0 0" />
+            <geometry>
+                <box size="0.52 0.45 0.035" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="-0.2475 0 0.2925" rpy="0 0 0" />
+            <geometry>
+                <box size="0.025 0.45 0.465" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="0.2175 0 0.2925" rpy="0 0 0" />
+            <geometry>
+                <box size="0.085 0.45 0.465" />
+            </geometry>
+        </collision>
+        <collision name="contact_004">
+            <origin xyz="-0.03 0.2125 0.2925" rpy="0 0 0" />
+            <geometry>
+                <box size="0.41 0.025 0.465" />
+            </geometry>
+        </collision>
+        <collision name="contact_005">
+            <origin xyz="-0.03 0.195 0.2875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.402 0.008 0.445" />
+            </geometry>
+        </collision>
+        <collision name="contact_006">
+            <origin xyz="-0.23 -0.008 0.2875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.405 0.445" />
+            </geometry>
+        </collision>
+        <collision name="contact_007">
+            <origin xyz="0.168 -0.008 0.2875" rpy="0 0 0" />
+            <geometry>
+                <box size="0.008 0.405 0.445" />
+            </geometry>
+        </collision>
+        <collision name="contact_008">
+            <origin xyz="-0.03 -0.008 0.064" rpy="0 0 0" />
+            <geometry>
+                <box size="0.402 0.405 0.008" />
+            </geometry>
+        </collision>
+        <collision name="contact_009">
+            <origin xyz="-0.205 -0.175 0.0125" rpy="0 0 0" />
+            <geometry>
+                <box size="0.046 0.046 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_010">
+            <origin xyz="-0.205 0.175 0.0125" rpy="0 0 0" />
+            <geometry>
+                <box size="0.046 0.046 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_011">
+            <origin xyz="0.205 -0.175 0.0125" rpy="0 0 0" />
+            <geometry>
+                <box size="0.046 0.046 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_012">
+            <origin xyz="0.205 0.175 0.0125" rpy="0 0 0" />
+            <geometry>
+                <box size="0.046 0.046 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_013">
+            <origin xyz="-0.0325 -0.0095 0.119" rpy="0 0 0" />
+            <geometry>
+                <box size="0.365 0.345 0.004" />
+            </geometry>
+        </collision>
+        <collision name="contact_014">
+            <origin xyz="-0.0325 -0.0095 0.269" rpy="0 0 0" />
+            <geometry>
+                <box size="0.365 0.345 0.004" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="door_hinge" type="revolute">
+        <parent link="base" />
+        <child link="door" />
+        <origin xyz="-0.235 -0.242 0.295" rpy="0 0 0" />
+        <axis xyz="0 0 -1" />
+        <limit lower="0" upper="2.1" effort="12" velocity="2" />
+        <dynamics damping=".15" friction=".04" />
+    </joint>
+    <link name="door">
+        <inertial>
+            <origin xyz="0.1985 -0.02675 0" rpy="0 0 0" />
+            <mass value="0.9" />
+            <inertia ixx="0.018215193749999997" iyy="0.02960835" izz="0.01224819375" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="door_white">
+            <geometry>
+                <mesh filename="meshes/visual/door_white.obj" />
+            </geometry>
+            <material name="white" />
+        </visual>
+        <visual name="door_dark">
+            <geometry>
+                <mesh filename="meshes/visual/door_dark.obj" />
+            </geometry>
+            <material name="dark" />
+        </visual>
+        <visual name="door_glass">
+            <geometry>
+                <mesh filename="meshes/visual/door_glass.obj" />
+            </geometry>
+            <material name="glass" />
+        </visual>
+        <collision name="contact_015">
+            <origin xyz="0.1985 0 -0.2175" rpy="0 0 0" />
+            <geometry>
+                <box size="0.397 0.022 0.052" />
+            </geometry>
+        </collision>
+        <collision name="contact_016">
+            <origin xyz="0.1985 0 0.2175" rpy="0 0 0" />
+            <geometry>
+                <box size="0.397 0.022 0.052" />
+            </geometry>
+        </collision>
+        <collision name="contact_017">
+            <origin xyz="0.0235 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.047 0.022 0.383" />
+            </geometry>
+        </collision>
+        <collision name="contact_018">
+            <origin xyz="0.3735 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.047 0.022 0.383" />
+            </geometry>
+        </collision>
+        <collision name="contact_019">
+            <origin xyz="0.1985 0.001 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.295 0.004 0.375" />
+            </geometry>
+        </collision>
+        <collision name="contact_020">
+            <origin xyz="0.375 -0.025 -0.077" rpy="0 0 0" />
+            <geometry>
+                <box size="0.016 0.031 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_021">
+            <origin xyz="0.375 -0.025 0.077" rpy="0 0 0" />
+            <geometry>
+                <box size="0.016 0.031 0.025" />
+            </geometry>
+        </collision>
+        <collision name="contact_022">
+            <origin xyz="0.375 -0.052 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.018 0.025 0.19" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="white">
+        <color rgba="0.82 0.81 0.78 1" />
+    </material>
+    <material name="steel">
+        <color rgba="0.49 0.51 0.52 1" />
+    </material>
+    <material name="dark">
+        <color rgba="0.028 0.033 0.038 1" />
+    </material>
+    <material name="glass">
+        <color rgba="0.32 0.4 0.43 0.16" />
+    </material>
+    <material name="blue">
+        <color rgba="0.08 0.67 0.96 1" />
+    </material>
+    <material name="rack">
+        <color rgba="0.89 0.88 0.82 1" />
+    </material>
+    <material name="rubber">
+        <color rgba="0.045 0.048 0.05 1" />
+    </material>
+    <material name="tray_steel">
+        <color rgba="0.72 0.74 0.76 1" />
+    </material>
+</robot>

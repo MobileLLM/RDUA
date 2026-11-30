@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: parallel_shelves_layout01__style01
+description: Handleless oak counter with ivory composite top and parallel oak shelves on charcoal frames.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

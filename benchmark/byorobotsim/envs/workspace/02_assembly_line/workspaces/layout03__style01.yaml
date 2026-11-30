@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: assembly_line_layout03__style01
+description: Conveyor ends aligned with the machine center and a pedestal directly in front of its opening.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

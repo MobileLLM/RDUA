@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: wall_drilling_layout01__style01
+description: Regular 300 mm drilling grid over a low enclosed platform.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

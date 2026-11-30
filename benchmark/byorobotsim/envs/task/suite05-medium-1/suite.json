@@ -1,0 +1,9 @@
+{
+    "id": "suite05-medium-1",
+    "workspace_type": "bar_counter",
+    "workspace": "05_bar_counter",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "medium",
+    "number": 1,
+    "name": "Bar Counter 1"
+}

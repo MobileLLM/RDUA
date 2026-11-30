@@ -1,0 +1,25 @@
+schema_version: '3.0'
+id: open_door
+workspace_type: door
+language:
+    canonical: Open the door fully.
+    paraphrases:
+    - Swing the door all the way open.
+    - Open the closed door.
+metadata:
+    description: Start with every door leaf closed and finish with each hinge within 2% of its fully open limit.
+    tags: [door, articulation, opening]
+extended_observations:
+    door_joint_state:
+        shape: [N]
+        description: >-
+            Live angles of all door hinges in radians, ordered by door_joint_ids (two in layout02, one otherwise).
+    door_joint_target:
+        shape: [N]
+        description: >-
+            Fully open endpoints for all door hinges in radians, ordered by door_joint_ids.
+scenario:
+    initial_states:
+        door:
+            default_joint_position: 0.0
+    objects: []

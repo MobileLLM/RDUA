@@ -1,0 +1,120 @@
+schema_version: '2.0'
+id: layout02
+workspace_type: assembly_line
+description: Raised twin conveyors alongside the pedestal, with a 0.80 m inner gap and 0.15 m machine clearance.
+layout:
+    ground:
+        id: floor
+        style_key: floor
+        size_m: [5.4, 6.0, 0.1]
+        pose:
+            position_m: [0.0, -0.55, -0.05]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+fixtures:
+    -   id: conveyor_left
+        type: mesh
+        style_key: conveyor_high
+        pose:
+            position_m: [-0.75, -0.75, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: conveyor_right
+        type: mesh
+        style_key: conveyor_high
+        pose:
+            position_m: [0.75, -0.75, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: machine
+        type: mesh
+        style_key: machine
+        pose:
+            position_m: [0.0, 0.975, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: robot_desk
+        type: mesh
+        style_key: robot_desk
+        pose:
+            position_m: [0.0, 0.0, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: room_structure
+        type: mesh
+        style_key: room_structure
+        pose:
+            position_m: [0.0, 0.0, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+mounts:
+    -   id: m1
+        target: robot_desk
+        link_id: base
+        position_m: [0.0, 0.0, 0.7]
+        quaternion_wxyz: [0.7071067811865476, 0.0, 0.0, 0.7071067811865475]
+    -   id: m2
+        target: robot_desk
+        link_id: base
+        position_m: [-0.25, -0.25, 0.7]
+        quaternion_wxyz: [0.7071067811865476, 0.0, 0.0, 0.7071067811865475]
+    -   id: m3
+        target: robot_desk
+        link_id: base
+        position_m: [0.25, -0.25, 0.7]
+        quaternion_wxyz: [0.7071067811865476, 0.0, 0.0, 0.7071067811865475]
+    -   id: m4
+        target: robot_desk
+        link_id: base
+        position_m: [-0.25, 0.25, 0.7]
+        quaternion_wxyz: [0.7071067811865476, 0.0, 0.0, 0.7071067811865475]
+    -   id: m5
+        target: robot_desk
+        link_id: base
+        position_m: [0.25, 0.25, 0.7]
+        quaternion_wxyz: [0.7071067811865476, 0.0, 0.0, 0.7071067811865475]
+regions:
+    -   id: left_conveyor_work
+        frame:
+            entity: conveyor_left
+            link: base
+        position_m: [0.0, 0.8, 1.275]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.44, 0.4, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: right_conveyor_work
+        frame:
+            entity: conveyor_right
+            link: base
+        position_m: [0.0, 0.8, 1.275]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.44, 0.4, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+    -   id: machine_platform
+        frame:
+            entity: machine
+            link: base
+        position_m: [0.0, -0.29, 0.85]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.4, 0.32, 0.0]
+        allows:
+            - object_spawn
+            - object_goal
+main_camera_id: main
+cameras:
+    -   id: main
+        type: perspective
+        position_m: [0.0, -2.2, 2.5]
+        look_at_m: [0.0, 0.0, 0.5]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 1.05
+        resolution: [1600, 1400]
+        near_m: 0.01
+        far_m: 30.0
+    -   id: machine
+        type: perspective
+        position_m: [0.0, 1.25, 1.5]
+        look_at_m: [0.0, -0.1, 0.9]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 1.1
+        resolution: [1600, 1200]
+        near_m: 0.01
+        far_m: 30.0

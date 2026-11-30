@@ -1,0 +1,242 @@
+{
+    "tasks": [
+        {
+            "suite": "suite06-hard-3",
+            "task": "distribute_cans_across_both_racks",
+            "language": "Move red to right level 1, blue to left level 2, and green to right level 3.",
+            "source_slots": {
+                "red": "left_shelf_level03",
+                "blue": "right_shelf_level02",
+                "green": "left_shelf_level01"
+            },
+            "region_bindings": {
+                "red_goal": "right_shelf_level01",
+                "blue_goal": "left_shelf_level02",
+                "green_goal": "right_shelf_level03"
+            }
+        },
+        {
+            "suite": "suite06-hard-3",
+            "task": "exchange_cans_between_alternating_shelves",
+            "language": "Transfer each can to the opposite rack and rotate its shelf level: red to right 2, blue to left 3, green to right 1.",
+            "source_slots": {
+                "red": "left_shelf_level01",
+                "blue": "right_shelf_level02",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "red_goal": "right_shelf_level02",
+                "blue_goal": "left_shelf_level03",
+                "green_goal": "right_shelf_level01"
+            }
+        },
+        {
+            "suite": "suite06-hard-3",
+            "task": "move_all_cans_to_red_rack",
+            "language": "Move all three cans onto the left rack where the red can initially rests.",
+            "source_slots": {
+                "red": "left_shelf_level01",
+                "blue": "right_shelf_level02",
+                "green": "right_shelf_level03"
+            },
+            "region_bindings": {}
+        },
+        {
+            "suite": "suite06-hard-3",
+            "task": "move_blue_can_to_right_level_1_shelf",
+            "language": "Move blue to right level 1, green to right level 2, and red to right level 3.",
+            "source_slots": {
+                "red": "left_shelf_level01",
+                "blue": "left_shelf_level02",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "red_goal": "right_shelf_level03",
+                "blue_goal": "right_shelf_level01",
+                "green_goal": "right_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-hard-3",
+            "task": "reverse_cans_across_rack_levels",
+            "language": "Reverse the can heights while transferring all three from the right rack to the left rack.",
+            "source_slots": {
+                "red": "right_shelf_level01",
+                "blue": "right_shelf_level02",
+                "green": "right_shelf_level03"
+            },
+            "region_bindings": {
+                "red_goal": "left_shelf_level03",
+                "blue_goal": "left_shelf_level02",
+                "green_goal": "left_shelf_level01"
+            }
+        },
+        {
+            "suite": "suite06-hard-3",
+            "task": "sort_cans_on_opposite_rack",
+            "language": "Sort red, blue, and green onto right levels 1, 2, and 3 after collecting them from all left levels.",
+            "source_slots": {
+                "red": "left_shelf_level02",
+                "blue": "left_shelf_level03",
+                "green": "left_shelf_level01"
+            },
+            "region_bindings": {
+                "red_goal": "right_shelf_level01",
+                "blue_goal": "right_shelf_level02",
+                "green_goal": "right_shelf_level03"
+            }
+        },
+        {
+            "suite": "suite06-hard-3",
+            "task": "swap_red_and_blue_cans",
+            "language": "Swap the red and blue cans onto their matching marks across the racks; keep green on its mark.",
+            "source_slots": {
+                "red": "left_shelf_level01",
+                "blue": "right_shelf_level03",
+                "green": "right_shelf_level02"
+            },
+            "region_bindings": {}
+        },
+        {
+            "suite": "suite06-medium-1",
+            "task": "gather_cans_on_left_level_2_shelf",
+            "language": "Arrange the red, blue, and green cans from front to rear on left shelf level 2.",
+            "source_slots": {
+                "red": "left_shelf_level03",
+                "blue": "left_shelf_level01",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "red_goal": "left_shelf_level02",
+                "blue_goal": "left_shelf_level02",
+                "green_goal": "left_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-medium-1",
+            "task": "move_blue_can_to_left_level_3_shelf",
+            "language": "Move the blue can from left shelf level 1 to left shelf level 3.",
+            "source_slots": {
+                "red": "left_shelf_level03",
+                "blue": "left_shelf_level01",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "source_surface": "left_shelf_level01",
+                "target_surface": "left_shelf_level03"
+            }
+        },
+        {
+            "suite": "suite06-medium-1",
+            "task": "move_green_can_to_left_level_2_shelf",
+            "language": "Move the green can from left shelf level 3 to left shelf level 2.",
+            "source_slots": {
+                "red": "left_shelf_level03",
+                "blue": "left_shelf_level01",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "source_surface": "left_shelf_level03",
+                "target_surface": "left_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-medium-1",
+            "task": "move_red_can_to_left_level_1_shelf",
+            "language": "Move the red can from left shelf level 3 to left shelf level 1.",
+            "source_slots": {
+                "red": "left_shelf_level03",
+                "blue": "left_shelf_level01",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "source_surface": "left_shelf_level03",
+                "target_surface": "left_shelf_level01"
+            }
+        },
+        {
+            "suite": "suite06-medium-1",
+            "task": "sort_cans_across_left_shelf_levels",
+            "language": "Place red on left level 1, green on left level 2, and blue on left level 3.",
+            "source_slots": {
+                "red": "left_shelf_level03",
+                "blue": "left_shelf_level01",
+                "green": "left_shelf_level03"
+            },
+            "region_bindings": {
+                "red_goal": "left_shelf_level01",
+                "blue_goal": "left_shelf_level03",
+                "green_goal": "left_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-medium-2",
+            "task": "arrange_cans_on_right_level_2_shelf",
+            "language": "Arrange red, green, and blue from front to rear on right shelf level 2.",
+            "source_slots": {
+                "red": "left_shelf_level02",
+                "blue": "right_shelf_level02",
+                "green": "right_shelf_level02"
+            },
+            "region_bindings": {
+                "red_goal": "right_shelf_level02",
+                "blue_goal": "right_shelf_level02",
+                "green_goal": "right_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-medium-2",
+            "task": "move_blue_can_to_left_level_2_shelf",
+            "language": "Move the blue can from right shelf level 2 to left shelf level 2.",
+            "source_slots": {
+                "red": "left_shelf_level02",
+                "blue": "right_shelf_level02",
+                "green": "right_shelf_level02"
+            },
+            "region_bindings": {
+                "source_surface": "right_shelf_level02",
+                "target_surface": "left_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-medium-2",
+            "task": "move_red_can_to_right_level_2_shelf",
+            "language": "Move the red can from left shelf level 2 to right shelf level 2.",
+            "source_slots": {
+                "red": "left_shelf_level02",
+                "blue": "right_shelf_level02",
+                "green": "right_shelf_level02"
+            },
+            "region_bindings": {
+                "source_surface": "left_shelf_level02",
+                "target_surface": "right_shelf_level02"
+            }
+        },
+        {
+            "suite": "suite06-medium-2",
+            "task": "put_green_can_between_red_and_blue",
+            "language": "Put the green can into the middle slot between red and blue on left shelf level 2.",
+            "source_slots": {
+                "red": "left_shelf_level02",
+                "blue": "left_shelf_level02",
+                "green": "right_shelf_level02"
+            },
+            "region_bindings": {}
+        },
+        {
+            "suite": "suite06-medium-2",
+            "task": "swap_cans_across_level_2_shelves",
+            "language": "Exchange red and blue across the level 2 shelves while placing green in the left rear slot.",
+            "source_slots": {
+                "red": "left_shelf_level02",
+                "blue": "right_shelf_level02",
+                "green": "right_shelf_level02"
+            },
+            "region_bindings": {
+                "red_goal": "right_shelf_level02",
+                "blue_goal": "left_shelf_level02",
+                "green_goal": "left_shelf_level02"
+            }
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "id": "suite04-easy-1",
+    "workspace_type": "wall_drilling",
+    "workspace": "04_wall_drilling",
+    "eef_tool": "driller",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Wall Drilling 1"
+}

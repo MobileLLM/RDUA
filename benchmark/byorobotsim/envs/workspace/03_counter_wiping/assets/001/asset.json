@@ -1,0 +1,338 @@
+{
+    "schema_version": 1,
+    "id": "counter_wiping/001",
+    "source_id": "procedural/rounded_metal_counter",
+    "source": "codex_gen",
+    "object_name": "rounded_metal_counter",
+    "index": 1,
+    "source_path": "examples/workspace/build_03_counter_wiping.py",
+    "source_asset": "procedural/rounded_metal_counter",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 105.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/counter_worktop.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "worktop"
+        },
+        {
+            "file": "meshes/visual/counter_gasket.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "gasket"
+        },
+        {
+            "file": "meshes/visual/counter_cabinet.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "cabinet"
+        },
+        {
+            "file": "meshes/visual/counter_plinth.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "plinth"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "size_m": [
+                1.6300000000000001,
+                0.9,
+                0.035
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.8825
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.8,
+                0.73,
+                0.035
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.8825
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.085,
+            "length_m": 0.035,
+            "position_m": [
+                -0.8150000000000001,
+                -0.365,
+                0.8825
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.085,
+            "length_m": 0.035,
+            "position_m": [
+                -0.8150000000000001,
+                0.365,
+                0.8825
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.085,
+            "length_m": 0.035,
+            "position_m": [
+                0.8150000000000001,
+                -0.365,
+                0.8825
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.085,
+            "length_m": 0.035,
+            "position_m": [
+                0.8150000000000001,
+                0.365,
+                0.8825
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.62,
+                0.87,
+                0.811
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.4555
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.77,
+                0.72,
+                0.811
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.4555
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.075,
+            "length_m": 0.811,
+            "position_m": [
+                -0.81,
+                -0.36,
+                0.4555
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.075,
+            "length_m": 0.811,
+            "position_m": [
+                -0.81,
+                0.36,
+                0.4555
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.075,
+            "length_m": 0.811,
+            "position_m": [
+                0.81,
+                -0.36,
+                0.4555
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.075,
+            "length_m": 0.811,
+            "position_m": [
+                0.81,
+                0.36,
+                0.4555
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.5899999999999999,
+                0.82,
+                0.05
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.025
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                1.72,
+                0.69,
+                0.05
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.025
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.065,
+            "length_m": 0.05,
+            "position_m": [
+                -0.7949999999999999,
+                -0.345,
+                0.025
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.065,
+            "length_m": 0.05,
+            "position_m": [
+                -0.7949999999999999,
+                0.345,
+                0.025
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.065,
+            "length_m": 0.05,
+            "position_m": [
+                0.7949999999999999,
+                -0.345,
+                0.025
+            ]
+        },
+        {
+            "type": "cylinder",
+            "radius_m": 0.065,
+            "length_m": 0.05,
+            "position_m": [
+                0.7949999999999999,
+                0.345,
+                0.025
+            ]
+        }
+    ],
+    "dimensions_m": [
+        1.8,
+        0.9,
+        0.8999999999999999
+    ],
+    "bounds_m": [
+        [
+            -0.9,
+            -0.45,
+            0.0
+        ],
+        [
+            0.9,
+            0.45,
+            0.8999999999999999
+        ]
+    ],
+    "support_height_m": 0.9,
+    "identifying_features": [
+        "continuous rounded stainless worktop",
+        "seamless metal cabinet with curved corners",
+        "thin worktop seam",
+        "recessed graphite plinth"
+    ],
+    "accepted_approximations": [
+        "Fixed closed cabinet without internal storage",
+        "Overlapping box/cylinder contacts follow rounded plan corners",
+        "Small rolled edge fillets are visual-only",
+        "No brushed-metal microtexture"
+    ],
+    "provenance": {
+        "reference": "references/rounded_counter.png",
+        "layout_reference": "references/counter_wiping.png",
+        "authoring": "procedural triangle meshes localized directly in the workspace"
+    },
+    "warnings": []
+}

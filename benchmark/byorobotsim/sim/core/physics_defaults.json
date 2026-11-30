@@ -1,0 +1,31 @@
+{
+  "grid_unit_m": 0.01,
+  "controller": {
+    "damping": 0.01,
+    "armature": 0.0,
+    "frictionloss_nm": 0.12,
+    "torque_kp": 500.0,
+    "torque_kd": 30.0
+  },
+  "joint_profiles": {
+    "cybergear": {
+      "size_units": [10.0, 10.0, 10.0],
+      "mass_kg": 0.413,
+      "rated_torque_nm": 4.0,
+      "max_torque_nm": 12.0
+    },
+    "passive": {
+      "size_units": [10.0, 10.0, 10.0],
+      "mass_kg": 0.08,
+      "rated_torque_nm": 0.0,
+      "max_torque_nm": 0.0,
+      "motorized": false
+    },
+    "robstride03": {
+      "size_units": [13.0, 13.0, 13.0],
+      "mass_kg": 1.0,
+      "rated_torque_nm": 20.0,
+      "max_torque_nm": 60.0
+    }
+  }
+}

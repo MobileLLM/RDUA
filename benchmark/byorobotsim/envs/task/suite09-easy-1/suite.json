@@ -1,0 +1,9 @@
+{
+    "id": "suite09-easy-1",
+    "workspace_type": "server_rack",
+    "workspace": "09_server_rack",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Rack doors"
+}

@@ -1,0 +1,6 @@
+newmtl worktop
+Kd 0.13 0.15 0.16
+Ks 0.24 0.24 0.24
+Ns 270.0
+d 1
+illum 2

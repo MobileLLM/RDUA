@@ -1,0 +1,6 @@
+newmtl recess
+Kd 0.012 0.016 0.021
+Ks 0.16 0.16 0.16
+Ns 150.0
+d 1.0
+illum 2

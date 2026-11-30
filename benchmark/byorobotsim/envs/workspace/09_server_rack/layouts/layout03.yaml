@@ -1,0 +1,122 @@
+schema_version: '2.0'
+id: layout03
+workspace_type: server_rack
+description: Two 1.2666 m racks with nine standard 2U servers each, shorter handles, a lower panel, and a 0.60 m desk.
+layout:
+    ground:
+        id: floor
+        style_key: floor
+        size_m: [4.8, 4.0, 0.1]
+        pose:
+            position_m: [0.0, -0.55, -0.05]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    walls:
+        -   id: rear_wall
+            style_key: wall
+            size_m: [4.8, 0.1, 2.7]
+            pose:
+                position_m: [0.0, 0.72, 1.35]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+fixtures:
+    -   id: left_rack
+        type: mesh
+        style_key: left_rack_short
+        pose:
+            position_m: [-0.54, 0.0, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        initial_joints_rad:
+            door_hinge: 0.0
+            green_button_press: 0.0
+            amber_button_press: 0.0
+            power_switch: -0.28
+    -   id: right_rack
+        type: mesh
+        style_key: right_rack_short
+        pose:
+            position_m: [0.54, 0.0, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        initial_joints_rad:
+            door_hinge: 0.0
+            green_button_press: 0.0
+            amber_button_press: 0.0
+            power_switch: -0.28
+    -   id: center_panel
+        type: mesh
+        style_key: panel_short
+        pose:
+            position_m: [0.0, -0.365, 0.08]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: center_desk
+        type: mesh
+        style_key: desk_short
+        pose:
+            position_m: [0.0, -0.655, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: wall_base
+        style_key: trim
+        size_m: [4.8, 0.015, 0.09]
+        pose:
+            position_m: [0.0, 0.6625, 0.045]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+mounts:
+    -   id: m1
+        target: center_desk
+        link_id: base
+        position_m: [0.0, 0.0, 0.6]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: m2
+        target: center_panel
+        link_id: base
+        position_m: [0.0, -0.018, 0.67]
+        quaternion_wxyz: [0.7071067811865476, 0.7071067811865476, 0.0, 0.0]
+    -   id: m3
+        target: center_panel
+        link_id: base
+        position_m: [0.0, -0.018, 0.83]
+        quaternion_wxyz: [0.7071067811865476, 0.7071067811865476, 0.0, 0.0]
+    -   id: m4
+        target: center_panel
+        link_id: base
+        position_m: [0.0, -0.018, 0.99]
+        quaternion_wxyz: [0.7071067811865476, 0.7071067811865476, 0.0, 0.0]
+main_camera_id: main
+cameras:
+    -   id: main
+        type: perspective
+        position_m: [0.0, -3.4, 1.08]
+        look_at_m: [0.0, -0.1, 0.63]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 0.56
+        resolution: [1600, 1200]
+        near_m: 0.01
+        far_m: 20.0
+regions:
+    -   id: left_rack_controls
+        frame:
+            entity: left_rack
+            link: base
+        position_m: [0.0, -0.286, 1.0816]
+        quaternion_wxyz: [0.7071067811865476, 0.7071067811865476, 0.0, 0.0]
+        size_m: [0.4, 0.1, 0.0]
+        allows:
+            - object_goal
+    -   id: right_rack_controls
+        frame:
+            entity: right_rack
+            link: base
+        position_m: [0.0, -0.286, 1.0816]
+        quaternion_wxyz: [0.7071067811865476, 0.7071067811865476, 0.0, 0.0]
+        size_m: [0.4, 0.1, 0.0]
+        allows:
+            - object_goal
+    -   id: desk_work
+        frame:
+            entity: center_desk
+            link: base
+        position_m: [0.0, 0.0, 0.6]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        size_m: [0.3, 0.4, 0.0]
+        allows:
+            - object_spawn
+            - object_goal

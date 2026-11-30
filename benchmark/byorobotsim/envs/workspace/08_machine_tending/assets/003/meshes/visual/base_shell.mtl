@@ -1,0 +1,6 @@
+newmtl shell
+Kd 0.72 0.74 0.75
+Ks 0.32 0.32 0.32
+Ns 320.0
+d 1
+illum 2

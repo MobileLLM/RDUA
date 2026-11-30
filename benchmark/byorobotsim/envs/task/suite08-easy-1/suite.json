@@ -1,0 +1,9 @@
+{
+    "id": "suite08-easy-1",
+    "workspace_type": "machine_tending",
+    "workspace": "08_machine_tending",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "easy",
+    "number": 1,
+    "name": "Drawer operations and cycles"
+}

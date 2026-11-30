@@ -1,0 +1,706 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="nine_hole_drilling_panel">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <option timestep=".002" />
+    <asset>
+        <mesh name="panel" file="meshes/visual/panel.obj" />
+        <material name="panel" rgba="0.77 0.78 0.79 1" specular="0.32" shininess="0.42" />
+        <mesh name="recess" file="meshes/visual/recess.obj" />
+        <material name="recess" rgba="0.12 0.14 0.16 1" specular="0.12" shininess="0.2" />
+        <mesh name="fixings" file="meshes/visual/fixings.obj" />
+        <material name="fixings" rgba="0.72 0.74 0.76 1" specular="0.65" shininess="0.75" />
+        <mesh name="collision_bore_sector_00" file="meshes/collision/bore_sector_00.obj" />
+        <mesh name="collision_sleeve_sector_00" file="meshes/collision/sleeve_sector_00.obj" />
+        <mesh name="collision_bore_sector_01" file="meshes/collision/bore_sector_01.obj" />
+        <mesh name="collision_sleeve_sector_01" file="meshes/collision/sleeve_sector_01.obj" />
+        <mesh name="collision_bore_sector_02" file="meshes/collision/bore_sector_02.obj" />
+        <mesh name="collision_sleeve_sector_02" file="meshes/collision/sleeve_sector_02.obj" />
+        <mesh name="collision_bore_sector_03" file="meshes/collision/bore_sector_03.obj" />
+        <mesh name="collision_sleeve_sector_03" file="meshes/collision/sleeve_sector_03.obj" />
+        <mesh name="collision_bore_sector_04" file="meshes/collision/bore_sector_04.obj" />
+        <mesh name="collision_sleeve_sector_04" file="meshes/collision/sleeve_sector_04.obj" />
+        <mesh name="collision_bore_sector_05" file="meshes/collision/bore_sector_05.obj" />
+        <mesh name="collision_sleeve_sector_05" file="meshes/collision/sleeve_sector_05.obj" />
+        <mesh name="collision_bore_sector_06" file="meshes/collision/bore_sector_06.obj" />
+        <mesh name="collision_sleeve_sector_06" file="meshes/collision/sleeve_sector_06.obj" />
+        <mesh name="collision_bore_sector_07" file="meshes/collision/bore_sector_07.obj" />
+        <mesh name="collision_sleeve_sector_07" file="meshes/collision/sleeve_sector_07.obj" />
+        <mesh name="collision_bore_sector_08" file="meshes/collision/bore_sector_08.obj" />
+        <mesh name="collision_sleeve_sector_08" file="meshes/collision/sleeve_sector_08.obj" />
+        <mesh name="collision_bore_sector_09" file="meshes/collision/bore_sector_09.obj" />
+        <mesh name="collision_sleeve_sector_09" file="meshes/collision/sleeve_sector_09.obj" />
+        <mesh name="collision_bore_sector_10" file="meshes/collision/bore_sector_10.obj" />
+        <mesh name="collision_sleeve_sector_10" file="meshes/collision/sleeve_sector_10.obj" />
+        <mesh name="collision_bore_sector_11" file="meshes/collision/bore_sector_11.obj" />
+        <mesh name="collision_sleeve_sector_11" file="meshes/collision/sleeve_sector_11.obj" />
+        <mesh name="collision_bore_sector_12" file="meshes/collision/bore_sector_12.obj" />
+        <mesh name="collision_sleeve_sector_12" file="meshes/collision/sleeve_sector_12.obj" />
+        <mesh name="collision_bore_sector_13" file="meshes/collision/bore_sector_13.obj" />
+        <mesh name="collision_sleeve_sector_13" file="meshes/collision/sleeve_sector_13.obj" />
+        <mesh name="collision_bore_sector_14" file="meshes/collision/bore_sector_14.obj" />
+        <mesh name="collision_sleeve_sector_14" file="meshes/collision/sleeve_sector_14.obj" />
+        <mesh name="collision_bore_sector_15" file="meshes/collision/bore_sector_15.obj" />
+        <mesh name="collision_sleeve_sector_15" file="meshes/collision/sleeve_sector_15.obj" />
+        <mesh name="collision_bore_sector_16" file="meshes/collision/bore_sector_16.obj" />
+        <mesh name="collision_sleeve_sector_16" file="meshes/collision/sleeve_sector_16.obj" />
+        <mesh name="collision_bore_sector_17" file="meshes/collision/bore_sector_17.obj" />
+        <mesh name="collision_sleeve_sector_17" file="meshes/collision/sleeve_sector_17.obj" />
+        <mesh name="collision_bore_sector_18" file="meshes/collision/bore_sector_18.obj" />
+        <mesh name="collision_sleeve_sector_18" file="meshes/collision/sleeve_sector_18.obj" />
+        <mesh name="collision_bore_sector_19" file="meshes/collision/bore_sector_19.obj" />
+        <mesh name="collision_sleeve_sector_19" file="meshes/collision/sleeve_sector_19.obj" />
+        <mesh name="collision_bore_sector_20" file="meshes/collision/bore_sector_20.obj" />
+        <mesh name="collision_sleeve_sector_20" file="meshes/collision/sleeve_sector_20.obj" />
+        <mesh name="collision_bore_sector_21" file="meshes/collision/bore_sector_21.obj" />
+        <mesh name="collision_sleeve_sector_21" file="meshes/collision/sleeve_sector_21.obj" />
+        <mesh name="collision_bore_sector_22" file="meshes/collision/bore_sector_22.obj" />
+        <mesh name="collision_sleeve_sector_22" file="meshes/collision/sleeve_sector_22.obj" />
+        <mesh name="collision_bore_sector_23" file="meshes/collision/bore_sector_23.obj" />
+        <mesh name="collision_sleeve_sector_23" file="meshes/collision/sleeve_sector_23.obj" />
+        <mesh name="collision_bore_sector_24" file="meshes/collision/bore_sector_24.obj" />
+        <mesh name="collision_sleeve_sector_24" file="meshes/collision/sleeve_sector_24.obj" />
+        <mesh name="collision_bore_sector_25" file="meshes/collision/bore_sector_25.obj" />
+        <mesh name="collision_sleeve_sector_25" file="meshes/collision/sleeve_sector_25.obj" />
+        <mesh name="collision_bore_sector_26" file="meshes/collision/bore_sector_26.obj" />
+        <mesh name="collision_sleeve_sector_26" file="meshes/collision/sleeve_sector_26.obj" />
+        <mesh name="collision_bore_sector_27" file="meshes/collision/bore_sector_27.obj" />
+        <mesh name="collision_sleeve_sector_27" file="meshes/collision/sleeve_sector_27.obj" />
+        <mesh name="collision_bore_sector_28" file="meshes/collision/bore_sector_28.obj" />
+        <mesh name="collision_sleeve_sector_28" file="meshes/collision/sleeve_sector_28.obj" />
+        <mesh name="collision_bore_sector_29" file="meshes/collision/bore_sector_29.obj" />
+        <mesh name="collision_sleeve_sector_29" file="meshes/collision/sleeve_sector_29.obj" />
+        <mesh name="collision_bore_sector_30" file="meshes/collision/bore_sector_30.obj" />
+        <mesh name="collision_sleeve_sector_30" file="meshes/collision/sleeve_sector_30.obj" />
+        <mesh name="collision_bore_sector_31" file="meshes/collision/bore_sector_31.obj" />
+        <mesh name="collision_sleeve_sector_31" file="meshes/collision/sleeve_sector_31.obj" />
+        <mesh name="collision_standoff" file="meshes/collision/standoff.obj" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <inertial pos="0 0.0394 0.51" mass="56.00000000000001" diaginertia="4.90299339 10.92 6.11259339" />
+            <geom name="visual_panel" type="mesh" mesh="panel" material="panel" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_recess" type="mesh" mesh="recess" material="recess" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_fixings" type="mesh" mesh="fixings" material="fixings" contype="0" conaffinity="0" group="1" />
+            <geom name="contact_000" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_001" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_002" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_003" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_004" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_005" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_006" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_007" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_008" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_009" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_010" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_011" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_012" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_013" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_014" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_015" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_016" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_017" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_018" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_019" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_020" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_021" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_022" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_023" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_024" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_025" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_026" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_027" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_028" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_029" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_030" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_031" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_032" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_033" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_034" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_035" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_036" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_037" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_038" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_039" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_040" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_041" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_042" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_043" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_044" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_045" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_046" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_047" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_048" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_049" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_050" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_051" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_052" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_053" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_054" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_055" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_056" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_057" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_058" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_059" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_060" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_061" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_062" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_063" type="mesh" pos="-0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_064" type="box" pos="-0.446 0 0.165" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.124 0.009 0.165" />
+            <geom name="contact_065" type="box" pos="-0.214 0 0.165" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.165" />
+            <geom name="contact_066" type="box" pos="-0.3 0 0.079" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.079" />
+            <geom name="contact_067" type="box" pos="-0.3 0 0.266" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_068" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_069" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_070" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_071" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_072" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_073" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_074" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_075" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_076" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_077" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_078" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_079" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_080" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_081" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_082" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_083" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_084" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_085" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_086" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_087" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_088" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_089" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_090" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_091" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_092" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_093" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_094" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_095" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_096" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_097" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_098" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_099" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_100" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_101" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_102" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_103" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_104" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_105" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_106" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_107" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_108" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_109" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_110" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_111" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_112" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_113" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_114" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_115" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_116" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_117" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_118" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_119" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_120" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_121" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_122" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_123" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_124" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_125" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_126" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_127" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_128" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_129" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_130" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_131" type="mesh" pos="0 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_132" type="box" pos="-0.086 0 0.165" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.165" />
+            <geom name="contact_133" type="box" pos="0.086 0 0.165" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.165" />
+            <geom name="contact_134" type="box" pos="0 0 0.079" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.079" />
+            <geom name="contact_135" type="box" pos="0 0 0.266" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_136" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_137" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_138" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_139" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_140" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_141" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_142" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_143" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_144" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_145" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_146" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_147" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_148" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_149" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_150" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_151" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_152" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_153" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_154" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_155" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_156" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_157" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_158" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_159" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_160" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_161" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_162" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_163" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_164" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_165" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_166" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_167" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_168" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_169" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_170" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_171" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_172" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_173" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_174" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_175" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_176" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_177" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_178" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_179" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_180" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_181" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_182" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_183" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_184" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_185" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_186" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_187" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_188" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_189" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_190" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_191" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_192" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_193" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_194" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_195" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_196" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_197" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_198" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_199" type="mesh" pos="0.3 0 0.18" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_200" type="box" pos="0.214 0 0.165" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.165" />
+            <geom name="contact_201" type="box" pos="0.446 0 0.165" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.124 0.009 0.165" />
+            <geom name="contact_202" type="box" pos="0.3 0 0.079" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.079" />
+            <geom name="contact_203" type="box" pos="0.3 0 0.266" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_204" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_205" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_206" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_207" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_208" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_209" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_210" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_211" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_212" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_213" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_214" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_215" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_216" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_217" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_218" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_219" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_220" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_221" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_222" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_223" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_224" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_225" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_226" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_227" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_228" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_229" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_230" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_231" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_232" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_233" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_234" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_235" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_236" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_237" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_238" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_239" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_240" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_241" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_242" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_243" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_244" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_245" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_246" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_247" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_248" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_249" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_250" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_251" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_252" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_253" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_254" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_255" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_256" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_257" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_258" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_259" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_260" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_261" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_262" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_263" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_264" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_265" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_266" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_267" type="mesh" pos="-0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_268" type="box" pos="-0.446 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.124 0.009 0.15" />
+            <geom name="contact_269" type="box" pos="-0.214 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.15" />
+            <geom name="contact_270" type="box" pos="-0.3 0 0.394" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_271" type="box" pos="-0.3 0 0.566" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_272" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_273" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_274" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_275" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_276" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_277" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_278" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_279" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_280" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_281" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_282" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_283" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_284" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_285" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_286" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_287" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_288" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_289" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_290" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_291" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_292" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_293" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_294" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_295" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_296" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_297" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_298" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_299" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_300" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_301" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_302" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_303" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_304" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_305" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_306" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_307" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_308" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_309" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_310" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_311" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_312" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_313" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_314" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_315" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_316" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_317" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_318" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_319" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_320" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_321" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_322" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_323" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_324" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_325" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_326" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_327" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_328" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_329" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_330" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_331" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_332" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_333" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_334" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_335" type="mesh" pos="0 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_336" type="box" pos="-0.086 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.15" />
+            <geom name="contact_337" type="box" pos="0.086 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.15" />
+            <geom name="contact_338" type="box" pos="0 0 0.394" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_339" type="box" pos="0 0 0.566" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_340" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_341" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_342" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_343" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_344" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_345" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_346" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_347" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_348" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_349" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_350" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_351" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_352" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_353" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_354" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_355" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_356" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_357" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_358" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_359" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_360" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_361" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_362" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_363" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_364" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_365" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_366" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_367" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_368" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_369" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_370" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_371" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_372" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_373" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_374" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_375" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_376" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_377" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_378" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_379" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_380" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_381" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_382" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_383" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_384" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_385" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_386" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_387" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_388" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_389" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_390" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_391" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_392" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_393" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_394" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_395" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_396" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_397" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_398" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_399" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_400" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_401" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_402" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_403" type="mesh" pos="0.3 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_404" type="box" pos="0.214 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.15" />
+            <geom name="contact_405" type="box" pos="0.446 0 0.48" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.124 0.009 0.15" />
+            <geom name="contact_406" type="box" pos="0.3 0 0.394" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_407" type="box" pos="0.3 0 0.566" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_408" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_409" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_410" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_411" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_412" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_413" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_414" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_415" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_416" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_417" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_418" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_419" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_420" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_421" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_422" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_423" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_424" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_425" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_426" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_427" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_428" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_429" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_430" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_431" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_432" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_433" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_434" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_435" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_436" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_437" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_438" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_439" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_440" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_441" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_442" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_443" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_444" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_445" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_446" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_447" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_448" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_449" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_450" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_451" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_452" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_453" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_454" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_455" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_456" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_457" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_458" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_459" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_460" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_461" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_462" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_463" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_464" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_465" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_466" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_467" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_468" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_469" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_470" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_471" type="mesh" pos="-0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_472" type="box" pos="-0.446 0 0.825" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.124 0.009 0.195" />
+            <geom name="contact_473" type="box" pos="-0.214 0 0.825" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.195" />
+            <geom name="contact_474" type="box" pos="-0.3 0 0.694" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_475" type="box" pos="-0.3 0 0.911" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.109" />
+            <geom name="contact_476" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_477" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_478" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_479" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_480" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_481" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_482" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_483" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_484" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_485" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_486" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_487" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_488" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_489" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_490" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_491" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_492" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_493" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_494" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_495" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_496" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_497" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_498" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_499" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_500" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_501" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_502" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_503" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_504" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_505" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_506" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_507" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_508" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_509" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_510" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_511" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_512" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_513" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_514" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_515" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_516" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_517" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_518" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_519" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_520" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_521" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_522" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_523" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_524" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_525" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_526" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_527" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_528" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_529" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_530" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_531" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_532" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_533" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_534" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_535" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_536" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_537" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_538" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_539" type="mesh" pos="0 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_540" type="box" pos="-0.086 0 0.825" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.195" />
+            <geom name="contact_541" type="box" pos="0.086 0 0.825" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.195" />
+            <geom name="contact_542" type="box" pos="0 0 0.694" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_543" type="box" pos="0 0 0.911" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.109" />
+            <geom name="contact_544" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_00" />
+            <geom name="contact_545" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_00" />
+            <geom name="contact_546" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_01" />
+            <geom name="contact_547" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_01" />
+            <geom name="contact_548" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_02" />
+            <geom name="contact_549" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_02" />
+            <geom name="contact_550" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_03" />
+            <geom name="contact_551" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_03" />
+            <geom name="contact_552" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_04" />
+            <geom name="contact_553" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_04" />
+            <geom name="contact_554" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_05" />
+            <geom name="contact_555" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_05" />
+            <geom name="contact_556" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_06" />
+            <geom name="contact_557" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_06" />
+            <geom name="contact_558" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_07" />
+            <geom name="contact_559" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_07" />
+            <geom name="contact_560" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_08" />
+            <geom name="contact_561" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_08" />
+            <geom name="contact_562" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_09" />
+            <geom name="contact_563" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_09" />
+            <geom name="contact_564" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_10" />
+            <geom name="contact_565" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_10" />
+            <geom name="contact_566" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_11" />
+            <geom name="contact_567" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_11" />
+            <geom name="contact_568" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_12" />
+            <geom name="contact_569" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_12" />
+            <geom name="contact_570" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_13" />
+            <geom name="contact_571" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_13" />
+            <geom name="contact_572" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_14" />
+            <geom name="contact_573" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_14" />
+            <geom name="contact_574" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_15" />
+            <geom name="contact_575" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_15" />
+            <geom name="contact_576" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_16" />
+            <geom name="contact_577" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_16" />
+            <geom name="contact_578" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_17" />
+            <geom name="contact_579" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_17" />
+            <geom name="contact_580" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_18" />
+            <geom name="contact_581" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_18" />
+            <geom name="contact_582" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_19" />
+            <geom name="contact_583" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_19" />
+            <geom name="contact_584" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_20" />
+            <geom name="contact_585" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_20" />
+            <geom name="contact_586" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_21" />
+            <geom name="contact_587" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_21" />
+            <geom name="contact_588" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_22" />
+            <geom name="contact_589" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_22" />
+            <geom name="contact_590" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_23" />
+            <geom name="contact_591" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_23" />
+            <geom name="contact_592" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_24" />
+            <geom name="contact_593" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_24" />
+            <geom name="contact_594" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_25" />
+            <geom name="contact_595" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_25" />
+            <geom name="contact_596" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_26" />
+            <geom name="contact_597" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_26" />
+            <geom name="contact_598" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_27" />
+            <geom name="contact_599" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_27" />
+            <geom name="contact_600" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_28" />
+            <geom name="contact_601" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_28" />
+            <geom name="contact_602" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_29" />
+            <geom name="contact_603" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_29" />
+            <geom name="contact_604" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_30" />
+            <geom name="contact_605" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_30" />
+            <geom name="contact_606" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_bore_sector_31" />
+            <geom name="contact_607" type="mesh" pos="0.3 0 0.78" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_sleeve_sector_31" />
+            <geom name="contact_608" type="box" pos="0.214 0 0.825" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.064 0.009 0.195" />
+            <geom name="contact_609" type="box" pos="0.446 0 0.825" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.124 0.009 0.195" />
+            <geom name="contact_610" type="box" pos="0.3 0 0.694" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.064" />
+            <geom name="contact_611" type="box" pos="0.3 0 0.911" group="3" friction=".8 .005 .0001" margin="0" gap="0" size="0.022 0.009 0.109" />
+            <geom name="contact_612" type="mesh" pos="-0.55 0.0495 0.02" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_613" type="mesh" pos="0 0.0495 0.02" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_614" type="mesh" pos="0.55 0.0495 0.02" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_615" type="mesh" pos="-0.55 0.0495 0.51" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_616" type="mesh" pos="0.55 0.0495 0.51" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_617" type="mesh" pos="-0.55 0.0495 1" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_618" type="mesh" pos="0 0.0495 1" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+            <geom name="contact_619" type="mesh" pos="0.55 0.0495 1" group="3" friction=".8 .005 .0001" margin="0" gap="0" mesh="collision_standoff" />
+        </body>
+    </worldbody>
+</mujoco>

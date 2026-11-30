@@ -1,0 +1,23 @@
+schema_version: '3.0'
+id: wipe_whole_surface
+workspace_type: counter_wiping
+language:
+  canonical: Wipe the whole black square on the slanted surface.
+  paraphrases:
+  - Clear every black cell from the centered square on the slanted plate.
+metadata:
+  description: 'Contact only: fully cover every pad-sized cell of the largest centered black square
+    inset at least 0.05 m from the plate edges (0.52 m on layouts01-03). Fully covered cells disappear individually;
+    the surrounding clean margin does not need wiping.'
+  tags:
+  - wiping
+  - contact
+  - whole_surface
+extended_observations:
+    spot_frame:
+        shape: ["N", 7]
+        description: >-
+            World poses of remaining surface cells: positions in metres, then WXYZ quaternions.
+            Frame +Z points out of the plate. Covered targets disappear; N can reach zero.
+scenario:
+  objects: []

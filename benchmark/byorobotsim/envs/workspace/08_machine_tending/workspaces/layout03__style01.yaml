@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: machine_tending_layout03_style01
+description: Fixed drawer station with a low rack stand angled toward the worktop.
+layout: ../layouts/layout03.yaml
+style: ../styles/style01.yaml

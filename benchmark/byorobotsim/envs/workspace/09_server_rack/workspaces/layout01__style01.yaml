@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: server_rack_layout01__style01
+description: Symmetric 1.80 m rack pair with inward handles, framed panel, floor-standing pedestal, and internal controls.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml

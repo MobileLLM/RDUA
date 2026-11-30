@@ -1,0 +1,39 @@
+schema_version: '3.0'
+id: pull_chair_to_rightmost_circle
+workspace_type: bar_counter
+language:
+    canonical: Pull the single chair into the rightmost circle.
+    paraphrases:
+        - Pull the single stool into the rightmost circle.
+metadata:
+    description: One black chair starts at a seeded random front-floor position; finish at the right maroon circle. The
+        selected layout defines the centers of the 0.32 m radius circles. Require floor support, uprightness, stillness,
+        release, full footprint containment and center error <=0.06 m for circle goals.
+    tags:
+        - bar_counter
+        - chair
+        - floor_placement
+extended_observations:
+    chair_frames:
+        shape: [1, 7]
+        description: 'Scenario-order chair root poses: XYZ metres and WXYZ quaternion.'
+    chair_heights:
+        shape: [1]
+        description: Scenario-order chair seat heights in metres.
+    circle_frames:
+        shape: [3, 7]
+        description: Floor target frames in left-to-right black, navy, maroon order.
+    goal_circle_indices:
+        shape: [1]
+        description: 'Scenario-order destination indices: left=0, middle=1, right=2; -1 means outside all circles.'
+region_bindings:
+    chair_floor: under_counter_floor
+scenario:
+    objects:
+        -   id: black_chair
+            asset:
+                path: assets/001
+            placement:
+                region: front_chair_start
+                offset_m: [0.2739233746429086, -0.10589811166861966, 0.0]
+                quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]

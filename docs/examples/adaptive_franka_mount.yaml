@@ -1,0 +1,12 @@
+schema_version: '1.0'
+robots:
+  franka:
+    robot: robot
+    initial_pose_rad:
+      panda_joint1: 2.5
+    mounts:
+      primary:
+        role: primary
+        robot_frame: base_structure/pedestal:-z
+        mount: m2
+        mount_yaw: 0.0

@@ -1,0 +1,1026 @@
+{
+    "schema_version": 1,
+    "id": "wall_drilling/004",
+    "source": "codex_gen",
+    "source_id": "procedural/pipe_and_perforated_shelf",
+    "source_asset": "procedural/pipe_and_perforated_shelf",
+    "object_name": "pipe_and_perforated_shelf",
+    "index": 4,
+    "source_path": "examples/workspace/build_04_wall_drilling.py",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "forward_axis": "-Y",
+    "root_mobility": "fixed",
+    "mass_kg": 12.0,
+    "dimensions_m": [
+        1.06,
+        0.2,
+        0.94
+    ],
+    "bounds_m": [
+        [
+            -0.53,
+            -0.209,
+            0.040000000000000036
+        ],
+        [
+            0.53,
+            -0.008999999999999994,
+            0.98
+        ]
+    ],
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/pipe.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "pipe"
+        },
+        {
+            "file": "meshes/visual/fixings.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "fixings"
+        },
+        {
+            "file": "meshes/visual/shelf.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "shelf"
+        }
+    ],
+    "collision_meshes": [
+        {
+            "file": "meshes/collision/pipe.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.51
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/pipe_collar.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.12
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/pipe_collar.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.86
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_00.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_01.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_02.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_03.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_04.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_05.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_06.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_07.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_08.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_09.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_10.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_11.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_12.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_13.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_14.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_15.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_16.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_17.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_18.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_19.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_20.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_21.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_22.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_23.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_24.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_25.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_26.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_27.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_28.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_29.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_30.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        },
+        {
+            "file": "meshes/collision/shelf_opening_31.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                -0.16,
+                -0.105,
+                0.36
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": null
+        }
+    ],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "size_m": [
+                0.14,
+                0.009,
+                0.05
+            ],
+            "position_m": [
+                -0.16,
+                -0.0135,
+                0.12
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.024,
+                0.07,
+                0.022
+            ],
+            "position_m": [
+                -0.16,
+                -0.053,
+                0.12
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.14,
+                0.009,
+                0.05
+            ],
+            "position_m": [
+                -0.16,
+                -0.0135,
+                0.86
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.024,
+                0.07,
+                0.022
+            ],
+            "position_m": [
+                -0.16,
+                -0.053,
+                0.86
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.30000000000000004,
+                0.19999999999999998,
+                0.024
+            ],
+            "position_m": [
+                -0.38,
+                -0.109,
+                0.36
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.62,
+                0.19999999999999998,
+                0.024
+            ],
+            "position_m": [
+                0.22000000000000003,
+                -0.109,
+                0.36
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.14,
+                0.034,
+                0.024
+            ],
+            "position_m": [
+                -0.16,
+                -0.192,
+                0.36
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.14,
+                0.02599999999999999,
+                0.024
+            ],
+            "position_m": [
+                -0.16,
+                -0.021999999999999995,
+                0.36
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.028,
+                0.008,
+                0.1
+            ],
+            "position_m": [
+                -0.46,
+                -0.013,
+                0.298
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.028,
+                0.17,
+                0.006
+            ],
+            "position_m": [
+                -0.46,
+                -0.094,
+                0.345
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.028,
+                0.008,
+                0.1
+            ],
+            "position_m": [
+                0.46,
+                -0.013,
+                0.298
+            ]
+        },
+        {
+            "type": "box",
+            "size_m": [
+                0.028,
+                0.17,
+                0.006
+            ],
+            "position_m": [
+                0.46,
+                -0.094,
+                0.345
+            ]
+        }
+    ],
+    "identifying_features": [
+        "100 mm vertical service pipe between the left and middle hole columns",
+        "200 mm projecting shelf between bottom and middle hole rows",
+        "116 mm circular shelf opening with 8 mm radial pipe clearance",
+        "Two pipe collars and two wall-mounted shelf brackets"
+    ],
+    "accepted_approximations": [
+        "Fixed architecture with envelope inertia",
+        "Pipe interior is solid in collision; the shelf opening remains clear",
+        "Shelf opening uses 32 convex collision sectors and 64 visual segments"
+    ],
+    "provenance": {
+        "reference": "references/wall_drilling.png",
+        "authoring": "parametric architectural triangle meshes"
+    },
+    "warnings": [],
+    "pipe_center_xy_m": [
+        -0.16,
+        -0.105
+    ],
+    "pipe_diameter_m": 0.1,
+    "pipe_bounds_z_m": [
+        0.04,
+        0.98
+    ],
+    "shelf_center_z_m": 0.36,
+    "shelf_size_m": [
+        1.06,
+        0.2,
+        0.024
+    ],
+    "shelf_opening_diameter_m": 0.116,
+    "pipe_clearance_m": 0.008
+}

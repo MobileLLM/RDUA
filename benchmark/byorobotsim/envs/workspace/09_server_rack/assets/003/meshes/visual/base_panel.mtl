@@ -1,0 +1,6 @@
+newmtl panel
+Kd 0.43 0.47 0.51
+Ks 0.3 0.3 0.3
+Ns 320.0
+d 1.0
+illum 2

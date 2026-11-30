@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: door_layout02__style01
+description: Two original-size doors push outward from inside, with outer hinges and central pulls.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

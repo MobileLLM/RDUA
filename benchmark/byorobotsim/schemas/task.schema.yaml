@@ -1,0 +1,257 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: task.schema.yaml
+title: Robot-agnostic task manifest
+type: object
+required:
+- schema_version
+- id
+- workspace_type
+- language
+- scenario
+properties:
+  $schema:
+    type: string
+  schema_version:
+    const: '3.0'
+  id:
+    $ref: '#/$defs/id'
+  workspace_type:
+    $ref: '#/$defs/id'
+  extended_observations:
+    type: object
+    description: Optional float32 fields under obs["privileged_obs"]. Python computes their values; YAML documents their keys, shapes, and meaning.
+    propertyNames:
+      $ref: '#/$defs/id'
+    additionalProperties:
+      $ref: '#/$defs/extendedObservation'
+  region_bindings:
+    type: object
+    propertyNames:
+      $ref: '#/$defs/id'
+    additionalProperties:
+      $ref: '#/$defs/id'
+  language:
+    type: object
+    required:
+    - canonical
+    properties:
+      canonical:
+        type: string
+        minLength: 1
+      paraphrases:
+        type: array
+        items:
+          type: string
+          minLength: 1
+    additionalProperties: false
+  metadata:
+    type: object
+    properties:
+      description:
+        type: string
+        minLength: 1
+      tags:
+        type: array
+        items:
+          type: string
+          minLength: 1
+    additionalProperties: false
+  scenario:
+    type: object
+    required:
+    - objects
+    properties:
+      exclude_workspace_objects:
+        type: array
+        description: Persistent workspace prop IDs omitted from this scenario; fixtures cannot be removed.
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/id'
+      initial_states:
+        type: object
+        description: Initial joint poses keyed by workspace or scenario object ID, restored on every reset.
+        propertyNames:
+          $ref: '#/$defs/id'
+        additionalProperties:
+          $ref: '#/$defs/articulationState'
+      objects:
+        type: array
+        items:
+          $ref: '#/$defs/scenarioObject'
+    additionalProperties: false
+additionalProperties: false
+$defs:
+  extendedObservation:
+    type: object
+    required: [shape, description]
+    properties:
+      shape:
+        type: array
+        minItems: 1
+        description: NumPy array shape. A leading N denotes variable length, including zero; all other dimensions are positive integers.
+        prefixItems:
+        - oneOf:
+          - type: integer
+            minimum: 1
+          - const: N
+        items:
+          type: integer
+          minimum: 1
+      description:
+        type: string
+        minLength: 1
+    additionalProperties: false
+  jointPosition:
+    description: Position in radians (revolute) or metres (prismatic), or an asset limit. farthest selects the limit farthest from zero.
+    oneOf:
+    - type: number
+    - enum: [lower, upper, farthest]
+  articulationState:
+    type: object
+    minProperties: 1
+    properties:
+      default_joint_position:
+        $ref: '#/$defs/jointPosition'
+        description: Apply to every movable joint before individual overrides.
+      primary_joint_position:
+        $ref: '#/$defs/jointPosition'
+        description: Override the first joint in the asset instance's authored initial positions, allowing styles with different primary joint names.
+      joint_positions:
+        type: object
+        minProperties: 1
+        propertyNames:
+          $ref: '#/$defs/id'
+        additionalProperties:
+          $ref: '#/$defs/jointPosition'
+    additionalProperties: false
+  id:
+    type: string
+    minLength: 1
+  vec2:
+    type: array
+    prefixItems:
+    - type: number
+    - type: number
+    minItems: 2
+    maxItems: 2
+  vec3:
+    type: array
+    prefixItems:
+    - type: number
+    - type: number
+    - type: number
+    minItems: 3
+    maxItems: 3
+  positiveVec3:
+    type: array
+    prefixItems:
+    - type: number
+      exclusiveMinimum: 0
+    - type: number
+      exclusiveMinimum: 0
+    - type: number
+      exclusiveMinimum: 0
+    minItems: 3
+    maxItems: 3
+  quaternion:
+    type: array
+    prefixItems:
+    - type: number
+    - type: number
+    - type: number
+    - type: number
+    minItems: 4
+    maxItems: 4
+  asset:
+    type: object
+    required:
+    - path
+    properties:
+      path:
+        type: string
+        minLength: 1
+    additionalProperties: false
+  appearance:
+    type: object
+    properties:
+      color_rgba:
+        type: array
+        prefixItems:
+        - type: number
+        - type: number
+        - type: number
+        - type: number
+        minItems: 4
+        maxItems: 4
+    additionalProperties: false
+  box:
+    type: object
+    required:
+    - size_m
+    properties:
+      size_m:
+        $ref: '#/$defs/positiveVec3'
+      appearance:
+        $ref: '#/$defs/appearance'
+    additionalProperties: false
+  sphere:
+    type: object
+    required:
+    - radius_m
+    properties:
+      radius_m:
+        type: number
+        exclusiveMinimum: 0
+      appearance:
+        $ref: '#/$defs/appearance'
+    additionalProperties: false
+  placement:
+    type: object
+    required:
+    - region
+    properties:
+      region:
+        $ref: '#/$defs/id'
+      offset_m:
+        $ref: '#/$defs/vec3'
+        description: Region-local translation applied after the object is seated on
+          a surface.
+      quaternion_wxyz:
+        $ref: '#/$defs/quaternion'
+      seat_entity:
+        type: boolean
+        default: true
+        description: Disable automatic surface seating to preserve an authored root
+          pose.
+    additionalProperties: false
+  scenarioObject:
+    type: object
+    required:
+    - id
+    - placement
+    oneOf:
+    - required:
+      - asset
+    - required:
+      - box
+    - required:
+      - sphere
+    properties:
+      id:
+        $ref: '#/$defs/id'
+      asset:
+        $ref: '#/$defs/asset'
+      box:
+        $ref: '#/$defs/box'
+      sphere:
+        $ref: '#/$defs/sphere'
+      scale:
+        type: number
+        exclusiveMinimum: 0
+      initial_joints_rad:
+        type: object
+        additionalProperties:
+          type: number
+      placement:
+        $ref: '#/$defs/placement'
+    additionalProperties: false

@@ -1,0 +1,70 @@
+schema_version: '2.0'
+id: style01
+workspace_type: server_rack
+description: Charcoal racks and pedestal, satin service panel and worktop, matte checker tiles, balanced neutral lighting.
+styles:
+    floor:
+        color_rgba: [1.0, 1.0, 1.0, 1.0]
+        texture:
+            path: ../textures/floor_tiles.png
+            repeat: [4.8, 4.0]
+        material:
+            reflectance: 0.0
+            roughness: 0.85
+            specular: 0.1
+    wall:
+        color_rgba: [0.63, 0.64, 0.65, 1.0]
+    panel:
+        asset:
+            path: ../assets/003
+    desk:
+        asset:
+            path: ../assets/004
+    trim:
+        color_rgba: [0.34, 0.36, 0.38, 1.0]
+    left_rack:
+        asset:
+            path: ../assets/001
+    right_rack:
+        asset:
+            path: ../assets/002
+    left_rack_mid_controls:
+        asset:
+            path: ../assets/005
+    right_rack_mid_controls:
+        asset:
+            path: ../assets/006
+    left_rack_low_controls:
+        asset:
+            path: ../assets/007
+    right_rack_low_controls:
+        asset:
+            path: ../assets/008
+    left_rack_short:
+        asset:
+            path: ../assets/009
+    right_rack_short:
+        asset:
+            path: ../assets/010
+    panel_short:
+        asset:
+            path: ../assets/011
+    desk_short:
+        asset:
+            path: ../assets/012
+lighting:
+    ambient: [0.5, 0.5, 0.51]
+    directional:
+        -   direction: [0.0, 0.5, -1.0]
+            color: [0.42, 0.42, 0.42]
+            shadow: true
+        -   direction: [0.0, 1.0, -0.25]
+            color: [0.14, 0.14, 0.14]
+            shadow: false
+    points:
+        -   position_m: [-1.25, -1.7, 2.5]
+            color: [0.34, 0.35, 0.36]
+            shadow: false
+        -   position_m: [1.25, -1.7, 2.5]
+            color: [0.34, 0.35, 0.36]
+            shadow: false

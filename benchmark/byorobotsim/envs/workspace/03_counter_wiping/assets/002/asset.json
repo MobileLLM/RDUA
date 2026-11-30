@@ -1,0 +1,350 @@
+{
+    "schema_version": 1,
+    "id": "counter_wiping/002",
+    "source_id": "procedural/room_structure",
+    "source": "codex_gen",
+    "object_name": "room_structure",
+    "index": 2,
+    "source_path": "examples/workspace/build_03_counter_wiping.py",
+    "source_asset": "procedural/room_structure",
+    "kind": "rigid",
+    "units": "m",
+    "up_axis": "Z",
+    "root_mobility": "fixed",
+    "mass_kg": 1000.0,
+    "visual_meshes": [
+        {
+            "file": "meshes/visual/wall.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "wall"
+        },
+        {
+            "file": "meshes/visual/ceiling.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "ceiling"
+        },
+        {
+            "file": "meshes/visual/ceiling_backing.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "ceiling_backing"
+        },
+        {
+            "file": "meshes/visual/wall_joint.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "wall_joint"
+        },
+        {
+            "file": "meshes/visual/ceiling_fixing.obj",
+            "link": "base",
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "quaternion_wxyz": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "material": "ceiling_fixing"
+        }
+    ],
+    "collision_meshes": [],
+    "collision_primitives": [
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                1.0,
+                -0.81
+            ],
+            "size_m": [
+                4.8,
+                0.12,
+                2.26
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "size_m": [
+                2.1,
+                1.2,
+                0.08
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                0.0,
+                0.1200000000000001
+            ],
+            "size_m": [
+                2.02,
+                1.12,
+                0.16
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                0.06,
+                0.26000000000000023
+            ],
+            "size_m": [
+                4.8,
+                2.0,
+                0.12
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.0,
+                0.931,
+                -1.9024999999999999
+            ],
+            "size_m": [
+                4.8,
+                0.018,
+                0.075
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -2.0,
+                0.938,
+                -0.8325
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                2.065
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -1.2,
+                0.938,
+                -0.8325
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                2.065
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                -0.3999999999999999,
+                0.938,
+                -0.8325
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                2.065
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                0.40000000000000036,
+                0.938,
+                -0.8325
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                2.065
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                1.2000000000000002,
+                0.938,
+                -0.8325
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                2.065
+            ]
+        },
+        {
+            "type": "box",
+            "position_m": [
+                2.0,
+                0.938,
+                -0.8325
+            ],
+            "size_m": [
+                0.006,
+                0.003,
+                2.065
+            ]
+        },
+        {
+            "type": "sphere",
+            "position_m": [
+                -0.96,
+                -0.51,
+                -0.038000000000000034
+            ],
+            "radius_m": 0.007
+        },
+        {
+            "type": "sphere",
+            "position_m": [
+                -0.96,
+                0.51,
+                -0.038000000000000034
+            ],
+            "radius_m": 0.007
+        },
+        {
+            "type": "sphere",
+            "position_m": [
+                0.96,
+                -0.51,
+                -0.038000000000000034
+            ],
+            "radius_m": 0.007
+        },
+        {
+            "type": "sphere",
+            "position_m": [
+                0.96,
+                0.51,
+                -0.038000000000000034
+            ],
+            "radius_m": 0.007
+        }
+    ],
+    "dimensions_m": [
+        4.8,
+        2.0,
+        2.2600000000000002
+    ],
+    "bounds_m": [
+        [
+            -2.4,
+            -0.94,
+            -1.94
+        ],
+        [
+            2.4,
+            1.06,
+            0.32000000000000023
+        ]
+    ],
+    "identifying_features": [
+        "rear_wall",
+        "ceiling",
+        "ceiling_backing",
+        "room_ceiling",
+        "wall_base",
+        "wall_joint_01",
+        "wall_joint_02",
+        "wall_joint_03",
+        "wall_joint_04",
+        "wall_joint_05",
+        "wall_joint_06",
+        "ceiling_fixing_01",
+        "ceiling_fixing_02",
+        "ceiling_fixing_03",
+        "ceiling_fixing_04"
+    ],
+    "accepted_approximations": [
+        "Nominal inertial properties for a permanently fixed architectural fixture"
+    ],
+    "provenance": {
+        "authoring": "procedural meshes grouped from architectural primitives",
+        "root_origin_world_m": [
+            0.0,
+            0.0,
+            1.94
+        ]
+    },
+    "warnings": []
+}

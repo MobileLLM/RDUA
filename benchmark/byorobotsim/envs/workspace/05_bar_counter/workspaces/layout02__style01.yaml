@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: bar_counter_layout02_style01
+description: 'L-shaped peninsula: two chair bays along the main run and one under the right return.'
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

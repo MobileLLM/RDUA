@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rear_linear_task_light">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0.0005 0.0145" rpy="0 0 0" />
+            <mass value="2.5" />
+            <inertia ixx="0.004042083333333333" iyy="0.147991875" izz="0.15005020833333332" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="steel">
+            <geometry>
+                <mesh filename="meshes/visual/steel.obj" />
+            </geometry>
+            <material name="steel" />
+        </visual>
+        <visual name="diffuser">
+            <geometry>
+                <mesh filename="meshes/visual/diffuser.obj" />
+            </geometry>
+            <material name="diffuser" />
+        </visual>
+        <visual name="edge">
+            <geometry>
+                <mesh filename="meshes/visual/edge.obj" />
+            </geometry>
+            <material name="edge" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.84 0.12 0.032" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 -0.003 -0.018" rpy="0 0 0" />
+            <geometry>
+                <box size="0.76 0.085 0.004" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0 0.05 0.0165" rpy="0 0 0" />
+            <geometry>
+                <box size="0.8 0.022 0.065" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="steel">
+        <color rgba="0.12 0.15 0.14 1" />
+    </material>
+    <material name="diffuser">
+        <color rgba="1 0.92 0.77 1" />
+    </material>
+    <material name="edge">
+        <color rgba="0.1 0.13 0.12 1" />
+    </material>
+</robot>

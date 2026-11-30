@@ -1,0 +1,111 @@
+schema_version: '2.0'
+id: layout03
+workspace_type: counter_wiping
+description: Rounded metal counter with a fully vertical wiping plate farther right at X = 0.60 m.
+layout:
+    ground:
+        id: floor
+        style_key: floor
+        size_m: [4.8, 4.0, 0.1]
+        pose:
+            position_m: [0.0, -0.8, -0.05]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+fixtures:
+    -   id: counter
+        type: mesh
+        style_key: counter
+        pose:
+            position_m: [0.0, 0.0, 0.0]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: ceiling
+        type: mesh
+        style_key: room_structure
+        pose:
+            position_m: [0.0, 0.0, 1.94]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: slanted_surface
+        style_key: slanted_metal
+        size_m: [0.62, 0.78, 0.025]
+        pose:
+            position_m: [0.6, 0.0, 1.21]
+            quaternion_wxyz: [0.7071067811865476, 0.0, -0.7071067811865476, 0.0]
+        type: box
+        parent:
+            entity: counter
+    -   id: slope_right_support_1
+        style_key: slope_support
+        size_m: [0.035, 0.035, 0.6]
+        pose:
+            position_m: [0.6299999999999999, -0.32, 1.22]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+        parent:
+            entity: counter
+    -   id: slope_side_rail_1
+        style_key: slope_support
+        size_m: [0.16, 0.035, 0.02]
+        pose:
+            position_m: [0.6924999999999999, -0.32, 0.91]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+        parent:
+            entity: counter
+    -   id: slope_right_support_2
+        style_key: slope_support
+        size_m: [0.035, 0.035, 0.6]
+        pose:
+            position_m: [0.6299999999999999, 0.32, 1.22]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+        parent:
+            entity: counter
+    -   id: slope_side_rail_2
+        style_key: slope_support
+        size_m: [0.16, 0.035, 0.02]
+        pose:
+            position_m: [0.6924999999999999, 0.32, 0.91]
+            quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+        type: box
+        parent:
+            entity: counter
+mounts:
+    -   id: m1
+        target: ceiling
+        link_id: base
+        position_m: [-0.3, 0.0, -0.04]
+        quaternion_wxyz: [0.0, 1.0, 0.0, 0.0]
+    -   id: m2
+        target: ceiling
+        link_id: base
+        position_m: [0.05, 0.0, -0.04]
+        quaternion_wxyz: [0.0, 1.0, 0.0, 0.0]
+    -   id: m3
+        target: counter
+        link_id: base
+        position_m: [-0.3, 0.0, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+    -   id: m4
+        target: counter
+        link_id: base
+        position_m: [-0.51, -0.01, 0.9]
+        quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+main_camera_id: main
+cameras:
+    -   id: main
+        type: perspective
+        position_m: [-0.65, -2.25, 1.7]
+        look_at_m: [0.0, 0.0, 1.17]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 0.64
+        resolution: [1600, 1200]
+        near_m: 0.01
+        far_m: 20.0
+    -   id: upper
+        type: perspective
+        position_m: [-0.4, -0.8, 1.45]
+        look_at_m: [0.6, 0.0, 1.21]
+        up: [0.0, 0.0, 1.0]
+        vertical_fov_rad: 1.05
+        resolution: [1600, 1600]
+        near_m: 0.01
+        far_m: 20.0

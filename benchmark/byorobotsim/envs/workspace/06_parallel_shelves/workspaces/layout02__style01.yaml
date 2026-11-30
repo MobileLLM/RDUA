@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: parallel_shelves_layout02__style01
+description: 0.24 m wide shelves (40% narrower) on a 1.28 by 1.60 m counter; 0.80 m central aisle.
+layout: ../layouts/layout02.yaml
+style: ../styles/style01.yaml

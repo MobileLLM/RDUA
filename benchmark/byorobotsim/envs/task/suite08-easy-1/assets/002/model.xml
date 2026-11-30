@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="green_machine_battery">
+    <compiler angle="radian" inertiafromgeom="false" />
+    <asset>
+        <mesh name="sleeve" file="meshes/visual/sleeve.obj" />
+        <material name="sleeve" rgba="0.025 0.56 0.1 1" specular=".4" shininess=".65" />
+        <mesh name="metal" file="meshes/visual/metal.obj" />
+        <material name="metal" rgba="0.72 0.75 0.79 1" specular=".85" shininess=".65" />
+        <mesh name="insulator" file="meshes/visual/insulator.obj" />
+        <material name="insulator" rgba="0.035 0.04 0.048 1" specular=".4" shininess=".65" />
+        <mesh name="markings" file="meshes/visual/markings.obj" />
+        <material name="markings" rgba="0.88 0.89 0.86 1" specular=".4" shininess=".65" />
+    </asset>
+    <worldbody>
+        <body name="base">
+            <freejoint name="free" />
+            <inertial pos="0 0 0.047" mass="0.22" diaginertia="0.0002669883333 0.0002669883333 0.00016731" />
+            <geom name="sleeve" type="mesh" mesh="sleeve" material="sleeve" group="1" contype="0" conaffinity="0" />
+            <geom name="metal" type="mesh" mesh="metal" material="metal" group="1" contype="0" conaffinity="0" />
+            <geom name="insulator" type="mesh" mesh="insulator" material="insulator" group="1" contype="0" conaffinity="0" />
+            <geom name="markings" type="mesh" mesh="markings" material="markings" group="1" contype="0" conaffinity="0" />
+            <geom name="contact_cell" type="cylinder" pos="0 0 0.047" size="0.039 0.047" group="3" friction=".55 .005 .0001" solref=".004 1" margin="0" />
+            <geom name="contact_terminal" type="cylinder" pos="0 0 0.097" size="0.013 0.003" group="3" friction=".55 .005 .0001" solref=".004 1" margin="0" />
+        </body>
+    </worldbody>
+</mujoco>

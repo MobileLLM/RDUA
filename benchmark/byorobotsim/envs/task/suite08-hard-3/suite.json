@@ -1,0 +1,9 @@
+{
+    "id": "suite08-hard-3",
+    "workspace_type": "machine_tending",
+    "workspace": "08_machine_tending",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "hard",
+    "number": 3,
+    "name": "Ordered machine tending workflows"
+}

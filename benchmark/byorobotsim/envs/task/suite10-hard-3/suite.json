@@ -1,0 +1,9 @@
+{
+    "id": "suite10-hard-3",
+    "workspace_type": "two_chambers",
+    "workspace": "10_two_chambers",
+    "eef_tool": "parallel_gripper",
+    "difficulty": "hard",
+    "number": 3,
+    "name": "Button access and cassette loading"
+}

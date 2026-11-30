@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="server_room_pedestal_desk">
+    <link name="base">
+        <inertial>
+            <origin xyz="0 0 0.375" rpy="0 0 0" />
+            <mass value="18.0" />
+            <inertia ixx="1.1611500000000001" iyy="1.03815" izz="0.5118" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual name="base_rubber">
+            <geometry>
+                <mesh filename="meshes/visual/base_rubber.obj" />
+            </geometry>
+            <material name="rubber" />
+        </visual>
+        <visual name="base_powder_coat">
+            <geometry>
+                <mesh filename="meshes/visual/base_powder_coat.obj" />
+            </geometry>
+            <material name="powder_coat" />
+        </visual>
+        <visual name="base_recess">
+            <geometry>
+                <mesh filename="meshes/visual/base_recess.obj" />
+            </geometry>
+            <material name="recess" />
+        </visual>
+        <visual name="base_worktop">
+            <geometry>
+                <mesh filename="meshes/visual/base_worktop.obj" />
+            </geometry>
+            <material name="worktop" />
+        </visual>
+        <visual name="base_edge">
+            <geometry>
+                <mesh filename="meshes/visual/base_edge.obj" />
+            </geometry>
+            <material name="edge" />
+        </visual>
+        <collision name="contact_000">
+            <origin xyz="0 0 0.0325" rpy="0 0 0" />
+            <geometry>
+                <box size="0.29 0.37 0.065" />
+            </geometry>
+        </collision>
+        <collision name="contact_001">
+            <origin xyz="0 0 0.385" rpy="0 0 0" />
+            <geometry>
+                <box size="0.328 0.414 0.64" />
+            </geometry>
+        </collision>
+        <collision name="contact_002">
+            <origin xyz="0 0 0.71" rpy="0 0 0" />
+            <geometry>
+                <box size="0.34 0.434 0.01" />
+            </geometry>
+        </collision>
+        <collision name="contact_003">
+            <origin xyz="0 0 0.7325" rpy="0 0 0" />
+            <geometry>
+                <box size="0.36 0.46 0.035" />
+            </geometry>
+        </collision>
+    </link>
+    <material name="powder_coat">
+        <color rgba="0.055 0.061 0.068 1" />
+    </material>
+    <material name="edge">
+        <color rgba="0.105 0.117 0.13 1" />
+    </material>
+    <material name="recess">
+        <color rgba="0.012 0.016 0.021 1" />
+    </material>
+    <material name="rubber">
+        <color rgba="0.022 0.025 0.028 1" />
+    </material>
+    <material name="worktop">
+        <color rgba="0.55 0.59 0.62 1" />
+    </material>
+</robot>

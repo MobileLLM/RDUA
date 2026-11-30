@@ -1,0 +1,33 @@
+schema_version: '3.0'
+id: close_open_middle_drawer
+workspace_type: machine_tending
+language:
+  canonical: Close the middle drawer, then open it.
+  paraphrases:
+  - Close the middle tray, then open it.
+metadata:
+  description: Observe the intermediate drawer state before the final state; reset clears the stage history.
+  tags:
+  - machine_tending
+  - drawer
+  - sequence
+extended_observations:
+  drawer_joint_state:
+    shape:
+    - 2
+    description: Selected slider extension in metres and velocity in metres per second.
+  drawer_joint_target:
+    shape:
+    - 1
+    description: Desired slider extension in metres.
+  sequence_state:
+    shape:
+    - 3
+    description: Completed stages, total stages, and latched order violation.
+scenario:
+  initial_states:
+    machine:
+      default_joint_position: 0.0
+      joint_positions:
+        drawer03_slide: upper
+  objects: []

@@ -1,0 +1,7 @@
+newmtl cabinet
+Kd 1 1 1
+Ks 0.16 0.16 0.16
+Ns 200.0
+d 1.0
+illum 2
+map_Kd ../../textures/oak.png

@@ -1,0 +1,5 @@
+schema_version: '1.0'
+id: laboratory_layout01__style01
+description: Reference laboratory with compact black counter and a 0.55 m ceiling projection.
+layout: ../layouts/layout01.yaml
+style: ../styles/style01.yaml
