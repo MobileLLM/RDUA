@@ -1,22 +1,29 @@
-# ArmBot Module Visualization Assets
+# ArmBot Mesh Assets
 
-This directory contains visual mesh assets for the modular robot system used in
-the workspace editor and simulation serializers.
+The OBJ meshes are grouped by purpose:
 
-## Module Types
+- [`meshes/real-hardware/`](meshes/real-hardware/) contains the original CAD
+  exports for the arm housing, joint housings, motor, and gripper adapter.
+- [`meshes/visual/`](meshes/visual/) contains the Robot Editor and simulation
+  visuals, including the rounded arm cells, joint housings and output bands,
+  and CAD-derived render meshes with their MTL files. The
+  [`collision/`](meshes/visual/collision/) subfolder holds the simulation
+  collision meshes.
 
-### CAD Source and Export
+[`manifest.json`](manifest.json) maps mesh IDs to paths relative to this
+directory and declares their unit scales. CyberGear, passive, and RobStride 03
+share `joint_housing.obj` and `joint_housing_band.obj` so the housing and band
+can keep their own colors. CyberGear and passive use the 100 mm housing at 1×.
+RobStride 03 scales both meshes by 1.3× for its 130 mm housing.
 
-The canonical source files are FreeCAD documents in `~/Downloads/ArmBot3D`.
-Run the following from the repository root to recreate the mesh files after
-changing the CAD source:
+## Hardware CAD Exports
 
-```sh
-printf "exec(compile(open('tools/export_armbot_cad.py').read(), 'tools/export_armbot_cad.py', 'exec'))\n" | freecadcmd -c
-```
+The hardware OBJ exports use metre coordinates in their module frames.
 
-The exporter centers every part on its module frame, converts FreeCAD
-millimetres to metres, and writes OBJ.
+[`arm_housing.obj`](meshes/real-hardware/arm_housing.obj) is the detailed
+FreeCAD export of the 84 mm arm cell. The manifest's `arm_cell` entry
+references this mesh. The current simulator and Robot Editor render
+[`arm_cell_smooth.obj`](meshes/visual/arm_cell_smooth.obj).
 
 The CAD joint is deliberately divided across the two physical links:
 
@@ -31,19 +38,20 @@ mating faces.
 The supplied motor CAD contains one disconnected terminal subassembly. The
 exporter omits it because its placement is not constrained to the motor body.
 
-`meshes/original/Gripper_Adapter.FCStd` is the canonical gripper-to-block
-interface. Its exported `gripper_adapter.obj` is metre-scaled with its block
+`meshes/real-hardware/gripper_adapter.obj` is the FreeCAD export of the
+gripper-to-block interface. It is metre-scaled with its block
 mounting plane at local z = 0 and its gripper plane at local z = 10 mm. The
 `gloria_m` profile uses it as a fixed link between the terminal block and
 the gripper base; the profile rotates this interface to the selected gripper
 mount face.
 
+## Module Types
+
 ### Arm Modules
 - **Color**: RGB(0.92, 0.93, 0.94) - light gray/off-white (#EBEDEF)
-- **Geometry**: Grid of FreeCAD arm cells, each within a 10cm cube with:
+- **Geometry**: Grid of simplified rounded arm cells sized from the CAD envelope:
   - Cell size: 10cm grid unit
   - Visual envelope: approximately 84mm per side
-  - Surface details and edge treatment defined by the CAD model
   - Multi-cell arms use the 84mm CAD pitch in the engine, so their faces touch
     without visual or collision gaps
 
@@ -74,13 +82,8 @@ mount face.
   - Visual scaled to 95% of collision geometry
   - Shaft: Cylinder radius 8mm, length 10cm along Y axis
 
-## Mesh Format
-
-All meshes use the rounded box procedural generation from `byorobotsim/sim/model/meshes.py`:
-- Vertices and faces are computed deterministically
-- Bevel segments: 3
-- Consistent winding order for proper lighting
-
 ## Usage in Editor
 
-The workspace editor (`tools/workspace_editor`) uses these specifications to render robot modules in the 3D preview. The actual simulation uses the same geometry definitions from `byorobotsim/sim/model/design.py`.
+The Robot Editor (`tools/robot_editor`) receives the same visual geometry and
+mesh paths that the simulation resolves through
+`byorobotsim/sim/core/robot.py`.

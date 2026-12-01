@@ -91,6 +91,8 @@ def _write_source_meshes(
         if mesh.source_path is None or mesh.source_unit_scale != 1.0:
             continue
         source = mesh.source_path.resolve()
+        if str(source) in replacements:
+            continue
         filename = f"{mesh.name}{source.suffix.lower()}"
         destination = mesh_directory / filename
         destination.parent.mkdir(parents=True, exist_ok=True)

@@ -214,7 +214,7 @@ class MeshAsset:
 
     @classmethod
     def joint_housing_assets(cls, manifest_path: str | Path = MANIFEST_PATH) -> dict[str, "MeshAsset"]:
-        """Load baked joint housings and output bands from the embodiment."""
+        """Load the joint housing and band at each profile's declared scale."""
         manifest_source = Path(manifest_path)
         manifest = _armbot_manifest(manifest_source)
         assets: dict[str, MeshAsset] = {}
