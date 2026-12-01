@@ -1,71 +1,63 @@
 $schema: ../../schemas/robot.embodiment.schema.yaml
-schema_version: '6.0'
+schema_version: "6.0"
 root_module: joint_0
 modules:
-- id: joint_0
-  type: joint
-  profile: cybergear
-  rotation_face: +z
-- id: joint_0_output
-  type: arm
-  size_units: [1, 1, 1]
-- id: joint_1
-  type: joint
-  profile: cybergear
-  rotation_face: +y
-- id: joint_1_output
-  type: arm
-  size_units: [1, 1, 1]
-- id: upper_arm
-  type: arm
-  size_units: [2, 1, 1]
-- id: joint_2
-  type: joint
-  profile: cybergear
-  rotation_face: +y
-- id: joint_2_output
-  type: arm
-  size_units: [1, 1, 1]
-- id: arm
-  type: arm
-  size_units: [1, 1, 1]
-- id: joint_3
-  type: joint
-  profile: cybergear
-  rotation_face: -y
-- id: joint_3_output
-  type: arm
-  size_units: [1, 1, 1]
-- id: joint_4
-  type: joint
-  profile: cybergear
-  rotation_face: +z
-- id: joint_4_output
-  type: arm
-  size_units: [1, 1, 1]
+  - id: joint_0
+    type: joint
+    profile: cybergear
+    rotation_face: +z
+  - id: joint_0_output
+    type: arm
+    size_units:
+      - 2
+      - 1
+      - 1
+  - id: joint_1
+    type: joint
+    profile: cybergear
+    rotation_face: +y
+  - id: joint_1_output
+    type: arm
+    size_units:
+      - 1
+      - 1
+      - 1
+  - id: upper_arm
+    type: arm
+    size_units:
+      - 2
+      - 1
+      - 1
+  - id: joint_2
+    type: joint
+    profile: cybergear
+    rotation_face: +y
+  - id: joint_2_output
+    type: arm
+    size_units:
+      - 1
+      - 1
+      - 1
+  - id: tool
+    type: tool
+    profile: parallel_gripper
+    mount_face: -x
+    mount_twist_deg: 0
 connections:
-- a: joint_0:+z
-  b: joint_0_output:-z
-- a: joint_0_output:+x
-  b: joint_1:-x
-- a: joint_1:+y
-  b: joint_1_output:-y
-- a: joint_1_output:+x
-  b: upper_arm:-x
-- a: upper_arm:+x
-  b: joint_2_output:-x
-- a: joint_2_output:-y
-  b: joint_2:+y
-- a: joint_2:+x
-  b: arm:-x
-- a: arm:+x
-  b: joint_3_output:-x
-- a: joint_3_output:+y
-  b: joint_3:-y
-- a: joint_3:+x
-  b: joint_4_output:-x
-- a: joint_4_output:-z
-  b: joint_4:+z
+  - a: joint_0:+z
+    b: joint_0_output:-z
+  - a: joint_0_output:+x
+    b: joint_1:-x
+  - a: joint_1:+y
+    b: joint_1_output:-y
+  - a: joint_1_output:+x
+    b: upper_arm:-x
+  - a: upper_arm:+x
+    b: joint_2_output:-x
+  - a: joint_2_output:-y
+    b: joint_2:+y
+  - a: joint_2:+x
+    b: tool:-x
 initial_pose_rad:
   joint_0: 0
   joint_1: 0

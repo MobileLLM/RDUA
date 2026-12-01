@@ -1,4 +1,4 @@
-"""Backend-authoritative document analysis and renderer-neutral scene projection."""
+"""Backend-authoritative modular robot analysis and renderer-neutral scene projection."""
 
 from __future__ import annotations
 
@@ -10,8 +10,7 @@ from typing import Any, Mapping
 import yaml
 from jsonschema import Draft202012Validator
 
-from .core import CompositeRobot, JointPose, RobotSpec, Workspace, load_embodiment, load_robot_mounts, resolve_robot_mount
-from .core.workspace_library import _asset_support_offsets, _compose_workspace_document, _layout_style_keys, _resolve_spatial_layout
+from .core import CompositeRobot, JointPose, RobotSpec
 from .core.faces import face_outward_normal, parse_face_ref
 from .core.robot import EMBODIMENT_ROOT, GeometrySpec, MeshAsset
 from byorobotsim.tool_data import TOOL_ROOT
@@ -62,14 +61,9 @@ def _diagnostic(
     return result
 
 
-def _schema_diagnostics(root: Path, kind: str, document: Mapping[str, Any]) -> list[dict[str, Any]]:
+def _schema_diagnostics(root: Path, document: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Validate one document against its schema and return every failure."""
-    schema_name = {
-        "robot": "robot.embodiment.schema.yaml",
-        "workspace_layout": "workspace.layout.schema.yaml",
-        "workspace_style": "workspace.style.schema.yaml",
-    }.get(kind, f"{kind}.schema.yaml")
-    schema = yaml.safe_load((_package_root(root) / "schemas" / schema_name).read_text(encoding="utf-8"))
+    schema = yaml.safe_load((_package_root(root) / "schemas" / "robot.embodiment.schema.yaml").read_text(encoding="utf-8"))
     errors = sorted(Draft202012Validator(schema).iter_errors(document), key=lambda item: list(item.absolute_path))
     return [_diagnostic("schema_validation", error.message, _pointer(list(error.absolute_path)), stage="schema") for error in errors]
 
@@ -176,16 +170,15 @@ def _voxel_diagnostics(document: Mapping[str, Any]) -> list[dict[str, Any]]:
     return diagnostics
 
 
-def _pose(robot: CompositeRobot, defaults: Mapping[str, Any], overrides: Mapping[str, Any] | None = None) -> JointPose:
+def _pose(robot: CompositeRobot, defaults: Mapping[str, Any]) -> JointPose:
     """Build the complete effective simulator pose from defaults and overrides."""
     values = dict(robot.joint_pose_zero().positions_rad)
     values.update({str(key): float(value) for key, value in defaults.items()})
-    values.update({str(key): float(value) for key, value in (overrides or {}).items()})
     return JointPose(values)
 
 
 def _resolve_robot(robot_id: str, document: Mapping[str, Any]) -> tuple[RobotSpec, CompositeRobot]:
-    """Reuse immutable parsed robots across warm-worker task and collision requests."""
+    """Reuse immutable parsed robots within a warm editor worker."""
     key = f"{robot_id}:{json.dumps(document, sort_keys=True, separators=(',', ':'))}"
     cached = _ROBOT_CACHE.pop(key, None)
     if cached is not None:
@@ -232,7 +225,6 @@ def _geometry_node(
     *,
     node_id: str,
     owner_id: str,
-    owner_kind: str,
     meshes: Mapping[str, MeshAsset] | None = None,
 ) -> dict[str, Any]:
     """Serialize one resolved core visual geometry for the browser renderer."""
@@ -241,7 +233,7 @@ def _geometry_node(
         "id": node_id,
         "kind": "box" if geometry.shape == "box" else "mesh",
         "ownerId": owner_id,
-        "ownerKind": owner_kind,
+        "ownerKind": "module",
         "position_m": list(position),
         "quaternion_wxyz": list(quaternion),
         "color_rgba": list(geometry.rgba),
@@ -264,11 +256,9 @@ def _geometry_node(
 def _robot_scene(
     robot: CompositeRobot,
     pose: JointPose,
-    root_transform: tuple[tuple[float, float, float], tuple[float, float, float, float]] | None = None,
     default_pose: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Project robot visuals and their backend-derived kinematic render hierarchy."""
-    root = root_transform or ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0))
     transforms = robot.forward_kinematics(pose)
     nodes: list[dict[str, Any]] = []
     joint_by_child = {joint.child_link: joint for joint in robot.joints}
@@ -291,11 +281,10 @@ def _robot_scene(
                 }
         links.append(link_data)
         for geometry in link.visuals:
-            local = compose_transform(*transforms[link.id], *geometry.transform)
-            world = compose_transform(*root, *local)
+            world = compose_transform(*transforms[link.id], *geometry.transform)
             node = _geometry_node(
                 geometry, world, node_id=geometry.id, owner_id=link.module_id,
-                owner_kind="module", meshes=robot.meshes,
+                meshes=robot.meshes,
             )
             node.update({
                 "kinematicId": kinematic_id,
@@ -311,44 +300,12 @@ def _robot_scene(
         "kinematics": [{
             "id": kinematic_id,
             "rootLinkId": robot.root_link,
-            "rootPosition_m": list(root[0]),
-            "rootQuaternion_wxyz": list(root[1]),
+            "rootPosition_m": [0.0, 0.0, 0.0],
+            "rootQuaternion_wxyz": [1.0, 0.0, 0.0, 0.0],
             "defaultJointPositionsRad": dict(_pose(robot, default_pose or {}).positions_rad),
             "links": links,
         }],
     }
-
-
-def _workspace_scene(workspace: Workspace) -> dict[str, Any]:
-    """Project resolved workspace bodies and deferred URDF articulations."""
-    nodes: list[dict[str, Any]] = []
-    for body in workspace.bodies.values():
-        for geometry in body.visuals:
-            world = compose_transform(*body.pose, *geometry.transform)
-            node = _geometry_node(geometry, world, node_id=geometry.id, owner_id=body.id, owner_kind="entity")
-            node.update({
-                "localPosition_m": list(geometry.transform[0]),
-                "localQuaternion_wxyz": list(geometry.transform[1]),
-            })
-            nodes.append(node)
-    for articulation in workspace.articulations.values():
-        source_path = getattr(articulation.source, "sapien_path", None)
-        if source_path is None:
-            source_path = getattr(articulation.source, "path", None)
-        scale = float(getattr(articulation.source, "scale", 1.0))
-        nodes.append({
-            "id": f"{articulation.id}/urdf",
-            "kind": "urdf",
-            "ownerId": articulation.id,
-            "ownerKind": "entity",
-            "position_m": list(articulation.root_pose[0]),
-            "quaternion_wxyz": list(articulation.root_pose[1]),
-            "label": articulation.id,
-            "sourcePath": str(source_path) if source_path is not None else "",
-            "assetScale": [scale, scale, scale],
-            "initialJointsRad": dict(articulation.initial_joint_positions),
-        })
-    return {"version": 1, "nodes": nodes, "regions": []}
 
 
 def _collision_diagnostics(robot: CompositeRobot, pose: JointPose, document: Mapping[str, Any], *, severity: str) -> list[dict[str, Any]]:
@@ -366,7 +323,8 @@ def _collision_diagnostics(robot: CompositeRobot, pose: JointPose, document: Map
         right_pointer = _module_pointer(document, right_module)
         diagnostics.append(_diagnostic(
             "self_collision",
-            f"Self-collision: {left_module}/{contact.geometry_a} intersects {right_module}/{contact.geometry_b} ({contact.penetration_depth_m:.4f} m).",
+            f"Self-collision: collision geometry for '{left_module}' overlaps "
+            f"'{right_module}' by {contact.penetration_depth_m * 1000:.1f} mm.",
             left_pointer,
             stage="collision",
             severity=severity,
@@ -386,159 +344,36 @@ def _collision_diagnostics(robot: CompositeRobot, pose: JointPose, document: Map
     return diagnostics
 
 
-def _load_reference(root: Path, kind: str, document_id: str, supplied: Any) -> Mapping[str, Any]:
-    """Use an in-memory editor reference when supplied or load its persisted YAML."""
-    if isinstance(supplied, Mapping):
-        return supplied
-    return yaml.safe_load(
-        (_package_root(root) / "envs" / kind / f"{document_id}.yaml").read_text(encoding="utf-8")
-    )
-
-
-def _workspace_from_sources(
-    workspace_id: str, layout: Mapping[str, Any], style: Mapping[str, Any], style_path: Path,
-) -> Workspace:
-    """Resolve editor-held layout and style sources into the shared workspace model."""
-    missing = sorted(_layout_style_keys(layout).difference(style.get("styles", {})))
-    if missing:
-        raise ValueError(
-            f"Style '{style.get('id', '')}' does not support layout "
-            f"'{layout.get('id', '')}': missing {', '.join(missing)}"
-        )
-    resolved = _compose_workspace_document(
-        workspace_id,
-        layout,
-        style,
-        style_path,
-    )
-    resolved = _resolve_spatial_layout(resolved, _asset_support_offsets(layout, style, style_path))
-    return Workspace._from_document(resolved, None)
-
-
-def _fallback_style(layout: Mapping[str, Any]) -> dict[str, Any]:
-    """Provide neutral preview colors while a layout is edited without a style draft."""
-    return {
-        "id": "editor.preview",
-        "styles": {
-            key: {"color_rgba": [0.45, 0.53, 0.63, 1.0]}
-            for key in _layout_style_keys(layout)
-        },
-    }
-
-
-def _workspace_style_path(root: Path, style: Mapping[str, Any]) -> Path:
-    """Locate a persisted style source so relative asset paths resolve correctly."""
-    workspace_type = str(style.get("workspace_type", ""))
-    style_id = str(style.get("id", ""))
-    directory = _package_root(root) / "envs" / "workspace" / workspace_type / "styles"
-    for path in (*directory.glob("*.yaml"), *directory.glob("*.yml")):
-        try:
-            if yaml.safe_load(path.read_text(encoding="utf-8")).get("id") == style_id:
-                return path
-        except (OSError, AttributeError, yaml.YAMLError):
-            continue
-    return root
-
-
-def analyze_document(
+def analyze_robot(
     root: Path,
-    kind: str,
-    document_id: str,
+    robot_id: str,
     document: Mapping[str, Any],
-    references: Mapping[str, Any] | None = None,
     *,
     include_collisions: bool = False,
 ) -> dict[str, Any]:
-    """Return authoritative diagnostics and a renderer-neutral scene for one draft."""
-    diagnostics = _schema_diagnostics(root, kind, document)
+    """Return authoritative diagnostics and a renderer-neutral scene for a modular robot."""
+    diagnostics = _schema_diagnostics(root, document)
+    if not diagnostics:
+        if document["schema_version"] == "6.0":
+            diagnostics = _voxel_diagnostics(document)
+        else:
+            diagnostics.append(_diagnostic(
+                "unsupported_robot_format", "Imported robot embodiments are read-only in the Robot Editor.",
+                "/schema_version", stage="schema",
+            ))
     result: dict[str, Any] = {"valid": False, "diagnostics": diagnostics, "scene": None}
     if diagnostics:
         return result
-    references = references or {}
     try:
-        if kind == "workspace_layout":
-            style = references.get("workspace_style")
-            if not isinstance(style, Mapping):
-                style = _fallback_style(document)
-            workspace = _workspace_from_sources(str(document.get("id", document_id)), document, style, _workspace_style_path(root, style))
-            result["scene"] = _workspace_scene(workspace)
-        elif kind == "workspace_style":
-            layout = references.get("workspace_layout")
-            if isinstance(layout, Mapping):
-                workspace = _workspace_from_sources(str(layout.get("id", document_id)), layout, document, _workspace_style_path(root, document))
-                result["scene"] = _workspace_scene(workspace)
-        elif kind == "robot":
-            diagnostics.extend(_voxel_diagnostics(document))
-            if diagnostics:
-                result["diagnostics"] = diagnostics
-                return result
-            spec, robot = _resolve_robot(document_id, document)
-            pose = _pose(robot, spec.initial_pose_rad)
-            robot.forward_kinematics(pose)
-            result["scene"] = _robot_scene(robot, pose, default_pose=spec.initial_pose_rad)
-            if include_collisions:
-                diagnostics.extend(_collision_diagnostics(robot, pose, document, severity="error"))
-        elif kind == "task":
-            if document.get("id") != document_id:
-                diagnostics.append(_diagnostic("task_id_mismatch", f"Task ID must equal '{document_id}'.", "/id", stage="task"))
-            layout = references.get("workspace_layout")
-            style = references.get("workspace_style")
-            if not isinstance(layout, Mapping) or not isinstance(style, Mapping):
-                from .core.workspace_library import resolve_workspace
-                workspace, _ = resolve_workspace(
-                    _package_root(root) / "envs" / "workspace",
-                    str(document.get("workspace_type", "")),
-                )
-            else:
-                workspace = _workspace_from_sources(str(document.get("workspace_type", "")), layout, style, _workspace_style_path(root, style))
-            scene = _workspace_scene(workspace)
-            for instance_id, choice in document.get("robot", {}).items():
-                source = choice.get("source", {"kind": "modular", "id": choice.get("id")})
-                robot_id = str(source["id"])
-                if source["kind"] == "embodiment":
-                    imported = load_embodiment(robot_id)
-                    robot = imported.robot
-                    default_pose = imported.initial_pose_rad
-                    robot_document: Mapping[str, Any] = {}
-                else:
-                    robot_document = _load_reference(root, "robot", robot_id, references.get("robot") if references.get("robotId") == robot_id else None)
-                    voxel_errors = _voxel_diagnostics(robot_document)
-                    if voxel_errors:
-                        diagnostics.extend([_diagnostic(item["code"], item["message"], f"/robot/{instance_id}", stage="voxel") for item in voxel_errors])
-                        continue
-                    spec, robot = _resolve_robot(str(robot_id), robot_document)
-                    default_pose = spec.initial_pose_rad
-                pose = _pose(robot, default_pose, choice.get("initial_pose_rad", {}))
-                robot.forward_kinematics(pose)
-                mounts = load_robot_mounts(robot, workspace, choice["mounts"])
-                for mount, (mount_id, declaration) in zip(mounts, choice["mounts"].items(), strict=True):
-                    frame = mount.workspace_frame
-                    world_position, world_quaternion = workspace.frame_world_pose(frame)
-                    scene["regions"].append({
-                        "id": f"{instance_id}:{mount_id}",
-                        "mountId": mount_id,
-                        "robotId": instance_id,
-                        "role": mount.role,
-                        "entityId": frame.entity_id,
-                        "position_m": list(world_position),
-                        "quaternion_wxyz": list(world_quaternion),
-                        "kind": "mount",
-                        "mount": declaration["mount"],
-                    })
-                primary = next(mount for mount in mounts if mount.role == "primary")
-                robot_scene = _robot_scene(robot, pose, resolve_robot_mount(robot, workspace, primary), default_pose)
-                scene["nodes"].extend(robot_scene["nodes"])
-                scene.setdefault("kinematics", []).extend(robot_scene["kinematics"])
-                if include_collisions:
-                    diagnostics.extend(_collision_diagnostics(robot, pose, robot_document, severity="error"))
-            result["scene"] = scene
-        else:
-            diagnostics.append(_diagnostic("unknown_document_kind", f"Unknown document kind '{kind}'.", "", stage="internal"))
+        spec, robot = _resolve_robot(robot_id, document)
+        pose = _pose(robot, spec.initial_pose_rad)
+        result["scene"] = _robot_scene(robot, pose, default_pose=spec.initial_pose_rad)
+        if include_collisions:
+            diagnostics.extend(_collision_diagnostics(robot, pose, document, severity="error"))
     except Exception as error:
-        diagnostics.append(_diagnostic(f"{kind}_parser_error", str(error), "", stage="composite"))
-    result["diagnostics"] = diagnostics
+        diagnostics.append(_diagnostic("robot_parser_error", str(error), "", stage="composite"))
     result["valid"] = not any(item["severity"] == "error" for item in diagnostics)
     return result
 
 
-__all__ = ["analyze_document"]
+__all__ = ["analyze_robot"]

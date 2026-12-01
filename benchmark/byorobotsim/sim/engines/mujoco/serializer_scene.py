@@ -261,7 +261,7 @@ def _write_workspace_material(
     texture_path = geometry.texture_path
     attributes = [f'name="{escape(material_name)}"', f'rgba="{_values(geometry.rgba)}"']
     if texture_path is not None:
-        # Box repeats span the face, matching SAPIEN and the workspace editor.
+        # Box repeats span the face, matching SAPIEN.
         texture_uniform = "false" if geometry.shape == "box" else "true"
         lines.append(
             f'    <texture name="{escape(texture_name)}" type="2d" '

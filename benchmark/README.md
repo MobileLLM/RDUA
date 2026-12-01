@@ -130,7 +130,7 @@ benchmark/
 │   ├── viewer/                   object, workspace, and task-scene inspection programs
 │   └── workspace/                workspace rendering examples
 ├── scripts/                      local asset utilities and editor launcher
-├── tools/workspace_editor/       workspace editor documentation and tooling
+├── tools/robot_editor/           local modular robot editor
 ├── tests/                        deterministic unittest suite
 ├── runs/                         generated recordings and other local outputs
 ├── pyproject.toml                Python dependencies and project metadata
@@ -604,10 +604,7 @@ steps.
   task-suite conventions for composing new environments.
 - [CyberGear controller guide](docs/CYBERGEAR_CONTROLLER_GUIDE_EN.md) — shared
   controller limits and behavior.
-- [Workspace editor technical design](docs/editor-app-technical-design.md) —
-  editor architecture and integration notes.
-- [Workspace editor README](tools/workspace_editor/README.md) — editor-specific
-  information.
+- [Robot Editor](tools/robot_editor/README.md) — local authoring for modular robot assemblies.
 
 CUDA physics is available for MuJoCo and SAPIEN; see [CUDA simulation](docs/cuda_simulation.md) for device selection and performance limitations.
 
