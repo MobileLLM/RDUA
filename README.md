@@ -8,6 +8,8 @@
   <a href="https://example.com/rdua/demo"><img src="https://img.shields.io/badge/Demo-Videos-8877B5" alt="demo"></a>
 </p>
 
+![RDUA project demo](docs/media/rdua-film.gif)
+
 ## Overview
 
 RDUA extends Robot Use Agent from programming a given robot to jointly designing
