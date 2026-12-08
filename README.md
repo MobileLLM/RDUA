@@ -1,42 +1,51 @@
-# RDUA: Robot Design-and-Use Agent
+# RDUA · Robot Design-and-Use Agent
 
-This companion to the paper contains the robot co-design workflow and its simulation
-benchmark.
+<i>Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators</i>
+
+<p>
+  <a href="https://example.com/rdua/arxiv"><img src="https://img.shields.io/badge/arXiv-Coming_soon-B31B1B" alt="arXiv (coming soon)"></a>
+  <a href="https://example.com/rdua"><img src="https://img.shields.io/badge/Project-Webpage-00979D" alt="Project webpage (placeholder)"></a>
+  <a href="https://example.com/rdua/demo"><img src="https://img.shields.io/badge/Demo-Videos-8877B5" alt="demo"></a>
+</p>
+
+## Overview
+
+RDUA extends Robot Use Agent from programming a given robot to jointly designing
+the robot and programming its behavior. A single agent assembles a robot arm from
+interchangeable modules and writes a controller for each manipulation task in a
+suite.
+
+We demonstrate that an off-the-shelf coding agent can jointly optimize morphology
+and control in code space. The agent edits YAML files that define the robot's
+hardware and mounting configuration, writes Python controllers, and uses feedback
+from MuJoCo trials to revise both.
+
+## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `benchmark/` | BYORobotSim source, task suites, workspaces, and checked-in assets |
+| `benchmark/` | BYORobotSim (RDUA-Bench) source, task suites, workspaces, and checked-in assets |
 | `codesign/` | Experiment entry point, deployment skills and templates, simulation service, and final evaluator |
 | `tests/` | Coding tests and their fixtures |
 | `utils/` | Shared agent and viewer utilities |
 | `docs/` | Experiment guides and example robot and mount configurations |
 | `run_demo.py` | Replay a saved task controller in MuJoCo |
 
-## Setup
+<a id="setup"></a>
 
-Use Linux with Python 3.13 and `uv`. Run the following commands from this directory.
+## Quick Setup
+
+From the repository root, install the dependencies with `uv` using Python 3.13.
 
 ```sh
 uv sync --locked
-uv run --locked python -m codesign --help
 ```
 
-The repository includes embodiment assets under `benchmark/byorobotsim/embodiments/`,
-including `arms/franka-panda/`, `arms/armbot/`, and `grippers/piper_hand/`.
-To use a different location, set `BYOROBOTSIM_EMBODIMENTS_DIR` to the directory
-containing `arms/` and `grippers/` before launching Python.
+### 1. Run a demo
 
-Full experiments require Bubblewrap (`bwrap`) with working unprivileged user
-namespaces, a headless MuJoCo rendering backend such as EGL, and an authenticated
-host Codex CLI on `PATH`. See the [authentication and session guide](docs/session.md)
-for supported credentials and provider configuration. Install the optional viewer
-dependencies with `uv sync --locked --extra visualization`.
-
-## Run a demo
-
-From the `code` directory, run a saved controller with its robot and mount in
-MuJoCo. The demo uses saved experiment artifacts under
-`.log/<robot-kind>/<suite>/LxxSxx/<run>/result/`.
+Replay the `open_door` task in MuJoCo using a saved modular robot and controller.
+The demo looks for saved results under `.log/modular/suite01-easy-1/L01S01/`.
+If you need to generate a result for this example, run step 2 first.
 
 ```sh
 uv run --locked python run_demo.py \
@@ -44,36 +53,32 @@ uv run --locked python run_demo.py \
   --layout layout01 --task open_door --headless
 ```
 
-Omit `--headless` to watch the episode in the MuJoCo viewer. On macOS, use
-`mjpython` in place of `python` when opening the viewer.
+Omit `--headless` to watch the episode in the MuJoCo viewer. On macOS, use `mjpython` in place of `python` when opening the viewer.
 
-Choose `modular`, `franka`, or `adaptive-franka` for `--robot-kind`. Use
-`--style` to select a workspace style other than `style01` and `--seed` to
-override the saved scoring seed. Run `uv run --locked python run_demo.py --help`
-to see all options.
+Choose `modular`, `franka`, or `adaptive-franka` for `--robot-kind`. Use `--style` to select a workspace style other than `style01` and `--seed` to override the saved scoring seed. Run `uv run --locked python run_demo.py --help` to see all options.
 
-## Run an experiment
+### 2. Run a co-design experiment
 
-Replace `YOUR_MODEL` with a model available through the configured provider.
+On Linux, install Bubblewrap (`bwrap`) with working unprivileged user namespaces
+and make sure the authenticated Codex CLI is on `PATH`. Use a headless MuJoCo
+backend such as EGL. Replace `YOUR_MODEL` with a model available through your
+configured provider.
 
 ```sh
-uv run --locked python -m codesign \
+MUJOCO_GL=egl uv run --locked python -m codesign \
   --suite suite01-easy-1 --layout layout01 --style style01 \
-  --model YOUR_MODEL --robot-kind franka
+  --model YOUR_MODEL --robot-kind modular \
+  --output .log/modular/suite01-easy-1/L01S01/<path>
 ```
 
-Each invocation runs one design session and evaluates the final submission on
-separate scoring seeds. By default, run artifacts go under `.log/codesign/`.
-See the [experiment guide](docs/codesign.md) for robot variants, RGB-D inputs,
-controller interfaces, and evaluation settings.
+The command runs one design session and evaluates the final robot and controllers.
+The output path puts the saved result where the demo can find it. For another run,
+replace `<path>` with a new directory name. For robot variants, RGB-D inputs,
+controller interfaces, and evaluation settings, see the [experiment guide](docs/codesign.md).
 
-The tables in `codesign/result/` refer to original run artifacts. Those
-artifacts are required to rerun the historical analysis.
+### 3. Open task and robot visualization
 
-## Open the catalogue and results
-
-From this directory, install the visualization dependencies and start the web
-interface:
+Install the visualization dependencies and start the browser-based catalogue.
 
 ```sh
 uv sync --locked --extra visualization
@@ -81,19 +86,10 @@ PYTHONPATH=benchmark uv run --locked --extra visualization \
   python -m tools.catalogue --port 8080
 ```
 
-Keep the server running and open [http://127.0.0.1:8080](http://127.0.0.1:8080)
-in your browser. Select a workspace to explore its layouts, styles, task suites,
-and scene previews. Choose **Show Robots** to view experiment results, then select
-the layout, style, task suite, and sample. The result page shows the mounted robot,
-recorded task videos, reward and success metrics, and session token usage and cost.
-Use **Scene candidate** to inspect saved trials alongside the final design.
+Keep the server running and open the catalogue in your browser. [http://127.0.0.1:8080](http://127.0.0.1:8080)
 
-## Run the tests
-
-```sh
-uv run --locked python -m unittest discover -s tests -p 'test_coding_*.py'
-```
-
-The simulation tests use the embodiment assets and headless rendering. Tests
-that launch isolated subprocesses also depend on Bubblewrap. The suite uses
-local fixtures and test doubles for model calls.
+- **Browse tasks.** Select a workspace to explore its layouts, styles, task suites,
+  and scene previews.
+- **Inspect robot results.** Choose **Show Robots**, then select a layout, style,
+  task suite, and saved run to see the mounted robot, task videos, and scores.
+  Use **Scene candidate** to inspect saved trials alongside the final design.
