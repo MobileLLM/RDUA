@@ -19,7 +19,7 @@ DEFAULT_ROBOT_DIR = Path(__file__).resolve().parents[3] / ".log"
 DESIGN_KINDS = ("robots", "franka", "adaptive-franka", "ur5")
 METADATA_FIELDS = (
     "input_type", "ground_truth_eef_tools", "robot_count", "process_started_at", "process_finished_at",
-    "total_design_duration", "trial_count",
+    "total_design_duration", "trial_count", "model",
     "total_input_tokens", "total_cached_input_tokens", "total_output_tokens",
     "total_reasoning_output_tokens", "total_tokens", "token_usage_source",
     "token_usage_scope", "token_usage_notes",
@@ -158,7 +158,7 @@ def read_report(log: Path, robot_dir: Path) -> dict[str, Any]:
     metadata.update(input_type=input_type, ground_truth_eef_tools=report.get("eef_tool"),
                     robot_count=len(manifest["robots"]) if manifest is not None else None,
                     total_design_duration=report.get("session", {}).get("elapsed_seconds"),
-                    trial_count=report.get("trial_count"),
+                    trial_count=report.get("trial_count"), model=report.get("model"),
                     token_usage_source=usage.get("source"), token_usage_scope=usage.get("scope"),
                     token_usage_notes=usage.get("note"), total_cost_usd=(cost.get("cost_usd") or {}).get("total"),
                     token_cost_notes=cost.get("note"))

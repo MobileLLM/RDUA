@@ -364,7 +364,7 @@ function robotResults(design) {
   const fields = [
     ["Input type", "input_type"], ["EEF tools", "ground_truth_eef_tools", "tool"], ["Robot count", "robot_count"],
     [`${process} start`, "process_started_at", "date"], [`${process} finish`, "process_finished_at", "date"],
-    [`${process} duration`, "total_design_duration"], [`${process} trials`, "trial_count"],
+    [`${process} duration`, "total_design_duration"], [`${process} trials`, "trial_count"], ["Model", "model"],
   ];
   const tokenFields = [
     ["Total tokens", "total_tokens", "tokens"], ["Cost (USD)", "total_cost_usd", "usd"],
