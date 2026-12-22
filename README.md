@@ -3,7 +3,7 @@
 <i>Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators</i>
 
 <p>
-  <a href="https://arxiv.org/html/2612.30328v1"><img src="https://img.shields.io/badge/arXiv-Paper-B31B1B" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.30328v1"><img src="https://img.shields.io/badge/arXiv-Paper-B31B1B" alt="arXiv"></a>
   <a href="https://rdu-agent.github.io/"><img src="https://img.shields.io/badge/Project-Webpage-00979D" alt="Project webpage"></a>
   <a href="https://rdu-agent.github.io/#demos"><img src="https://img.shields.io/badge/Demo-Videos-8877B5" alt="demo"></a>
 </p>
