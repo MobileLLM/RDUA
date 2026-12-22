@@ -3,9 +3,9 @@
 <i>Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators</i>
 
 <p>
-  <a href="https://example.com/rdua/arxiv"><img src="https://img.shields.io/badge/arXiv-Coming_soon-B31B1B" alt="arXiv (coming soon)"></a>
-  <a href="https://example.com/rdua"><img src="https://img.shields.io/badge/Project-Webpage-00979D" alt="Project webpage (placeholder)"></a>
-  <a href="https://example.com/rdua/demo"><img src="https://img.shields.io/badge/Demo-Videos-8877B5" alt="demo"></a>
+  <a href="https://arxiv.org/html/2612.30328v1"><img src="https://img.shields.io/badge/arXiv-Coming_soon-B31B1B" alt="arXiv"></a>
+  <a href="https://rdu-agent.github.io/"><img src="https://img.shields.io/badge/Project-Webpage-00979D" alt="Project webpage"></a>
+  <a href="https://rdu-agent.github.io/#demos"><img src="https://img.shields.io/badge/Demo-Videos-8877B5" alt="demo"></a>
 </p>
 
 ![RDUA project demo](docs/media/rdua-film.gif)
